@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>E4A Study Class – Class 2 English Grammar</title>
 
   <!-- Load Tailwind CSS for responsive styling -->
@@ -199,12 +200,6 @@
   <script>
     const LANG_STORAGE_KEY = "e4a_lang";
 
-    /**
-     * Determines the active language in priority order:
-     * 1. URL query parameter (?lang=or or ?lang=hi)
-     * 2. Saved localStorage preference
-     * 3. Default fallback: Hindi ('hi')
-     */
     function getInitialLanguage() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -227,9 +222,6 @@
       return "hi";
     }
 
-    /**
-     * Persists the selected language to localStorage and updates the current URL query string.
-     */
     function persistLanguage(lang) {
       try {
         localStorage.setItem(LANG_STORAGE_KEY, lang);
@@ -242,9 +234,6 @@
       } catch (_) {}
     }
 
-    /**
-     * Localized UI text for Hindi ('hi') and Odia ('or').
-     */
     const UI_TEXT = {
       hi: {
         headerSubtitleLocal: "अंग्रेज़ी व्याकरण",
@@ -276,11 +265,6 @@
       },
     };
 
-    /**
-     * Recommended Class 2 English Grammar Curriculum in Learning Order (13 Topics).
-     * To add a new live webpage later, simply set its `href` (e.g. "./verb_banner.html")
-     * and change `status` from "soon" to "ready".
-     */
     const TOPICS = [
       {
         serial: 1,
@@ -414,14 +398,12 @@
       },
     ];
 
-    // Application State
     const state = {
       lang: getInitialLanguage(),
       filter: "all",
       toastTimer: null,
     };
 
-    // DOM References
     const btnLangHi = document.getElementById("btn-lang-hi");
     const btnLangOr = document.getElementById("btn-lang-or");
     const headerSubtitleLocal = document.getElementById("header-subtitle-local");
@@ -438,9 +420,6 @@
     const toastBody = document.getElementById("toast-body");
     const toastClose = document.getElementById("toast-close");
 
-    /**
-     * Shows a friendly non-blocking toast when an upcoming lesson is tapped.
-     */
     function showComingSoonToast(topicName) {
       const ui = UI_TEXT[state.lang];
       toastTitle.textContent = ui.toastTitle;
@@ -458,9 +437,6 @@
       toastEl.classList.remove("opacity-100", "translate-y-0");
     }
 
-    /**
-     * Switches between Hindi ('hi') and Odia ('or') and persists the choice.
-     */
     function setLanguage(newLang) {
       if (state.lang === newLang) return;
       state.lang = newLang;
@@ -468,18 +444,12 @@
       render();
     }
 
-    /**
-     * Switches between showing all topics or only ready-to-play topics.
-     */
     function setFilter(newFilter) {
       if (state.filter === newFilter) return;
       state.filter = newFilter;
       render();
     }
 
-    /**
-     * Renders the entire index page according to the active language and filter.
-     */
     function render() {
       try {
         const lang = state.lang;
@@ -487,7 +457,6 @@
         const readyCount = TOPICS.filter((t) => t.status === "ready").length;
         const totalCount = TOPICS.length;
 
-        // 1. Update Language Toggle Styles
         const isHi = lang === "hi";
         btnLangHi.setAttribute("aria-pressed", String(isHi));
         btnLangOr.setAttribute("aria-pressed", String(!isHi));
@@ -500,7 +469,6 @@
           ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
           : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
 
-        // 2. Update Static Localized Text
         headerSubtitleLocal.textContent = ui.headerSubtitleLocal;
         heroEyebrow.textContent = ui.heroEyebrow;
         heroDesc.textContent = ui.heroDesc;
@@ -508,7 +476,6 @@
         listHeading.textContent = ui.listHeading;
         footerText.textContent = ui.footerText;
 
-        // 3. Update Filter Buttons
         const isAll = state.filter === "all";
         filterAllBtn.textContent = `${ui.filterAll} (${totalCount})`;
         filterReadyBtn.textContent = `${ui.filterReady} (${readyCount})`;
@@ -523,7 +490,6 @@
           ? "px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors bg-navy text-sunny"
           : "px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors text-navy hover:bg-blue-50";
 
-        // 4. Render Serialized Topic Cards with dynamic ?lang= query parameters
         const visibleTopics = isAll
           ? TOPICS
           : TOPICS.filter((t) => t.status === "ready");
@@ -534,7 +500,6 @@
           const isReady = topic.status === "ready" && topic.href;
           const serialStr = String(topic.serial).padStart(2, "0");
 
-          // Use <a> for live chapters and <button> for upcoming chapters
           const card = document.createElement(isReady ? "a" : "button");
           if (isReady) {
             card.href = `${topic.href}?lang=${lang}`;
@@ -552,7 +517,6 @@
           ].join(" ");
 
           card.innerHTML = `
-            <!-- Serial Number Badge -->
             <div
               class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 font-extrabold text-base sm:text-lg border-2 ${
                 isReady ? "border-navy text-navy" : "border-navy/20 text-slateBlue"
@@ -562,7 +526,6 @@
               ${serialStr}
             </div>
 
-            <!-- Topic Title & Bilingual Subtitle -->
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-base sm:text-[19px] font-extrabold leading-tight ${
@@ -579,7 +542,6 @@
               </p>
             </div>
 
-            <!-- Status Pill / Action Arrow -->
             <div class="shrink-0 flex items-center">
               ${
                 isReady
@@ -603,10 +565,6 @@
       }
     }
 
-    /**
-     * Loads the brand logo from the GitHub assets folder with cache-busting
-     * and common filename/case fallbacks before showing the SVG fallback.
-     */
     function loadBrandLogo() {
       const logoImg = document.getElementById("brand-logo");
       const logoFallback = document.getElementById("logo-fallback");
@@ -640,7 +598,6 @@
       logoImg.src = candidatePaths[0];
     }
 
-    // Initialize controls and render
     function init() {
       loadBrandLogo();
       btnLangHi.addEventListener("click", () => setLanguage("hi"));
