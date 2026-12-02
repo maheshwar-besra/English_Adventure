@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pronoun Banner (Hindi & Odia) – E4A Study Class</title>
+  <title>E4A Study Class – Class 2 English Grammar</title>
 
   <!-- Load Tailwind CSS for responsive styling -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Load Baloo 2, Noto Sans Devanagari, and Noto Sans Oriya fonts for English, Hindi & Odia legibility -->
+  <!-- Load Baloo 2, Noto Sans Devanagari, and Noto Sans Oriya fonts for English, Hindi & Odia -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -17,7 +17,7 @@
   />
 
   <script>
-    // Configure Tailwind with custom fonts and brand color tokens
+    // Configure Tailwind with custom fonts and E4A brand color tokens
     tailwind.config = {
       theme: {
         extend: {
@@ -30,41 +30,43 @@
             skyBg: "#E8F3FF",
             brandBlue: "#2F6BFF",
             sunny: "#FFD23F",
-            coral: "#E5484D",
+            warmOrange: "#D9531E",
             mintOk: "#2EC4B6",
-            softWrong: "#FF8A8A",
+            softMint: "#DDF7F1",
+            softLavender: "#E2DBFF",
+            softBlue: "#CFE4FF",
+            softYellow: "#FFF1B8",
           },
         },
       },
     };
   </script>
 </head>
-<body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-center justify-center p-2 sm:p-6">
+<body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-start justify-center p-2 sm:p-6">
 
-  <!-- Main 9:16 Pronoun Banner Container -->
+  <!-- Main Responsive Index Container -->
   <main
-    class="w-full max-w-[540px] bg-skyBg rounded-3xl shadow-xl p-5 sm:p-7 flex flex-col gap-3.5 overflow-hidden border border-blue-100"
-    aria-label="Pronoun Banner Hindi and Odia 9:16"
+    class="w-full max-w-[600px] bg-skyBg rounded-3xl shadow-xl p-4 sm:p-7 flex flex-col gap-4 border border-blue-100 my-1 sm:my-4"
+    aria-label="E4A Study Class Class 2 English Grammar Contents"
   >
-    <!-- Header Section: Logo, Class Info & Language Toggle -->
-    <header class="flex items-center justify-between gap-3">
+    <!-- Header Section: Prominent Logo & Heading on Left, Compact Language Toggle on Right -->
+    <header class="flex items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <!-- Logo Image (loads from GitHub assets/logo.png with automatic SVG fallback) -->
+        <!-- Brand Logo: loads from GitHub ./assets/logo.png with cache-busting & SVG fallback -->
         <div
-          class="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-brandBlue/20"
+          class="w-16 h-16 sm:w-[78px] sm:h-[78px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-brandBlue/20"
           aria-label="E4A Study Class logo"
         >
           <img
             id="brand-logo"
-            src="assets/logo.png"
+            src="./assets/logo.png"
             alt="E4A Study Class logo"
             class="w-full h-full object-cover"
-            onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
           />
           <svg
             id="logo-fallback"
             viewBox="0 0 80 80"
-            class="hidden w-12 h-12 sm:w-16 sm:h-16"
+            class="hidden w-14 h-14 sm:w-16 sm:h-16"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -78,25 +80,26 @@
         </div>
 
         <div class="flex flex-col min-w-0">
-          <h1 class="text-xl sm:text-[26px] font-extrabold leading-tight tracking-tight text-navy truncate">
+          <h1 class="text-[22px] sm:text-[30px] font-extrabold leading-none tracking-tight text-navy">
             E4A Study Class
           </h1>
-          <p id="header-subtitle" class="text-[11px] sm:text-[13px] font-medium text-slateBlue leading-snug">
-            Education for All · Class 2 English · अंग्रेज़ी व्याकरण
+          <p class="text-[11px] sm:text-[13.5px] font-medium text-slateBlue leading-snug mt-1">
+            <span class="block">Education for All · Class 2 English</span>
+            <span id="header-subtitle-local" class="block font-bold text-navy/80 whitespace-nowrap">अंग्रेज़ी व्याकरण</span>
           </p>
         </div>
       </div>
 
-      <!-- Hindi / Odia Language Toggle Pill -->
+      <!-- Hindi / Odia Language Toggle Pill (Defaults to Hindi, syncs to all lessons) -->
       <div
-        class="flex items-center bg-white p-1 rounded-2xl border-2 border-navy shadow-sm shrink-0"
+        class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs shrink-0"
         role="group"
         aria-label="Language switcher"
       >
         <button
           id="btn-lang-hi"
           type="button"
-          class="px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors bg-navy text-sunny shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
           aria-pressed="true"
         >
           हिन्दी
@@ -104,7 +107,7 @@
         <button
           id="btn-lang-or"
           type="button"
-          class="px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
           aria-pressed="false"
         >
           ଓଡ଼ିଆ
@@ -112,458 +115,539 @@
       </div>
     </header>
 
-    <!-- Lesson Title Banner -->
-    <section class="bg-brandBlue rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col gap-1 shadow-sm">
-      <div id="lesson-eyebrow" class="text-base sm:text-[18px] font-bold text-sunny leading-tight">
-        Today's Lesson · आज का पाठ
+    <!-- Hero Title Banner -->
+    <section class="bg-brandBlue rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col gap-1.5 shadow-sm">
+      <div id="hero-eyebrow" class="text-sm sm:text-[16px] font-bold text-sunny leading-tight">
+        Class 2 Grammar Syllabus · कक्षा 2 पाठ्यक्रम
       </div>
-      <div class="flex items-baseline gap-3 sm:gap-4 flex-wrap">
-        <span class="text-5xl sm:text-[64px] font-extrabold leading-none">Pronoun</span>
-        <span id="lesson-local-title" class="text-3xl sm:text-[40px] font-extrabold leading-tight">सर्वनाम</span>
-      </div>
-    </section>
-
-    <!-- Definition & Before/After Comparison Card -->
-    <section class="bg-white rounded-[24px] p-4 sm:px-5 sm:py-4 flex flex-col gap-2 shadow-sm">
-      <p class="text-lg sm:text-[20px] font-bold leading-snug">
-        A pronoun is a word we use <span class="text-coral">in place of a name</span>.
-      </p>
-      <p id="def-local" class="text-base sm:text-[18px] font-medium leading-snug text-slateBlue">
-        सर्वनाम वह शब्द है जो <span class="text-coral font-bold">नाम की जगह</span> आता है।
+      <h2 class="text-3xl sm:text-[42px] font-extrabold leading-tight">
+        English Grammar
+      </h2>
+      <p id="hero-desc" class="text-sm sm:text-[16px] font-medium text-blue-100 leading-snug">
+        Tap any ready chapter below to learn with examples and a quick quiz!
       </p>
 
-      <!-- Before vs After Example Boxes -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-1">
-        <div class="bg-[#FFE9E9] rounded-2xl px-3 py-2.5 text-sm sm:text-[16px] leading-snug">
-          <div id="badge-before" class="text-[12px] font-bold text-[#B42318] uppercase tracking-wide mb-0.5">
-            BEFORE · पहले
-          </div>
-          Riya is happy. <strong class="font-extrabold">Riya</strong> is playing.
-        </div>
-        <div class="bg-[#DDF7F1] rounded-2xl px-3 py-2.5 text-sm sm:text-[16px] leading-snug">
-          <div id="badge-after" class="text-[12px] font-bold text-[#0B6B5D] uppercase tracking-wide mb-0.5">
-            AFTER · बाद में
-          </div>
-          Riya is happy. <strong class="font-extrabold">She</strong> is playing.
-        </div>
+      <!-- Live Progress Pill -->
+      <div class="flex items-center gap-2 mt-1.5 flex-wrap">
+        <span
+          id="progress-badge"
+          class="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-full"
+        >
+          <!-- Dynamically populated -->
+        </span>
       </div>
     </section>
 
-    <!-- Interactive Pronoun Selector Chips -->
-    <section class="flex flex-col gap-2">
-      <div id="tap-prompt" class="text-base sm:text-[17px] font-bold text-navy">
-        Tap a pronoun! · एक शब्द पर टैप करो!
+    <!-- Filter Controls: All Topics vs Ready Now -->
+    <section class="flex items-center justify-between gap-2 flex-wrap">
+      <div id="list-heading" class="text-base sm:text-[18px] font-extrabold text-navy">
+        Learning Topics · पाठ सूची
       </div>
-      <div id="chips-container" class="flex flex-wrap gap-2" role="group" aria-label="Pronoun selector">
-        <!-- Buttons dynamically rendered by JS -->
+
+      <div class="flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-navy/15 shadow-xs" role="group" aria-label="Filter topics">
+        <button
+          id="filter-all"
+          type="button"
+          class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors bg-navy text-sunny"
+          aria-pressed="true"
+        >
+          All (13)
+        </button>
+        <button
+          id="filter-ready"
+          type="button"
+          class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors text-navy hover:bg-blue-50"
+          aria-pressed="false"
+        >
+          Ready Now
+        </button>
       </div>
     </section>
 
-    <!-- Dynamic Example Highlight Card -->
-    <section
-      id="example-card"
-      class="bg-sunny rounded-[24px] px-5 py-3.5 flex flex-col gap-1 shadow-sm transition-all"
-      aria-live="polite"
-    >
-      <div id="ex-en1" class="text-base sm:text-[18px] leading-snug font-medium text-navy"></div>
-      <div class="text-xl sm:text-[22px] font-extrabold leading-snug text-navy">
-        <span id="ex-pre"></span><span id="ex-pron" class="bg-white rounded-lg px-2 py-0.5 text-coral inline-block"></span><span id="ex-post"></span>
-      </div>
-      <div id="ex-local" class="text-sm sm:text-[17px] font-medium leading-snug text-slateBlue"></div>
+    <!-- Ordered Table of Contents List -->
+    <section id="topics-list" class="flex flex-col gap-2.5" aria-live="polite">
+      <!-- Topic cards dynamically rendered by JS -->
     </section>
 
-    <!-- Interactive Quick Quiz Card -->
-    <section class="bg-white rounded-[24px] px-5 py-4 flex flex-col gap-2 shadow-sm">
-      <div id="quiz-eyebrow" class="text-[12px] font-extrabold text-brandBlue tracking-widest uppercase">
-        QUICK QUIZ · छोटा सवाल
-      </div>
-      <div id="qz-en" class="text-base sm:text-[18px] font-bold leading-snug text-navy"></div>
-      <div id="qz-local" class="text-sm sm:text-[15px] font-medium text-slateBlue"></div>
-
-      <!-- Quiz Option Buttons -->
-      <div id="quiz-options" class="flex gap-2 mt-1">
-        <!-- Options dynamically rendered by JS -->
-      </div>
-
-      <!-- Quiz Feedback Banner -->
-      <div
-        id="quiz-feedback"
-        class="hidden text-sm sm:text-[16px] font-bold leading-snug mt-1 rounded-xl p-2.5"
-        aria-live="polite"
-      ></div>
-    </section>
+    <!-- Footer Note -->
+    <footer class="text-center text-xs sm:text-[13px] font-medium text-slateBlue pt-1 pb-1">
+      <span id="footer-text">E4A Study Class · Free Interactive Lessons for Class 2</span>
+    </footer>
   </main>
 
+  <!-- Friendly Toast Notification for Upcoming Chapters -->
+  <div
+    id="coming-soon-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[440px] bg-navy text-white px-4 py-3 rounded-2xl shadow-xl border-2 border-sunny flex items-center justify-between gap-3 transition-all duration-200 opacity-0 pointer-events-none translate-y-3 z-50"
+  >
+    <div class="flex flex-col min-w-0">
+      <span id="toast-title" class="text-sm sm:text-base font-extrabold text-sunny leading-tight">Coming Soon!</span>
+      <span id="toast-body" class="text-xs sm:text-sm font-medium text-blue-100 leading-snug"></span>
+    </div>
+    <button
+      id="toast-close"
+      type="button"
+      class="shrink-0 bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold px-2.5 py-1.5 rounded-xl"
+      aria-label="Close message"
+    >
+      OK
+    </button>
+  </div>
+
   <script>
+    const LANG_STORAGE_KEY = "e4a_lang";
+
     /**
-     * Localized UI labels for Hindi ('hi') and Odia ('or').
+     * Determines the active language in priority order:
+     * 1. URL query parameter (?lang=or or ?lang=hi)
+     * 2. Saved localStorage preference
+     * 3. Default fallback: Hindi ('hi')
+     */
+    function getInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try {
+            localStorage.setItem(LANG_STORAGE_KEY, urlLang);
+          } catch (_) {}
+          return urlLang;
+        }
+      } catch (_) {}
+
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "hi" || saved === "or") {
+          return saved;
+        }
+      } catch (_) {}
+
+      return "hi";
+    }
+
+    /**
+     * Persists the selected language to localStorage and updates the current URL query string.
+     */
+    function persistLanguage(lang) {
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, lang);
+      } catch (_) {}
+
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+    }
+
+    /**
+     * Localized UI text for Hindi ('hi') and Odia ('or').
      */
     const UI_TEXT = {
       hi: {
-        headerSubtitle: "Education for All · Class 2 English · अंग्रेज़ी व्याकरण",
-        lessonEyebrow: "Today's Lesson · आज का पाठ",
-        lessonLocalTitle: "सर्वनाम",
-        defLocalHtml: 'सर्वनाम वह शब्द है जो <span class="text-coral font-bold">नाम की जगह</span> आता है।',
-        badgeBefore: "BEFORE · पहले",
-        badgeAfter: "AFTER · बाद में",
-        tapPrompt: "Tap a pronoun! · एक शब्द पर टैप करो!",
-        quizEyebrow: "QUICK QUIZ · छोटा सवाल",
+        headerSubtitleLocal: "अंग्रेज़ी व्याकरण",
+        heroEyebrow: "Class 2 Grammar Syllabus · कक्षा 2 पाठ्यक्रम",
+        heroDesc: "सीखने के लिए नीचे किसी भी तैयार पाठ पर टैप करें!",
+        listHeading: "Learning Topics · पाठ सूची",
+        filterAll: "सभी",
+        filterReady: "तैयार पाठ",
+        readyBadge: "Open · पढ़ें",
+        soonBadge: "Soon · जल्द आ रहा है",
+        progressText: (ready, total) => `${ready} of ${total} Chapters Ready · ${ready}/${total} पाठ तैयार`,
+        toastTitle: "Coming Soon · जल्द आ रहा है!",
+        toastBody: (title) => `"${title}" is being prepared. Try Noun or Pronoun first! · यह पाठ जल्द आएगा।`,
+        footerText: "E4A Study Class · कक्षा 2 के लिए इंटरैक्टिव अंग्रेज़ी व्याकरण",
       },
       or: {
-        headerSubtitle: "Education for All · Class 2 English · ଇଂରାଜୀ ବ୍ୟାକରଣ",
-        lessonEyebrow: "Today's Lesson · ଆଜିର ପାଠ",
-        lessonLocalTitle: "ସର୍ବନାମ",
-        defLocalHtml: 'ସର୍ବନାମ ସେହି ଶବ୍ଦ ଯାହା <span class="text-coral font-bold">ନାମ ବଦଳରେ</span> ବ୍ୟବହାର ହୁଏ।',
-        badgeBefore: "BEFORE · ପୂର୍ବରୁ",
-        badgeAfter: "AFTER · ପରେ",
-        tapPrompt: "Tap a pronoun! · ଗୋଟିଏ ଶବ୍ଦରେ ଟ୍ୟାପ୍ କର!",
-        quizEyebrow: "QUICK QUIZ · ଛୋଟ ପ୍ରଶ୍ନ",
+        headerSubtitleLocal: "ଇଂରାଜୀ ବ୍ୟାକରଣ",
+        heroEyebrow: "Class 2 Grammar Syllabus · ଶ୍ରେଣୀ ୨ ପାଠ୍ୟକ୍ରମ",
+        heroDesc: "ଶିଖିବା ପାଇଁ ତଳେ ଥିବା ଯେକୌଣସି ପ୍ରସ୍ତୁତ ପାଠରେ ଟ୍ୟାପ୍ କରନ୍ତୁ!",
+        listHeading: "Learning Topics · ପାଠ ସୂଚୀ",
+        filterAll: "ସବୁ",
+        filterReady: "ପ୍ରସ୍ତୁତ ପାଠ",
+        readyBadge: "Open · ପଢ଼ନ୍ତୁ",
+        soonBadge: "Soon · ଶୀଘ୍ର ଆସୁଛି",
+        progressText: (ready, total) => `${ready} of ${total} Chapters Ready · ${ready}/${total} ପାଠ ପ୍ରସ୍ତୁତ`,
+        toastTitle: "Coming Soon · ଶୀଘ୍ର ଆସୁଛି!",
+        toastBody: (title) => `"${title}" is being prepared. Try Noun or Pronoun first! · ଏହି ପାଠ ଶୀଘ୍ର ଆସିବ।`,
+        footerText: "E4A Study Class · ଶ୍ରେଣୀ ୨ ପାଇଁ ଇଣ୍ଟରାକ୍ଟିଭ୍ ଇଂରାଜୀ ବ୍ୟାକରଣ",
       },
     };
 
     /**
-     * Pronoun Lesson Data (English + Hindi + Odia)
+     * Recommended Class 2 English Grammar Curriculum in Learning Order (13 Topics).
+     * To add a new live webpage later, simply set its `href` (e.g. "./verb_banner.html")
+     * and change `status` from "soon" to "ready".
      */
-    const PRONOUN_DATA = [
+    const TOPICS = [
       {
-        en: "I",
-        hi: "मैं",
-        or: "ମୁଁ",
-        en1: "My name is Ravi.",
-        pre: "",
-        pron: "I",
-        post: " eat an apple.",
-        hi2: "मेरा नाम रवि है। मैं सेब खाता हूँ।",
-        or2: "ମୋର ନାମ ରବି। ମୁଁ ସେଓ ଖାଏ।",
-        quiz: {
-          en: "I am Ravi. ____ like milk.",
-          hi: "मैं रवि हूँ। ____ दूध पसंद करता हूँ।",
-          or: "ମୁଁ ରବି। ____ କ୍ଷୀର ଭଲ ପାଏ।",
-          opts: ["She", "I", "They"],
-          ok: "I",
-          right: {
-            hi: "Great job! Ravi is talking about himself, so we say I. · शाबाश! रवि अपने बारे में बोल रहा है, इसलिए I।",
-            or: "Great job! Ravi is talking about himself, so we say I. · ଶାବାସ୍! ରବି ନିଜ ବିଷୟରେ କହୁଛି, ତେଣୁ I।",
-          },
-          wrong: {
-            hi: "Try again! Ravi is talking about himself. · फिर से कोशिश करो! रवि अपने बारे में बोल रहा है।",
-            or: "Try again! Ravi is talking about himself. · ପୁଣି ଚେଷ୍ଟା କର! ରବି ନିଜ ବିଷୟରେ କହୁଛି।",
-          },
-        },
+        serial: 1,
+        en: "The Sentence",
+        subEn: "Capital letters, full stop & simple sentences",
+        hi: "वाक्य (Sentence)",
+        or: "ବାକ୍ୟ (Sentence)",
+        tagBg: "#CFE4FF",
+        href: "",
+        status: "soon",
       },
       {
-        en: "You",
-        hi: "तुम",
-        or: "ତୁମେ",
-        en1: "Ravi is my friend.",
-        pre: "Ravi, ",
-        pron: "you",
-        post: " are my friend.",
-        hi2: "रवि, तुम मेरे दोस्त हो।",
-        or2: "ରବି, ତୁମେ ମୋର ସାଙ୍ଗ।",
-        quiz: {
-          en: "Mom says to Mina: ____ are a good girl.",
-          hi: "मम्मी मीना से कहती हैं: ____ अच्छी लड़की हो।",
-          or: "ମାଆ ମୀନାକୁ କହନ୍ତି: ____ ଜଣେ ଭଲ ଝିଅ।",
-          opts: ["You", "He", "It"],
-          ok: "You",
-          right: {
-            hi: "Super! Mom is talking to Mina, so we say You. · शाबाश! मम्मी मीना से बात कर रही हैं, इसलिए You।",
-            or: "Super! Mom is talking to Mina, so we say You. · ଶାବାସ୍! ମାଆ ମୀନା ସହିତ କଥା ହେଉଛନ୍ତି, ତେଣୁ You।",
-          },
-          wrong: {
-            hi: "Try again! Mom is talking to Mina. · फिर से कोशिश करो! मम्मी मीना से बात कर रही हैं।",
-            or: "Try again! Mom is talking to Mina. · ପୁଣି ଚେଷ୍ଟା କର! ମାଆ ମୀନା ସହିତ କଥା ହେଉଛନ୍ତି।",
-          },
-        },
+        serial: 2,
+        en: "Noun",
+        subEn: "Naming words: Person, Place, Animal, Thing",
+        hi: "संज्ञा (नाम वाले शब्द)",
+        or: "ବିଶେଷ୍ୟ (ନାମବାଚକ ଶବ୍ଦ)",
+        tagBg: "#DDF7F1",
+        href: "./noun_banner.html",
+        status: "ready",
       },
       {
-        en: "He",
-        hi: "वह (लड़का)",
-        or: "ସେ (ପୁଅ)",
-        en1: "Raju is a boy.",
-        pre: "",
-        pron: "He",
-        post: " plays cricket.",
-        hi2: "राजू लड़का है। वह क्रिकेट खेलता है।",
-        or2: "ରାଜୁ ଜଣେ ପୁଅ। ସେ କ୍ରିକେଟ୍ ଖେଳେ।",
-        quiz: {
-          en: "Raju is a boy. ____ is tall.",
-          hi: "राजू लड़का है। ____ लंबा है।",
-          or: "ରାଜୁ ଜଣେ ପୁଅ। ____ ଡେଙ୍ଗା।",
-          opts: ["It", "She", "He"],
-          ok: "He",
-          right: {
-            hi: "Well done! Raju is a boy, so we say He. · शाबाश! राजू लड़का है, इसलिए He।",
-            or: "Well done! Raju is a boy, so we say He. · ଶାବାସ୍! ରାଜୁ ଜଣେ ପୁଅ, ତେଣୁ He।",
-          },
-          wrong: {
-            hi: "Try again! Raju is a boy. · फिर से कोशिश करो! राजू लड़का है।",
-            or: "Try again! Raju is a boy. · ପୁଣି ଚେଷ୍ଟା କର! ରାଜୁ ଜଣେ ପୁଅ।",
-          },
-        },
+        serial: 3,
+        en: "One and Many",
+        subEn: "Singular & Plural nouns (-s, -es)",
+        hi: "एकवचन और बहुवचन",
+        or: "ଏକବଚନ ଓ ବହୁବଚନ",
+        tagBg: "#FFF1B8",
+        href: "",
+        status: "soon",
       },
       {
-        en: "She",
-        hi: "वह (लड़की)",
-        or: "ସେ (ଝିଅ)",
-        en1: "Mina is my sister.",
-        pre: "",
-        pron: "She",
-        post: " sings well.",
-        hi2: "मीना मेरी बहन है। वह अच्छा गाती है।",
-        or2: "ମୀନା ମୋର ଭଉଣୀ। ସେ ଭଲ ଗୀତ ଗାଏ।",
-        quiz: {
-          en: "Riya is my friend. ____ is kind.",
-          hi: "रिया मेरी दोस्त है। ____ दयालु है।",
-          or: "ରିୟା ମୋର ସାଙ୍ଗ। ____ ଦୟାଳୁ।",
-          opts: ["She", "He", "It"],
-          ok: "She",
-          right: {
-            hi: "Great job! Riya is a girl, so we say She. · शाबाश! रिया लड़की है, इसलिए She।",
-            or: "Great job! Riya is a girl, so we say She. · ଶାବାସ୍! ରିୟା ଜଣେ ଝିଅ, ତେଣୁ She।",
-          },
-          wrong: {
-            hi: "Try again! Riya is a girl. · फिर से कोशिश करो! रिया लड़की है।",
-            or: "Try again! Riya is a girl. · ପୁଣି ଚେଷ୍ଟା କର! ରିୟା ଜଣେ ଝିଅ।",
-          },
-        },
+        serial: 4,
+        en: "Gender (He / She)",
+        subEn: "Male & Female naming words",
+        hi: "लिंग (पुल्लिंग और स्त्रीलिंग)",
+        or: "ଲିଙ୍ଗ (ପୁଂଲିଙ୍ଗ ଓ ସ୍ତ୍ରୀଲିଙ୍ଗ)",
+        tagBg: "#E2DBFF",
+        href: "",
+        status: "soon",
       },
       {
-        en: "It",
-        hi: "यह",
-        or: "ଏହା",
-        en1: "The cat is small.",
-        pre: "",
-        pron: "It",
-        post: " is cute.",
-        hi2: "बिल्ली छोटी है। यह प्यारी है।",
-        or2: "ବିଲେଇଟି ଛୋଟ। ଏହା ସୁନ୍ଦର।",
-        quiz: {
-          en: "The ball is red. ____ is round.",
-          hi: "गेंद लाल है। ____ गोल है।",
-          or: "ବଲ୍‌ଟି ଲାଲ୍। ____ ଗୋଲ୍।",
-          opts: ["We", "It", "She"],
-          ok: "It",
-          right: {
-            hi: "Awesome! A ball is a thing, so we say It. · शाबाश! गेंद एक चीज़ है, इसलिए It।",
-            or: "Awesome! A ball is a thing, so we say It. · ଶାବାସ୍! ବଲ୍ ଗୋଟିଏ ଜିନିଷ, ତେଣୁ It।",
-          },
-          wrong: {
-            hi: "Try again! A ball is a thing. · फिर से कोशिश करो! गेंद एक चीज़ है।",
-            or: "Try again! A ball is a thing. · ପୁଣି ଚେଷ୍ଟା କର! ବଲ୍ ଗୋଟିଏ ଜିନିଷ।",
-          },
-        },
+        serial: 5,
+        en: "Pronoun",
+        subEn: "Words used in place of a name (I, You, He, She...)",
+        hi: "सर्वनाम (नाम की जगह आने वाले शब्द)",
+        or: "ସର୍ବନାମ (ନାମ ବଦଳରେ ବ୍ୟବହୃତ ଶବ୍ଦ)",
+        tagBg: "#CFE4FF",
+        href: "./pronoun_banner.html",
+        status: "ready",
       },
       {
-        en: "We",
-        hi: "हम",
-        or: "ଆମେ",
-        en1: "Mom and I go to the market.",
-        pre: "",
-        pron: "We",
-        post: " buy fruits.",
-        hi2: "मैं और मम्मी बाज़ार जाते हैं। हम फल खरीदते हैं।",
-        or2: "ମାଆ ଏବଂ ମୁଁ ବଜାରକୁ ଯାଉ। ଆମେ ଫଳ କିଣୁ।",
-        quiz: {
-          en: "Mom and I play. ____ are happy.",
-          hi: "मम्मी और मैं खेलते हैं। ____ खुश हैं।",
-          or: "ମାଆ ଏବଂ ମୁଁ ଖେଳୁ। ____ ଖୁସି ଅଛୁ।",
-          opts: ["They", "He", "We"],
-          ok: "We",
-          right: {
-            hi: "Yay! Mom and I together is We. · शाबाश! मम्मी और मैं साथ में, इसलिए We।",
-            or: "Yay! Mom and I together is We. · ଶାବାସ୍! ମାଆ ଏବଂ ମୁଁ ଏକାଠି, ତେଣୁ We।",
-          },
-          wrong: {
-            hi: "Try again! Mom and I are talking about ourselves. · फिर से कोशिश करो! मम्मी और मैं अपने बारे में बोल रहे हैं।",
-            or: "Try again! Mom and I are talking about ourselves. · ପୁଣି ଚେଷ୍ଟା କର! ମାଆ ଏବଂ ମୁଁ ନିଜ ବିଷୟରେ କହୁଛୁ।",
-          },
-        },
+        serial: 6,
+        en: "Articles (A, An, The)",
+        subEn: "Using A and An with vowels & consonants",
+        hi: "आर्टिकल्स (A, An, The का प्रयोग)",
+        or: "ଆର୍ଟିକଲ୍ସ (A, An, The ର ବ୍ୟବହାର)",
+        tagBg: "#DDF7F1",
+        href: "",
+        status: "soon",
       },
       {
-        en: "They",
-        hi: "वे",
-        or: "ସେମାନେ",
-        en1: "Tom and Sam are friends.",
-        pre: "",
-        pron: "They",
-        post: " play together.",
-        hi2: "टॉम और सैम दोस्त हैं। वे साथ खेलते हैं।",
-        or2: "ଟମ୍ ଏବଂ ସ୍ୟାମ୍ ସାଙ୍ଗ। ସେମାନେ ଏକାଠି ଖେଳନ୍ତି।",
-        quiz: {
-          en: "Tom and Sam are friends. ____ run fast.",
-          hi: "टॉम और सैम दोस्त हैं। ____ तेज़ दौड़ते हैं।",
-          or: "ଟମ୍ ଏବଂ ସ୍ୟାମ୍ ସାଙ୍ଗ। ____ ଜୋରରେ ଦୌଡ଼ନ୍ତି।",
-          opts: ["They", "We", "She"],
-          ok: "They",
-          right: {
-            hi: "Brilliant! Tom and Sam are other people, so we say They. · शाबाश! टॉम और सैम दूसरे लोग हैं, इसलिए They।",
-            or: "Brilliant! Tom and Sam are other people, so we say They. · ଶାବାସ୍! ଟମ୍ ଏବଂ ସ୍ୟାମ୍ ଅନ୍ୟ ଲୋକ, ତେଣୁ They।",
-          },
-          wrong: {
-            hi: "Try again! Tom and Sam are other people. · फिर से कोशिश करो! टॉम और सैम दूसरे लोग हैं।",
-            or: "Try again! Tom and Sam are other people. · ପୁଣି ଚେଷ୍ଟା କର! ଟମ୍ ଏବଂ ସ୍ୟାମ୍ ଅନ୍ୟ ଲୋକ।",
-          },
-        },
+        serial: 7,
+        en: "Adjective",
+        subEn: "Describing words: color, size, shape & feeling",
+        hi: "विशेषण (विशेषता बताने वाले शब्द)",
+        or: "ବିଶେଷଣ (ଗୁଣ ବୁଝାଉଥିବା ଶବ୍ଦ)",
+        tagBg: "#FFF1B8",
+        href: "",
+        status: "soon",
+      },
+      {
+        serial: 8,
+        en: "Verb",
+        subEn: "Doing & action words (run, eat, play, read)",
+        hi: "क्रिया (काम बताने वाले शब्द)",
+        or: "କ୍ରିୟା (କାର୍ଯ୍ୟ ବୁଝାଉଥିବା ଶବ୍ଦ)",
+        tagBg: "#E2DBFF",
+        href: "",
+        status: "soon",
+      },
+      {
+        serial: 9,
+        en: "Is, Am, Are & Was, Were",
+        subEn: "Helping verbs for now and past",
+        hi: "सहायक क्रियाएँ (Is, Am, Are, Was, Were)",
+        or: "ସହାୟକ କ୍ରିୟା (Is, Am, Are, Was, Were)",
+        tagBg: "#CFE4FF",
+        href: "",
+        status: "soon",
+      },
+      {
+        serial: 10,
+        en: "Adverb",
+        subEn: "Words that tell how an action happens (slowly, loudly, happily)",
+        hi: "क्रिया विशेषण (काम कैसे होता है)",
+        or: "କ୍ରିୟା ବିଶେଷଣ (କାର୍ଯ୍ୟ କିପରି ହୁଏ)",
+        tagBg: "#DDF7F1",
+        href: "",
+        status: "soon",
+      },
+      {
+        serial: 11,
+        en: "Preposition",
+        subEn: "Position words: in, on, under, near, behind",
+        hi: "पूर्वसर्ग (स्थान बताने वाले शब्द)",
+        or: "ପଦାନ୍ୱୟୀ ଅବ୍ୟୟ (ଅବସ୍ଥାନ ଶବ୍ଦ)",
+        tagBg: "#FFF1B8",
+        href: "",
+        status: "soon",
+      },
+      {
+        serial: 12,
+        en: "Conjunction",
+        subEn: "Joining words: and, but, or",
+        hi: "संयोजक (जोड़ने वाले शब्द)",
+        or: "ସଂଯୋଜକ (ଯୋଡ଼ିବା ଶବ୍ଦ)",
+        tagBg: "#E2DBFF",
+        href: "",
+        status: "soon",
+      },
+      {
+        serial: 13,
+        en: "Opposite Words",
+        subEn: "Everyday pairs: big/small, hot/cold, happy/sad",
+        hi: "विलोम शब्द (उल्टे अर्थ वाले शब्द)",
+        or: "ବିପରୀତ ଶବ୍ଦ (ଓଲଟା ଅର୍ଥ ଶବ୍ଦ)",
+        tagBg: "#CFE4FF",
+        href: "",
+        status: "soon",
       },
     ];
 
-    // Application State: defaults to Hindi ('hi') and index 3 ("She")
+    // Application State
     const state = {
-      lang: "hi",
-      selectedIndex: 3,
-      selectedAnswer: "",
+      lang: getInitialLanguage(),
+      filter: "all",
+      toastTimer: null,
     };
 
     // DOM References
     const btnLangHi = document.getElementById("btn-lang-hi");
     const btnLangOr = document.getElementById("btn-lang-or");
-    const headerSubtitle = document.getElementById("header-subtitle");
-    const lessonEyebrow = document.getElementById("lesson-eyebrow");
-    const lessonLocalTitle = document.getElementById("lesson-local-title");
-    const defLocal = document.getElementById("def-local");
-    const badgeBefore = document.getElementById("badge-before");
-    const badgeAfter = document.getElementById("badge-after");
-    const tapPrompt = document.getElementById("tap-prompt");
-    const quizEyebrow = document.getElementById("quiz-eyebrow");
-
-    const chipsContainer = document.getElementById("chips-container");
-    const exEn1 = document.getElementById("ex-en1");
-    const exPre = document.getElementById("ex-pre");
-    const exPron = document.getElementById("ex-pron");
-    const exPost = document.getElementById("ex-post");
-    const exLocal = document.getElementById("ex-local");
-    const qzEn = document.getElementById("qz-en");
-    const qzLocal = document.getElementById("qz-local");
-    const quizOptions = document.getElementById("quiz-options");
-    const quizFeedback = document.getElementById("quiz-feedback");
+    const headerSubtitleLocal = document.getElementById("header-subtitle-local");
+    const heroEyebrow = document.getElementById("hero-eyebrow");
+    const heroDesc = document.getElementById("hero-desc");
+    const progressBadge = document.getElementById("progress-badge");
+    const listHeading = document.getElementById("list-heading");
+    const filterAllBtn = document.getElementById("filter-all");
+    const filterReadyBtn = document.getElementById("filter-ready");
+    const topicsList = document.getElementById("topics-list");
+    const footerText = document.getElementById("footer-text");
+    const toastEl = document.getElementById("coming-soon-toast");
+    const toastTitle = document.getElementById("toast-title");
+    const toastBody = document.getElementById("toast-body");
+    const toastClose = document.getElementById("toast-close");
 
     /**
-     * Switches the active language between 'hi' (Hindi) and 'or' (Odia).
+     * Shows a friendly non-blocking toast when an upcoming lesson is tapped.
+     */
+    function showComingSoonToast(topicName) {
+      const ui = UI_TEXT[state.lang];
+      toastTitle.textContent = ui.toastTitle;
+      toastBody.textContent = ui.toastBody(topicName);
+
+      toastEl.classList.remove("opacity-0", "pointer-events-none", "translate-y-3");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+
+      if (state.toastTimer) clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(hideToast, 3500);
+    }
+
+    function hideToast() {
+      toastEl.classList.add("opacity-0", "pointer-events-none", "translate-y-3");
+      toastEl.classList.remove("opacity-100", "translate-y-0");
+    }
+
+    /**
+     * Switches between Hindi ('hi') and Odia ('or') and persists the choice.
      */
     function setLanguage(newLang) {
       if (state.lang === newLang) return;
       state.lang = newLang;
+      persistLanguage(newLang);
       render();
     }
 
     /**
-     * Renders the entire interactive banner based on current state & active language.
+     * Switches between showing all topics or only ready-to-play topics.
+     */
+    function setFilter(newFilter) {
+      if (state.filter === newFilter) return;
+      state.filter = newFilter;
+      render();
+    }
+
+    /**
+     * Renders the entire index page according to the active language and filter.
      */
     function render() {
       try {
         const lang = state.lang;
         const ui = UI_TEXT[lang];
-        const current = PRONOUN_DATA[state.selectedIndex];
+        const readyCount = TOPICS.filter((t) => t.status === "ready").length;
+        const totalCount = TOPICS.length;
 
-        // 0. Update Language Toggle Styling & Static Localized Labels
-        const activeToggleClass =
-          "px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors bg-navy text-sunny shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
-        const inactiveToggleClass =
-          "px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+        // 1. Update Language Toggle Styles
+        const isHi = lang === "hi";
+        btnLangHi.setAttribute("aria-pressed", String(isHi));
+        btnLangOr.setAttribute("aria-pressed", String(!isHi));
 
-        btnLangHi.className = lang === "hi" ? activeToggleClass : inactiveToggleClass;
-        btnLangHi.setAttribute("aria-pressed", lang === "hi" ? "true" : "false");
+        btnLangHi.className = isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
 
-        btnLangOr.className = lang === "or" ? activeToggleClass : inactiveToggleClass;
-        btnLangOr.setAttribute("aria-pressed", lang === "or" ? "true" : "false");
+        btnLangOr.className = !isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
 
-        headerSubtitle.textContent = ui.headerSubtitle;
-        lessonEyebrow.textContent = ui.lessonEyebrow;
-        lessonLocalTitle.textContent = ui.lessonLocalTitle;
-        defLocal.innerHTML = ui.defLocalHtml;
-        badgeBefore.textContent = ui.badgeBefore;
-        badgeAfter.textContent = ui.badgeAfter;
-        tapPrompt.textContent = ui.tapPrompt;
-        quizEyebrow.textContent = ui.quizEyebrow;
+        // 2. Update Static Localized Text
+        headerSubtitleLocal.textContent = ui.headerSubtitleLocal;
+        heroEyebrow.textContent = ui.heroEyebrow;
+        heroDesc.textContent = ui.heroDesc;
+        progressBadge.textContent = ui.progressText(readyCount, totalCount);
+        listHeading.textContent = ui.listHeading;
+        footerText.textContent = ui.footerText;
 
-        // 1. Render Pronoun Chips
-        chipsContainer.innerHTML = "";
-        PRONOUN_DATA.forEach((item, index) => {
-          const isSelected = index === state.selectedIndex;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
-          btn.className = [
-            "min-h-[48px] px-3.5 py-1 rounded-2xl border-2 border-navy font-extrabold leading-tight",
-            "flex flex-col items-center justify-center transition-transform active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
-            isSelected ? "bg-navy text-sunny shadow-md" : "bg-white text-navy hover:bg-blue-50",
-          ].join(" ");
+        // 3. Update Filter Buttons
+        const isAll = state.filter === "all";
+        filterAllBtn.textContent = `${ui.filterAll} (${totalCount})`;
+        filterReadyBtn.textContent = `${ui.filterReady} (${readyCount})`;
+        filterAllBtn.setAttribute("aria-pressed", String(isAll));
+        filterReadyBtn.setAttribute("aria-pressed", String(!isAll));
 
-          btn.innerHTML = `
-            <span class="text-lg sm:text-[20px]">${item.en}</span>
-            <span class="text-[11px] sm:text-[12px] font-bold">${item[lang]}</span>
-          `;
+        filterAllBtn.className = isAll
+          ? "px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors bg-navy text-sunny"
+          : "px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors text-navy hover:bg-blue-50";
 
-          btn.addEventListener("click", () => {
-            state.selectedIndex = index;
-            state.selectedAnswer = "";
-            render();
-          });
+        filterReadyBtn.className = !isAll
+          ? "px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors bg-navy text-sunny"
+          : "px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors text-navy hover:bg-blue-50";
 
-          chipsContainer.appendChild(btn);
-        });
+        // 4. Render Serialized Topic Cards with dynamic ?lang= query parameters
+        const visibleTopics = isAll
+          ? TOPICS
+          : TOPICS.filter((t) => t.status === "ready");
 
-        // 2. Render Example Card
-        exEn1.textContent = current.en1;
-        exPre.textContent = current.pre;
-        exPron.textContent = current.pron;
-        exPost.textContent = current.post;
-        exLocal.textContent = lang === "hi" ? current.hi2 : current.or2;
+        topicsList.innerHTML = "";
 
-        // 3. Render Quick Quiz Card
-        const cq = current.quiz;
-        qzEn.textContent = cq.en;
-        qzLocal.textContent = cq[lang];
+        visibleTopics.forEach((topic) => {
+          const isReady = topic.status === "ready" && topic.href;
+          const serialStr = String(topic.serial).padStart(2, "0");
 
-        quizOptions.innerHTML = "";
-        cq.opts.forEach((label) => {
-          const isChosen = state.selectedAnswer === label;
-          const isCorrect = isChosen && label === cq.ok;
-
-          let bgClass = "bg-[#F2F6FF] hover:bg-blue-100";
-          if (isChosen) {
-            bgClass = isCorrect ? "bg-mintOk" : "bg-softWrong";
+          // Use <a> for live chapters and <button> for upcoming chapters
+          const card = document.createElement(isReady ? "a" : "button");
+          if (isReady) {
+            card.href = `${topic.href}?lang=${lang}`;
+          } else {
+            card.type = "button";
+            card.addEventListener("click", () => showComingSoonToast(topic.en));
           }
 
-          const optBtn = document.createElement("button");
-          optBtn.type = "button";
-          optBtn.textContent = label;
-          optBtn.className = [
-            "flex-1 min-w-0 min-h-[48px] rounded-[14px] border-2 border-navy text-navy text-lg sm:text-[20px] font-extrabold",
-            "transition-transform active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
-            bgClass,
+          card.className = [
+            "w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 sm:gap-3.5 transition-all",
+            "focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            isReady
+              ? "bg-white border-2 border-navy shadow-sm hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] cursor-pointer"
+              : "bg-white/75 border border-navy/15 hover:bg-white cursor-pointer",
           ].join(" ");
 
-          optBtn.addEventListener("click", () => {
-            state.selectedAnswer = label;
-            render();
-          });
+          card.innerHTML = `
+            <!-- Serial Number Badge -->
+            <div
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 font-extrabold text-base sm:text-lg border-2 ${
+                isReady ? "border-navy text-navy" : "border-navy/20 text-slateBlue"
+              }"
+              style="background-color: ${topic.tagBg};"
+            >
+              ${serialStr}
+            </div>
 
-          quizOptions.appendChild(optBtn);
+            <!-- Topic Title & Bilingual Subtitle -->
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-base sm:text-[19px] font-extrabold leading-tight ${
+                  isReady ? "text-navy" : "text-navy/80"
+                }">
+                  ${topic.en}
+                </span>
+                <span class="text-xs sm:text-[14px] font-bold text-slateBlue leading-tight">
+                  · ${topic[lang]}
+                </span>
+              </div>
+              <p class="text-xs sm:text-[13px] font-medium text-slateBlue/90 leading-snug mt-0.5 truncate">
+                ${topic.subEn}
+              </p>
+            </div>
+
+            <!-- Status Pill / Action Arrow -->
+            <div class="shrink-0 flex items-center">
+              ${
+                isReady
+                  ? `<span class="inline-flex items-center gap-1 bg-softMint text-[#0B6B5D] border border-teal-300 text-[11px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-xl whitespace-nowrap">
+                      ${ui.readyBadge}
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+                      </svg>
+                    </span>`
+                  : `<span class="inline-flex items-center bg-[#F2F6FF] text-slateBlue border border-blue-200 text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-xl whitespace-nowrap">
+                      ${ui.soonBadge}
+                    </span>`
+              }
+            </div>
+          `;
+
+          topicsList.appendChild(card);
         });
-
-        // 4. Render Quiz Feedback
-        if (state.selectedAnswer === "") {
-          quizFeedback.classList.add("hidden");
-          quizFeedback.textContent = "";
-        } else if (state.selectedAnswer === cq.ok) {
-          quizFeedback.className = "text-sm sm:text-[16px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#DDF7F1] text-[#0B6B5D]";
-          quizFeedback.textContent = cq.right[lang];
-        } else {
-          quizFeedback.className = "text-sm sm:text-[16px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#FFE9E9] text-[#B42318]";
-          quizFeedback.textContent = cq.wrong[lang];
-        }
       } catch (error) {
-        console.error("Failed to render Pronoun Banner:", error);
+        console.error("Failed to render Index Page:", error);
       }
     }
 
-    // Wire up language toggle buttons and perform initial render
+    /**
+     * Loads the brand logo from the GitHub assets folder with cache-busting
+     * and common filename/case fallbacks before showing the SVG fallback.
+     */
+    function loadBrandLogo() {
+      const logoImg = document.getElementById("brand-logo");
+      const logoFallback = document.getElementById("logo-fallback");
+      if (!logoImg || !logoFallback) return;
+
+      const cacheBust = `?v=${Date.now()}`;
+      const candidatePaths = [
+        `./assets/logo.png${cacheBust}`,
+        `assets/logo.png${cacheBust}`,
+        `./assets/Logo.png${cacheBust}`,
+        `./Assets/logo.png${cacheBust}`,
+        `./assets/logo.jpg${cacheBust}`,
+      ];
+      let attempt = 0;
+
+      logoImg.addEventListener("error", () => {
+        attempt += 1;
+        if (attempt < candidatePaths.length) {
+          logoImg.src = candidatePaths[attempt];
+        } else {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+        }
+      });
+
+      logoImg.addEventListener("load", () => {
+        logoImg.classList.remove("hidden");
+        logoFallback.classList.add("hidden");
+      });
+
+      logoImg.src = candidatePaths[0];
+    }
+
+    // Initialize controls and render
     function init() {
+      loadBrandLogo();
       btnLangHi.addEventListener("click", () => setLanguage("hi"));
       btnLangOr.addEventListener("click", () => setLanguage("or"));
+      filterAllBtn.addEventListener("click", () => setFilter("all"));
+      filterReadyBtn.addEventListener("click", () => setFilter("ready"));
+      toastClose.addEventListener("click", hideToast);
       render();
     }
 
