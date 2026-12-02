@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pronoun Banner</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0}
+button{font-family:'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #1B2A4E;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 540px; height: 960px; box-sizing: border-box; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #E8F3FF; font-family: 'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif; color: #1B2A4E; overflow: hidden">
+
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="./assets/4c22a63375d348e5abf2fa2e70728269.jpg" alt="E4A Study Class logo" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex: none; background: #FFFFFF">
+<div style="display: flex; flex-direction: column; min-width: 0">
+<div style="font-size: 28px; font-weight: 800; line-height: 1.05">E4A Study Class</div>
+<div style="font-size: 14px; font-weight: 500; color: #3A4A72">Education for All · Class 2 English · अंग्रेज़ी व्याकरण</div>
+</div>
+</div>
+
+<div style="background: #2F6BFF; border-radius: 28px; padding: 18px 24px 16px; color: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 18px; font-weight: 700; color: #FFD23F; line-height: 1.1">Today's Lesson · आज का पाठ</div>
+<div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap">
+<div style="font-size: 64px; font-weight: 800; line-height: 1">Pronoun</div>
+<div style="font-size: 40px; font-weight: 800; line-height: 1.1">सर्वनाम</div>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 24px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 20px; font-weight: 700; line-height: 1.25">A pronoun is a word we use <span style="color: #E5484D">in place of a name</span>.</div>
+<div style="font-size: 18px; font-weight: 500; line-height: 1.3; color: #3A4A72">सर्वनाम वह शब्द है जो <span style="color: #E5484D; font-weight: 700">नाम की जगह</span> आता है।</div>
+<div style="display: flex; gap: 10px; align-items: stretch; margin-top: 4px">
+<div style="flex: 1; min-width: 0; background: #FFE9E9; border-radius: 16px; padding: 10px 12px; font-size: 16px; line-height: 1.25">
+<div style="font-size: 12px; font-weight: 700; color: #B42318">BEFORE · पहले</div>
+Riya is happy. <b>Riya</b> is playing.
+</div>
+<div style="flex: 1; min-width: 0; background: #DDF7F1; border-radius: 16px; padding: 10px 12px; font-size: 16px; line-height: 1.25">
+<div style="font-size: 12px; font-weight: 700; color: #0B6B5D">AFTER · बाद में</div>
+Riya is happy. <b>She</b> is playing.
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 17px; font-weight: 700">Tap a pronoun! · एक शब्द पर टैप करो!</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="7">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="min-height: 48px; padding: 4px 14px; border-radius: 16px; border: 2px solid #1B2A4E; background: {{ c.bg }}; color: {{ c.fg }}; font-size: 20px; font-weight: 800; line-height: 1.05; display: flex; flex-direction: column; align-items: center">
+<span>{{ c.en }}</span>
+<span style="font-size: 12px; font-weight: 700">{{ c.hi }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="background: #FFD23F; border-radius: 24px; padding: 14px 20px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 18px; line-height: 1.25">{{ ex.en1 }}</div>
+<div style="font-size: 22px; font-weight: 800; line-height: 1.2"><span>{{ ex.pre }}</span><span style="background: #FFFFFF; border-radius: 8px; padding: 0 8px; color: #E5484D">{{ ex.pron }}</span><span>{{ ex.post }}</span></div>
+<div style="font-size: 17px; font-weight: 500; line-height: 1.3; color: #3A4A72">{{ ex.hi }}</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 24px; padding: 14px 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12px; font-weight: 800; color: #2F6BFF; letter-spacing: 0.08em">QUICK QUIZ · छोटा सवाल</div>
+<div style="font-size: 18px; font-weight: 700; line-height: 1.25">Riya is my friend. ____ is kind.</div>
+<div style="font-size: 15px; font-weight: 500; color: #3A4A72">रिया मेरी दोस्त है। ____ दयालु है।</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ quiz }}" as="q" hint-placeholder-count="3">
+<button type="button" onClick="{{ q.pick }}" style="flex: 1; min-width: 0; min-height: 48px; border-radius: 14px; border: 2px solid #1B2A4E; background: {{ q.bg }}; color: {{ q.fg }}; font-size: 20px; font-weight: 800">{{ q.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ showRight }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 16px; font-weight: 700; color: #0B6B5D; line-height: 1.25">Great job! Riya is a girl, so we say She. · शाबाश! रिया लड़की है, इसलिए She।</div>
+</sc-if>
+<sc-if value="{{ showWrong }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 16px; font-weight: 700; color: #B42318; line-height: 1.25">Try again! Riya is a girl. · फिर से कोशिश करो! रिया लड़की है।</div>
+</sc-if>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":540,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+const sel = (this.state && this.state.sel != null) ? this.state.sel : 3;
+const ans = (this.state && this.state.ans) ? this.state.ans : '';
+const data = [
+{ en: 'I', hi: 'मैं', en1: 'My name is Ravi.', pre: '', pron: 'I', post: ' eat an apple.', hi2: 'मेरा नाम रवि है। मैं सेब खाता हूँ।' },
+{ en: 'You', hi: 'तुम', en1: 'Ravi is my friend.', pre: 'Ravi, ', pron: 'you', post: ' are my friend.', hi2: 'रवि, तुम मेरे दोस्त हो।' },
+{ en: 'He', hi: 'वह (लड़का)', en1: 'Raju is a boy.', pre: '', pron: 'He', post: ' plays cricket.', hi2: 'राजू लड़का है। वह क्रिकेट खेलता है।' },
+{ en: 'She', hi: 'वह (लड़की)', en1: 'Mina is my sister.', pre: '', pron: 'She', post: ' sings well.', hi2: 'मीना मेरी बहन है। वह अच्छा गाती है।' },
+{ en: 'It', hi: 'यह', en1: 'The cat is small.', pre: '', pron: 'It', post: ' is cute.', hi2: 'बिल्ली छोटी है। यह प्यारी है।' },
+{ en: 'We', hi: 'हम', en1: 'Mom and I go to the market.', pre: '', pron: 'We', post: ' buy fruits.', hi2: 'मैं और मम्मी बाज़ार जाते हैं। हम फल खरीदते हैं।' },
+{ en: 'They', hi: 'वे', en1: 'Tom and Sam are friends.', pre: '', pron: 'They', post: ' play together.', hi2: 'टॉम और सैम दोस्त हैं। वे साथ खेलते हैं।' }
+];
+const chips = data.map((d, i) => ({
+en: d.en,
+hi: d.hi,
+pressed: i === sel ? 'true' : 'false',
+bg: i === sel ? '#1B2A4E' : '#FFFFFF',
+fg: i === sel ? '#FFD23F' : '#1B2A4E',
+pick: () => this.setState({ sel: i })
+}));
+const cur = data[sel];
+const opts = [['She', 'she'], ['He', 'he'], ['It', 'it']];
+const quiz = opts.map(([label, key]) => {
+const on = ans === key;
+const good = on && key === 'she';
+return {
+label,
+bg: on ? (good ? '#2EC4B6' : '#FF8A8A') : '#F2F6FF',
+fg: '#1B2A4E',
+pick: () => this.setState({ ans: key })
+};
+});
+return {
+chips,
+quiz,
+ex: { en1: cur.en1, pre: cur.pre, pron: cur.pron, post: cur.post, hi: cur.hi2 },
+showRight: ans === 'she',
+showWrong: ans !== '' && ans !== 'she'
+};
+}
+}
+</script>
+</body>
+</html>
