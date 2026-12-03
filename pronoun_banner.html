@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,7 +18,6 @@
   />
 
   <script>
-    // Configure Tailwind with custom fonts and brand color tokens
     tailwind.config = {
       theme: {
         extend: {
@@ -214,12 +213,6 @@
   <script>
     const LANG_STORAGE_KEY = "e4a_lang";
 
-    /**
-     * Determines the active language in priority order:
-     * 1. URL query parameter (?lang=or or ?lang=hi)
-     * 2. Saved localStorage preference
-     * 3. Default fallback: Hindi ('hi')
-     */
     function getInitialLanguage() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -242,9 +235,6 @@
       return "hi";
     }
 
-    /**
-     * Persists the selected language to localStorage and updates the current URL query string.
-     */
     function persistLanguage(lang) {
       try {
         localStorage.setItem(LANG_STORAGE_KEY, lang);
@@ -257,9 +247,6 @@
       } catch (_) {}
     }
 
-    /**
-     * Localized UI labels for Hindi ('hi') and Odia ('or').
-     */
     const UI_TEXT = {
       hi: {
         homeLabel: "Home · पाठ",
@@ -285,9 +272,6 @@
       },
     };
 
-    /**
-     * Pronoun Lesson Data (English + Hindi + Odia)
-     */
     const PRONOUN_DATA = [
       {
         en: "I",
@@ -471,16 +455,66 @@
           },
         },
       },
+      {
+        en: "This",
+        hi: "यह (पास)",
+        or: "ଏହା (ପାଖରେ)",
+        en1: "A pen is in my hand.",
+        pre: "",
+        pron: "This",
+        post: " is my pen.",
+        hi2: "एक पेन मेरे हाथ में है। यह मेरा पेन है।",
+        or2: "ଗୋଟିଏ କଲମ ମୋ ହାତରେ ଅଛି। ଏହା ମୋର କଲମ।",
+        quiz: {
+          en: "The apple is in my hand. ____ is sweet.",
+          hi: "सेब मेरे हाथ में है। ____ मीठा है।",
+          or: "ସେଓଟି ମୋ ହାତରେ ଅଛି। ____ ମିଠା।",
+          opts: ["This", "That", "They"],
+          ok: "This",
+          right: {
+            hi: "Great job! The apple is near you, so we say This. · शाबाश! सेब तुम्हारे पास है, इसलिए This।",
+            or: "Great job! The apple is near you, so we say This. · ଶାବାସ୍! ସେଓଟି ତୁମ ପାଖରେ ଅଛି, ତେଣୁ This।",
+          },
+          wrong: {
+            hi: "Try again! The apple is near (in my hand). · फिर से कोशिश करो! सेब पास में (हाथ में) है।",
+            or: "Try again! The apple is near (in my hand). · ପୁଣି ଚେଷ୍ଟା କର! ସେଓଟି ପାଖରେ (ହାତରେ) ଅଛି।",
+          },
+        },
+      },
+      {
+        en: "That",
+        hi: "वह (दूर)",
+        or: "ତାହା (ଦୂରରେ)",
+        en1: "Look at the tree far away.",
+        pre: "",
+        pron: "That",
+        post: " is a big tree.",
+        hi2: "दूर उस पेड़ को देखो। वह एक बड़ा पेड़ है।",
+        or2: "ଦୂରରେ ଥିବା ସେଇ ଗଛକୁ ଦେଖ। ତାହା ଗୋଟିଏ ବଡ଼ ଗଛ।",
+        quiz: {
+          en: "The bird is high in the sky. ____ is a bird.",
+          hi: "चिड़िया आसमान में दूर है। ____ एक चिड़िया है।",
+          or: "ଚଢ଼େଇଟି ଆକାଶରେ ଦୂରରେ ଅଛି। ____ ଗୋଟିଏ ଚଢ଼େଇ।",
+          opts: ["This", "That", "We"],
+          ok: "That",
+          right: {
+            hi: "Super! The bird is far away, so we say That. · शाबाश! चिड़िया दूर है, इसलिए That।",
+            or: "Super! The bird is far away, so we say That. · ଶାବାସ୍! ଚଢ଼େଇଟି ଦୂରରେ ଅଛି, ତେଣୁ That।",
+          },
+          wrong: {
+            hi: "Try again! The bird is far away in the sky. · फिर से कोशिश करो! चिड़िया आसमान में दूर है।",
+            or: "Try again! The bird is far away in the sky. · ପୁଣି ଚେଷ୍ଟା କର! ଚଢ଼େଇଟି ଆକାଶରେ ଦୂରରେ ଅଛି।",
+          },
+        },
+      },
     ];
 
-    // Application State
     const state = {
       lang: getInitialLanguage(),
       selectedIndex: 0,
       selectedAnswer: "",
     };
 
-    // DOM References
     const btnHomeLink = document.getElementById("btn-home-link");
     const btnHomeLabel = document.getElementById("btn-home-label");
     const btnLangHi = document.getElementById("btn-lang-hi");
@@ -505,9 +539,6 @@
     const quizOptions = document.getElementById("quiz-options");
     const quizFeedback = document.getElementById("quiz-feedback");
 
-    /**
-     * Switches the active language between 'hi' (Hindi) and 'or' (Odia) and persists it.
-     */
     function setLanguage(newLang) {
       if (state.lang === newLang) return;
       state.lang = newLang;
@@ -515,16 +546,12 @@
       render();
     }
 
-    /**
-     * Renders the interactive Pronoun Banner based on the current state and language.
-     */
     function render() {
       try {
         const lang = state.lang;
         const ui = UI_TEXT[lang];
         const current = PRONOUN_DATA[state.selectedIndex];
 
-        // 1. Update Language Toggle Button Styles & Sync Home Link
         const isHi = lang === "hi";
         btnLangHi.setAttribute("aria-pressed", String(isHi));
         btnLangOr.setAttribute("aria-pressed", String(!isHi));
@@ -539,7 +566,6 @@
 
         btnHomeLink.href = `./index.html?lang=${lang}`;
 
-        // 2. Update Static Localized Labels
         btnHomeLabel.textContent = ui.homeLabel;
         headerSubtitleLocal.textContent = ui.headerSubtitleLocal;
         lessonEyebrow.textContent = ui.lessonEyebrow;
@@ -550,7 +576,6 @@
         tapPrompt.textContent = ui.tapPrompt;
         quizEyebrow.textContent = ui.quizEyebrow;
 
-        // 3. Render Pronoun Chips
         chipsContainer.innerHTML = "";
         PRONOUN_DATA.forEach((item, index) => {
           const isSelected = index === state.selectedIndex;
@@ -577,14 +602,12 @@
           chipsContainer.appendChild(btn);
         });
 
-        // 4. Render Dynamic Example Card
         exEn1.textContent = current.en1;
         exPre.textContent = current.pre;
         exPron.textContent = current.pron;
         exPost.textContent = current.post;
         exLocal.textContent = lang === "hi" ? current.hi2 : current.or2;
 
-        // 5. Render Quick Quiz Card
         const cq = current.quiz;
         qzEn.textContent = cq.en;
         qzLocal.textContent = cq[lang];
@@ -616,7 +639,6 @@
           quizOptions.appendChild(optBtn);
         });
 
-        // 6. Render Quiz Feedback
         if (state.selectedAnswer === "") {
           quizFeedback.classList.add("hidden");
           quizFeedback.textContent = "";
@@ -634,10 +656,6 @@
       }
     }
 
-    /**
-     * Loads the brand logo from the GitHub assets folder with cache-busting
-     * and common filename/case fallbacks before showing the SVG fallback.
-     */
     function loadBrandLogo() {
       const logoImg = document.getElementById("brand-logo");
       const logoFallback = document.getElementById("logo-fallback");
@@ -671,7 +689,6 @@
       logoImg.src = candidatePaths[0];
     }
 
-    // Wire up language toggle buttons and perform initial render
     function init() {
       loadBrandLogo();
       btnLangHi.addEventListener("click", () => setLanguage("hi"));
