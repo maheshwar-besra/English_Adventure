@@ -1,1 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>The Sentence (Level 3 · Advanced) – E4A Study Class</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Baloo 2"', '"Noto Sans Devanagari"', '"Noto Sans Oriya"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            skyBg: '#E8F3FF',
+            navy: '#1B2A4E',
+            slateBlue: '#3A4A72',
+            brandBlue: '#2F6BFF',
+            brandYellow: '#FFD23F',
+            mintBg: '#DDF7F1',
+            mintText: '#0B6B5D',
+            softBlueBg: '#E6F0FF',
+            softBlueText: '#1E4DB7',
+            amberBg: '#FFF4DB',
+            amberText: '#9A5B00',
+            highlightOrange: '#D9480F',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      margin: 0;
+      background: #faf9f5;
+      font-family: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Sans Oriya', system-ui, sans-serif;
+    }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid #1B2A4E;
+      outline-offset: 2px;
+    }
+    .chip-btn, .quiz-btn {
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .chip-btn:active, .quiz-btn:active {
+      transform: scale(0.96);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 text-navy">
+  <main class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[34px] shadow-xl p-4 sm:p-6 flex flex-col gap-3.5 border border-blue-100/80">
 
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          id="brand-logo"
+          src="../assets/logo.png"
+          alt="E4A Study Class logo"
+          class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full object-cover flex-none bg-white shadow-sm border-2 border-white"
+        />
+        <div class="min-w-0">
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight truncate">
+            E4A Study Class
+          </h1>
+          <p class="text-[11.5px] sm:text-[13.5px] leading-snug mt-0.5">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Toggle on Top + Home Below -->
+      <div class="flex flex-col items-stretch gap-1 flex-none">
+        <div
+          class="inline-flex items-center justify-center bg-white border-2 border-navy rounded-full p-0.5 shadow-sm"
+          role="group"
+          aria-label="Language switch"
+        >
+          <button id="lang-hi" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors" aria-pressed="true">हिन्दी</button>
+          <button id="lang-or" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors" aria-pressed="false">ଓଡ଼ିଆ</button>
+        </div>
+        <a
+          id="home-link"
+          href="../index.html?lang=hi&level=3"
+          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-2 border-navy rounded-full px-2.5 py-0.5 text-[11px] sm:text-[12px] font-extrabold shadow-sm transition-colors whitespace-nowrap"
+        >
+          <span>&larr;</span>
+          <span id="home-label">Home · पाठ</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Title Card -->
+    <section class="bg-brandBlue rounded-[26px] px-5 sm:px-6 py-4 text-white flex flex-col gap-1 shadow-md">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-kicker" class="text-[15px] sm:text-[17px] font-bold text-brandYellow leading-tight">
+          Level 3 · Advanced · उच्च स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <a id="jump-l1" href="../l1/sentence_L1.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L1</a>
+          <a id="jump-l2" href="../l2/sentence_L2.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L2</a>
+          <span class="bg-brandYellow text-navy px-2 py-0.5 rounded-full">L3</span>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 flex-wrap mt-0.5">
+        <span class="text-[32px] sm:text-[42px] font-extrabold leading-none">Sentence Structure</span>
+        <span id="lesson-title-local" class="text-[22px] sm:text-[28px] font-extrabold leading-tight">वाक्य रचना</span>
+      </div>
+    </section>
+
+    <!-- Clauses Overview Card -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm">
+      <p class="text-[15.5px] sm:text-[17.5px] font-bold leading-snug">
+        Advanced sentences combine <span class="text-brandBlue">Independent</span> and <span class="text-mintText">Dependent</span> clauses.
+      </p>
+      <p id="def-local" class="text-[14px] sm:text-[16px] font-medium text-slateBlue leading-snug">
+        उच्च स्तर के वाक्य <span class="text-brandBlue font-bold">स्वतंत्र</span> और <span class="text-mintText font-bold">आश्रित उपवाक्य</span> को जोड़कर बनते हैं।
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 mt-1">
+        <div class="bg-softBlueBg rounded-[16px] p-2.5 sm:p-3 text-[13px] sm:text-[14.5px] leading-snug">
+          <div id="box1-label" class="text-[11px] font-extrabold text-softBlueText uppercase tracking-wide mb-0.5">
+            INDEPENDENT · स्वतंत्र
+          </div>
+          <div class="font-bold text-navy">I stayed home.</div>
+          <div id="box1-note" class="text-[11.5px] font-semibold text-softBlueText mt-0.5">Stands alone completely</div>
+        </div>
+        <div class="bg-mintBg rounded-[16px] p-2.5 sm:p-3 text-[13px] sm:text-[14.5px] leading-snug">
+          <div id="box2-label" class="text-[11px] font-extrabold text-mintText uppercase tracking-wide mb-0.5">
+            DEPENDENT · आश्रित
+          </div>
+          <div class="font-bold text-navy">because it rained</div>
+          <div id="box2-note" class="text-[11.5px] font-semibold text-mintText mt-0.5">Needs a main clause</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Advanced Structures Selector -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-[15px] sm:text-[17px] font-bold">
+        Tap a structure! · वाक्य रचना चुनें!
+      </div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="group" aria-label="Sentence structures"></div>
+    </section>
+
+    <!-- Example Card -->
+    <section
+      id="example-card"
+      class="rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 border-2 border-navy shadow-sm transition-colors duration-200"
+    >
+      <div id="ex-kicker" class="text-[12px] sm:text-[13px] font-extrabold tracking-wide uppercase text-navy"></div>
+      <div id="ex-sentence" class="text-[18px] sm:text-[21px] font-extrabold leading-snug text-navy"></div>
+      <div id="ex-local" class="text-[14.5px] sm:text-[16.5px] font-medium leading-snug text-slateBlue"></div>
+      <div id="ex-pills" class="flex flex-wrap gap-1.5 pt-1"></div>
+    </section>
+
+    <!-- Quick Quiz Card -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2.5 shadow-sm">
+      <div id="quiz-kicker" class="text-[12px] font-extrabold text-highlightOrange tracking-widest uppercase">
+        QUICK QUIZ · छोटा सवाल
+      </div>
+      <div id="quiz-en" class="text-[15.5px] sm:text-[17.5px] font-bold leading-snug"></div>
+      <div id="quiz-local" class="text-[14px] sm:text-[15px] font-medium text-slateBlue -mt-1"></div>
+      <div id="quiz-options" class="grid grid-cols-3 gap-2"></div>
+      <div id="quiz-feedback" class="hidden text-[14px] sm:text-[15px] font-bold leading-snug animate-pop rounded-[12px] px-3 py-2"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const FALLBACK_LOGO =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+          '<rect width="120" height="120" rx="60" fill="#FFFFFF"/>' +
+          '<circle cx="60" cy="60" r="52" fill="#E8F3FF" stroke="#2F6BFF" stroke-width="5"/>' +
+          '<text x="60" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="28" fill="#1B2A4E">E4A</text>' +
+          '<text x="60" y="80" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#2F6BFF">STUDY CLASS</text>' +
+        '</svg>'
+      );
+
+    function loadBrandLogo() {
+      const img = document.getElementById("brand-logo");
+      const cacheBust = "v=" + Date.now();
+      const candidates = [
+        "../assets/logo.png?" + cacheBust,
+        "../assets/Logo.png?" + cacheBust,
+        "../Assets/logo.png?" + cacheBust,
+        "../assets/logo.jpg?" + cacheBust
+      ];
+      let idx = 0;
+      img.onerror = function () {
+        idx += 1;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          img.onerror = null;
+          img.src = FALLBACK_LOGO;
+        }
+      };
+      img.src = candidates[0];
+    }
+
+    const UI_TEXT = {
+      hi: {
+        homeLabel: "Home · पाठ",
+        lessonKicker: "Level 3 · Advanced · उच्च स्तर",
+        lessonTitleLocal: "वाक्य रचना",
+        defLocalHtml: 'उच्च स्तर के वाक्य <span class="text-brandBlue font-bold">स्वतंत्र</span> और <span class="text-mintText font-bold">आश्रित उपवाक्य</span> को जोड़कर बनते हैं।',
+        box1Label: "INDEPENDENT · स्वतंत्र",
+        box1Note: "अकेले पूरा अर्थ देता है",
+        box2Label: "DEPENDENT · आश्रित",
+        box2Note: "मुख्य वाक्य की ज़रूरत है",
+        tapPrompt: "Tap a structure! · वाक्य रचना चुनें!",
+        quizKicker: "QUICK QUIZ · छोटा सवाल"
+      },
+      or: {
+        homeLabel: "Home · ପାଠ",
+        lessonKicker: "Level 3 · Advanced · ଉଚ୍ଚ ସ୍ତର",
+        lessonTitleLocal: "ବାକ୍ୟ ଗଠନ",
+        defLocalHtml: 'ଉଚ୍ଚସ୍ତରୀୟ ବାକ୍ୟ <span class="text-brandBlue font-bold">ସ୍ୱାଧୀନ</span> ଏବଂ <span class="text-mintText font-bold">ନିର୍ଭରଶୀଳ ଉପବାକ୍ୟ</span> ମିଶି ଗଠିତ ହୁଏ।',
+        box1Label: "INDEPENDENT · ସ୍ୱାଧୀନ",
+        box1Note: "ଏକୁଟିଆ ସମ୍ପୂର୍ଣ୍ଣ ଅର୍ଥ ଦିଏ",
+        box2Label: "DEPENDENT · ନିର୍ଭରଶୀଳ",
+        box2Note: "ମୁଖ୍ୟ ବାକ୍ୟର ସାହାଯ୍ୟ ଦରକାର",
+        tapPrompt: "Tap a structure! · ବାକ୍ୟ ଗଠନ ବାଛନ୍ତୁ!",
+        quizKicker: "QUICK QUIZ · ଛୋଟ ପ୍ରଶ୍ନ"
+      }
+    };
+
+    const STRUCT_DATA = [
+      {
+        en: "Simple",
+        hi: "सरल",
+        or: "ସରଳ",
+        bg: "#CFE4FF",
+        kickerEn: "SIMPLE SENTENCE (1 CLAUSE)",
+        kickerHi: "सरल वाक्य (1 स्वतंत्र उपवाक्य)",
+        kickerOr: "ସରଳ ବାକ୍ୟ (1 ସ୍ୱାଧୀନ ଉପବାକ୍ୟ)",
+        pre: "",
+        highlight: "The train arrived",
+        post: " on time.",
+        hiSentence: "ट्रेन समय पर आ गई। (इसमें केवल एक मुख्य क्रिया और एक पूरा विचार होता है)",
+        orSentence: "ଟ୍ରେନ୍ ଠିକ୍ ସମୟରେ ପହଞ୍ଚିଲା। (ଏଥିରେ କେବଳ ଗୋଟିଏ ମୁଖ୍ୟ କ୍ରିୟା ଥାଏ)",
+        pills: [
+          { en: "1 Subject + 1 Verb", hi: "1 कर्ता + 1 क्रिया", or: "1 କର୍ତ୍ତା + 1 କ୍ରିୟା" },
+          { en: "Honesty wins trust.", hi: "ईमानदारी भरोसा जीतती है।", or: "ସାଧୁତା ବିଶ୍ୱାସ ଜିତେ।" }
+        ],
+        quiz: {
+          en: "'Birds build nests in trees.' — Which structure is this?",
+          hi: "'Birds build nests in trees.' — यह कौन सा वाक्य है?",
+          or: "'Birds build nests in trees.' — ଏହା କେଉଁ ପ୍ରକାର ବାକ୍ୟ?",
+          opts: ["Simple", "Compound", "Complex"],
+          ok: "Simple",
+          rightHi: "शाबाश! इसमें केवल एक स्वतंत्र उपवाक्य (1 independent clause) है।",
+          wrongHi: "देखें! इसमें कोई जोड़ने वाला शब्द (and, because) नहीं है।",
+          rightOr: "ଶାବାସ୍! ଏଥିରେ କେବଳ ଗୋଟିଏ ସ୍ୱାଧୀନ ଉପବାକ୍ୟ ଅଛି।",
+          wrongOr: "ଦେଖନ୍ତୁ! ଏଥିରେ କୌଣସି ସଂଯୋଜକ ଶବ୍ଦ (and, because) ନାହିଁ।"
+        }
+      },
+      {
+        en: "Compound",
+        hi: "संयुक्त",
+        or: "ଯୌଗିକ",
+        bg: "#DDF7F1",
+        kickerEn: "COMPOUND (FANBOYS)",
+        kickerHi: "संयुक्त वाक्य (and, but, or, so)",
+        kickerOr: "ଯୌଗିକ ବାକ୍ୟ (and, but, or, so)",
+        pre: "She studied hard, ",
+        highlight: "so",
+        post: " she won the prize.",
+        hiSentence: "उसने कड़ी मेहनत की, इसलिए उसने इनाम जीता। (दो स्वतंत्र वाक्य जुड़े हैं)",
+        orSentence: "ସେ କଠିନ ପରିଶ୍ରମ କଲା, ତେଣୁ ସେ ପୁରସ୍କାର ଜିତିଲା। (ଦୁଇଟି ସ୍ୱାଧୀନ ବାକ୍ୟ ଯୋଡ଼ି ହୋଇଛି)",
+        pills: [
+          { en: "for, and, nor", hi: "FANBOYS जोड़", or: "FANBOYS ସଂଯୋଜକ" },
+          { en: "but, or, yet, so", hi: "2 स्वतंत्र उपवाक्य", or: "2 ସ୍ୱାଧୀନ ଉପବାକ୍ୟ" }
+        ],
+        quiz: {
+          en: "'He tried his best, but he missed the bus.' — Which type?",
+          hi: "'He tried his best, but he missed the bus.' — यह कौन सा वाक्य है?",
+          or: "'He tried his best, but he missed the bus.' — ଏହା କେଉଁ ପ୍ରକାର ବାକ୍ୟ?",
+          opts: ["Simple", "Compound", "Complex"],
+          ok: "Compound",
+          rightHi: "बहुत बढ़िया! 'but' दो स्वतंत्र उपवाक्यों को जोड़ रहा है।",
+          wrongHi: "संकेत: 'but' एक coordinating conjunction (FANBOYS) है।",
+          rightOr: "ବହୁତ ଭଲ! 'but' ଦୁଇଟି ସ୍ୱାଧୀନ ଉପବାକ୍ୟକୁ ଯୋଡ଼ୁଛି।",
+          wrongOr: "ସଂକେତ: 'but' ହେଉଛି ଏକ coordinating conjunction (FANBOYS)।"
+        }
+      },
+      {
+        en: "Complex",
+        hi: "मिश्र",
+        or: "ଜଟିଳ",
+        bg: "#FFF1B8",
+        kickerEn: "COMPLEX (MAIN + DEPENDENT)",
+        kickerHi: "मिश्र वाक्य (because, if, although, when)",
+        kickerOr: "ଜଟିଳ ବାକ୍ୟ (because, if, although, when)",
+        pre: "We will play outside ",
+        highlight: "if",
+        post: " the rain stops.",
+        hiSentence: "यदि बारिश रुकती है तो हम बाहर खेलेंगे। (1 मुख्य + 1 आश्रित उपवाक्य)",
+        orSentence: "ଯଦି ବର୍ଷା ବନ୍ଦ ହୁଏ, ତେବେ ଆମେ ବାହାରେ ଖେଳିବୁ। (1 ମୁଖ୍ୟ + 1 ନିର୍ଭରଶୀଳ ଉପବାକ୍ୟ)",
+        pills: [
+          { en: "because / although", hi: "कारण / विरोध", or: "କାରଣ / ବିରୋଧ" },
+          { en: "when / while / if", hi: "समय / शर्त", or: "ସମୟ / ସର୍ତ୍ତ" }
+        ],
+        quiz: {
+          en: "'Although it was cold, they went for a walk.' — Which type?",
+          hi: "'Although it was cold, they went for a walk.' — यह कौन सा वाक्य है?",
+          or: "'Although it was cold, they went for a walk.' — ଏହା କେଉଁ ପ୍ରକାର ବାକ୍ୟ?",
+          opts: ["Simple", "Compound", "Complex"],
+          ok: "Complex",
+          rightHi: "शानदार! 'Although it was cold' एक आश्रित उपवाक्य है।",
+          wrongHi: "'Although' एक subordinating conjunction है जो मिश्र वाक्य बनाता है।",
+          rightOr: "ବହୁତ ସୁନ୍ଦର! 'Although it was cold' ଏକ ନିର୍ଭରଶୀଳ ଉପବାକ୍ୟ।",
+          wrongOr: "'Although' ଏକ subordinating conjunction ଯାହା ଜଟିଳ ବାକ୍ୟ ଗଠନ କରେ।"
+        }
+      },
+      {
+        en: "Transform",
+        hi: "रूपांतरण",
+        or: "ରୂପାନ୍ତରଣ",
+        bg: "#E2DBFF",
+        kickerEn: "TRANSFORMATION (SAME MEANING)",
+        kickerHi: "वाक्य रूपांतरण (अर्थ वही रहे)",
+        kickerOr: "ବାକ୍ୟ ରୂପାନ୍ତରଣ (ଅର୍ଥ ସମାନ ରହେ)",
+        pre: "He is always honest → He is ",
+        highlight: "never dishonest",
+        post: ".",
+        hiSentence: "बिना अर्थ बदले वाक्य का रूप बदलना (Affirmative ↔ Negative)।",
+        orSentence: "ଅର୍ଥ ନ ବଦଳାଇ ବାକ୍ୟର ରୂପ ବଦଳାଇବା (Affirmative ↔ Negative)।",
+        pills: [
+          { en: "always → never + opp.", hi: "सकारात्मक → नकारात्मक", or: "ସକାରାତ୍ମକ → ନକାରାତ୍ମକ" },
+          { en: "Meaning stays same", hi: "अर्थ नहीं बदलता", or: "ଅର୍ଥ ବଦଳେ ନାହିଁ" }
+        ],
+        quiz: {
+          en: "Transform without changing meaning: 'She is wise.'",
+          hi: "अर्थ बदले बिना बदलें: 'She is wise.'",
+          or: "ଅର୍ଥ ନ ବଦଳାଇ ରୂପାନ୍ତର କରନ୍ତୁ: 'She is wise.'",
+          opts: ["She is not wise.", "She is not foolish.", "She is foolish."],
+          ok: "She is not foolish.",
+          rightHi: "शाबाश! 'not foolish' का अर्थ भी 'wise' (बुद्धिमान) ही है।",
+          wrongHi: "ध्यान दें! रूपांतरण में वाक्य का असली अर्थ नहीं बदलना चाहिए।",
+          rightOr: "ଶାବାସ୍! 'not foolish' ର ଅର୍ଥ ମଧ୍ୟ 'wise' (ବୁଦ୍ଧିମାନ) ଅଟେ।",
+          wrongOr: "ଧ୍ୟାନ ଦିଅନ୍ତୁ! ରୂପାନ୍ତରଣରେ ବାକ୍ୟର ମୂଳ ଅର୍ଥ ବଦଳିବା ଉଚିତ୍ ନୁହେଁ।"
+        }
+      }
+    ];
+
+    function getInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get("lang");
+      if (urlLang === "hi" || urlLang === "or") {
+        try { localStorage.setItem("e4a_lang", urlLang); } catch (e) {}
+        return urlLang;
+      }
+      try {
+        const saved = localStorage.getItem("e4a_lang");
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (e) {}
+      return "hi";
+    }
+
+    let state = { lang: getInitialLang(), selectedIndex: 0, selectedAnswer: "" };
+
+    const langHiBtn = document.getElementById("lang-hi");
+    const langOrBtn = document.getElementById("lang-or");
+    const homeLinkEl = document.getElementById("home-link");
+    const homeLabelEl = document.getElementById("home-label");
+    const jumpL1 = document.getElementById("jump-l1");
+    const jumpL2 = document.getElementById("jump-l2");
+    const lessonKickerEl = document.getElementById("lesson-kicker");
+    const lessonTitleLocalEl = document.getElementById("lesson-title-local");
+    const defLocalEl = document.getElementById("def-local");
+    const box1LabelEl = document.getElementById("box1-label");
+    const box1NoteEl = document.getElementById("box1-note");
+    const box2LabelEl = document.getElementById("box2-label");
+    const box2NoteEl = document.getElementById("box2-note");
+    const tapPromptEl = document.getElementById("tap-prompt");
+    const chipsContainer = document.getElementById("chips-container");
+    const exampleCardEl = document.getElementById("example-card");
+    const exKickerEl = document.getElementById("ex-kicker");
+    const exSentenceEl = document.getElementById("ex-sentence");
+    const exLocalEl = document.getElementById("ex-local");
+    const exPillsEl = document.getElementById("ex-pills");
+    const quizKickerEl = document.getElementById("quiz-kicker");
+    const quizEnEl = document.getElementById("quiz-en");
+    const quizLocalEl = document.getElementById("quiz-local");
+    const quizOptionsEl = document.getElementById("quiz-options");
+    const quizFeedbackEl = document.getElementById("quiz-feedback");
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      try { localStorage.setItem("e4a_lang", lang); } catch (e) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (e) {}
+      render();
+    }
+
+    langHiBtn.addEventListener("click", () => setLanguage("hi"));
+    langOrBtn.addEventListener("click", () => setLanguage("or"));
+
+    function render() {
+      const ui = UI_TEXT[state.lang];
+      const isHi = state.lang === "hi";
+      const cur = STRUCT_DATA[state.selectedIndex];
+
+      langHiBtn.className = `px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors ${isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+      langOrBtn.className = `px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors ${!isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+      langHiBtn.setAttribute("aria-pressed", String(isHi));
+      langOrBtn.setAttribute("aria-pressed", String(!isHi));
+
+      homeLinkEl.href = `../index.html?lang=${state.lang}&level=3`;
+      jumpL1.href = `../l1/sentence_L1.html?lang=${state.lang}`;
+      jumpL2.href = `../l2/sentence_L2.html?lang=${state.lang}`;
+      homeLabelEl.textContent = ui.homeLabel;
+      lessonKickerEl.textContent = ui.lessonKicker;
+      lessonTitleLocalEl.textContent = ui.lessonTitleLocal;
+      defLocalEl.innerHTML = ui.defLocalHtml;
+      box1LabelEl.textContent = ui.box1Label;
+      box1NoteEl.textContent = ui.box1Note;
+      box2LabelEl.textContent = ui.box2Label;
+      box2NoteEl.textContent = ui.box2Note;
+      tapPromptEl.textContent = ui.tapPrompt;
+      quizKickerEl.textContent = ui.quizKicker;
+
+      chipsContainer.innerHTML = "";
+      STRUCT_DATA.forEach((item, idx) => {
+        const active = idx === state.selectedIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = `chip-btn min-h-[54px] px-1 py-1.5 rounded-[16px] border-2 border-navy font-extrabold leading-tight flex flex-col items-center justify-center cursor-pointer ${
+          active ? "shadow-md scale-[1.03]" : "bg-white text-navy hover:bg-blue-50"
+        }`;
+        btn.style.backgroundColor = active ? item.bg : "#FFFFFF";
+        btn.innerHTML = `
+          <span class="text-[13px] sm:text-[15px] text-navy">${item.en}</span>
+          <span class="text-[10.5px] sm:text-[12px] font-bold text-slateBlue">${isHi ? item.hi : item.or}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.selectedIndex = idx;
+          state.selectedAnswer = "";
+          render();
+        });
+        chipsContainer.appendChild(btn);
+      });
+
+      exampleCardEl.style.backgroundColor = cur.bg;
+      exKickerEl.textContent = `${cur.kickerEn} · ${isHi ? cur.kickerHi : cur.kickerOr}`;
+      exSentenceEl.innerHTML = `${cur.pre}<span class="inline-block bg-white text-highlightOrange rounded-[10px] px-2.5 py-0.5 mx-0.5 shadow-sm">${cur.highlight}</span>${cur.post}`;
+      exLocalEl.textContent = isHi ? cur.hiSentence : cur.orSentence;
+
+      exPillsEl.innerHTML = "";
+      cur.pills.forEach((p) => {
+        const pill = document.createElement("span");
+        pill.className = "inline-flex items-center bg-white text-navy rounded-full px-3 py-1 text-[12px] sm:text-[13px] font-bold shadow-sm border border-navy/10";
+        pill.textContent = `${p.en} · ${isHi ? p.hi : p.or}`;
+        exPillsEl.appendChild(pill);
+      });
+
+      quizEnEl.textContent = cur.quiz.en;
+      quizLocalEl.textContent = isHi ? cur.quiz.hi : cur.quiz.or;
+
+      quizOptionsEl.innerHTML = "";
+      cur.quiz.opts.forEach((opt) => {
+        const isSelected = state.selectedAnswer === opt;
+        const isCorrect = isSelected && opt === cur.quiz.ok;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt;
+        btn.className = `quiz-btn min-h-[46px] px-2 py-2 rounded-[14px] border-2 border-navy text-[13px] sm:text-[15px] font-extrabold cursor-pointer ${
+          isSelected
+            ? isCorrect
+              ? "bg-[#2EC4B6] text-navy shadow-inner"
+              : "bg-brandYellow text-navy shadow-inner"
+            : "bg-[#F2F6FF] text-navy hover:bg-[#E1ECFF]"
+        }`;
+        btn.addEventListener("click", () => {
+          state.selectedAnswer = opt;
+          render();
+        });
+        quizOptionsEl.appendChild(btn);
+      });
+
+      if (state.selectedAnswer === "") {
+        quizFeedbackEl.className = "hidden";
+        quizFeedbackEl.textContent = "";
+      } else if (state.selectedAnswer === cur.quiz.ok) {
+        quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-mintText bg-mintBg leading-snug animate-pop rounded-[12px] px-3 py-2";
+        quizFeedbackEl.textContent = isHi ? cur.quiz.rightHi : cur.quiz.rightOr;
+      } else {
+        quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-amberText bg-amberBg leading-snug animate-pop rounded-[12px] px-3 py-2";
+        quizFeedbackEl.textContent = isHi ? cur.quiz.wrongHi : cur.quiz.wrongOr;
+      }
+    }
+
+    loadBrandLogo();
+    render();
+  </script>
+</body>
+</html>
