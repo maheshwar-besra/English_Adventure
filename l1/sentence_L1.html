@@ -1,1 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>The Sentence (Level 1 · Basic) – E4A Study Class</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Baloo 2"', '"Noto Sans Devanagari"', '"Noto Sans Oriya"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            skyBg: '#E8F3FF',
+            navy: '#1B2A4E',
+            slateBlue: '#3A4A72',
+            brandBlue: '#2F6BFF',
+            brandYellow: '#FFD23F',
+            mintBg: '#DDF7F1',
+            mintText: '#0B6B5D',
+            softBlueBg: '#E6F0FF',
+            softBlueText: '#1E4DB7',
+            amberBg: '#FFF4DB',
+            amberText: '#9A5B00',
+            highlightOrange: '#D9480F',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      margin: 0;
+      background: #faf9f5;
+      font-family: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Sans Oriya', system-ui, sans-serif;
+    }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid #1B2A4E;
+      outline-offset: 2px;
+    }
+    .chip-btn, .quiz-btn {
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .chip-btn:active, .quiz-btn:active {
+      transform: scale(0.96);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 text-navy">
+  <main class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[34px] shadow-xl p-4 sm:p-6 flex flex-col gap-3.5 border border-blue-100/80">
 
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          id="brand-logo"
+          src="../assets/logo.png"
+          alt="E4A Study Class logo"
+          class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full object-cover flex-none bg-white shadow-sm border-2 border-white"
+        />
+        <div class="min-w-0">
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight truncate">
+            E4A Study Class
+          </h1>
+          <p class="text-[11.5px] sm:text-[13.5px] leading-snug mt-0.5">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Toggle on Top + Home Below -->
+      <div class="flex flex-col items-stretch gap-1 flex-none">
+        <div
+          class="inline-flex items-center justify-center bg-white border-2 border-navy rounded-full p-0.5 shadow-sm"
+          role="group"
+          aria-label="Language switch"
+        >
+          <button id="lang-hi" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors" aria-pressed="true">हिन्दी</button>
+          <button id="lang-or" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors" aria-pressed="false">ଓଡ଼ିଆ</button>
+        </div>
+        <a
+          id="home-link"
+          href="../index.html?lang=hi&level=1"
+          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-2 border-navy rounded-full px-2.5 py-0.5 text-[11px] sm:text-[12px] font-extrabold shadow-sm transition-colors whitespace-nowrap"
+        >
+          <span>&larr;</span>
+          <span id="home-label">Home · पाठ</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Title Card -->
+    <section class="bg-brandBlue rounded-[26px] px-5 sm:px-6 py-4 text-white flex flex-col gap-1 shadow-md">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-kicker" class="text-[14px] sm:text-[16px] font-bold text-brandYellow leading-tight">
+          Level 1 · Basic · बुनियादी स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <span class="bg-brandYellow text-navy px-2 py-0.5 rounded-full">L1</span>
+          <a id="jump-l2" href="../l2/sentence_L2.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L2</a>
+          <a id="jump-l3" href="../l3/sentence_L3.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L3</a>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 flex-wrap mt-0.5">
+        <span class="text-[38px] sm:text-[50px] font-extrabold leading-none">The Sentence</span>
+        <span id="lesson-title-local" class="text-[26px] sm:text-[32px] font-extrabold leading-tight">वाक्य</span>
+      </div>
+    </section>
+
+    <!-- Definition + Comparison Card (No Red BG) -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm">
+      <p class="text-[17px] sm:text-[19px] font-bold leading-snug">
+        A sentence is a group of words that makes <span class="text-brandBlue">complete sense</span>.
+      </p>
+      <p id="def-local" class="text-[15px] sm:text-[17px] font-medium text-slateBlue leading-snug">
+        वाक्य शब्दों का वह समूह है जिसका <span class="text-brandBlue font-bold">पूरा अर्थ</span> निकलता है।
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 mt-1">
+        <div class="bg-softBlueBg border border-blue-200 rounded-[16px] p-2.5 sm:p-3 text-[13.5px] sm:text-[15px] leading-snug">
+          <div id="box1-label" class="text-[11px] font-extrabold text-softBlueText uppercase tracking-wide mb-0.5">
+            JUMBLED · गलत क्रम
+          </div>
+          <div class="text-slateBlue font-semibold">plays ball Riya</div>
+          <div id="box1-note" class="text-[12px] font-semibold text-softBlueText mt-0.5">अर्थ स्पष्ट नहीं है</div>
+        </div>
+        <div class="bg-mintBg border border-teal-200 rounded-[16px] p-2.5 sm:p-3 text-[13.5px] sm:text-[15px] leading-snug">
+          <div id="box2-label" class="text-[11px] font-extrabold text-mintText uppercase tracking-wide mb-0.5">
+            SENTENCE · सही वाक्य
+          </div>
+          <div class="font-bold text-navy">Riya plays with a ball.</div>
+          <div id="box2-note" class="text-[12px] font-semibold text-mintText mt-0.5">पूरा और सही अर्थ!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Basic Rules Selector -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-[15px] sm:text-[17px] font-bold">
+        Tap a rule! · वाक्य का एक नियम चुनें!
+      </div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="group" aria-label="Sentence rules"></div>
+    </section>
+
+    <!-- Dynamic Example Card -->
+    <section
+      id="example-card"
+      class="rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 border-2 border-navy shadow-sm transition-colors duration-200"
+      aria-live="polite"
+    >
+      <div id="ex-kicker" class="text-[12px] sm:text-[13px] font-extrabold tracking-wide uppercase text-navy"></div>
+      <div id="ex-sentence" class="text-[20px] sm:text-[23px] font-extrabold leading-snug text-navy"></div>
+      <div id="ex-local" class="text-[15px] sm:text-[17px] font-medium leading-snug text-slateBlue"></div>
+      <div id="ex-pills" class="flex flex-wrap gap-1.5 pt-1"></div>
+    </section>
+
+    <!-- Quick Quiz Card -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2.5 shadow-sm">
+      <div id="quiz-kicker" class="text-[12px] font-extrabold text-highlightOrange tracking-widest uppercase">
+        QUICK QUIZ · छोटा सवाल
+      </div>
+      <div id="quiz-en" class="text-[16px] sm:text-[18px] font-bold leading-snug"></div>
+      <div id="quiz-local" class="text-[14px] sm:text-[15px] font-medium text-slateBlue -mt-1"></div>
+      <div id="quiz-options" class="flex flex-col sm:flex-row gap-2"></div>
+      <div id="quiz-feedback" class="hidden text-[14px] sm:text-[15px] font-bold leading-snug animate-pop rounded-[12px] px-3 py-2" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const FALLBACK_LOGO =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+          '<rect width="120" height="120" rx="60" fill="#FFFFFF"/>' +
+          '<circle cx="60" cy="60" r="52" fill="#E8F3FF" stroke="#2F6BFF" stroke-width="5"/>' +
+          '<text x="60" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="28" fill="#1B2A4E">E4A</text>' +
+          '<text x="60" y="80" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#2F6BFF">STUDY CLASS</text>' +
+        '</svg>'
+      );
+
+    function loadBrandLogo() {
+      const img = document.getElementById("brand-logo");
+      if (!img) return;
+      const cacheBust = "v=" + Date.now();
+      const candidates = [
+        "../assets/logo.png?" + cacheBust,
+        "../assets/Logo.png?" + cacheBust,
+        "../Assets/logo.png?" + cacheBust,
+        "../assets/logo.jpg?" + cacheBust
+      ];
+      let idx = 0;
+      img.onerror = function () {
+        idx += 1;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          img.onerror = null;
+          img.src = FALLBACK_LOGO;
+        }
+      };
+      img.src = candidates[0];
+    }
+
+    const UI_TEXT = {
+      hi: {
+        homeLabel: "Home · पाठ",
+        lessonKicker: "Level 1 · Basic · बुनियादी स्तर",
+        lessonTitleLocal: "वाक्य",
+        defLocalHtml: 'वाक्य शब्दों का वह समूह है जिसका <span class="text-brandBlue font-bold">पूरा अर्थ</span> निकलता है।',
+        box1Label: "JUMBLED · गलत क्रम",
+        box1Note: "अर्थ स्पष्ट नहीं है",
+        box2Label: "SENTENCE · सही वाक्य",
+        box2Note: "पूरा और सही अर्थ!",
+        tapPrompt: "Tap a rule! · वाक्य का एक नियम चुनें!",
+        quizKicker: "QUICK QUIZ · छोटा सवाल"
+      },
+      or: {
+        homeLabel: "Home · ପାଠ",
+        lessonKicker: "Level 1 · Basic · ମୌଳିକ ସ୍ତର",
+        lessonTitleLocal: "ବାକ୍ୟ",
+        defLocalHtml: 'ବାକ୍ୟ ହେଉଛି ଶବ୍ଦମାନଙ୍କର ଏକ ସମୂହ ଯାହାର <span class="text-brandBlue font-bold">ସମ୍ପୂର୍ଣ୍ଣ ଅର୍ଥ</span> ଥାଏ।',
+        box1Label: "JUMBLED · ଭୁଲ୍ କ୍ରମ",
+        box1Note: "ଅର୍ଥ ସ୍ପଷ୍ଟ ନୁହେଁ",
+        box2Label: "SENTENCE · ସଠିକ୍ ବାକ୍ୟ",
+        box2Note: "ସମ୍ପୂର୍ଣ୍ଣ ଓ ସଠିକ୍ ଅର୍ଥ!",
+        tapPrompt: "Tap a rule! · ବାକ୍ୟର ଗୋଟିଏ ନିୟମ ବାଛନ୍ତୁ!",
+        quizKicker: "QUICK QUIZ · ଛୋଟ ପ୍ରଶ୍ନ"
+      }
+    };
+
+    const RULES_DATA = [
+      {
+        en: "Capital",
+        hi: "बड़ा अक्षर",
+        or: "ବଡ଼ ଅକ୍ଷର",
+        bg: "#CFE4FF",
+        kickerEn: "RULE 1 · CAPITAL LETTER",
+        kickerHi: "पहला अक्षर बड़ा (Capital) होता है",
+        kickerOr: "ପ୍ରଥମ ଅକ୍ଷର ବଡ଼ (Capital) ହୁଏ",
+        pre: "",
+        highlight: "T",
+        post: "he sun is bright.",
+        hiSentence: "सूरज चमकदार है। (वाक्य हमेशा बड़े अक्षर से शुरू होता है।)",
+        orSentence: "ସୂର୍ଯ୍ୟ ଉଜ୍ଜ୍ୱଳ ଅଟେ। (ବାକ୍ୟ ସବୁବେଳେ ବଡ଼ ଅକ୍ଷରରୁ ଆରମ୍ଭ ହୁଏ।)",
+        pills: [
+          { en: "My cat is cute.", hi: "मेरी बिल्ली प्यारी है।", or: "ମୋ ବିଲେଇ ସୁନ୍ଦର।" },
+          { en: "We go to school.", hi: "हम स्कूल जाते हैं।", or: "ଆମେ ସ୍କୁଲ ଯାଉ।" },
+          { en: "Birds can fly.", hi: "पक्षी उड़ सकते हैं।", or: "ପକ୍ଷୀମାନେ ଉଡ଼ିପାରନ୍ତି।" }
+        ],
+        quiz: {
+          en: "Which sentence starts correctly?",
+          hi: "कौन सा वाक्य सही तरीके से शुरू हुआ है?",
+          or: "କେଉଁ ବାକ୍ୟଟି ସଠିକ୍ ଭାବରେ ଆରମ୍ଭ ହୋଇଛି?",
+          opts: ["the dog barks.", "The dog barks.", "the Dog barks."],
+          ok: "The dog barks.",
+          rightHi: "शाबाश! वाक्य हमेशा Capital letter ('T') से शुरू होता है।",
+          wrongHi: "फिर से देखें! पहले शब्द का पहला अक्षर बड़ा होना चाहिए।",
+          rightOr: "ଶାବାସ୍! ବାକ୍ୟ ସବୁବେଳେ Capital letter ('T') ରୁ ଆରମ୍ଭ ହୁଏ।",
+          wrongOr: "ପୁଣି ଦେଖନ୍ତୁ! ପ୍ରଥମ ଶବ୍ଦର ପ୍ରଥମ ଅକ୍ଷର ବଡ଼ ହେବା ଉଚିତ୍।"
+        }
+      },
+      {
+        en: "Order",
+        hi: "सही क्रम",
+        or: "ସଠିକ୍ କ୍ରମ",
+        bg: "#DDF7F1",
+        kickerEn: "RULE 2 · PROPER WORD ORDER",
+        kickerHi: "शब्द सही क्रम में होने चाहिए",
+        kickerOr: "ଶବ୍ଦଗୁଡ଼ିକ ସଠିକ୍ କ୍ରମରେ ରହିବା ଉଚିତ୍",
+        pre: "",
+        highlight: "Ravi reads a book.",
+        post: "",
+        hiSentence: "रवि एक किताब पढ़ता है। (सही क्रम से पूरा अर्थ समझ आता है।)",
+        orSentence: "ରବି ଗୋଟିଏ ବହି ପଢ଼େ। (ସଠିକ୍ କ୍ରମରୁ ସମ୍ପୂର୍ଣ୍ଣ ଅର୍ଥ ବୁଝାପଡ଼େ।)",
+        pills: [
+          { en: "I like milk.", hi: "मुझे दूध पसंद है।", or: "ମୁଁ କ୍ଷୀର ଭଲ ପାଏ।" },
+          { en: "She sings well.", hi: "वह अच्छा गाती है।", or: "ସେ ଭଲ ଗୀତ ଗାଏ।" },
+          { en: "Fish swim in water.", hi: "मछलियाँ पानी में तैरती हैं।", or: "ମାଛ ପାଣିରେ ପହଁରେ।" }
+        ],
+        quiz: {
+          en: "Choose the correct sentence:",
+          hi: "सही वाक्य चुनें:",
+          or: "ସଠିକ୍ ବାକ୍ୟଟି ବାଛନ୍ତୁ:",
+          opts: ["blue is sky The.", "The sky is blue.", "is The blue sky."],
+          ok: "The sky is blue.",
+          rightHi: "बहुत बढ़िया! 'The sky is blue.' का पूरा और सही अर्थ है।",
+          wrongHi: "फिर से कोशिश करें! ऐसे शब्द क्रम चुनें जिसका सही अर्थ निकले।",
+          rightOr: "ବହୁତ ଭଲ! 'The sky is blue.' ର ସମ୍ପୂର୍ଣ୍ଣ ଓ ସଠିକ୍ ଅର୍ଥ ଅଛି।",
+          wrongOr: "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ! ସଠିକ୍ ଅର୍ଥ ଥିବା ବାକ୍ୟ ବାଛନ୍ତୁ।"
+        }
+      },
+      {
+        en: "Full Stop",
+        hi: "पूर्ण विराम",
+        or: "ପୂର୍ଣ୍ଣଛେଦ",
+        bg: "#FFF1B8",
+        kickerEn: "RULE 3 · FULL STOP (.)",
+        kickerHi: "साधारण वाक्य के अंत में (.) लगता है",
+        kickerOr: "ସାଧାରଣ ବାକ୍ୟ ଶେଷରେ (.) ବସେ",
+        pre: "This is my school",
+        highlight: ".",
+        post: "",
+        hiSentence: "यह मेरा स्कूल है। (बात पूरी होने पर फुल स्टॉप लगाते हैं।)",
+        orSentence: "ଏହା ମୋର ବିଦ୍ୟାଳୟ। (କଥା ଶେଷ ହେଲେ ଫୁଲ୍ ଷ୍ଟପ୍ ଦିଆଯାଏ।)",
+        pills: [
+          { en: "The grass is green.", hi: "घास हरी है।", or: "ଘାସ ସବୁଜ ଅଟେ।" },
+          { en: "Mom cooks food.", hi: "माँ खाना बनाती हैं।", or: "ମାଆ ଖାଦ୍ୟ ରାନ୍ଧନ୍ତି।" },
+          { en: "I love my family.", hi: "मैं अपने परिवार से प्यार करता हूँ।", or: "ମୁଁ ମୋ ପରିବାରକୁ ଭଲ ପାଏ।" }
+        ],
+        quiz: {
+          en: "Which sentence ends correctly?",
+          hi: "किस वाक्य के अंत में सही चिह्न लगा है?",
+          or: "କେଉଁ ବାକ୍ୟ ଶେଷରେ ସଠିକ୍ ଚିହ୍ନ ଅଛି?",
+          opts: ["I have a red pen", "I have a red pen.", "I have a red pen?"],
+          ok: "I have a red pen.",
+          rightHi: "शाबाश! साधारण वाक्य हमेशा Full stop (.) पर खत्म होता है।",
+          wrongHi: "ध्यान दें! यह सवाल नहीं है, इसलिए अंत में (.) आएगा।",
+          rightOr: "ଶାବାସ୍! ସାଧାରଣ ବାକ୍ୟ ସବୁବେଳେ Full stop (.) ରେ ଶେଷ ହୁଏ।",
+          wrongOr: "ଧ୍ୟାନ ଦିଅନ୍ତୁ! ଏହା ପ୍ରଶ୍ନ ନୁହେଁ, ତେଣୁ ଶେଷରେ (.) ବସିବ।"
+        }
+      },
+      {
+        en: "Question ?",
+        hi: "प्रश्न चिह्न",
+        or: "ପ୍ରଶ୍ନ ଚିହ୍ନ",
+        bg: "#E2DBFF",
+        kickerEn: "RULE 4 · QUESTION MARK (?)",
+        kickerHi: "सवाल पूछने पर अंत में (?) लगता है",
+        kickerOr: "ପ୍ରଶ୍ନ ପଚାରିଲେ ଶେଷରେ (?) ବସେ",
+        pre: "What is your name",
+        highlight: "?",
+        post: "",
+        hiSentence: "तुम्हारा नाम क्या है? (सवाल वाले वाक्य के अंत में ? लगाते हैं।)",
+        orSentence: "ତୁମର ନାମ କ'ଣ? (ପ୍ରଶ୍ନବାଚକ ବାକ୍ୟ ଶେଷରେ ? ବସେ।)",
+        pills: [
+          { en: "Where do you live?", hi: "तुम कहाँ रहते हो?", or: "ତୁମେ କେଉଁଠି ରୁହ?" },
+          { en: "How are you?", hi: "तुम कैसे हो?", or: "ତୁମେ କେମିତି ଅଛ?" },
+          { en: "Who is your friend?", hi: "तुम्हारा दोस्त कौन है?", or: "ତୁମର ସାଙ୍ଗ କିଏ?" }
+        ],
+        quiz: {
+          en: "Choose the correct question:",
+          hi: "सही प्रश्नवाचक वाक्य चुनें:",
+          or: "ସଠିକ୍ ପ୍ରଶ୍ନବାଚକ ବାକ୍ୟ ବାଛନ୍ତୁ:",
+          opts: ["Where is my bag.", "Where is my bag?", "where is my bag"],
+          ok: "Where is my bag?",
+          rightHi: "शानदार! यह सवाल पूछ रहा है, इसलिए अंत में (?) सही है।",
+          wrongHi: "ध्यान दें! सवाल हमेशा बड़े अक्षर से शुरू और (?) पर खत्म होता है।",
+          rightOr: "ବହୁତ ସୁନ୍ଦର! ଏହା ପ୍ରଶ୍ନ ପଚାରୁଛି, ତେଣୁ ଶେଷରେ (?) ସଠିକ୍ ଅଟେ।",
+          wrongOr: "ଧ୍ୟାନ ଦିଅନ୍ତୁ! ପ୍ରଶ୍ନ ବଡ଼ ଅକ୍ଷରରୁ ଆରମ୍ଭ ଓ (?) ରେ ଶେଷ ହୁଏ।"
+        }
+      }
+    ];
+
+    function getInitialLang() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem("e4a_lang", urlLang); } catch (e) {}
+          return urlLang;
+        }
+      } catch (e) {}
+      try {
+        const saved = localStorage.getItem("e4a_lang");
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (e) {}
+      return "hi";
+    }
+
+    const state = {
+      lang: getInitialLang(),
+      selectedIndex: 0,
+      selectedAnswer: ""
+    };
+
+    const langHiBtn = document.getElementById("lang-hi");
+    const langOrBtn = document.getElementById("lang-or");
+    const homeLinkEl = document.getElementById("home-link");
+    const homeLabelEl = document.getElementById("home-label");
+    const jumpL2 = document.getElementById("jump-l2");
+    const jumpL3 = document.getElementById("jump-l3");
+    const lessonKickerEl = document.getElementById("lesson-kicker");
+    const lessonTitleLocalEl = document.getElementById("lesson-title-local");
+    const defLocalEl = document.getElementById("def-local");
+    const box1LabelEl = document.getElementById("box1-label");
+    const box1NoteEl = document.getElementById("box1-note");
+    const box2LabelEl = document.getElementById("box2-label");
+    const box2NoteEl = document.getElementById("box2-note");
+    const tapPromptEl = document.getElementById("tap-prompt");
+    const chipsContainer = document.getElementById("chips-container");
+    const exampleCardEl = document.getElementById("example-card");
+    const exKickerEl = document.getElementById("ex-kicker");
+    const exSentenceEl = document.getElementById("ex-sentence");
+    const exLocalEl = document.getElementById("ex-local");
+    const exPillsEl = document.getElementById("ex-pills");
+    const quizKickerEl = document.getElementById("quiz-kicker");
+    const quizEnEl = document.getElementById("quiz-en");
+    const quizLocalEl = document.getElementById("quiz-local");
+    const quizOptionsEl = document.getElementById("quiz-options");
+    const quizFeedbackEl = document.getElementById("quiz-feedback");
+
+    function setLanguage(lang) {
+      if (state.lang === lang) return;
+      state.lang = lang;
+      try { localStorage.setItem("e4a_lang", lang); } catch (e) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (e) {}
+      render();
+    }
+
+    function render() {
+      const ui = UI_TEXT[state.lang];
+      const isHi = state.lang === "hi";
+      const cur = RULES_DATA[state.selectedIndex];
+
+      langHiBtn.className = `px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors ${isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+      langOrBtn.className = `px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors ${!isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+      langHiBtn.setAttribute("aria-pressed", String(isHi));
+      langOrBtn.setAttribute("aria-pressed", String(!isHi));
+
+      homeLinkEl.href = `../index.html?lang=${state.lang}&level=1`;
+      jumpL2.href = `../l2/sentence_L2.html?lang=${state.lang}`;
+      jumpL3.href = `../l3/sentence_L3.html?lang=${state.lang}`;
+      homeLabelEl.textContent = ui.homeLabel;
+      lessonKickerEl.textContent = ui.lessonKicker;
+      lessonTitleLocalEl.textContent = ui.lessonTitleLocal;
+      defLocalEl.innerHTML = ui.defLocalHtml;
+      box1LabelEl.textContent = ui.box1Label;
+      box1NoteEl.textContent = ui.box1Note;
+      box2LabelEl.textContent = ui.box2Label;
+      box2NoteEl.textContent = ui.box2Note;
+      tapPromptEl.textContent = ui.tapPrompt;
+      quizKickerEl.textContent = ui.quizKicker;
+
+      chipsContainer.innerHTML = "";
+      RULES_DATA.forEach((item, idx) => {
+        const active = idx === state.selectedIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = `chip-btn min-h-[54px] px-1 py-1.5 rounded-[16px] border-2 border-navy font-extrabold leading-tight flex flex-col items-center justify-center cursor-pointer ${
+          active ? "shadow-md scale-[1.03]" : "bg-white text-navy hover:bg-blue-50"
+        }`;
+        btn.style.backgroundColor = active ? item.bg : "#FFFFFF";
+        btn.innerHTML = `
+          <span class="text-[12.5px] sm:text-[15px] text-navy">${item.en}</span>
+          <span class="text-[10.5px] sm:text-[12px] font-bold text-slateBlue">${isHi ? item.hi : item.or}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.selectedIndex = idx;
+          state.selectedAnswer = "";
+          render();
+        });
+        chipsContainer.appendChild(btn);
+      });
+
+      exampleCardEl.style.backgroundColor = cur.bg;
+      exKickerEl.textContent = `${cur.kickerEn} · ${isHi ? cur.kickerHi : cur.kickerOr}`;
+      exSentenceEl.innerHTML = `${cur.pre}<span class="inline-block bg-white text-highlightOrange rounded-[10px] px-2.5 py-0.5 mx-0.5 shadow-sm">${cur.highlight}</span>${cur.post}`;
+      exLocalEl.textContent = isHi ? cur.hiSentence : cur.orSentence;
+
+      exPillsEl.innerHTML = "";
+      cur.pills.forEach((p) => {
+        const pill = document.createElement("span");
+        pill.className = "inline-flex items-center bg-white text-navy rounded-full px-3 py-1 text-[12px] sm:text-[13px] font-bold shadow-sm border border-navy/10";
+        pill.textContent = `${p.en} · ${isHi ? p.hi : p.or}`;
+        exPillsEl.appendChild(pill);
+      });
+
+      quizEnEl.textContent = cur.quiz.en;
+      quizLocalEl.textContent = isHi ? cur.quiz.hi : cur.quiz.or;
+
+      quizOptionsEl.innerHTML = "";
+      cur.quiz.opts.forEach((opt) => {
+        const isSelected = state.selectedAnswer === opt;
+        const isCorrect = isSelected && opt === cur.quiz.ok;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt;
+        btn.className = `quiz-btn flex-1 min-h-[46px] px-3 py-2 rounded-[14px] border-2 border-navy text-[14px] sm:text-[15px] font-extrabold cursor-pointer ${
+          isSelected
+            ? isCorrect
+              ? "bg-[#2EC4B6] text-navy shadow-inner"
+              : "bg-brandYellow text-navy shadow-inner"
+            : "bg-[#F2F6FF] text-navy hover:bg-[#E1ECFF]"
+        }`;
+        btn.addEventListener("click", () => {
+          state.selectedAnswer = opt;
+          render();
+        });
+        quizOptionsEl.appendChild(btn);
+      });
+
+      if (state.selectedAnswer === "") {
+        quizFeedbackEl.className = "hidden";
+        quizFeedbackEl.textContent = "";
+      } else if (state.selectedAnswer === cur.quiz.ok) {
+        quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-mintText bg-mintBg leading-snug animate-pop rounded-[12px] px-3 py-2";
+        quizFeedbackEl.textContent = isHi ? cur.quiz.rightHi : cur.quiz.rightOr;
+      } else {
+        quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-amberText bg-amberBg leading-snug animate-pop rounded-[12px] px-3 py-2";
+        quizFeedbackEl.textContent = isHi ? cur.quiz.wrongHi : cur.quiz.wrongOr;
+      }
+    }
+
+    function init() {
+      loadBrandLogo();
+      langHiBtn.addEventListener("click", () => setLanguage("hi"));
+      langOrBtn.addEventListener("click", () => setLanguage("or"));
+      render();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
