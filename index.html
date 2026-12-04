@@ -47,6 +47,173 @@
     html { background-color: #DCEBFF; }
     body { opacity: 0; transition: opacity 0.16s ease-out; }
     body.e4a-ready { opacity: 1; }
+
+    /* Clean developer trigger link: no highlight, underline, visited color change, or tap flash */
+    .dev-credit-link,
+    .dev-credit-link:link,
+    .dev-credit-link:visited,
+    .dev-credit-link:hover,
+    .dev-credit-link:active,
+    .dev-credit-link:focus {
+      color: inherit;
+      text-decoration: none;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    }
+
+    /* =====================================================
+       MEET THE DEV OVERLAY
+       ===================================================== */
+    .dev-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .dev-overlay.dev-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .dev-box {
+      background: #111b21;
+      border-radius: 7px;
+      padding: 30px 24px 30px 24px;
+      width: 85%;
+      max-width: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 0 20px rgba(0, 123, 255, 0.2), 0 15px 40px rgba(0,0,0,0.8);
+      border: 2px solid #007bff;
+    }
+
+    .dev-box-title {
+      font-size: 23px;
+      font-weight: 620;
+      color: #ffffff;
+      text-align: center;
+      margin: 0 0 45px 0;
+    }
+
+    .dev-profile-pic {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: #00A36C;
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .dev-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 6px 0;
+    }
+
+    .dev-description {
+      font-size: clamp(9.5px, 3.5vw, 12.5px);
+      font-weight: 600;
+      color: #8696a0;
+      text-align: center;
+      margin: 0 0 25px 0;
+      line-height: 1.5;
+      white-space: normal;
+    }
+
+    .dev-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .dev-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #232d36;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .dev-action-btn:active .icon-circle {
+      background-color: #33404a;
+    }
+
+    .icon-circle svg {
+      width: 20px;
+      height: 20px;
+      stroke: #ffffff;
+      fill: none;
+    }
+
+    .icon-circle svg.filled {
+      fill: #ffffff;
+      stroke: none;
+    }
+
+    .dev-action-btn span {
+      font-size: clamp(9px, 2.8vw, 12px);
+      white-space: nowrap;
+      color: #8696a0;
+    }
+
+    .close-dev-btn-bottom {
+      margin-top: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid #ff4444;
+      box-shadow: 0 0 15px rgba(255, 68, 68, 0.3);
+      color: #ffffff;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .close-dev-btn-bottom:active {
+      background: rgba(255, 255, 255, 0.3);
+    }
   </style>
 </head>
 <body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
@@ -142,25 +309,89 @@
     </section>
 
     <!-- Topics List -->
-    <section id="topics-list" class="flex flex-col gap-2.5" aria-live="polite">
-      <!-- Populated dynamically by renderTopics() -->
-    </section>
+    <section id="topics-list" class="flex flex-col gap-2.5" aria-live="polite"></section>
 
-    <!-- Professional Footer -->
-    <footer class="mt-2 pt-4 pb-1 border-t-2 border-navy/10">
-      <div class="bg-white/85 rounded-2xl px-4 py-3.5 border border-navy/10 shadow-sm text-center flex flex-col items-center gap-1">
-        <div class="flex items-center justify-center gap-2 text-[13px] sm:text-[14px] font-extrabold text-navy tracking-wide">
-          <span>©2026</span>
-          <span class="text-navy/30">|</span>
+    <!-- Professional Footer (Entire Card Opens About the Developer Overlay) -->
+    <footer class="mt-2 pt-3 pb-1">
+      <a
+        id="open-dev-link"
+        href="#about-dev"
+        aria-label="About the Developer – Maheshwar Besra"
+        class="dev-credit-link block rounded-[22px] px-5 py-4 text-center flex flex-col items-center gap-1.5 shadow-lg border border-white/15 transition-transform active:scale-[0.99]"
+        style="background: linear-gradient(135deg, #FFFFFF 0%, #F1F7FF 55%, #DCEBFF 100%);
+        >
+        <div class="flex items-center justify-center gap-2 text-[13.5px] sm:text-[14.5px] font-extrabold text-white tracking-wide">
+          <span class="text-sunYellow">©2026</span>
+          <span class="text-white/30">|</span>
           <span>E4A Study Class</span>
         </div>
-        <p class="text-[12px] sm:text-[13px] font-medium text-slateBlue">
-          Built and Crafted by <span class="font-bold text-navy">Maheshwar Besra</span>
+        <div class="w-12 h-[2px] rounded-full bg-gradient-to-r from-transparent via-sunYellow/70 to-transparent my-0.5"></div>
+        <p class="text-[12.5px] sm:text-[13.5px] font-medium text-slate-300">
+          Built and Crafted by <span class="font-bold text-white">Maheshwar Besra</span>
         </p>
-      </div>
+      </a>
     </footer>
 
   </main>
+
+  <!-- About the Developer Overlay -->
+  <div id="dev-overlay" class="dev-overlay dev-hidden" role="dialog" aria-modal="true" aria-labelledby="dev-modal-title">
+    <div class="dev-box">
+      <div id="dev-modal-title" class="dev-box-title">About the Developer</div>
+
+      <div class="dev-profile-pic">MB</div>
+      <h2 class="dev-name">Maheshwar Besra</h2>
+      <div class="dev-description">
+        Tech Enthusiast | Web App Developer<br>
+        Diploma Engr. in Computer Science &amp; Engineering
+      </div>
+
+      <div class="dev-actions">
+        <span onclick="window.location.href='tel:+918210660831'" class="dev-action-btn">
+          <div class="icon-circle">
+            <svg class="filled" viewBox="0 0 24 24">
+              <path d="M6.54 5c.06.89.21 1.76.45 2.59l-1.2 1.2c-.41-1.2-.67-2.47-.76-3.79h1.51m9.86 12.02c.85.24 1.72.39 2.6.45v1.49c-1.32-.09-2.59-.35-3.8-.75l1.2-1.19M7.5 3H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.49c0-.55-.45-1-1-1-1.24 0-2.45-.2-3.57-.57-.1-.04-.21-.05-.31-.05-.26 0-.51.1-.71.29l-2.2 2.2c-2.83-1.45-5.15-3.76-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H7.5z"/>
+            </svg>
+          </div>
+          <span>Call</span>
+        </span>
+
+        <span onclick="window.location.href='mailto:besra.m9@gmail.com'" class="dev-action-btn">
+          <div class="icon-circle">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <span>Email</span>
+        </span>
+
+        <span onclick="window.open('https://wa.me/8210660831','_blank')" class="dev-action-btn">
+          <div class="icon-circle">
+            <svg class="filled" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+            </svg>
+          </div>
+          <span>WhatsApp</span>
+        </span>
+
+        <span onclick="window.location.href='upi://pay?pa=8210660831@apl&tn=Buy%20Me%20a%20Coffee'" class="dev-action-btn">
+          <div class="icon-circle">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12" />
+              <path d="M6 8h12" />
+              <path d="M6 13l8.5 8" />
+              <path d="M6 13h3" />
+              <path d="M9 13c6.667 0 6.667-10 0-10" />
+            </svg>
+          </div>
+          <span>Pay</span>
+        </span>
+      </div>
+    </div>
+
+    <button id="close-dev" type="button" class="close-dev-btn-bottom" aria-label="Close About the Developer">&times;</button>
+  </div>
 
   <!-- Toast Notification for Coming Soon Topics -->
   <div
@@ -380,6 +611,40 @@
         },
       },
       {
+        num: "04",
+        en: "Gender (He / She)",
+        hi: "लिंग (पुल्लिंग और स्त्रीलिंग)",
+        or: "ଲିଙ୍ଗ (ପୁଂଲିଙ୍ଗ ଓ ସ୍ତ୍ରୀଲିଙ୍ଗ)",
+        desc: {
+          1: { hi: "Male & Female naming words (He / She)", or: "ପୁରୁଷ ଓ ସ୍ତ୍ରୀ ନାମବାଚକ ଶବ୍ଦ (He / She)" },
+          2: { hi: "4 Kinds: Masculine, Feminine, Common & Neuter", or: "4ଟି ପ୍ରକାର: Masculine, Feminine, Common ଓ Neuter" },
+          3: { hi: "Gender Rules (-ess, compound & special pairs)", or: "ଲିଙ୍ଗ ପରିବର୍ତ୍ତନ ନିୟମ (-ess, ଯୁଗ୍ମ ଓ ବିଶେଷ ଯୋଡ଼ି)" },
+        },
+        numBg: "#E2DBFF",
+        links: {
+          1: "./l1/gender_L1.html",
+          2: "./l2/gender_L2.html",
+          3: "./l3/gender_L3.html",
+        },
+      },
+      {
+        num: "05",
+        en: "Pronoun",
+        hi: "सर्वनाम (नाम की जगह आने वाले शब्द)",
+        or: "ସର୍ବନାମ (ନାମ ବଦଳରେ ବ୍ୟବହୃତ ଶବ୍ଦ)",
+        desc: {
+          1: { hi: "I, You, He, She, It, We, They, This & That", or: "I, You, He, She, It, We, They, This ଓ That" },
+          2: { hi: "Object, Possessive & Demonstrative Pronouns", or: "Object, Possessive ଓ Demonstrative Pronouns" },
+          3: { hi: "Reflexive, Interrogative, Relative & Indefinite", or: "Reflexive, Interrogative, Relative ଓ Indefinite" },
+        },
+        numBg: "#DCEBFF",
+        links: {
+          1: "./l1/pronoun_L1.html",
+          2: "./l2/pronoun_L2.html",
+          3: "./l3/pronoun_L3.html",
+        },
+      },
+      {
         num: "06",
         en: "Articles (A, An, The)",
         hi: "आर्टिकल (A, An, The का प्रयोग)",
@@ -390,7 +655,11 @@
           3: { hi: "Sound rules (an hour, a university) और Zero Article", or: "ଧ୍ୱନି ନିୟମ (an hour, a university) ଓ Zero Article" },
         },
         numBg: "#FFE8CC",
-        links: { 1: null, 2: null, 3: null },
+        links: {
+          1: "./l1/articles_L1.html",
+          2: "./l2/articles_L2.html",
+          3: "./l3/articles_L3.html",
+        },
       },
       {
         num: "07",
@@ -403,7 +672,11 @@
           3: { hi: "Degrees of Comparison (tall, taller, tallest)", or: "ତୁଳନାତ୍ମକ ରୂପ (tall, taller, tallest)" },
         },
         numBg: "#DDF7F1",
-        links: { 1: null, 2: null, 3: null },
+        links: {
+          1: "./l1/adjective_L1.html",
+          2: "./l2/adjective_L2.html",
+          3: "./l3/adjective_L3.html",
+        },
       },
       {
         num: "08",
@@ -715,6 +988,34 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
+
+    // About the Developer Overlay Controls
+    (function setupDevOverlay() {
+      const openBtn = document.getElementById("open-dev-link");
+      const overlay = document.getElementById("dev-overlay");
+      const closeBtn = document.getElementById("close-dev");
+      if (!openBtn || !overlay || !closeBtn) return;
+
+      function openOverlay(e) {
+        if (e) e.preventDefault();
+        overlay.classList.remove("dev-hidden");
+      }
+
+      function closeOverlay() {
+        overlay.classList.add("dev-hidden");
+      }
+
+      openBtn.addEventListener("click", openOverlay);
+      closeBtn.addEventListener("click", closeOverlay);
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeOverlay();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !overlay.classList.contains("dev-hidden")) {
+          closeOverlay();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
