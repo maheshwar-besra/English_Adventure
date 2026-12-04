@@ -50,12 +50,12 @@
 
     /* Clean developer trigger link: no highlight, underline, visited color change, or tap flash */
     .dev-credit-link,
-    .dev-credit-link:link,
-    .dev-credit-link:visited,
+    /* Clean developer trigger: no highlight, underline, visited color change, or tap flash */
+    .dev-credit-link,
     .dev-credit-link:hover,
     .dev-credit-link:active,
-    .dev-credit-link:focus {
-      color: inherit;
+    .dev-credit-link:focus,
+    .dev-credit-link:focus-visible {
       text-decoration: none;
       outline: none;
       -webkit-tap-highlight-color: transparent;
@@ -313,23 +313,23 @@
 
     <!-- Professional Footer (Entire Card Opens About the Developer Overlay) -->
     <footer class="mt-2 pt-3 pb-1">
-      <a
+      <button
         id="open-dev-link"
-        href="#about-dev"
+        type="button"
         aria-label="About the Developer – Maheshwar Besra"
-        class="dev-credit-link block rounded-[22px] px-5 py-4 text-center flex flex-col items-center gap-1.5 shadow-lg border border-white/15 transition-transform active:scale-[0.99]"
-        style="background: linear-gradient(135deg, #FFFFFF 0%, #FFFDF5 60%, #F3F8FF 100%);"
+        class="dev-credit-link w-full rounded-[22px] px-5 py-4 text-center flex flex-col items-center justify-center gap-1.5 shadow-sm border border-[#BFDBFE] transition-transform active:scale-[0.99]"
+        style="background: linear-gradient(135deg, #FFFFFF 0%, #F1F7FF 55%, #DCEBFF 100%);"
       >
-        <div class="flex items-center justify-center gap-2 text-[13.5px] sm:text-[14.5px] font-extrabold text-white tracking-wide">
-          <span class="text-sunYellow">©2026</span>
-          <span class="text-white/30">|</span>
-          <span>E4A Study Class</span>
+        <div class="flex items-center justify-center gap-2 text-[13.5px] sm:text-[14.5px] font-extrabold text-navy tracking-wide leading-tight">
+          <span class="text-royalBlue">©2026</span>
+          <span class="text-navy/25">|</span>
+          <span class="text-navy">E4A Study Class</span>
         </div>
-        <div class="w-12 h-[2px] rounded-full bg-gradient-to-r from-transparent via-sunYellow/70 to-transparent my-0.5"></div>
-        <p class="text-[12.5px] sm:text-[13.5px] font-medium text-slate-300">
-          Built and Crafted by <span class="font-bold text-white">Maheshwar Besra</span>
+        <div class="w-14 h-[2px] rounded-full bg-gradient-to-r from-transparent via-royalBlue/50 to-transparent my-0.5"></div>
+        <p class="text-[12.5px] sm:text-[13.5px] font-medium text-slateBlue leading-snug m-0">
+          Built and Crafted by <span class="font-extrabold text-navy">Maheshwar Besra</span>
         </p>
-      </a>
+      </button>
     </footer>
 
   </main>
