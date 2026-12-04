@@ -106,7 +106,7 @@
       </p>
     </section>
 
-    <!-- Section Title (Clean, without duplicate 3-level pill on the right) -->
+    <!-- Section Title -->
     <section class="flex flex-col gap-2.5">
       <div class="flex items-center justify-between px-1">
         <h3 id="topics-heading" class="text-[18px] sm:text-[20px] font-extrabold text-navy">
@@ -155,7 +155,7 @@
 
   </main>
 
-  <!-- Toast Notification for Coming Soon Topics (Never uses alert()) -->
+  <!-- Toast Notification for Coming Soon Topics -->
   <div
     id="toast"
     role="status"
@@ -206,10 +206,7 @@
     })();
 
     /**
-     * Distinct Theme Config for the 3 Levels (no blue, no duplicate colors)
-     * Level 1: Fresh Emerald/Teal
-     * Level 2: Warm Amber/Orange
-     * Level 3: Royal Violet/Purple
+     * Distinct Theme Config for the 3 Levels
      */
     const LEVELS = [
       {
@@ -301,7 +298,7 @@
 
     /**
      * 13 Ordered Grammar Topics across Levels 1, 2, and 3
-     * To activate a new chapter later, simply add its filename under links[1|2|3].
+     * To activate a new chapter later, replace null under links[1|2|3] with its folder path.
      */
     const TOPICS = [
       {
@@ -325,9 +322,9 @@
         },
         numBg: "#DCEBFF",
         links: {
-          1: "./sentence_L1.html",
-          2: "./sentence_L2.html",
-          3: "./sentence_L3.html",
+          1: "./l1/sentence_L1.html",
+          2: "./l2/sentence_L2.html",
+          3: "./l3/sentence_L3.html",
         },
       },
       {
@@ -514,9 +511,6 @@
       },
     ];
 
-    /**
-     * State Initialization: Priority -> URL param (?lang= / ?level=) -> localStorage -> defaults
-     */
     function getInitialLang() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -571,9 +565,6 @@
       }, 2200);
     }
 
-    /**
-     * Render Language Toggle Styles
-     */
     function renderLangToggle() {
       const btnHi = document.getElementById("btn-lang-hi");
       const btnOr = document.getElementById("btn-lang-or");
@@ -591,9 +582,6 @@
       }
     }
 
-    /**
-     * Render the 3 Level Tabs with distinct colors for L1, L2, and L3
-     */
     function renderLevelTabs() {
       const container = document.getElementById("level-tabs");
       const banner = document.getElementById("level-banner");
@@ -637,7 +625,6 @@
         container.appendChild(btn);
       });
 
-      // Update active level summary strip
       const activeLvl = LEVELS.find((l) => l.id === state.level) || LEVELS[0];
       banner.style.backgroundColor = activeLvl.stripBg;
       banner.style.borderColor = activeLvl.stripBorder;
@@ -649,9 +636,6 @@
       bannerTag.style.color = activeLvl.badgeText;
     }
 
-    /**
-     * Render Ordered Topics List for Selected Level & Language
-     */
     function renderTopics() {
       const list = document.getElementById("topics-list");
       const ui = UI_TEXT[state.lang];
@@ -719,9 +703,6 @@
       });
     }
 
-    /**
-     * Master Render Function
-     */
     function render() {
       const ui = UI_TEXT[state.lang];
       document.getElementById("hero-kicker").textContent = ui.heroKicker;
@@ -733,7 +714,6 @@
       renderTopics();
     }
 
-    // Bind Language Toggle Events
     document.getElementById("btn-lang-hi").addEventListener("click", () => {
       if (state.lang !== "hi") {
         state.lang = "hi";
@@ -750,7 +730,6 @@
       }
     });
 
-    // Initial Render
     persistState();
     render();
   </script>
