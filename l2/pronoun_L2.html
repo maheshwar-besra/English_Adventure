@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Pronoun (Level 2 · Intermediate) – E4A Study Class</title>
+
+  <!-- Load Tailwind CSS for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Baloo 2, Noto Sans Devanagari, and Noto Sans Oriya fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["'Baloo 2'", "'Noto Sans Devanagari'", "'Noto Sans Oriya'", "system-ui", "sans-serif"],
+          },
+          colors: {
+            navy: "#1B2A4E",
+            slateBlue: "#3A4A72",
+            skyBg: "#E8F3FF",
+            brandBlue: "#2F6BFF",
+            sunny: "#FFD23F",
+            warmOrange: "#D9531E",
+            mintOk: "#2EC4B6",
+            softAmber: "#FDE68A",
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-center justify-center p-2 sm:p-6">
+
+  <!-- Main 9:16 Pronoun Level 2 Container -->
+  <main
+    class="w-full max-w-[540px] bg-skyBg rounded-3xl shadow-xl p-4 sm:p-7 flex flex-col gap-3.5 overflow-hidden border border-blue-100"
+    aria-label="Pronoun Level 2 Intermediate Banner"
+  >
+    <!-- Header Section: Logo & Author Info on Left, Toggle + Home Stacked on Right -->
+    <header class="flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="w-16 h-16 sm:w-[78px] sm:h-[78px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-brandBlue/20"
+          aria-label="E4A Study Class logo"
+        >
+          <img
+            id="brand-logo"
+            src="../assets/logo.png"
+            alt="E4A Study Class logo"
+            class="w-full h-full object-cover"
+          />
+          <svg
+            id="logo-fallback"
+            viewBox="0 0 80 80"
+            class="hidden w-14 h-14 sm:w-16 sm:h-16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="40" cy="40" r="36" fill="#E8F3FF" />
+            <path d="M18 32L40 20L62 32L40 44L18 32Z" fill="#2F6BFF" />
+            <path d="M26 38V50C26 53 32 57 40 57C48 57 54 53 54 50V38" stroke="#1B2A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="62" cy="44" r="3.5" fill="#FFD23F" />
+            <path d="M62 32V42" stroke="#1B2A4E" stroke-width="2.5" stroke-linecap="round" />
+            <text x="40" y="71" text-anchor="middle" fill="#1B2A4E" font-size="13" font-weight="800" font-family="Baloo 2, sans-serif">E4A</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-col min-w-0">
+          <h1 class="text-[22px] sm:text-[30px] font-extrabold leading-none tracking-tight text-navy">
+            E4A Study Class
+          </h1>
+          <p class="text-[11.5px] sm:text-[13.5px] leading-snug mt-0.5">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Action Stack: Language Toggle on Top, Home Button Below -->
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <div
+          class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            id="btn-lang-hi"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="true"
+          >
+            हिन्दी
+          </button>
+          <button
+            id="btn-lang-or"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="false"
+          >
+            ଓଡ଼ିଆ
+          </button>
+        </div>
+
+        <a
+          id="btn-home-link"
+          href="../index.html?lang=hi&level=2"
+          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy whitespace-nowrap"
+          aria-label="Back to Home"
+        >
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+          </svg>
+          <span id="btn-home-label">Home · पाठ</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Lesson Title Banner -->
+    <section class="bg-brandBlue rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col gap-1 shadow-sm">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-eyebrow" class="text-[14px] sm:text-[16px] font-bold text-sunny leading-tight">
+          Level 2 · Intermediate · मध्यम स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <a id="jump-l1" href="../l1/pronoun_L1.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L1</a>
+          <span class="bg-sunny text-navy px-2 py-0.5 rounded-full">L2</span>
+          <a id="jump-l3" href="../l3/pronoun_L3.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L3</a>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 sm:gap-4 flex-wrap">
+        <span class="text-4xl sm:text-[48px] font-extrabold leading-none">Pronoun Kinds</span>
+        <span id="lesson-local-title" class="text-2xl sm:text-[32px] font-extrabold leading-tight">सर्वनाम के भेद</span>
+      </div>
+    </section>
+
+    <!-- Overview & Subject vs Object Comparison Card -->
+    <section class="bg-white rounded-[24px] p-4 sm:px-5 sm:py-4 flex flex-col gap-2 shadow-sm">
+      <p class="text-[16px] sm:text-[19px] font-bold leading-snug">
+        Pronouns change form to show <span class="text-brandBlue">who acts</span>, <span class="text-warmOrange">who receives</span>, <span class="text-[#0B6B5D]">ownership</span>, or <span class="text-[#6D28D9]">distance</span>.
+      </p>
+      <p id="def-local" class="text-[14.5px] sm:text-[16.5px] font-medium leading-snug text-slateBlue">
+        सर्वनाम <span class="text-brandBlue font-bold">कर्ता</span>, <span class="text-warmOrange font-bold">कर्म</span>, <span class="text-[#0B6B5D] font-bold">अधिकार</span> और <span class="text-[#6D28D9] font-bold">संकेत</span> बताने के लिए रूप बदलते हैं।
+      </p>
+
+      <!-- Side-by-Side Comparison -->
+      <div class="grid grid-cols-2 gap-2.5 mt-1">
+        <div class="bg-[#E6F0FF] border border-blue-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-subj" class="text-[11px] font-extrabold text-[#1D4ED8] uppercase tracking-wide mb-0.5">
+            SUBJECT · कर्ता
+          </div>
+          <strong class="font-extrabold">I, He, She, They</strong>
+          <div id="note-subj" class="text-[12px] font-semibold text-[#1D4ED8] mt-0.5">काम करने वाला</div>
+        </div>
+        <div class="bg-[#DDF7F1] border border-teal-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-obj" class="text-[11px] font-extrabold text-[#0B6B5D] uppercase tracking-wide mb-0.5">
+            OBJECT · कर्म
+          </div>
+          <strong class="font-extrabold">me, him, her, them</strong>
+          <div id="note-obj" class="text-[12px] font-semibold text-[#0B6B5D] mt-0.5">क्रिया के बाद आता है</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 4-Kind Pronoun Selector Tabs -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-base sm:text-[17px] font-bold text-navy">
+        Tap a pronoun kind! · सर्वनाम का एक भेद चुनें!
+      </div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="group" aria-label="Intermediate pronoun kinds">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Dynamic Example & 6 Word-Pills Card -->
+    <section
+      id="example-card"
+      class="rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm transition-colors duration-200"
+      aria-live="polite"
+    >
+      <div id="ex-eyebrow" class="text-[12px] sm:text-[13px] font-extrabold tracking-wider uppercase text-navy"></div>
+
+      <div class="text-lg sm:text-[22px] font-extrabold leading-snug text-navy">
+        <span id="ex-pre"></span><span id="ex-word" class="bg-white rounded-xl px-2.5 py-0.5 text-warmOrange inline-block shadow-sm"></span><span id="ex-post"></span>
+      </div>
+
+      <div id="ex-local" class="text-sm sm:text-[16.5px] font-medium leading-snug text-slateBlue"></div>
+
+      <!-- 6 Bilingual Example Word Pills -->
+      <div id="ex-pills" class="flex flex-wrap gap-2 mt-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Interactive Quick Quiz Card -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm">
+      <div id="quiz-eyebrow" class="text-[12px] font-extrabold text-warmOrange tracking-widest uppercase">
+        QUICK QUIZ · छोटा सवाल
+      </div>
+      <div id="qz-en" class="text-base sm:text-[18px] font-extrabold leading-snug text-navy"></div>
+      <div id="qz-local" class="text-sm sm:text-[15px] font-medium text-slateBlue"></div>
+
+      <!-- Quiz Option Buttons -->
+      <div id="quiz-options" class="grid grid-cols-3 gap-2 mt-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Quiz Feedback Banner -->
+      <div
+        id="quiz-feedback"
+        class="hidden text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5"
+        aria-live="polite"
+      ></div>
+    </section>
+  </main>
+
+  <script>
+    const LANG_STORAGE_KEY = "e4a_lang";
+
+    /**
+     * Reads language preference from ?lang= URL param, then localStorage, defaulting to Hindi.
+     */
+    function getInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem(LANG_STORAGE_KEY, urlLang); } catch (_) {}
+          return urlLang;
+        }
+      } catch (_) {}
+
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (_) {}
+
+      return "hi";
+    }
+
+    /**
+     * Persists chosen language to localStorage and URL query string.
+     */
+    function persistLanguage(lang) {
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+    }
+
+    const UI_TEXT = {
+      hi: {
+        homeLabel: "Home · पाठ",
+        lessonEyebrow: "Level 2 · Intermediate · मध्यम स्तर",
+        lessonLocalTitle: "सर्वनाम के भेद",
+        defLocalHtml: 'सर्वनाम <span class="text-brandBlue font-bold">कर्ता</span>, <span class="text-warmOrange font-bold">कर्म</span>, <span class="text-[#0B6B5D] font-bold">अधिकार</span> और <span class="text-[#6D28D9] font-bold">संकेत</span> बताने के लिए रूप बदलते हैं।',
+        badgeSubj: "SUBJECT · कर्ता",
+        noteSubj: "काम करने वाला",
+        badgeObj: "OBJECT · कर्म",
+        noteObj: "क्रिया के बाद आता है",
+        tapPrompt: "Tap a pronoun kind! · सर्वनाम का एक भेद चुनें!",
+        quizEyebrow: "QUICK QUIZ · छोटा सवाल",
+      },
+      or: {
+        homeLabel: "Home · ପାଠ",
+        lessonEyebrow: "Level 2 · Intermediate · ମଧ୍ୟମ ସ୍ତର",
+        lessonLocalTitle: "ସର୍ବନାମର ପ୍ରକାର",
+        defLocalHtml: 'ସର୍ବନାମ <span class="text-brandBlue font-bold">କର୍ତ୍ତା</span>, <span class="text-warmOrange font-bold">କର୍ମ</span>, <span class="text-[#0B6B5D] font-bold">ଅଧିକାର</span> ଏବଂ <span class="text-[#6D28D9] font-bold">ନିର୍ଦ୍ଦେଶ</span> ବୁଝାଇବା ପାଇଁ ରୂପ ବଦଳାଏ।',
+        badgeSubj: "SUBJECT · କର୍ତ୍ତା",
+        noteSubj: "କାମ କରୁଥିବା ବ୍ୟକ୍ତି",
+        badgeObj: "OBJECT · କର୍ମ",
+        noteObj: "କ୍ରିୟା ପରେ ବସେ",
+        tapPrompt: "Tap a pronoun kind! · ସର୍ବନାମର ଗୋଟିଏ ପ୍ରକାର ବାଛନ୍ତୁ!",
+        quizEyebrow: "QUICK QUIZ · ଛୋଟ ପ୍ରଶ୍ନ",
+      },
+    };
+
+    const PRONOUN_L2_DATA = [
+      {
+        en: "Object",
+        hi: "कर्मवाचक",
+        or: "କର୍ମବାଚକ",
+        cardBg: "#CFE4FF",
+        eyebrow: {
+          hi: "OBJECT PRONOUN · क्रिया के बाद आने वाले शब्द",
+          or: "OBJECT PRONOUN · କ୍ରିୟା ପରେ ବସୁଥିବା ଶବ୍ଦ",
+        },
+        pre: "Please help ",
+        word: "me",
+        post: " with this puzzle.",
+        sentenceLocal: {
+          hi: "कृपया इस पहेली में मेरी मदद करो। (Object pronoun क्रिया के बाद आता है)",
+          or: "ଦୟାକରି ଏହି ପଜଲ୍‌ରେ ମୋତେ ସାହାଯ୍ୟ କର। (Object pronoun କ୍ରିୟା ପରେ ବସେ)",
+        },
+        pills: {
+          hi: ["me · मुझे", "him · उसे (लड़का)", "her · उसे (लड़की)", "us · हमें", "them · उन्हें", "you · तुम्हें"],
+          or: ["me · ମୋତେ", "him · ତାକୁ (ପୁଅ)", "her · ତାକୁ (ଝିଅ)", "us · ଆମକୁ", "them · ସେମାନଙ୍କୁ", "you · ତୁମକୁ"],
+        },
+        quiz: {
+          en: "Ravi is my friend. I called ____ yesterday.",
+          hi: "रवि मेरा दोस्त है। मैंने कल ____ फोन किया।",
+          or: "ରବି ମୋର ସାଙ୍ଗ। ମୁଁ କାଲି ____ ଫୋନ୍ କରିଥିଲି।",
+          opts: ["he", "him", "his"],
+          ok: "him",
+          right: {
+            hi: "शाबाश! क्रिया ('called') के बाद लड़के के लिए Object Pronoun 'him' आता है।",
+            or: "ଶାବାସ୍! କ୍ରିୟା ('called') ପରେ ପୁଅ ପାଇଁ Object Pronoun 'him' ବସେ।",
+          },
+          wrong: {
+            hi: "ध्यान दें! 'he' कर्ता है, जबकि क्रिया के बाद 'him' सही होता है।",
+            or: "ଧ୍ୟାନ ଦିଅନ୍ତୁ! 'he' କର୍ତ୍ତା ଅଟେ, କିନ୍ତୁ କ୍ରିୟା ପରେ 'him' ସଠିକ୍ ହେବ।",
+          },
+        },
+      },
+      {
+        en: "Possessive",
+        hi: "अधिकारवाचक",
+        or: "ଅଧିକାରସୂଚକ",
+        cardBg: "#DDF7F1",
+        eyebrow: {
+          hi: "POSSESSIVE PRONOUN · अधिकार दिखाने वाले शब्द",
+          or: "POSSESSIVE PRONOUN · ଅଧିକାର ଦେଖାଉଥିବା ଶବ୍ଦ",
+        },
+        pre: "That blue notebook is ",
+        word: "mine",
+        post: ".",
+        sentenceLocal: {
+          hi: "वह नीली कॉपी मेरी है। (mine, yours, hers अकेले आकर अधिकार बताते हैं)",
+          or: "ସେଇ ନୀଳ ଖାତାଟି ମୋର। (mine, yours, hers ଏକୁଟିଆ ଆସି ଅଧିକାର ବୁଝାନ୍ତି)",
+        },
+        pills: {
+          hi: ["mine · मेरा", "yours · तुम्हारा", "his · उसका (पु.)", "hers · उसका (स्त्री.)", "ours · हमारा", "theirs · उनका"],
+          or: ["mine · ମୋର", "yours · ତୁମର", "his · ତାର (ପୁଅ)", "hers · ତାର (ଝିଅ)", "ours · ଆମର", "theirs · ସେମାନଙ୍କର"],
+        },
+        quiz: {
+          en: "This bag belongs to Riya. This bag is ____.",
+          hi: "यह बैग रिया का है। This bag is ____.",
+          or: "ଏହି ବ୍ୟାଗ୍‌ଟି ରିୟାର। This bag is ____.",
+          opts: ["her", "hers", "she"],
+          ok: "hers",
+          right: {
+            hi: "बहुत बढ़िया! वाक्य के अंत में बिना संज्ञा के 'hers' सही Possessive Pronoun है।",
+            or: "ବହୁତ ଭଲ! ବାକ୍ୟ ଶେଷରେ ବିନା ବିଶେଷ୍ୟରେ 'hers' ସଠିକ୍ Possessive Pronoun ଅଟେ।",
+          },
+          wrong: {
+            hi: "संकेत: 'her' के बाद नाम चाहिए (her bag), अकेले आने पर 'hers' लगाते हैं।",
+            or: "ସଂକେତ: 'her' ପରେ ନାମ ଦରକାର (her bag), ଏକୁଟିଆ ଆସିଲେ 'hers' ବସେ।",
+          },
+        },
+      },
+      {
+        en: "Poss. Adj.",
+        hi: "संबंध विशेषण",
+        or: "ସମ୍ବନ୍ଧ ବିଶେଷଣ",
+        cardBg: "#FFF1B8",
+        eyebrow: {
+          hi: "MY, YOUR, HIS, HER · संज्ञा से पहले",
+          or: "MY, YOUR, HIS, HER · ବିଶେଷ୍ୟ ପୂର୍ବରୁ",
+        },
+        pre: "She keeps ",
+        word: "her",
+        post: " books very neat.",
+        sentenceLocal: {
+          hi: "वह अपनी किताबें बहुत साफ रखती है। (इनके तुरंत बाद एक Noun आता है)",
+          or: "ସେ ନିଜର ବହିଗୁଡ଼ିକୁ ବହୁତ ସଫା ରଖେ। (ଏହା ପରେ ତୁରନ୍ତ ଗୋଟିଏ Noun ବସେ)",
+        },
+        pills: {
+          hi: ["my pen · मेरा पेन", "your bag · तुम्हारा बैग", "his cap · उसकी टोपी", "her doll · उसकी गुड़िया", "our home · हमारा घर", "their bus · उनकी बस"],
+          or: ["my pen · ମୋ କଲମ", "your bag · ତୁମ ବ୍ୟାଗ୍", "his cap · ତା ଟୋପି", "her doll · ତା କଣ୍ଢେଇ", "our home · ଆମ ଘର", "their bus · ତାଙ୍କ ବସ୍"],
+        },
+        quiz: {
+          en: "We love ____ school very much.",
+          hi: "हम ____ स्कूल से बहुत प्यार करते हैं।",
+          or: "ଆମେ ____ ବିଦ୍ୟାଳୟକୁ ବହୁତ ଭଲ ପାଉ।",
+          opts: ["ours", "us", "our"],
+          ok: "our",
+          right: {
+            hi: "शाबाश! संज्ञा ('school') से ठीक पहले 'our' सही है।",
+            or: "ଶାବାସ୍! ବିଶେଷ୍ୟ ('school') ପୂର୍ବରୁ 'our' ସଠିକ୍ ଅଟେ।",
+          },
+          wrong: {
+            hi: "फिर से देखें! यहाँ 'school' शब्द साथ में है, इसलिए 'our' आएगा।",
+            or: "ପୁଣି ଦେଖନ୍ତୁ! ଏଠାରେ 'school' ଶବ୍ଦ ସାଙ୍ଗରେ ଅଛି, ତେଣୁ 'our' ବସିବ।",
+          },
+        },
+      },
+      {
+        en: "Demonstr.",
+        hi: "संकेतवाचक",
+        or: "ନିର୍ଦ୍ଦେଶବାଚକ",
+        cardBg: "#E2DBFF",
+        eyebrow: {
+          hi: "DEMONSTRATIVE · पास / दूर और एक / अनेक",
+          or: "DEMONSTRATIVE · ପାଖ / ଦୂର ଏବଂ ଏକ / ଅନେକ",
+        },
+        pre: "",
+        word: "These",
+        post: " flowers smell very sweet.",
+        sentenceLocal: {
+          hi: "ये फूल बहुत मीठी खुशबू देते हैं। (पास + एक से ज़्यादा के लिए These)",
+          or: "ଏହି ଫୁଲଗୁଡ଼ିକ ବହୁତ ସୁନ୍ଦର ବାସେ। (ପାଖ + ଏକରୁ ଅଧିକ ପାଇଁ These)",
+        },
+        pills: {
+          hi: ["This · यह (पास, 1)", "That · वह (दूर, 1)", "These · ये (पास, अनेक)", "Those · वे (दूर, अनेक)", "This book · यह किताब", "Those stars · वे तारे"],
+          or: ["This · ଏହା (ପାଖ, 1)", "That · ତାହା (ଦୂର, 1)", "These · ଏଗୁଡ଼ିକ (ପାଖ, ଅନେକ)", "Those · ସେଗୁଡ଼ିକ (ଦୂର, ଅନେକ)", "This book · ଏହି ବହି", "Those stars · ସେଇ ତାରାଗୁଡ଼ିକ"],
+        },
+        quiz: {
+          en: "Look at the birds far in the sky! ____ are eagles.",
+          hi: "आसमान में दूर उन पक्षियों को देखो! ____ चील हैं।",
+          or: "ଆକାଶରେ ଦୂରରେ ଥିବା ସେଇ ପକ୍ଷୀମାନଙ୍କୁ ଦେଖ! ____ ଚିଲ ଅଟନ୍ତି।",
+          opts: ["These", "That", "Those"],
+          ok: "Those",
+          right: {
+            hi: "शानदार! पक्षी दूर हैं और एक से ज़्यादा (plural) हैं, इसलिए 'Those' सही है।",
+            or: "ବହୁତ ସୁନ୍ଦର! ପକ୍ଷୀମାନେ ଦୂରରେ ଏବଂ ଏକରୁ ଅଧିକ ଅଛନ୍ତି, ତେଣୁ 'Those' ସଠିକ୍ ଅଟେ।",
+          },
+          wrong: {
+            hi: "संकेत: दूर (far) + अनेक (plural) के लिए 'Those' का प्रयोग होता है।",
+            or: "ସଂକେତ: ଦୂର (far) + ଅନେକ (plural) ପାଇଁ 'Those' ବ୍ୟବହାର ହୁଏ।",
+          },
+        },
+      },
+    ];
+
+    const state = {
+      lang: getInitialLanguage(),
+      selectedIndex: 0,
+      selectedAnswer: "",
+    };
+
+    const btnHomeLink = document.getElementById("btn-home-link");
+    const btnHomeLabel = document.getElementById("btn-home-label");
+    const btnLangHi = document.getElementById("btn-lang-hi");
+    const btnLangOr = document.getElementById("btn-lang-or");
+    const jumpL1 = document.getElementById("jump-l1");
+    const jumpL3 = document.getElementById("jump-l3");
+    const lessonEyebrow = document.getElementById("lesson-eyebrow");
+    const lessonLocalTitle = document.getElementById("lesson-local-title");
+    const defLocal = document.getElementById("def-local");
+    const badgeSubj = document.getElementById("badge-subj");
+    const noteSubj = document.getElementById("note-subj");
+    const badgeObj = document.getElementById("badge-obj");
+    const noteObj = document.getElementById("note-obj");
+    const tapPrompt = document.getElementById("tap-prompt");
+    const quizEyebrow = document.getElementById("quiz-eyebrow");
+
+    const chipsContainer = document.getElementById("chips-container");
+    const exampleCard = document.getElementById("example-card");
+    const exEyebrow = document.getElementById("ex-eyebrow");
+    const exPre = document.getElementById("ex-pre");
+    const exWord = document.getElementById("ex-word");
+    const exPost = document.getElementById("ex-post");
+    const exLocal = document.getElementById("ex-local");
+    const exPills = document.getElementById("ex-pills");
+
+    const qzEn = document.getElementById("qz-en");
+    const qzLocal = document.getElementById("qz-local");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizFeedback = document.getElementById("quiz-feedback");
+
+    function setLanguage(newLang) {
+      if (state.lang === newLang) return;
+      state.lang = newLang;
+      persistLanguage(newLang);
+      render();
+    }
+
+    function render() {
+      try {
+        const lang = state.lang;
+        const ui = UI_TEXT[lang];
+        const current = PRONOUN_L2_DATA[state.selectedIndex];
+
+        const isHi = lang === "hi";
+        btnLangHi.setAttribute("aria-pressed", String(isHi));
+        btnLangOr.setAttribute("aria-pressed", String(!isHi));
+
+        btnLangHi.className = isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnLangOr.className = !isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnHomeLink.href = `../index.html?lang=${lang}&level=2`;
+        jumpL1.href = `../l1/pronoun_L1.html?lang=${lang}`;
+        jumpL3.href = `../l3/pronoun_L3.html?lang=${lang}`;
+
+        btnHomeLabel.textContent = ui.homeLabel;
+        lessonEyebrow.textContent = ui.lessonEyebrow;
+        lessonLocalTitle.textContent = ui.lessonLocalTitle;
+        defLocal.innerHTML = ui.defLocalHtml;
+        badgeSubj.textContent = ui.badgeSubj;
+        noteSubj.textContent = ui.noteSubj;
+        badgeObj.textContent = ui.badgeObj;
+        noteObj.textContent = ui.noteObj;
+        tapPrompt.textContent = ui.tapPrompt;
+        quizEyebrow.textContent = ui.quizEyebrow;
+
+        chipsContainer.innerHTML = "";
+        PRONOUN_L2_DATA.forEach((item, index) => {
+          const isSelected = index === state.selectedIndex;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          btn.style.backgroundColor = isSelected ? item.cardBg : "#FFFFFF";
+          btn.className = [
+            "min-h-[54px] px-1 py-1.5 rounded-2xl border-2 border-navy text-navy font-extrabold leading-tight",
+            "flex flex-col items-center justify-center transition-all active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            isSelected ? "shadow-md -translate-y-0.5" : "hover:bg-blue-50",
+          ].join(" ");
+
+          btn.innerHTML = `
+            <span class="text-[12.5px] sm:text-[15px]">${item.en}</span>
+            <span class="text-[10.5px] sm:text-[11.5px] font-bold text-slateBlue">${item[lang]}</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            state.selectedIndex = index;
+            state.selectedAnswer = "";
+            render();
+          });
+
+          chipsContainer.appendChild(btn);
+        });
+
+        exampleCard.style.backgroundColor = current.cardBg;
+        exEyebrow.textContent = current.eyebrow[lang];
+        exPre.textContent = current.pre;
+        exWord.textContent = current.word;
+        exPost.textContent = current.post;
+        exLocal.textContent = current.sentenceLocal[lang];
+
+        exPills.innerHTML = "";
+        current.pills[lang].forEach((pillText) => {
+          const pill = document.createElement("span");
+          pill.className =
+            "bg-white text-navy text-xs sm:text-[13.5px] font-bold px-3 py-1 rounded-full shadow-xs border border-navy/10";
+          pill.textContent = pillText;
+          exPills.appendChild(pill);
+        });
+
+        const cq = current.quiz;
+        qzEn.textContent = cq.en;
+        qzLocal.textContent = cq[lang];
+
+        quizOptions.innerHTML = "";
+        cq.opts.forEach((label) => {
+          const isChosen = state.selectedAnswer === label;
+          const isCorrect = isChosen && label === cq.ok;
+
+          let bgClass = "bg-[#F2F6FF] hover:bg-blue-100";
+          if (isChosen) {
+            bgClass = isCorrect ? "bg-mintOk" : "bg-softAmber";
+          }
+
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.textContent = label;
+          optBtn.className = [
+            "w-full min-h-[48px] px-2 rounded-2xl border-2 border-navy text-navy text-sm sm:text-[16px] font-extrabold",
+            "transition-transform active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            bgClass,
+          ].join(" ");
+
+          optBtn.addEventListener("click", () => {
+            state.selectedAnswer = label;
+            render();
+          });
+
+          quizOptions.appendChild(optBtn);
+        });
+
+        if (state.selectedAnswer === "") {
+          quizFeedback.classList.add("hidden");
+          quizFeedback.textContent = "";
+        } else if (state.selectedAnswer === cq.ok) {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#DDF7F1] text-[#0B6B5D]";
+          quizFeedback.textContent = cq.right[lang];
+        } else {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#FEF3C7] text-[#92400E]";
+          quizFeedback.textContent = cq.wrong[lang];
+        }
+      } catch (error) {
+        console.error("Failed to render Pronoun Level 2:", error);
+      }
+    }
+
+    function loadBrandLogo() {
+      const logoImg = document.getElementById("brand-logo");
+      const logoFallback = document.getElementById("logo-fallback");
+      if (!logoImg || !logoFallback) return;
+
+      const cacheBust = `?v=${Date.now()}`;
+      const candidatePaths = [
+        `../assets/logo.png${cacheBust}`,
+        `../assets/Logo.png${cacheBust}`,
+        `../Assets/logo.png${cacheBust}`,
+        `../assets/logo.jpg${cacheBust}`,
+      ];
+      let attempt = 0;
+
+      logoImg.addEventListener("error", () => {
+        attempt += 1;
+        if (attempt < candidatePaths.length) {
+          logoImg.src = candidatePaths[attempt];
+        } else {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+        }
+      });
+
+      logoImg.addEventListener("load", () => {
+        logoImg.classList.remove("hidden");
+        logoFallback.classList.add("hidden");
+      });
+
+      logoImg.src = candidatePaths[0];
+    }
+
+    function init() {
+      loadBrandLogo();
+      btnLangHi.addEventListener("click", () => setLanguage("hi"));
+      btnLangOr.addEventListener("click", () => setLanguage("or"));
+      render();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
