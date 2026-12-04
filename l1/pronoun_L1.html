@@ -136,8 +136,8 @@
         </div>
         <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
           <span class="bg-sunny text-navy px-2 py-0.5 rounded-full">L1</span>
-          <span class="px-2 py-0.5 rounded-full text-white/50" title="Coming soon">L2</span>
-          <span class="px-2 py-0.5 rounded-full text-white/50" title="Coming soon">L3</span>
+          <a id="jump-l2" href="../l2/pronoun_L2.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L2</a>
+          <a id="jump-l3" href="../l3/pronoun_L3.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L3</a>
         </div>
       </div>
       <div class="flex items-baseline gap-3 sm:gap-4 flex-wrap">
@@ -524,6 +524,8 @@
     const btnHomeLabel = document.getElementById("btn-home-label");
     const btnLangHi = document.getElementById("btn-lang-hi");
     const btnLangOr = document.getElementById("btn-lang-or");
+    const jumpL2 = document.getElementById("jump-l2");
+    const jumpL3 = document.getElementById("jump-l3");
     const lessonEyebrow = document.getElementById("lesson-eyebrow");
     const lessonLocalTitle = document.getElementById("lesson-local-title");
     const defLocal = document.getElementById("def-local");
@@ -570,6 +572,8 @@
 
         btnHomeLink.href = `./index.html?lang=${lang}`;
         btnHomeLink.href = `../index.html?lang=${lang}&level=1`;
+        jumpL2.href = `../l2/pronoun_L2.html?lang=${lang}`;
+        jumpL3.href = `../l3/pronoun_L3.html?lang=${lang}`;
 
         btnHomeLabel.textContent = ui.homeLabel;
         lessonEyebrow.textContent = ui.lessonEyebrow;
