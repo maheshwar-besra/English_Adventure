@@ -4,615 +4,755 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
-  <title>E4A Study Class – Class 2 English Grammar</title>
+  <title>E4A Study Class · English Grammar</title>
 
-  <!-- Load Tailwind CSS for responsive styling -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Load Baloo 2, Noto Sans Devanagari, and Noto Sans Oriya fonts for English, Hindi & Odia -->
+  <!-- Google Fonts: Baloo 2, Noto Sans Devanagari (Hindi), Noto Sans Oriya (Odia) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&family=Noto+Sans+Oriya:wght@500;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
     rel="stylesheet"
   />
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // Configure Tailwind with custom fonts and E4A brand color tokens
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            display: ["'Baloo 2'", "'Noto Sans Devanagari'", "'Noto Sans Oriya'", "system-ui", "sans-serif"],
-          },
           colors: {
+            skyBg: "#E8F3FF",
             navy: "#1B2A4E",
             slateBlue: "#3A4A72",
-            skyBg: "#E8F3FF",
-            brandBlue: "#2F6BFF",
-            sunny: "#FFD23F",
-            warmOrange: "#D9531E",
-            mintOk: "#2EC4B6",
-            softMint: "#DDF7F1",
-            softLavender: "#E2DBFF",
-            softBlue: "#CFE4FF",
-            softYellow: "#FFF1B8",
+            royalBlue: "#2F6BFF",
+            sunYellow: "#FFD23F",
+            mintSoft: "#DDF7F1",
+            mintDark: "#0B6B5D",
+          },
+          fontFamily: {
+            display: [
+              "'Baloo 2'",
+              "'Noto Sans Devanagari'",
+              "'Noto Sans Oriya'",
+              "system-ui",
+              "sans-serif",
+            ],
           },
         },
       },
     };
   </script>
 </head>
-<body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-start justify-center p-2 sm:p-6">
+<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
 
-  <!-- Main Responsive Index Container -->
-  <main
-    class="w-full max-w-[600px] bg-skyBg rounded-3xl shadow-xl p-4 sm:p-7 flex flex-col gap-4 border border-blue-100 my-1 sm:my-4"
-    aria-label="E4A Study Class Class 2 English Grammar Contents"
-  >
-    <!-- Header Section: Prominent Logo & Heading on Left, Compact Language Toggle on Right -->
-    <header class="flex items-center justify-between gap-2 sm:gap-3">
+  <!-- Main Hub Card (Mobile-first 9:16 friendly container) -->
+  <main class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl border-2 border-white/80 p-4 sm:p-6 flex flex-col gap-4">
+
+    <!-- Header: Brand Logo, Name, Author Credit & Hindi/Odia Toggle -->
+    <header class="flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-3 min-w-0">
-        <!-- Brand Logo: loads from GitHub ./assets/logo.png with cache-busting & SVG fallback -->
-        <div
-          class="w-16 h-16 sm:w-[78px] sm:h-[78px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-brandBlue/20"
-          aria-label="E4A Study Class logo"
-        >
+        <!-- Brand Logo loaded from ./assets/logo.png with SVG fallback -->
+        <div class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm ring-2 ring-navy/10 overflow-hidden flex-none flex items-center justify-center">
           <img
             id="brand-logo"
-            src="./assets/logo.png"
             alt="E4A Study Class logo"
             class="w-full h-full object-cover"
           />
-          <svg
-            id="logo-fallback"
-            viewBox="0 0 80 80"
-            class="hidden w-14 h-14 sm:w-16 sm:h-16"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle cx="40" cy="40" r="36" fill="#E8F3FF" />
-            <path d="M18 32L40 20L62 32L40 44L18 32Z" fill="#2F6BFF" />
-            <path d="M26 38V50C26 53 32 57 40 57C48 57 54 53 54 50V38" stroke="#1B2A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="62" cy="44" r="3.5" fill="#FFD23F" />
-            <path d="M62 32V42" stroke="#1B2A4E" stroke-width="2.5" stroke-linecap="round" />
-            <text x="40" y="71" text-anchor="middle" fill="#1B2A4E" font-size="13" font-weight="800" font-family="Baloo 2, sans-serif">E4A</text>
-          </svg>
         </div>
-
         <div class="flex flex-col min-w-0">
-          <h1 class="text-[22px] sm:text-[30px] font-extrabold leading-none tracking-tight text-navy">
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight text-navy truncate">
             E4A Study Class
           </h1>
-          <p class="text-[11px] sm:text-[13.5px] font-medium text-slateBlue leading-snug mt-1">
-            <span class="block">Education for All · Class 2 English</span>
-            <span id="header-subtitle-local" class="block font-bold text-navy/80 whitespace-nowrap">अंग्रेज़ी व्याकरण</span>
+          <p class="text-[12px] sm:text-[14px] leading-snug">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue">Prepared by Maheshwar Besra</span>
           </p>
         </div>
       </div>
 
-      <!-- Hindi / Odia Language Toggle Pill (Defaults to Hindi, syncs to all lessons) -->
+      <!-- Hindi / Odia Language Toggle -->
       <div
-        class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs shrink-0"
         role="group"
-        aria-label="Language switcher"
+        aria-label="Language Switch"
+        class="flex-none bg-white rounded-full p-1 border-2 border-navy shadow-sm flex items-center gap-1"
       >
         <button
           id="btn-lang-hi"
           type="button"
-          class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
-          aria-pressed="true"
+          class="px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold transition-all duration-150 focus:outline-none"
         >
           हिन्दी
         </button>
         <button
           id="btn-lang-or"
           type="button"
-          class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
-          aria-pressed="false"
+          class="px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold transition-all duration-150 focus:outline-none"
         >
           ଓଡ଼ିଆ
         </button>
       </div>
     </header>
 
-    <!-- Hero Title Banner -->
-    <section class="bg-brandBlue rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col gap-1.5 shadow-sm">
-      <div id="hero-eyebrow" class="text-sm sm:text-[16px] font-bold text-sunny leading-tight">
-        Class 2 Grammar Syllabus · कक्षा 2 पाठ्यक्रम
-      </div>
-      <h2 class="text-3xl sm:text-[42px] font-extrabold leading-tight">
+    <!-- Hero Banner -->
+    <section class="bg-royalBlue rounded-[24px] px-5 py-4 sm:px-6 sm:py-5 text-white shadow-md flex flex-col gap-1">
+      <p id="hero-kicker" class="text-[14px] sm:text-[16px] font-bold text-sunYellow leading-tight">
+        Interactive Grammar Hub · अंग्रेज़ी व्याकरण
+      </p>
+      <h2 class="text-[32px] sm:text-[40px] font-extrabold leading-none tracking-tight">
         English Grammar
       </h2>
-      <p id="hero-desc" class="text-sm sm:text-[16px] font-medium text-blue-100 leading-snug">
-        Tap any ready chapter below to learn with examples and a quick quiz!
+      <p id="hero-desc" class="text-[14px] sm:text-[16px] font-medium text-white/95 leading-snug mt-1">
+        अपना स्तर चुनें और नीचे किसी भी तैयार पाठ पर टैप करें!
       </p>
+    </section>
 
-      <!-- Live Progress Pill -->
-      <div class="flex items-center gap-2 mt-1.5 flex-wrap">
-        <span
-          id="progress-badge"
-          class="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-full"
-        >
-          <!-- Dynamically populated -->
-        </span>
+    <!-- Section Title (Clean, without duplicate 3-level pill on the right) -->
+    <section class="flex flex-col gap-2.5">
+      <div class="flex items-center justify-between px-1">
+        <h3 id="topics-heading" class="text-[18px] sm:text-[20px] font-extrabold text-navy">
+          Learning Topics · पाठ सूची
+        </h3>
+      </div>
+
+      <!-- 3-Level Selector Tabs with Distinct Non-Blue Colors -->
+      <div
+        id="level-tabs"
+        role="tablist"
+        aria-label="Select Grammar Level"
+        class="grid grid-cols-3 gap-2"
+      >
+        <!-- Populated dynamically by renderLevelTabs() -->
+      </div>
+
+      <!-- Active Level Info Strip -->
+      <div
+        id="level-banner"
+        class="rounded-2xl px-3.5 py-2.5 border text-[13px] sm:text-[14px] font-semibold flex items-center justify-between gap-2 transition-colors duration-200"
+      >
+        <span id="level-banner-text"></span>
+        <span id="level-banner-tag" class="flex-none text-[11px] sm:text-[12px] font-extrabold px-2.5 py-0.5 rounded-full"></span>
       </div>
     </section>
 
-    <!-- Filter Controls: All Topics vs Ready Now -->
-    <section class="flex items-center justify-between gap-2 flex-wrap">
-      <div id="list-heading" class="text-base sm:text-[18px] font-extrabold text-navy">
-        Learning Topics · पाठ सूची
-      </div>
-
-      <div class="flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-navy/15 shadow-xs" role="group" aria-label="Filter topics">
-        <button
-          id="filter-all"
-          type="button"
-          class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors bg-navy text-sunny"
-          aria-pressed="true"
-        >
-          All (13)
-        </button>
-        <button
-          id="filter-ready"
-          type="button"
-          class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors text-navy hover:bg-blue-50"
-          aria-pressed="false"
-        >
-          Ready Now
-        </button>
-      </div>
-    </section>
-
-    <!-- Ordered Table of Contents List -->
+    <!-- Topics List -->
     <section id="topics-list" class="flex flex-col gap-2.5" aria-live="polite">
-      <!-- Topic cards dynamically rendered by JS -->
+      <!-- Populated dynamically by renderTopics() -->
     </section>
 
-    <!-- Footer Note -->
-    <footer class="text-center text-xs sm:text-[13px] font-medium text-slateBlue pt-1 pb-1">
-      <span id="footer-text">E4A Study Class · Free Interactive Lessons for Class 2</span>
+    <!-- Professional Footer -->
+    <footer class="mt-2 pt-4 pb-1 border-t-2 border-navy/10">
+      <div class="bg-white/85 rounded-2xl px-4 py-3.5 border border-navy/10 shadow-sm text-center flex flex-col items-center gap-1">
+        <div class="flex items-center justify-center gap-2 text-[13px] sm:text-[14px] font-extrabold text-navy tracking-wide">
+          <span>©2026</span>
+          <span class="text-navy/30">|</span>
+          <span>E4A Study Class</span>
+        </div>
+        <p class="text-[12px] sm:text-[13px] font-medium text-slateBlue">
+          Built and Crafted by <span class="font-bold text-navy">Maheshwar Besra</span>
+        </p>
+      </div>
     </footer>
+
   </main>
 
-  <!-- Friendly Toast Notification for Upcoming Chapters -->
+  <!-- Toast Notification for Coming Soon Topics (Never uses alert()) -->
   <div
-    id="coming-soon-toast"
+    id="toast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[440px] bg-navy text-white px-4 py-3 rounded-2xl shadow-xl border-2 border-sunny flex items-center justify-between gap-3 transition-all duration-200 opacity-0 pointer-events-none translate-y-3 z-50"
-  >
-    <div class="flex flex-col min-w-0">
-      <span id="toast-title" class="text-sm sm:text-base font-extrabold text-sunny leading-tight">Coming Soon!</span>
-      <span id="toast-body" class="text-xs sm:text-sm font-medium text-blue-100 leading-snug"></span>
-    </div>
-    <button
-      id="toast-close"
-      type="button"
-      class="shrink-0 bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold px-2.5 py-1.5 rounded-xl"
-      aria-label="Close message"
-    >
-      OK
-    </button>
-  </div>
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-navy text-white text-[13px] sm:text-[14px] font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-200 z-50 whitespace-nowrap"
+  ></div>
 
   <script>
-    const LANG_STORAGE_KEY = "e4a_lang";
+    /**
+     * Logo Loader: Loads ./assets/logo.png with cache-busting and tries common
+     * filename/case fallbacks before falling back to a clean inline E4A SVG badge.
+     */
+    (function loadBrandLogo() {
+      const img = document.getElementById("brand-logo");
+      if (!img) return;
+      const version = "v=" + Date.now();
+      const candidates = [
+        "./assets/logo.png?" + version,
+        "./assets/Logo.png?" + version,
+        "./Assets/logo.png?" + version,
+        "./assets/logo.jpg?" + version,
+      ];
+      let idx = 0;
 
-    function getInitialLanguage() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const urlLang = params.get("lang");
-        if (urlLang === "hi" || urlLang === "or") {
-          try {
-            localStorage.setItem(LANG_STORAGE_KEY, urlLang);
-          } catch (_) {}
-          return urlLang;
+      const fallbackSvg =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="58" fill="#1B2A4E"/>
+            <circle cx="60" cy="60" r="50" fill="#FFFFFF"/>
+            <circle cx="60" cy="60" r="44" fill="#E8F3FF"/>
+            <text x="60" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="32" fill="#1B2A4E">E4A</text>
+            <text x="60" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#2F6BFF">STUDY CLASS</text>
+          </svg>`
+        );
+
+      function tryNext() {
+        if (idx < candidates.length) {
+          img.src = candidates[idx++];
+        } else {
+          img.onerror = null;
+          img.src = fallbackSvg;
         }
-      } catch (_) {}
+      }
 
-      try {
-        const saved = localStorage.getItem(LANG_STORAGE_KEY);
-        if (saved === "hi" || saved === "or") {
-          return saved;
-        }
-      } catch (_) {}
+      img.onerror = tryNext;
+      tryNext();
+    })();
 
-      return "hi";
-    }
-
-    function persistLanguage(lang) {
-      try {
-        localStorage.setItem(LANG_STORAGE_KEY, lang);
-      } catch (_) {}
-
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("lang", lang);
-        window.history.replaceState({}, "", url.toString());
-      } catch (_) {}
-    }
-
-    const UI_TEXT = {
-      hi: {
-        headerSubtitleLocal: "अंग्रेज़ी व्याकरण",
-        heroEyebrow: "Class 2 Grammar Syllabus · कक्षा 2 पाठ्यक्रम",
-        heroDesc: "सीखने के लिए नीचे किसी भी तैयार पाठ पर टैप करें!",
-        listHeading: "Learning Topics · पाठ सूची",
-        filterAll: "सभी",
-        filterReady: "तैयार पाठ",
-        readyBadge: "Open · पढ़ें",
-        soonBadge: "Soon · जल्द आ रहा है",
-        progressText: (ready, total) => `${ready} of ${total} Chapters Ready · ${ready}/${total} पाठ तैयार`,
-        toastTitle: "Coming Soon · जल्द आ रहा है!",
-        toastBody: (title) => `"${title}" is being prepared. Try Noun or Pronoun first! · यह पाठ जल्द आएगा।`,
-        footerText: "E4A Study Class · कक्षा 2 के लिए इंटरैक्टिव अंग्रेज़ी व्याकरण",
-      },
-      or: {
-        headerSubtitleLocal: "ଇଂରାଜୀ ବ୍ୟାକରଣ",
-        heroEyebrow: "Class 2 Grammar Syllabus · ଶ୍ରେଣୀ ୨ ପାଠ୍ୟକ୍ରମ",
-        heroDesc: "ଶିଖିବା ପାଇଁ ତଳେ ଥିବା ଯେକୌଣସି ପ୍ରସ୍ତୁତ ପାଠରେ ଟ୍ୟାପ୍ କରନ୍ତୁ!",
-        listHeading: "Learning Topics · ପାଠ ସୂଚୀ",
-        filterAll: "ସବୁ",
-        filterReady: "ପ୍ରସ୍ତୁତ ପାଠ",
-        readyBadge: "Open · ପଢ଼ନ୍ତୁ",
-        soonBadge: "Soon · ଶୀଘ୍ର ଆସୁଛି",
-        progressText: (ready, total) => `${ready} of ${total} Chapters Ready · ${ready}/${total} ପାଠ ପ୍ରସ୍ତୁତ`,
-        toastTitle: "Coming Soon · ଶୀଘ୍ର ଆସୁଛି!",
-        toastBody: (title) => `"${title}" is being prepared. Try Noun or Pronoun first! · ଏହି ପାଠ ଶୀଘ୍ର ଆସିବ।`,
-        footerText: "E4A Study Class · ଶ୍ରେଣୀ ୨ ପାଇଁ ଇଣ୍ଟରାକ୍ଟିଭ୍ ଇଂରାଜୀ ବ୍ୟାକରଣ",
-      },
-    };
-
-    const TOPICS = [
+    /**
+     * Distinct Theme Config for the 3 Levels (no blue, no duplicate colors)
+     * Level 1: Fresh Emerald/Teal
+     * Level 2: Warm Amber/Orange
+     * Level 3: Royal Violet/Purple
+     */
+    const LEVELS = [
       {
-        serial: 1,
-        en: "The Sentence",
-        subEn: "Capital letters, full stop & simple sentences",
-        hi: "वाक्य (Sentence)",
-        or: "ବାକ୍ୟ (Sentence)",
-        tagBg: "#CFE4FF",
-        href: "",
-        status: "soon",
+        id: 1,
+        code: "L1",
+        enTitle: "Level 1",
+        enSub: "Basic",
+        hiSub: "बुनियादी",
+        orSub: "ମୌଳିକ",
+        hiBanner: "स्तर 1 · बुनियादी व्याकरण (शुरुआती अभ्यास)",
+        orBanner: "ସ୍ତର 1 · ମୌଳିକ ବ୍ୟାକରଣ (ଆରମ୍ଭ ଅଭ୍ୟାସ)",
+        activeBg: "#0E9F8A",
+        activeBorder: "#0B7A6A",
+        activeText: "#FFFFFF",
+        inactiveBg: "#E6FAF5",
+        inactiveBorder: "#99E5D5",
+        inactiveText: "#0B6B5D",
+        stripBg: "#E6FAF5",
+        stripBorder: "#99E5D5",
+        stripText: "#0B6B5D",
+        badgeBg: "#0E9F8A",
+        badgeText: "#FFFFFF",
       },
       {
-        serial: 2,
-        en: "Noun",
-        subEn: "Naming words: Person, Place, Animal, Thing",
-        hi: "संज्ञा (नाम वाले शब्द)",
-        or: "ବିଶେଷ୍ୟ (ନାମବାଚକ ଶବ୍ଦ)",
-        tagBg: "#DDF7F1",
-        href: "./noun_banner.html",
-        status: "ready",
+        id: 2,
+        code: "L2",
+        enTitle: "Level 2",
+        enSub: "Intermediate",
+        hiSub: "मध्यम",
+        orSub: "ମଧ୍ୟମ",
+        hiBanner: "स्तर 2 · मध्यम व्याकरण (नियम और प्रकार)",
+        orBanner: "ସ୍ତର 2 · ମଧ୍ୟମ ବ୍ୟାକରଣ (ନିୟମ ଓ ପ୍ରକାର)",
+        activeBg: "#E07A16",
+        activeBorder: "#B45C08",
+        activeText: "#FFFFFF",
+        inactiveBg: "#FFF3E0",
+        inactiveBorder: "#F7C58B",
+        inactiveText: "#9A4D06",
+        stripBg: "#FFF3E0",
+        stripBorder: "#F7C58B",
+        stripText: "#9A4D06",
+        badgeBg: "#E07A16",
+        badgeText: "#FFFFFF",
       },
       {
-        serial: 3,
-        en: "One and Many",
-        subEn: "Singular & Plural nouns (-s, -es)",
-        hi: "एकवचन और बहुवचन",
-        or: "ଏକବଚନ ଓ ବହୁବଚନ",
-        tagBg: "#FFF1B8",
-        href: "",
-        status: "soon",
-      },
-      {
-        serial: 4,
-        en: "Gender (He / She)",
-        subEn: "Male & Female naming words",
-        hi: "लिंग (पुल्लिंग और स्त्रीलिंग)",
-        or: "ଲିଙ୍ଗ (ପୁଂଲିଙ୍ଗ ଓ ସ୍ତ୍ରୀଲିଙ୍ଗ)",
-        tagBg: "#E2DBFF",
-        href: "",
-        status: "soon",
-      },
-      {
-        serial: 5,
-        en: "Pronoun",
-        subEn: "Words used in place of a name (I, You, He, She...)",
-        hi: "सर्वनाम (नाम की जगह आने वाले शब्द)",
-        or: "ସର୍ବନାମ (ନାମ ବଦଳରେ ବ୍ୟବହୃତ ଶବ୍ଦ)",
-        tagBg: "#CFE4FF",
-        href: "./pronoun_banner.html",
-        status: "ready",
-      },
-      {
-        serial: 6,
-        en: "Articles (A, An, The)",
-        subEn: "Using A and An with vowels & consonants",
-        hi: "आर्टिकल्स (A, An, The का प्रयोग)",
-        or: "ଆର୍ଟିକଲ୍ସ (A, An, The ର ବ୍ୟବହାର)",
-        tagBg: "#DDF7F1",
-        href: "",
-        status: "soon",
-      },
-      {
-        serial: 7,
-        en: "Adjective",
-        subEn: "Describing words: color, size, shape & feeling",
-        hi: "विशेषण (विशेषता बताने वाले शब्द)",
-        or: "ବିଶେଷଣ (ଗୁଣ ବୁଝାଉଥିବା ଶବ୍ଦ)",
-        tagBg: "#FFF1B8",
-        href: "",
-        status: "soon",
-      },
-      {
-        serial: 8,
-        en: "Verb",
-        subEn: "Doing & action words (run, eat, play, read)",
-        hi: "क्रिया (काम बताने वाले शब्द)",
-        or: "କ୍ରିୟା (କାର୍ଯ୍ୟ ବୁଝାଉଥିବା ଶବ୍ଦ)",
-        tagBg: "#E2DBFF",
-        href: "",
-        status: "soon",
-      },
-      {
-        serial: 9,
-        en: "Is, Am, Are & Was, Were",
-        subEn: "Helping verbs for now and past",
-        hi: "सहायक क्रियाएँ (Is, Am, Are, Was, Were)",
-        or: "ସହାୟକ କ୍ରିୟା (Is, Am, Are, Was, Were)",
-        tagBg: "#CFE4FF",
-        href: "",
-        status: "soon",
-      },
-      {
-        serial: 10,
-        en: "Adverb",
-        subEn: "Words that tell how an action happens (slowly, loudly, happily)",
-        hi: "क्रिया विशेषण (काम कैसे होता है)",
-        or: "କ୍ରିୟା ବିଶେଷଣ (କାର୍ଯ୍ୟ କିପରି ହୁଏ)",
-        tagBg: "#DDF7F1",
-        href: "",
-        status: "soon",
-      },
-      {
-        serial: 11,
-        en: "Preposition",
-        subEn: "Position words: in, on, under, near, behind",
-        hi: "पूर्वसर्ग (स्थान बताने वाले शब्द)",
-        or: "ପଦାନ୍ୱୟୀ ଅବ୍ୟୟ (ଅବସ୍ଥାନ ଶବ୍ଦ)",
-        tagBg: "#FFF1B8",
-        href: "",
-        status: "soon",
-      },
-      {
-        serial: 12,
-        en: "Conjunction",
-        subEn: "Joining words: and, but, or",
-        hi: "संयोजक (जोड़ने वाले शब्द)",
-        or: "ସଂଯୋଜକ (ଯୋଡ଼ିବା ଶବ୍ଦ)",
-        tagBg: "#E2DBFF",
-        href: "",
-        status: "soon",
-      },
-      {
-        serial: 13,
-        en: "Opposite Words",
-        subEn: "Everyday pairs: big/small, hot/cold, happy/sad",
-        hi: "विलोम शब्द (उल्टे अर्थ वाले शब्द)",
-        or: "ବିପରୀତ ଶବ୍ଦ (ଓଲଟା ଅର୍ଥ ଶବ୍ଦ)",
-        tagBg: "#CFE4FF",
-        href: "",
-        status: "soon",
+        id: 3,
+        code: "L3",
+        enTitle: "Level 3",
+        enSub: "Advanced",
+        hiSub: "उच्च",
+        orSub: "ଉଚ୍ଚ",
+        hiBanner: "स्तर 3 · उच्च व्याकरण (गहराई से अभ्यास)",
+        orBanner: "ସ୍ତର 3 · ଉଚ୍ଚ ବ୍ୟାକରଣ (ଗଭୀର ଅଭ୍ୟାସ)",
+        activeBg: "#7C3AED",
+        activeBorder: "#5B21B6",
+        activeText: "#FFFFFF",
+        inactiveBg: "#F3ECFF",
+        inactiveBorder: "#CBB4FA",
+        inactiveText: "#5B21B6",
+        stripBg: "#F3ECFF",
+        stripBorder: "#CBB4FA",
+        stripText: "#5B21B6",
+        badgeBg: "#7C3AED",
+        badgeText: "#FFFFFF",
       },
     ];
 
-    const state = {
-      lang: getInitialLanguage(),
-      filter: "all",
-      toastTimer: null,
+    /**
+     * Localized UI Strings (Hindi default + Odia)
+     */
+    const UI_TEXT = {
+      hi: {
+        heroKicker: "Interactive Grammar Hub · अंग्रेज़ी व्याकरण",
+        heroDesc: "अपना स्तर चुनें और नीचे किसी भी तैयार पाठ पर टैप करें!",
+        topicsHeading: "Learning Topics · पाठ सूची",
+        openBtn: "Open · पढ़ें",
+        soonBtn: "Soon · जल्द आ रहा है",
+        toastSoon: "यह पाठ जल्द ही जोड़ा जाएगा!",
+      },
+      or: {
+        heroKicker: "Interactive Grammar Hub · ଇଂରାଜୀ ବ୍ୟାକରଣ",
+        heroDesc: "ଆପଣଙ୍କ ସ୍ତର ବାଛନ୍ତୁ ଏବଂ ତଳେ ଥିବା ଯେକୌଣସି ପ୍ରସ୍ତୁତ ପାଠରେ ଟ୍ୟାପ୍ କରନ୍ତୁ!",
+        topicsHeading: "Learning Topics · ପାଠ ସୂଚୀ",
+        openBtn: "Open · ପଢ଼ନ୍ତୁ",
+        soonBtn: "Soon · ଶୀଘ୍ର ଆସୁଛି",
+        toastSoon: "ଏହି ପାଠ ଶୀଘ୍ର ଯୋଡ଼ାଯିବ!",
+      },
     };
 
-    const btnLangHi = document.getElementById("btn-lang-hi");
-    const btnLangOr = document.getElementById("btn-lang-or");
-    const headerSubtitleLocal = document.getElementById("header-subtitle-local");
-    const heroEyebrow = document.getElementById("hero-eyebrow");
-    const heroDesc = document.getElementById("hero-desc");
-    const progressBadge = document.getElementById("progress-badge");
-    const listHeading = document.getElementById("list-heading");
-    const filterAllBtn = document.getElementById("filter-all");
-    const filterReadyBtn = document.getElementById("filter-ready");
-    const topicsList = document.getElementById("topics-list");
-    const footerText = document.getElementById("footer-text");
-    const toastEl = document.getElementById("coming-soon-toast");
-    const toastTitle = document.getElementById("toast-title");
-    const toastBody = document.getElementById("toast-body");
-    const toastClose = document.getElementById("toast-close");
+    /**
+     * 13 Ordered Grammar Topics across Levels 1, 2, and 3
+     * To activate a new chapter later, simply add its filename under links[1|2|3].
+     */
+    const TOPICS = [
+      {
+        num: "01",
+        en: "The Sentence",
+        hi: "वाक्य (Sentence)",
+        or: "ବାକ୍ୟ (Sentence)",
+        desc: {
+          1: {
+            hi: "Capital letter, सही क्रम, Full stop (.) और Question mark (?)",
+            or: "Capital letter, ସଠିକ୍ କ୍ରମ, Full stop (.) ଓ Question mark (?)",
+          },
+          2: {
+            hi: "Subject & Predicate और वाक्य के 4 प्रकार",
+            or: "Subject ଓ Predicate ଏବଂ ବାକ୍ୟର 4ଟି ପ୍ରକାର",
+          },
+          3: {
+            hi: "Clauses और Simple, Compound, Complex वाक्य",
+            or: "Clauses ଏବଂ Simple, Compound, Complex ବାକ୍ୟ",
+          },
+        },
+        numBg: "#DCEBFF",
+        links: {
+          1: "./sentence_L1.html",
+          2: "./sentence_L2.html",
+          3: "./sentence_L3.html",
+        },
+      },
+      {
+        num: "02",
+        en: "Noun",
+        hi: "संज्ञा (नाम वाले शब्द)",
+        or: "ବିଶେଷ୍ୟ (ନାମବାଚକ ଶବ୍ଦ)",
+        desc: {
+          1: {
+            hi: "Naming words: Person, Place, Animal और Thing",
+            or: "ନାମବାଚକ ଶବ୍ଦ: Person, Place, Animal ଓ Thing",
+          },
+          2: {
+            hi: "Common, Proper और Collective Nouns",
+            or: "Common, Proper ଓ Collective Nouns",
+          },
+          3: {
+            hi: "Abstract, Material और Countable / Uncountable Nouns",
+            or: "Abstract, Material ଓ Countable / Uncountable Nouns",
+          },
+        },
+        numBg: "#DDF7F1",
+        links: {
+          1: "./noun_banner.html",
+          2: null,
+          3: null,
+        },
+      },
+      {
+        num: "03",
+        en: "One and Many",
+        hi: "एकवचन और बहुवचन",
+        or: "ଏକବଚନ ଓ ବହୁବଚନ",
+        desc: {
+          1: { hi: "Singular & Plural nouns (-s, -es)", or: "Singular ଓ Plural nouns (-s, -es)" },
+          2: { hi: "-ies, -ves और नियम बदलने वाले शब्द", or: "-ies, -ves ଓ ନିୟମ ପରିବର୍ତ୍ତନ ଶବ୍ଦ" },
+          3: { hi: "Irregular plurals (child → children, tooth → teeth)", or: "ଅନିୟମିତ ବହୁବଚନ (child → children)" },
+        },
+        numBg: "#FFF1B8",
+        links: { 1: null, 2: null, 3: null },
+      },
+      {
+        num: "04",
+        en: "Gender (He / She)",
+        hi: "लिंग (पुल्लिंग और स्त्रीलिंग)",
+        or: "ଲିଙ୍ଗ (ପୁଂଲିଙ୍ଗ ଓ ସ୍ତ୍ରୀଲିଙ୍ଗ)",
+        desc: {
+          1: { hi: "Male & Female naming words", or: "ପୁରୁଷ ଓ ମହିଳା ନାମବାଚକ ଶବ୍ଦ" },
+          2: { hi: "Masculine, Feminine और Common Gender", or: "Masculine, Feminine ଓ Common Gender" },
+          3: { hi: "Neuter Gender और वाक्य में सही प्रयोग", or: "Neuter Gender ଓ ବାକ୍ୟରେ ସଠିକ୍ ବ୍ୟବହାର" },
+        },
+        numBg: "#E2DBFF",
+        links: { 1: null, 2: null, 3: null },
+      },
+      {
+        num: "05",
+        en: "Pronoun",
+        hi: "सर्वनाम (नाम की जगह आने वाले शब्द)",
+        or: "ସର୍ବନାମ (ନାମ ବଦଳରେ ବ୍ୟବହୃତ ଶବ୍ଦ)",
+        desc: {
+          1: {
+            hi: "I, You, He, She, It, We, They, This, That",
+            or: "I, You, He, She, It, We, They, This, That",
+          },
+          2: {
+            hi: "Possessive (my, your, his, her) और Demonstrative Pronouns",
+            or: "Possessive (my, your, his, her) ଓ Demonstrative Pronouns",
+          },
+          3: {
+            hi: "Reflexive, Interrogative और Relative Pronouns",
+            or: "Reflexive, Interrogative ଓ Relative Pronouns",
+          },
+        },
+        numBg: "#CFE4FF",
+        links: {
+          1: "./pronoun_banner.html",
+          2: null,
+          3: null,
+        },
+      },
+      {
+        num: "06",
+        en: "Articles (A, An, The)",
+        hi: "आर्टिकल (A, An, The का प्रयोग)",
+        or: "ଆର୍ଟିକିଲ୍ (A, An, The ର ବ୍ୟବହାର)",
+        desc: {
+          1: { hi: "Vowels (a, e, i, o, u) के साथ A और An", or: "Vowels (a, e, i, o, u) ସହ A ଓ An" },
+          2: { hi: "Specific नामों के साथ 'The' का सही उपयोग", or: "ବିଶେଷ ନାମ ସହିତ 'The' ର ସଠିକ୍ ବ୍ୟବହାର" },
+          3: { hi: "Sound rules (an hour, a university) और Zero Article", or: "ଧ୍ୱନି ନିୟମ (an hour, a university) ଓ Zero Article" },
+        },
+        numBg: "#FFE8CC",
+        links: { 1: null, 2: null, 3: null },
+      },
+      {
+        num: "07",
+        en: "Adjective",
+        hi: "विशेषण (गुण बताने वाले शब्द)",
+        or: "ବିଶେଷଣ (ଗୁଣ ବୁଝାଉଥିବା ଶବ୍ଦ)",
+        desc: {
+          1: { hi: "Describing words: रंग, आकार और संख्या", or: "ବର୍ଣ୍ଣନାତ୍ମକ ଶବ୍ଦ: ରଙ୍ଗ, ଆକାର ଓ ସଂଖ୍ୟା" },
+          2: { hi: "Quality, Quantity और Number Adjectives", or: "Quality, Quantity ଓ Number Adjectives" },
+          3: { hi: "Degrees of Comparison (tall, taller, tallest)", or: "ତୁଳନାତ୍ମକ ରୂପ (tall, taller, tallest)" },
+        },
+        numBg: "#DDF7F1",
+        links: { 1: null, 2: null, 3: null },
+      },
+      {
+        num: "08",
+        en: "Verb",
+        hi: "क्रिया (काम बताने वाले शब्द)",
+        or: "କ୍ରିୟା (କାର୍ଯ୍ୟ ବୁଝାଉଥିବା ଶବ୍ଦ)",
+        desc: {
+          1: { hi: "Action / doing words (run, eat, play)", or: "କାର୍ଯ୍ୟବାଚକ ଶବ୍ଦ (run, eat, play)" },
+          2: { hi: "Regular & Irregular Verbs (Present & Past)", or: "Regular ଓ Irregular Verbs (ବର୍ତ୍ତମାନ ଓ ଅତୀତ)" },
+          3: { hi: "Transitive, Intransitive और Subject-Verb Agreement", or: "Transitive, Intransitive ଓ Subject-Verb Agreement" },
+        },
+        numBg: "#FFF1B8",
+        links: { 1: null, 2: null, 3: null },
+      },
+      {
+        num: "09",
+        en: "Is, Am, Are & Was, Were",
+        hi: "सहायक क्रियाएँ (Helping Verbs)",
+        or: "ସହାୟକ କ୍ରିୟା (Helping Verbs)",
+        desc: {
+          1: { hi: "वर्तमान समय के लिए Is, Am, Are", or: "ବର୍ତ୍ତମାନ ସମୟ ପାଇଁ Is, Am, Are" },
+          2: { hi: "बीते समय के लिए Was, Were और Has, Have", or: "ଅତୀତ ସମୟ ପାଇଁ Was, Were ଓ Has, Have" },
+          3: { hi: "Do, Does, Did और Can, May, Must", or: "Do, Does, Did ଏବଂ Can, May, Must" },
+        },
+        numBg: "#DCEBFF",
+        links: { 1: null, 2: null, 3: null },
+      },
+      {
+        num: "10",
+        en: "Adverb",
+        hi: "क्रिया विशेषण (काम कैसे होता है)",
+        or: "କ୍ରିୟା ବିଶେଷଣ (କାମ କିପରି ହୁଏ)",
+        desc: {
+          1: { hi: "How words (-ly: slowly, happily, neatly)", or: "କିପରି ଶବ୍ଦ (-ly: slowly, happily, neatly)" },
+          2: { hi: "Adverbs of Manner, Time और Place", or: "Adverbs of Manner, Time ଓ Place" },
+          3: { hi: "Adverbs of Frequency, Degree और तुलना", or: "Adverbs of Frequency, Degree ଓ ତୁଳନା" },
+        },
+        numBg: "#E2DBFF",
+        links: { 1: null, 2: null, 3: null },
+      },
+      {
+        num: "11",
+        en: "Preposition",
+        hi: "संबंधसूचक (स्थान बताने वाले शब्द)",
+        or: "ସମ୍ବନ୍ଧସୂଚକ ଅବ୍ୟୟ (ସ୍ଥାନବାଚକ ଶବ୍ଦ)",
+        desc: {
+          1: { hi: "Position words: in, on, under, near", or: "ସ୍ଥାନ ଶବ୍ଦ: in, on, under, near" },
+          2: { hi: "Time & Place prepositions (at, between, behind)", or: "ସମୟ ଓ ସ୍ଥାନ (at, between, behind)" },
+          3: { hi: "Direction & movement (into, across, through)", or: "ଦିଗ ଓ ଗତି (into, across, through)" },
+        },
+        numBg: "#FFE8CC",
+        links: { 1: null, 2: null, 3: null },
+      },
+      {
+        num: "12",
+        en: "Conjunction",
+        hi: "समुच्चयबोधक (जोड़ने वाले शब्द)",
+        or: "ସଂଯୋଜକ ଅବ୍ୟୟ (ଯୋଡ଼ିବା ଶବ୍ଦ)",
+        desc: {
+          1: { hi: "Joining words: and, but, or", or: "ଯୋଡ଼ିବା ଶବ୍ଦ: and, but, or" },
+          2: { hi: "Because, so, when और if का प्रयोग", or: "Because, so, when ଓ if ର ବ୍ୟବହାର" },
+          3: { hi: "Although, unless, while और correlative pairs", or: "Although, unless, while ଓ ଯୁଗ୍ମ ସଂଯୋଜକ" },
+        },
+        numBg: "#DDF7F1",
+        links: { 1: null, 2: null, 3: null },
+      },
+      {
+        num: "13",
+        en: "Opposite Words",
+        hi: "विलोम शब्द (Antonyms)",
+        or: "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
+        desc: {
+          1: { hi: "रोज़मर्रा के विलोम शब्द (big-small, hot-cold)", or: "ଦୈନନ୍ଦିନ ବିପରୀତ ଶବ୍ଦ (big-small, hot-cold)" },
+          2: { hi: "Prefix विलोम (un-, dis-, im-)", or: "Prefix ବିପରୀତ (un-, dis-, im-)" },
+          3: { hi: "Synonyms & Antonyms वाक्य प्रयोग के साथ", or: "ସମାର୍ଥକ ଓ ବିପରୀତ ଶବ୍ଦ ବାକ୍ୟ ସହ" },
+        },
+        numBg: "#FFF1B8",
+        links: { 1: null, 2: null, 3: null },
+      },
+    ];
 
-    function showComingSoonToast(topicName) {
-      const ui = UI_TEXT[state.lang];
-      toastTitle.textContent = ui.toastTitle;
-      toastBody.textContent = ui.toastBody(topicName);
-
-      toastEl.classList.remove("opacity-0", "pointer-events-none", "translate-y-3");
-      toastEl.classList.add("opacity-100", "translate-y-0");
-
-      if (state.toastTimer) clearTimeout(state.toastTimer);
-      state.toastTimer = setTimeout(hideToast, 3500);
-    }
-
-    function hideToast() {
-      toastEl.classList.add("opacity-0", "pointer-events-none", "translate-y-3");
-      toastEl.classList.remove("opacity-100", "translate-y-0");
-    }
-
-    function setLanguage(newLang) {
-      if (state.lang === newLang) return;
-      state.lang = newLang;
-      persistLanguage(newLang);
-      render();
-    }
-
-    function setFilter(newFilter) {
-      if (state.filter === newFilter) return;
-      state.filter = newFilter;
-      render();
-    }
-
-    function render() {
+    /**
+     * State Initialization: Priority -> URL param (?lang= / ?level=) -> localStorage -> defaults
+     */
+    function getInitialLang() {
       try {
-        const lang = state.lang;
-        const ui = UI_TEXT[lang];
-        const readyCount = TOPICS.filter((t) => t.status === "ready").length;
-        const totalCount = TOPICS.length;
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") return urlLang;
+        const saved = localStorage.getItem("e4a_lang");
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (e) {}
+      return "hi";
+    }
 
-        const isHi = lang === "hi";
-        btnLangHi.setAttribute("aria-pressed", String(isHi));
-        btnLangOr.setAttribute("aria-pressed", String(!isHi));
+    function getInitialLevel() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLvl = parseInt(params.get("level"), 10);
+        if (urlLvl === 1 || urlLvl === 2 || urlLvl === 3) return urlLvl;
+        const saved = parseInt(localStorage.getItem("e4a_level"), 10);
+        if (saved === 1 || saved === 2 || saved === 3) return saved;
+      } catch (e) {}
+      return 1;
+    }
 
-        btnLangHi.className = isHi
-          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
-          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+    const state = {
+      lang: getInitialLang(),
+      level: getInitialLevel(),
+    };
 
-        btnLangOr.className = !isHi
-          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
-          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+    function persistState() {
+      try {
+        localStorage.setItem("e4a_lang", state.lang);
+        localStorage.setItem("e4a_level", String(state.level));
+      } catch (e) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", state.lang);
+        url.searchParams.set("level", String(state.level));
+        window.history.replaceState({}, "", url.toString());
+      } catch (e) {}
+    }
 
-        headerSubtitleLocal.textContent = ui.headerSubtitleLocal;
-        heroEyebrow.textContent = ui.heroEyebrow;
-        heroDesc.textContent = ui.heroDesc;
-        progressBadge.textContent = ui.progressText(readyCount, totalCount);
-        listHeading.textContent = ui.listHeading;
-        footerText.textContent = ui.footerText;
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-2");
+      }, 2200);
+    }
 
-        const isAll = state.filter === "all";
-        filterAllBtn.textContent = `${ui.filterAll} (${totalCount})`;
-        filterReadyBtn.textContent = `${ui.filterReady} (${readyCount})`;
-        filterAllBtn.setAttribute("aria-pressed", String(isAll));
-        filterReadyBtn.setAttribute("aria-pressed", String(!isAll));
+    /**
+     * Render Language Toggle Styles
+     */
+    function renderLangToggle() {
+      const btnHi = document.getElementById("btn-lang-hi");
+      const btnOr = document.getElementById("btn-lang-or");
 
-        filterAllBtn.className = isAll
-          ? "px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors bg-navy text-sunny"
-          : "px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors text-navy hover:bg-blue-50";
-
-        filterReadyBtn.className = !isAll
-          ? "px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors bg-navy text-sunny"
-          : "px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold transition-colors text-navy hover:bg-blue-50";
-
-        const visibleTopics = isAll
-          ? TOPICS
-          : TOPICS.filter((t) => t.status === "ready");
-
-        topicsList.innerHTML = "";
-
-        visibleTopics.forEach((topic) => {
-          const isReady = topic.status === "ready" && topic.href;
-          const serialStr = String(topic.serial).padStart(2, "0");
-
-          const card = document.createElement(isReady ? "a" : "button");
-          if (isReady) {
-            card.href = `${topic.href}?lang=${lang}`;
-          } else {
-            card.type = "button";
-            card.addEventListener("click", () => showComingSoonToast(topic.en));
-          }
-
-          card.className = [
-            "w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 sm:gap-3.5 transition-all",
-            "focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
-            isReady
-              ? "bg-white border-2 border-navy shadow-sm hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] cursor-pointer"
-              : "bg-white/75 border border-navy/15 hover:bg-white cursor-pointer",
-          ].join(" ");
-
-          card.innerHTML = `
-            <div
-              class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 font-extrabold text-base sm:text-lg border-2 ${
-                isReady ? "border-navy text-navy" : "border-navy/20 text-slateBlue"
-              }"
-              style="background-color: ${topic.tagBg};"
-            >
-              ${serialStr}
-            </div>
-
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-base sm:text-[19px] font-extrabold leading-tight ${
-                  isReady ? "text-navy" : "text-navy/80"
-                }">
-                  ${topic.en}
-                </span>
-                <span class="text-xs sm:text-[14px] font-bold text-slateBlue leading-tight">
-                  · ${topic[lang]}
-                </span>
-              </div>
-              <p class="text-xs sm:text-[13px] font-medium text-slateBlue/90 leading-snug mt-0.5 truncate">
-                ${topic.subEn}
-              </p>
-            </div>
-
-            <div class="shrink-0 flex items-center">
-              ${
-                isReady
-                  ? `<span class="inline-flex items-center gap-1 bg-softMint text-[#0B6B5D] border border-teal-300 text-[11px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-xl whitespace-nowrap">
-                      ${ui.readyBadge}
-                      <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
-                      </svg>
-                    </span>`
-                  : `<span class="inline-flex items-center bg-[#F2F6FF] text-slateBlue border border-blue-200 text-[10px] sm:text-xs font-bold px-2.5 py-1.5 rounded-xl whitespace-nowrap">
-                      ${ui.soonBadge}
-                    </span>`
-              }
-            </div>
-          `;
-
-          topicsList.appendChild(card);
-        });
-      } catch (error) {
-        console.error("Failed to render Index Page:", error);
+      if (state.lang === "hi") {
+        btnHi.className =
+          "px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold bg-navy text-sunYellow shadow-sm transition-all duration-150";
+        btnOr.className =
+          "px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold text-navy hover:bg-skyBg transition-all duration-150";
+      } else {
+        btnOr.className =
+          "px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold bg-navy text-sunYellow shadow-sm transition-all duration-150";
+        btnHi.className =
+          "px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold text-navy hover:bg-skyBg transition-all duration-150";
       }
     }
 
-    function loadBrandLogo() {
-      const logoImg = document.getElementById("brand-logo");
-      const logoFallback = document.getElementById("logo-fallback");
-      if (!logoImg || !logoFallback) return;
+    /**
+     * Render the 3 Level Tabs with distinct colors for L1, L2, and L3
+     */
+    function renderLevelTabs() {
+      const container = document.getElementById("level-tabs");
+      const banner = document.getElementById("level-banner");
+      const bannerText = document.getElementById("level-banner-text");
+      const bannerTag = document.getElementById("level-banner-tag");
 
-      const cacheBust = `?v=${Date.now()}`;
-      const candidatePaths = [
-        `./assets/logo.png${cacheBust}`,
-        `assets/logo.png${cacheBust}`,
-        `./assets/Logo.png${cacheBust}`,
-        `./Assets/logo.png${cacheBust}`,
-        `./assets/logo.jpg${cacheBust}`,
-      ];
-      let attempt = 0;
+      container.innerHTML = "";
 
-      logoImg.addEventListener("error", () => {
-        attempt += 1;
-        if (attempt < candidatePaths.length) {
-          logoImg.src = candidatePaths[attempt];
+      LEVELS.forEach((lvl) => {
+        const isActive = state.level === lvl.id;
+        const localSub = state.lang === "hi" ? lvl.hiSub : lvl.orSub;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(isActive));
+        btn.className =
+          "rounded-2xl py-2.5 px-2 border-2 flex flex-col items-center justify-center text-center transition-all duration-150 active:scale-[0.98] focus:outline-none";
+
+        btn.style.backgroundColor = isActive ? lvl.activeBg : lvl.inactiveBg;
+        btn.style.borderColor = isActive ? lvl.activeBorder : lvl.inactiveBorder;
+        btn.style.color = isActive ? lvl.activeText : lvl.inactiveText;
+        btn.style.boxShadow = isActive
+          ? "0 6px 14px -4px rgba(27, 42, 78, 0.25)"
+          : "none";
+
+        btn.innerHTML = `
+          <span class="text-[14px] sm:text-[15px] font-extrabold leading-tight">${lvl.enTitle}</span>
+          <span class="text-[11px] sm:text-[12px] font-bold leading-tight mt-0.5 ${isActive ? "opacity-95" : "opacity-90"}">${lvl.enSub}</span>
+          <span class="text-[11px] font-semibold leading-tight mt-0.5 ${isActive ? "opacity-90" : "opacity-80"}">${localSub}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          if (state.level !== lvl.id) {
+            state.level = lvl.id;
+            persistState();
+            render();
+          }
+        });
+
+        container.appendChild(btn);
+      });
+
+      // Update active level summary strip
+      const activeLvl = LEVELS.find((l) => l.id === state.level) || LEVELS[0];
+      banner.style.backgroundColor = activeLvl.stripBg;
+      banner.style.borderColor = activeLvl.stripBorder;
+      banner.style.color = activeLvl.stripText;
+      bannerText.textContent =
+        state.lang === "hi" ? activeLvl.hiBanner : activeLvl.orBanner;
+      bannerTag.textContent = activeLvl.code;
+      bannerTag.style.backgroundColor = activeLvl.badgeBg;
+      bannerTag.style.color = activeLvl.badgeText;
+    }
+
+    /**
+     * Render Ordered Topics List for Selected Level & Language
+     */
+    function renderTopics() {
+      const list = document.getElementById("topics-list");
+      const ui = UI_TEXT[state.lang];
+      const activeLvl = LEVELS.find((l) => l.id === state.level) || LEVELS[0];
+
+      list.innerHTML = "";
+
+      TOPICS.forEach((topic) => {
+        const href = topic.links[state.level];
+        const isReady = Boolean(href);
+        const localTitle = state.lang === "hi" ? topic.hi : topic.or;
+        const localDesc =
+          (topic.desc[state.level] && topic.desc[state.level][state.lang]) || "";
+
+        const card = document.createElement(isReady ? "a" : "button");
+
+        if (isReady) {
+          card.href = `${href}?lang=${state.lang}&level=${state.level}`;
+          card.className =
+            "w-full text-left bg-white rounded-[20px] p-3.5 sm:p-4 border-2 border-navy shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center gap-3 group";
         } else {
-          logoImg.classList.add("hidden");
-          logoFallback.classList.remove("hidden");
+          card.type = "button";
+          card.className =
+            "w-full text-left bg-white/75 rounded-[20px] p-3.5 sm:p-4 border border-navy/15 opacity-85 hover:opacity-100 transition-all duration-150 flex items-center gap-3";
+          card.addEventListener("click", () => showToast(ui.toastSoon));
         }
+
+        const badgeStyle = isReady
+          ? `background-color: ${activeLvl.stripBg}; color: ${activeLvl.stripText}; border-color: ${activeLvl.inactiveBorder};`
+          : `background-color: #F4F7FC; color: #5B6B8C; border-color: #D8E2F2;`;
+
+        card.innerHTML = `
+          <!-- Serial Number Box -->
+          <div
+            class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex-none flex items-center justify-center font-extrabold text-[16px] sm:text-[18px] text-navy ${
+              isReady ? "border-2 border-navy" : "border border-navy/20"
+            }"
+            style="background-color: ${topic.numBg};"
+          >
+            ${topic.num}
+          </div>
+
+          <!-- Topic Name & Level-Specific Summary -->
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-baseline gap-x-1.5">
+              <span class="text-[16px] sm:text-[18px] font-extrabold text-navy leading-tight">${topic.en}</span>
+              <span class="text-[12px] sm:text-[13px] font-bold text-slateBlue leading-tight">· ${localTitle}</span>
+            </div>
+            <p class="text-[12px] sm:text-[13px] font-medium text-slateBlue/90 leading-snug mt-0.5 line-clamp-2">
+              ${localDesc}
+            </p>
+          </div>
+
+          <!-- Action Pill -->
+          <div
+            class="flex-none px-3 py-1.5 rounded-full border text-[11px] sm:text-[12px] font-extrabold whitespace-nowrap flex items-center gap-1"
+            style="${badgeStyle}"
+          >
+            <span>${isReady ? ui.openBtn : ui.soonBtn}</span>
+            ${isReady ? '<span class="transition-transform group-hover:translate-x-0.5">›</span>' : ""}
+          </div>
+        `;
+
+        list.appendChild(card);
       });
-
-      logoImg.addEventListener("load", () => {
-        logoImg.classList.remove("hidden");
-        logoFallback.classList.add("hidden");
-      });
-
-      logoImg.src = candidatePaths[0];
     }
 
-    function init() {
-      loadBrandLogo();
-      btnLangHi.addEventListener("click", () => setLanguage("hi"));
-      btnLangOr.addEventListener("click", () => setLanguage("or"));
-      filterAllBtn.addEventListener("click", () => setFilter("all"));
-      filterReadyBtn.addEventListener("click", () => setFilter("ready"));
-      toastClose.addEventListener("click", hideToast);
-      render();
+    /**
+     * Master Render Function
+     */
+    function render() {
+      const ui = UI_TEXT[state.lang];
+      document.getElementById("hero-kicker").textContent = ui.heroKicker;
+      document.getElementById("hero-desc").textContent = ui.heroDesc;
+      document.getElementById("topics-heading").textContent = ui.topicsHeading;
+
+      renderLangToggle();
+      renderLevelTabs();
+      renderTopics();
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", init);
-    } else {
-      init();
-    }
+    // Bind Language Toggle Events
+    document.getElementById("btn-lang-hi").addEventListener("click", () => {
+      if (state.lang !== "hi") {
+        state.lang = "hi";
+        persistState();
+        render();
+      }
+    });
+
+    document.getElementById("btn-lang-or").addEventListener("click", () => {
+      if (state.lang !== "or") {
+        state.lang = "or";
+        persistState();
+        render();
+      }
+    });
+
+    // Initial Render
+    persistState();
+    render();
   </script>
 </body>
 </html>
