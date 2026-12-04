@@ -42,6 +42,12 @@
       },
     };
   </script>
+  <style>
+    /* Prevent FOUC and language-switch flash before Tailwind and JS finish rendering */
+    html { background-color: #DCEBFF; }
+    body { opacity: 0; transition: opacity 0.16s ease-out; }
+    body.e4a-ready { opacity: 1; }
+  </style>
 </head>
 <body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
 
@@ -55,6 +61,7 @@
         <div class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm ring-2 ring-navy/10 overflow-hidden flex-none flex items-center justify-center">
           <img
             id="brand-logo"
+            src="./assets/logo.png?v=1"
             alt="E4A Study Class logo"
             class="w-full h-full object-cover"
           />
@@ -165,20 +172,20 @@
 
   <script>
     /**
-     * Logo Loader: Loads ./assets/logo.png with cache-busting and tries common
-     * filename/case fallbacks before falling back to a clean inline E4A SVG badge.
+     * Logo Loader: Uses a fixed version (?v=1) so the browser caches logo.png
+     * across page transitions without re-downloading or flickering.
      */
     (function loadBrandLogo() {
       const img = document.getElementById("brand-logo");
       if (!img) return;
-      const version = "v=" + Date.now();
+      const version = "v=1";
       const candidates = [
         "./assets/logo.png?" + version,
         "./assets/Logo.png?" + version,
         "./Assets/logo.png?" + version,
         "./assets/logo.jpg?" + version,
       ];
-      let idx = 0;
+      let idx = 1;
 
       const fallbackSvg =
         "data:image/svg+xml;charset=UTF-8," +
@@ -202,7 +209,9 @@
       }
 
       img.onerror = tryNext;
-      tryNext();
+      if (img.complete && img.naturalWidth === 0) {
+        tryNext();
+      }
     })();
 
     /**
@@ -732,6 +741,15 @@
 
     persistState();
     render();
+    requestAnimationFrame(() => document.body.classList.add("e4a-ready"));
+    setTimeout(() => document.body.classList.add("e4a-ready"), 500);
+
+    // Register Service Worker for fast cached navigation across index, l1/, l2/, and l3/
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
