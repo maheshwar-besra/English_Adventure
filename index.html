@@ -222,21 +222,21 @@
       background: rgba(255, 255, 255, 0.3);
     }
 
-    /* Animated CSS Heart for Footer */
+    /* Animated CSS Heart for Footer (balanced for single-line mobile text) */
     .heart-wrapper {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 16px;
-      height: 16px;
+      width: 13px;
+      height: 13px;
       animation: softPop 1.5s infinite ease-in-out;
       flex-shrink: 0;
     }
 
     .css-heart {
       position: relative;
-      width: 9px;
-      height: 9px;
+      width: 7px;
+      height: 7px;
       background-color: #007bff;
       transform: rotate(-45deg);
       margin-top: 2px;
@@ -246,20 +246,20 @@
     .css-heart::after {
       content: "";
       position: absolute;
-      width: 9px;
-      height: 9px;
+      width: 7px;
+      height: 7px;
       background-color: #007bff;
       border-radius: 50%;
     }
 
     .css-heart::before {
-      top: -4.5px;
+      top: -3.5px;
       left: 0;
     }
 
     .css-heart::after {
       top: 0;
-      left: 4.5px;
+      left: 3.5px;
     }
 
     @keyframes softPop {
@@ -273,7 +273,7 @@
   <!-- Main Hub Card (Mobile-first 9:16 friendly container) -->
   <main class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl border-2 border-white/80 p-4 sm:p-6 flex flex-col gap-4">
 
-    <!-- Header: Brand Logo, Name, Author Credit & Hindi/Odia Toggle -->
+    <!-- Header: Brand Logo, Name, Author Credit & Position-Locked Hindi/Odia Toggle -->
     <header class="flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-3 min-w-0">
         <!-- Brand Logo loaded from ./assets/logo.png?v=2 with SVG fallback -->
@@ -296,26 +296,40 @@
         </div>
       </div>
 
-      <!-- Hindi / Odia Language Toggle -->
-      <div
-        role="group"
-        aria-label="Language Switch"
-        class="flex-none bg-white rounded-full p-1 border-2 border-navy shadow-sm flex items-center gap-1"
-      >
-        <button
-          id="btn-lang-hi"
-          type="button"
-          class="px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold transition-all duration-150 focus:outline-none"
+      <!-- Right Action Stack: Matches exact X/Y position & width of topic pages -->
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <!-- Hindi / Odia Language Toggle (Matches all 39 topic pages) -->
+        <div
+          role="group"
+          aria-label="Language switcher"
+          class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs"
         >
-          हिन्दी
-        </button>
-        <button
-          id="btn-lang-or"
-          type="button"
-          class="px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold transition-all duration-150 focus:outline-none"
+          <button
+            id="btn-lang-hi"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunYellow shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="true"
+          >
+            हिन्दी
+          </button>
+          <button
+            id="btn-lang-or"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="false"
+          >
+            ଓଡ଼ିଆ
+          </button>
+        </div>
+
+        <!-- Invisible spacer matching the topic Home button so the toggle never shifts vertically or horizontally -->
+        <div
+          aria-hidden="true"
+          class="invisible pointer-events-none select-none inline-flex items-center justify-center gap-1 border-[1.5px] border-transparent rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold whitespace-nowrap"
         >
-          ଓଡ଼ିଆ
-        </button>
+          <span class="w-3 h-3 shrink-0"></span>
+          <span>Home · पाठ</span>
+        </div>
       </div>
     </header>
 
@@ -369,7 +383,7 @@
         id="open-dev-link"
         type="button"
         aria-label="About the Developer – Maheshwar Besra"
-        class="dev-credit-link w-full rounded-[22px] px-5 py-4 text-center flex flex-col items-center justify-center gap-1.5 shadow-sm border border-[#C6DDFC] transition-transform active:scale-[0.99]"
+        class="dev-credit-link w-full rounded-[22px] px-4 py-4 text-center flex flex-col items-center justify-center gap-1.5 shadow-sm border border-[#C6DDFC] transition-transform active:scale-[0.99]"
         style="background: linear-gradient(180deg, #F7FBFF 0%, #EEF5FF 100%);"
       >
         <div class="flex items-center justify-center gap-2 text-[13.5px] sm:text-[14.5px] font-extrabold text-navy tracking-wide leading-tight">
@@ -378,12 +392,12 @@
           <span class="text-navy">E4A Study Class</span>
         </div>
         <div class="w-14 h-[2px] rounded-full bg-gradient-to-r from-transparent via-royalBlue/50 to-transparent my-0.5"></div>
-        <div class="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[12px] sm:text-[13px] font-medium text-slateBlue leading-snug">
+        <div class="flex whitespace-nowrap items-center justify-center gap-x-1.5 text-[11px] sm:text-[13px] font-medium text-slateBlue leading-snug">
           <span class="footer-text">Designed with</span>
           <div class="heart-wrapper" aria-hidden="true">
             <div class="css-heart"></div>
           </div>
-          <span class="footer-text">🔸 Crafted with Care by <span class="font-extrabold text-navy">Maheshwar Besra</span></span>
+          <span class="footer-text">🔸 Crafted with Care by <span class="font-extrabold text-navy">&nbsp;Maheshwar Besra</span></span>
         </div>
       </button>
     </footer>
@@ -894,18 +908,18 @@
     function renderLangToggle() {
       const btnHi = document.getElementById("btn-lang-hi");
       const btnOr = document.getElementById("btn-lang-or");
+      const isHi = state.lang === "hi";
 
-      if (state.lang === "hi") {
-        btnHi.className =
-          "px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold bg-navy text-sunYellow shadow-sm transition-all duration-150";
-        btnOr.className =
-          "px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold text-navy hover:bg-skyBg transition-all duration-150";
-      } else {
-        btnOr.className =
-          "px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold bg-navy text-sunYellow shadow-sm transition-all duration-150";
-        btnHi.className =
-          "px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-extrabold text-navy hover:bg-skyBg transition-all duration-150";
-      }
+      btnHi.setAttribute("aria-pressed", String(isHi));
+      btnOr.setAttribute("aria-pressed", String(!isHi));
+
+      const activeClass =
+        "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunYellow shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+      const inactiveClass =
+        "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+      btnHi.className = isHi ? activeClass : inactiveClass;
+      btnOr.className = !isHi ? activeClass : inactiveClass;
     }
 
     function renderLevelTabs() {
