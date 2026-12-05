@@ -212,6 +212,51 @@
     .close-dev-btn-bottom:active {
       background: rgba(255, 255, 255, 0.3);
     }
+
+    /* Animated CSS Heart for Footer */
+    .heart-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 13px;
+      height: 13px;
+      animation: softPop 1.5s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    .css-heart {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      background-color: #007bff;
+      transform: rotate(-45deg);
+      margin-top: 2px;
+    }
+
+    .css-heart::before,
+    .css-heart::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background-color: #007bff;
+      border-radius: 50%;
+    }
+
+    .css-heart::before {
+      top: -3.5px;
+      left: 0;
+    }
+
+    .css-heart::after {
+      top: 0;
+      left: 3.5px;
+    }
+
+    @keyframes softPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
   </style>
 </head>
 <body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
@@ -282,7 +327,7 @@
     <section class="flex flex-col gap-2.5">
       <div class="flex items-center justify-between px-1">
         <h3 id="topics-heading" class="text-[18px] sm:text-[20px] font-extrabold text-navy">
-          Learning Topics · पाठ सूची
+          Learning Lessons · पाठ सूची
         </h3>
       </div>
 
@@ -324,9 +369,13 @@
           <span class="text-navy">E4A Study Class</span>
         </div>
         <div class="w-14 h-[2px] rounded-full bg-gradient-to-r from-transparent via-royalBlue/50 to-transparent my-0.5"></div>
-        <p class="text-[12.5px] sm:text-[13.5px] font-medium text-slateBlue leading-snug m-0">
-          Built and Crafted by <span class="font-extrabold text-navy">Maheshwar Besra</span>
-        </p>
+        <div class="flex whitespace-nowrap items-center justify-center gap-x-1.5 text-[11px] sm:text-[13px] font-medium text-slateBlue leading-snug"> 
+          <span class="footer-text">Designed with</span>
+          <div class="heart-wrapper" aria-hidden="true">
+            <div class="css-heart"></div>
+          </div>
+          <span class="footer-text">🔸 Crafted with Care by <span class="font-extrabold text-navy">Maheshwar Besra</span></span>
+        </div>
       </button>
     </footer>
 
@@ -519,31 +568,30 @@
       hi: {
         heroKicker: "Interactive Grammar Hub · अंग्रेज़ी व्याकरण",
         heroDesc: "अपना स्तर चुनें और नीचे किसी भी तैयार पाठ पर टैप करें!",
-        topicsHeading: "Learning Topics · पाठ सूची",
-        openBtn: "Open · पढ़ें",
+        topicsHeading: "Learning Lessons · पाठ सूची",
+        openBtn: "Read · पढ़ें",
         soonBtn: "Soon · जल्द आ रहा है",
         toastSoon: "यह पाठ जल्द ही जोड़ा जाएगा!",
       },
       or: {
         heroKicker: "Interactive Grammar Hub · ଇଂରାଜୀ ବ୍ୟାକରଣ",
         heroDesc: "ଆପଣଙ୍କ ସ୍ତର ବାଛନ୍ତୁ ଏବଂ ତଳେ ଥିବା ଯେକୌଣସି ପ୍ରସ୍ତୁତ ପାଠରେ ଟ୍ୟାପ୍ କରନ୍ତୁ!",
-        topicsHeading: "Learning Topics · ପାଠ ସୂଚୀ",
-        openBtn: "Open · ପଢ଼ନ୍ତୁ",
+        topicsHeading: "Learning Lessons · ପାଠ ସୂଚୀ",
+        openBtn: "Read · ପଢ଼ନ୍ତୁ",
         soonBtn: "Soon · ଶୀଘ୍ର ଆସୁଛି",
         toastSoon: "ଏହି ପାଠ ଶୀଘ୍ର ଯୋଡ଼ାଯିବ!",
       },
     };
 
     /**
-     * 13 Ordered Grammar Topics across Levels 1, 2, and 3
-     * To activate a new chapter later, replace null under links[1|2|3] with its folder path.
+     * All 13 Ordered Grammar Topics across Levels 1, 2, and 3 (39 Lessons Complete!)
      */
     const TOPICS = [
       {
         num: "01",
         en: "The Sentence",
-        hi: "वाक्य (Sentence)",
-        or: "ବାକ୍ୟ (Sentence)",
+        hi: "वाक्य",
+        or: "ବାକ୍ୟ",
         desc: {
           1: {
             hi: "Capital letter, सही क्रम, Full stop (.) और Question mark (?)",
@@ -598,8 +646,8 @@
         or: "ଏକବଚନ ଓ ବହୁବଚନ",
         desc: {
           1: { hi: "Singular & Plural nouns (-s, -es)", or: "Singular ଓ Plural nouns (-s, -es)" },
-          2: { hi: "-ies, -ves और नियम बदलने वाले शब्द", or: "-ies, -ves ଓ ନିୟମ ପରିବର୍ତ୍ତନ ଶବ୍ଦ" },
-          3: { hi: "Irregular plurals (child → children, tooth → teeth)", or: "ଅନିୟମିତ ବହୁବଚନ (child → children)" },
+          2: { hi: "वर्तनी नियम: -ies, -ves और -o वाले शब्द", or: "ବନାନ ନିୟମ: -ies, -ves ଏବଂ -o ଶବ୍ଦ" },
+          3: { hi: "अनियमित बहुवचन · Irregular plurals (child → children)", or: "ଅନିୟମିତ ବହୁବଚନ · Irregular plurals (child → children)" },
         },
         numBg: "#FFF1B8",
         links: {
@@ -632,8 +680,8 @@
         or: "ସର୍ବନାମ (ନାମ ବଦଳରେ ବ୍ୟବହୃତ ଶବ୍ଦ)",
         desc: {
           1: { hi: "I, You, He, She, It, We, They, This & That", or: "I, You, He, She, It, We, They, This ଓ That" },
-          2: { hi: "Object, Possessive & Demonstrative Pronouns", or: "Object, Possessive ଓ Demonstrative Pronouns" },
-          3: { hi: "Reflexive, Interrogative, Relative & Indefinite", or: "Reflexive, Interrogative, Relative ଓ Indefinite" },
+          2: { hi: "Object, Possessive और Demonstrative Pronouns", or: "Object, Possessive ଓ Demonstrative Pronouns" },
+          3: { hi: "Reflexive, Interrogative, Relative और Indefinite", or: "Reflexive, Interrogative, Relative ଓ Indefinite" },
         },
         numBg: "#DCEBFF",
         links: {
@@ -648,7 +696,7 @@
         hi: "आर्टिकल (A, An, The का प्रयोग)",
         or: "ଆର୍ଟିକିଲ୍ (A, An, The ର ବ୍ୟବହାର)",
         desc: {
-          1: { hi: "Vowels (a, e, i, o, u) के साथ A और An", or: "Vowels (a, e, i, o, u) ସହ A ଓ An" },
+          1: { hi: "Vowels (a, e, i, o, u) के साथ An", or: "Vowels (a, e, i, o, u) ସହ An" },
           2: { hi: "Specific नामों के साथ 'The' का सही उपयोग", or: "ବିଶେଷ ନାମ ସହିତ 'The' ର ସଠିକ୍ ବ୍ୟବହାର" },
           3: { hi: "Sound rules (an hour, a university) और Zero Article", or: "ଧ୍ୱନି ନିୟମ (an hour, a university) ଓ Zero Article" },
         },
@@ -682,8 +730,8 @@
         hi: "क्रिया (काम बताने वाले शब्द)",
         or: "କ୍ରିୟା (କାର୍ଯ୍ୟ ବୁଝାଉଥିବା ଶବ୍ଦ)",
         desc: {
-          1: { hi: "Action / doing words (run, eat, play)", or: "କାର୍ଯ୍ୟବାଚକ ଶବ୍ଦ (run, eat, play)" },
-          2: { hi: "Regular & Irregular Verbs (Present & Past)", or: "Regular ଓ Irregular Verbs (ବର୍ତ୍ତମାନ ଓ ଅତୀତ)" },
+          1: { hi: "काम वाले शब्द · Action words (run, eat, play)", or: "କାର୍ଯ୍ୟବାଚକ ଶବ୍ଦ · Action words (run, eat, play)" },
+          2: { hi: "Regular और Irregular Verbs (Present & Past)", or: "Regular ଓ Irregular Verbs (ବର୍ତ୍ତମାନ ଓ ଅତୀତ)" },
           3: { hi: "Transitive, Intransitive और Subject-Verb Agreement", or: "Transitive, Intransitive ଓ Subject-Verb Agreement" },
         },
         numBg: "#FFF1B8",
@@ -700,7 +748,7 @@
         or: "ସହାୟକ କ୍ରିୟା (Helping Verbs)",
         desc: {
           1: { hi: "वर्तमान समय के लिए Is, Am, Are", or: "ବର୍ତ୍ତମାନ ସମୟ ପାଇଁ Is, Am, Are" },
-          2: { hi: "बीते समय के लिए Was, Were और Has, Have", or: "ଅତୀତ ସମୟ ପାଇଁ Was, Were ଓ Has, Have" },
+          2: { hi: "बीते समय के लिए Was, Were और अधिकार के लिए Has, Have", or: "ଅତୀତ ସମୟ ପାଇଁ Was, Were ଓ ଅଧିକାର ପାଇଁ Has, Have" },
           3: { hi: "Do, Does, Did और Can, May, Must", or: "Do, Does, Did ଏବଂ Can, May, Must" },
         },
         numBg: "#DCEBFF",
@@ -716,12 +764,16 @@
         hi: "क्रिया विशेषण (काम कैसे होता है)",
         or: "କ୍ରିୟା ବିଶେଷଣ (କାମ କିପରି ହୁଏ)",
         desc: {
-          1: { hi: "How words (-ly: slowly, happily, neatly)", or: "କିପରି ଶବ୍ଦ (-ly: slowly, happily, neatly)" },
+          1: { hi: "काम कैसे होता है (-ly: slowly, happily, neatly)", or: "କିପରି ଶବ୍ଦ (-ly: slowly, happily, neatly)" },
           2: { hi: "Adverbs of Manner, Time और Place", or: "Adverbs of Manner, Time ଓ Place" },
           3: { hi: "Adverbs of Frequency, Degree और तुलना", or: "Adverbs of Frequency, Degree ଓ ତୁଳନା" },
         },
         numBg: "#E2DBFF",
-        links: { 1: null, 2: null, 3: null },
+        links: {
+          1: "./l1/adverb_L1.html",
+          2: "./l2/adverb_L2.html",
+          3: "./l3/adverb_L3.html",
+        },
       },
       {
         num: "11",
@@ -729,12 +781,16 @@
         hi: "संबंधसूचक (स्थान बताने वाले शब्द)",
         or: "ସମ୍ବନ୍ଧସୂଚକ ଅବ୍ୟୟ (ସ୍ଥାନବାଚକ ଶବ୍ଦ)",
         desc: {
-          1: { hi: "Position words: in, on, under, near", or: "ସ୍ଥାନ ଶବ୍ଦ: in, on, under, near" },
-          2: { hi: "Time & Place prepositions (at, between, behind)", or: "ସମୟ ଓ ସ୍ଥାନ (at, between, behind)" },
-          3: { hi: "Direction & movement (into, across, through)", or: "ଦିଗ ଓ ଗତି (into, across, through)" },
+          1: { hi: "स्थान वाले शब्द · Position words (in, on, under, near)", or: "ସ୍ଥାନ ଶବ୍ଦ · Position words (in, on, under, near)" },
+          2: { hi: "समय व स्थान · Time & Place (at, on, in, among)", or: "ସମୟ ଓ ସ୍ଥାନ · Time & Place (at, on, in, among)" },
+          3: { hi: "दिशा व गति · Direction & movement (into, across, through)", or: "ଦିଗ ଓ ଗତି · Direction & movement (into, across, through)" },
         },
         numBg: "#FFE8CC",
-        links: { 1: null, 2: null, 3: null },
+        links: {
+          1: "./l1/preposition_L1.html",
+          2: "./l2/preposition_L2.html",
+          3: "./l3/preposition_L3.html",
+        },
       },
       {
         num: "12",
@@ -742,12 +798,16 @@
         hi: "समुच्चयबोधक (जोड़ने वाले शब्द)",
         or: "ସଂଯୋଜକ ଅବ୍ୟୟ (ଯୋଡ଼ିବା ଶବ୍ଦ)",
         desc: {
-          1: { hi: "Joining words: and, but, or", or: "ଯୋଡ଼ିବା ଶବ୍ଦ: and, but, or" },
+          1: { hi: "जोड़ने वाले शब्द · Joining words (and, but, or)", or: "ଯୋଡ଼ିବା ଶବ୍ଦ · Joining words (and, but, or)" },
           2: { hi: "Because, so, when और if का प्रयोग", or: "Because, so, when ଓ if ର ବ୍ୟବହାର" },
           3: { hi: "Although, unless, while और correlative pairs", or: "Although, unless, while ଓ ଯୁଗ୍ମ ସଂଯୋଜକ" },
         },
         numBg: "#DDF7F1",
-        links: { 1: null, 2: null, 3: null },
+        links: {
+          1: "./l1/conjunction_L1.html",
+          2: "./l2/conjunction_L2.html",
+          3: "./l3/conjunction_L3.html",
+        },
       },
       {
         num: "13",
@@ -760,7 +820,11 @@
           3: { hi: "Synonyms & Antonyms वाक्य प्रयोग के साथ", or: "ସମାର୍ଥକ ଓ ବିପରୀତ ଶବ୍ଦ ବାକ୍ୟ ସହ" },
         },
         numBg: "#FFF1B8",
-        links: { 1: null, 2: null, 3: null },
+        links: {
+          1: "./l1/opposite_L1.html",
+          2: "./l2/opposite_L2.html",
+          3: "./l3/opposite_L3.html",
+        },
       },
     ];
 
