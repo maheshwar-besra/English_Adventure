@@ -1,7 +1,9 @@
 /**
- * E4A Study Class – Unified Layout Sync Script
- * Injects the exact index.html background (#DCEBFF), shadow card,
- * clean white logo border, and pixel-locked header into all HTML files in l1/, l2/, and l3/.
+ * E4A Study Class – Unified Layout, Font & Anti-Flicker Sync Script
+ * Automatically updates all HTML files in l1/, l2/, and l3/ to:
+ * 1. Remove body { opacity: 0 } blank-screen blink so ALL 39 topics open smoothly like T1, T2 & T5
+ * 2. Fix missing font weight 400 in T2 L1 (Noun) & T5 L1 (Pronoun) ("Prepared by Maheshwar Besra")
+ * 3. Unify #DCEBFF background, logo ?v=2 caching, Home labels, and header/toggle alignment
  */
 const fs = require("fs");
 const path = require("path");
@@ -11,6 +13,8 @@ const UNIFIED_CSS = `<style id="e4a-unified-layout">
     background-color: #DCEBFF !important;
   }
   body {
+    opacity: 1 !important;
+    transition: none !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -58,6 +62,9 @@ const UNIFIED_CSS = `<style id="e4a-unified-layout">
     font-size: 12px !important;
     line-height: 1.375 !important;
     margin-top: 0 !important;
+  }
+  main > header p span:last-child {
+    font-weight: 400 !important;
   }
   /* Normalize Language Toggle & Home Button across all 39 topics (including Sentence L1-L3) */
   main > header [role="group"] {
@@ -128,11 +135,26 @@ try {
       const filePath = path.join(dir, file);
       let html = fs.readFileSync(filePath, "utf8");
 
-      // Fix Home button labels across all 39 lessons (Hindi & Odia)
+      // 1. Fix missing font weight 400 in T2 L1 (Noun) & T5 L1 (Pronoun)
+      html = html.replace(/Baloo\+2:wght@500;700;800/g, "Baloo+2:wght@400;500;600;700;800");
+      html = html.replace(/Noto\+Sans\+Devanagari:wght@500;700;800/g, "Noto+Sans+Devanagari:wght@400;500;700;800");
+      html = html.replace(/Noto\+Sans\+Oriya:wght@500;700;800/g, "Noto+Sans+Oriya:wght@400;500;700;800");
+
+      // 2. Replace old #faf9f5 background with #DCEBFF
+      html = html.replace(/#faf9f5/gi, "#DCEBFF");
+
+      // 3. Unify logo cache version to ?v=2 (and stop Date.now() re-downloads)
+      html = html.replace(/src="\.\.\/assets\/logo\.png"/g, 'src="../assets/logo.png?v=2"');
+      html = html.replace(/logo\.png\?v=1/g, "logo.png?v=2");
+      html = html.replace(/const cacheBust = `\?v=\$\{Date\.now\(\)\}`;/g, 'const cacheBust = "?v=2";');
+      html = html.replace(/const cacheBust = "\?v=1";/g, 'const cacheBust = "?v=2";');
+      html = html.replace(/const cacheBust = "v=1";/g, 'const cacheBust = "v=2";');
+
+      // 4. Keep Home labels synced (Hindi & Odia)
       html = html.replace(/Home · पाठ/g, "Home · होम");
       html = html.replace(/Home · ପାଠ/g, "Home · ହୋମ୍");
 
-      // Remove any previous injected block so repeated runs stay clean
+      // 5. Remove any previous injected block so repeated runs stay clean
       html = html.replace(/\s*<style id="e4a-unified-layout">[\s\S]*?<\/style>/g, "");
 
       if (html.includes("</head>")) {
@@ -143,7 +165,7 @@ try {
     }
   }
 
-  console.log(`Successfully synced unified layout across ${updatedCount} lesson files.`);
+  console.log(`Successfully fixed flicker & font weight across ${updatedCount} lesson files.`);
 } catch (err) {
   console.error("Layout sync failed:", err);
   process.exit(1);
