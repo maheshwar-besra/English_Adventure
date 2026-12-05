@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" translate="no" class="notranslate">
 <head>
@@ -321,20 +322,9 @@
 
     <!-- Hero Banner -->
     <section class="bg-royalBlue rounded-[24px] px-5 py-4 sm:px-6 sm:py-5 text-white shadow-md flex flex-col gap-1">
-      <div class="flex items-center justify-between gap-2">
-        <p id="hero-kicker" class="text-[14px] sm:text-[16px] font-bold text-sunYellow leading-tight">
-          Interactive Grammar Hub · अंग्रेज़ी व्याकरण
-        </p>
-        <!-- Compact PWA Install Button (auto-appears on supported devices) -->
-        <button
-          id="btn-install-app"
-          type="button"
-          class="hidden flex-none items-center gap-1 bg-sunYellow text-navy hover:bg-yellow-300 active:scale-95 transition-all px-2.5 py-1 rounded-full text-[11px] sm:text-[12px] font-extrabold shadow-sm whitespace-nowrap"
-        >
-          <span aria-hidden="true">⬇</span>
-          <span id="install-app-label">Install App · ऐप</span>
-        </button>
-      </div>
+      <p id="hero-kicker" class="text-[14px] sm:text-[16px] font-bold text-sunYellow leading-tight">
+        Interactive Grammar Hub · अंग्रेज़ी व्याकरण
+      </p>
       <h2 class="text-[32px] sm:text-[40px] font-extrabold leading-none tracking-tight">
         English Grammar
       </h2>
@@ -394,7 +384,7 @@
           <div class="heart-wrapper" aria-hidden="true">
             <div class="css-heart"></div>
           </div>
-          <span class="footer-text">🔸 Crafted with Care by <span class="font-extrabold text-navy">Maheshwar Besra</span></span>
+          <span class="footer-text">🔸 Crafted with Care by <span class="font-extrabold text-navy">&nbsp;Maheshwar Besra</span></span>
         </div>
       </button>
     </footer>
@@ -592,8 +582,6 @@
         openBtn: "Read · पढ़ें",
         soonBtn: "Soon · जल्द आ रहा है",
         toastSoon: "यह पाठ जल्द ही जोड़ा जाएगा!",
-        installApp: "Install App · ऐप",
-        toastInstalled: "E4A Grammar ऐप इंस्टॉल हो गया! अब ऑफलाइन पढ़ें।",
       },
       or: {
         heroKicker: "Interactive Grammar Hub · ଇଂରାଜୀ ବ୍ୟାକରଣ",
@@ -602,8 +590,6 @@
         openBtn: "Read · ପଢ଼ନ୍ତୁ",
         soonBtn: "Soon · ଶୀଘ୍ର ଆସୁଛି",
         toastSoon: "ଏହି ପାଠ ଶୀଘ୍ର ଯୋଡ଼ାଯିବ!",
-        installApp: "Install App · ଆପ୍",
-        toastInstalled: "E4A Grammar ଆପ୍ ଇନଷ୍ଟଲ୍ ହୋଇଗଲା! ଏବେ ଅଫଲାଇନ୍ ପଢ଼ନ୍ତୁ।",
       },
     };
 
@@ -1049,8 +1035,6 @@
       document.getElementById("hero-kicker").textContent = ui.heroKicker;
       document.getElementById("hero-desc").textContent = ui.heroDesc;
       document.getElementById("topics-heading").textContent = ui.topicsHeading;
-      const installLabel = document.getElementById("install-app-label");
-      if (installLabel) installLabel.textContent = ui.installApp;
 
       renderLangToggle();
       renderLevelTabs();
@@ -1084,40 +1068,6 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
-
-    // PWA Install Prompt Handling (shows Install App button on Android/Chrome/Edge)
-    (function setupPwaInstall() {
-      let deferredPrompt = null;
-      const installBtn = document.getElementById("btn-install-app");
-      if (!installBtn) return;
-
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.classList.remove("hidden");
-        installBtn.classList.add("inline-flex");
-      });
-
-      installBtn.addEventListener("click", async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        try {
-          const choice = await deferredPrompt.userChoice;
-          if (choice && choice.outcome === "accepted") {
-            installBtn.classList.add("hidden");
-            installBtn.classList.remove("inline-flex");
-          }
-        } catch (_) {}
-        deferredPrompt = null;
-      });
-
-      window.addEventListener("appinstalled", () => {
-        deferredPrompt = null;
-        installBtn.classList.add("hidden");
-        installBtn.classList.remove("inline-flex");
-        showToast(UI_TEXT[state.lang].toastInstalled);
-      });
-    })();
 
     // About the Developer Overlay Controls
     (function setupDevOverlay() {
