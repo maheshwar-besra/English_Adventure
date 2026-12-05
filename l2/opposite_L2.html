@@ -44,6 +44,81 @@
     body { opacity: 0; transition: opacity 0.16s ease-out; }
     body.e4a-ready { opacity: 1; }
   </style>
+
+  <style id="e4a-unified-layout">
+  html, body {
+    background-color: #DCEBFF !important;
+  }
+  body {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-height: 100vh !important;
+    padding: 12px 10px !important;
+  }
+  main {
+    width: 100% !important;
+    max-width: 540px !important;
+    background-color: #E8F3FF !important;
+    border-radius: 28px !important;
+    border: 2px solid rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+    padding: 16px !important;
+  }
+  main > header {
+    gap: 10px !important;
+  }
+  main > header > div:first-child {
+    gap: 12px !important;
+  }
+  main > header [aria-label*="logo"],
+  main > header > div:first-child > img#brand-logo {
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 9999px !important;
+    background-color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    overflow: hidden !important;
+    flex: none !important;
+  }
+  main > header [aria-label*="logo"] img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  main > header h1 {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.025em !important;
+  }
+  main > header p {
+    font-size: 12px !important;
+    line-height: 1.375 !important;
+    margin-top: 0 !important;
+  }
+  @media (min-width: 640px) {
+    body {
+      padding: 24px 16px !important;
+    }
+    main {
+      border-radius: 32px !important;
+      padding: 24px !important;
+    }
+    main > header [aria-label*="logo"],
+    main > header > div:first-child > img#brand-logo {
+      width: 76px !important;
+      height: 76px !important;
+    }
+    main > header h1 {
+      font-size: 29px !important;
+    }
+    main > header p {
+      font-size: 14px !important;
+    }
+  }
+</style>
 </head>
 <body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-center justify-center p-2 sm:p-6">
 
