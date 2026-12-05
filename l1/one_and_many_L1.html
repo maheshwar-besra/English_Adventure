@@ -39,134 +39,36 @@
     };
   </script>
   <style>
-    /* Prevent FOUC and language-switch flash before Tailwind and JS finish rendering */
-    html { background-color: #faf9f5; }
-    body { opacity: 0; transition: opacity 0.16s ease-out; }
-    body.e4a-ready { opacity: 1; }
-  </style>
-
-  <style id="e4a-unified-layout">
-  html, body {
-    background-color: #DCEBFF !important;
-  }
-  body {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    min-height: 100vh !important;
-    padding: 12px 10px !important;
-  }
-  main {
-    width: 100% !important;
-    max-width: 540px !important;
-    background-color: #E8F3FF !important;
-    border-radius: 28px !important;
-    border: 2px solid rgba(255, 255, 255, 0.8) !important;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
-    padding: 16px !important;
-  }
-  main > header {
-    gap: 10px !important;
-  }
-  main > header > div:first-child {
-    gap: 12px !important;
-  }
-  main > header [aria-label*="logo"],
-  main > header > div:first-child > img#brand-logo {
-    width: 64px !important;
-    height: 64px !important;
-    border-radius: 9999px !important;
-    background-color: #ffffff !important;
-    border: 2px solid #ffffff !important;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
-    overflow: hidden !important;
-    flex: none !important;
-  }
-  main > header [aria-label*="logo"] img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-  }
-  main > header h1 {
-    font-size: 22px !important;
-    line-height: 1.25 !important;
-    letter-spacing: -0.025em !important;
-  }
-  main > header p {
-    font-size: 12px !important;
-    line-height: 1.375 !important;
-    margin-top: 0 !important;
-  }
-  /* Normalize Language Toggle & Home Button across all 39 topics (including Sentence L1-L3) */
-  main > header [role="group"] {
-    padding: 2px !important;
-    border-radius: 12px !important;
-    border: 1.5px solid #1B2A4E !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-  main > header [role="group"] button {
-    padding: 2px 8px !important;
-    border-radius: 8px !important;
-    font-size: 11px !important;
-    line-height: 16px !important;
-    font-weight: 800 !important;
-  }
-  main > header a[id*="home"] {
-    padding: 2px 8px !important;
-    border-radius: 12px !important;
-    border: 1.5px solid #1B2A4E !important;
-    font-size: 10px !important;
-    line-height: 15px !important;
-    font-weight: 800 !important;
-  }
-  @media (min-width: 640px) {
+    /* Anti-flicker: lock background to match index.html immediately and reveal only after Tailwind + JS paint */
+    html, body {
+      background-color: #DCEBFF;
+    }
     body {
-      padding: 24px 16px !important;
+      opacity: 0;
+      transition: opacity 0.12s ease-out;
     }
-    main {
-      border-radius: 32px !important;
-      padding: 24px !important;
+    body.e4a-ready {
+      opacity: 1;
     }
-    main > header [aria-label*="logo"],
-    main > header > div:first-child > img#brand-logo {
-      width: 76px !important;
-      height: 76px !important;
-    }
-    main > header h1 {
-      font-size: 29px !important;
-    }
-    main > header p {
-      font-size: 14px !important;
-    }
-    main > header [role="group"] button {
-      font-size: 12px !important;
-    }
-    main > header a[id*="home"] {
-      font-size: 11px !important;
-    }
-  }
-</style>
+  </style>
 </head>
-<body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-center justify-center p-2 sm:p-6">
+<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
 
   <!-- Main 9:16 One and Many Level 1 Container -->
   <main
-    class="w-full max-w-[540px] bg-skyBg rounded-3xl shadow-xl p-4 sm:p-7 flex flex-col gap-3.5 overflow-hidden border border-blue-100"
+    class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl border-2 border-white/80 p-4 sm:p-6 flex flex-col gap-3.5 overflow-hidden"
     aria-label="One and Many Level 1 Basic Banner"
   >
     <!-- Header Section: Brand Logo & Author on Left, Toggle + Home Stacked on Right -->
-    <header class="flex items-center justify-between gap-2 sm:gap-3">
+    <header class="flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-3 min-w-0">
         <div
-          class="w-16 h-16 sm:w-[78px] sm:h-[78px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-brandBlue/20"
+          class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-white"
           aria-label="E4A Study Class logo"
         >
           <img
             id="brand-logo"
-            src="../assets/logo.png?v=1"
+            src="../assets/logo.png?v=2"
             alt="E4A Study Class logo"
             class="w-full h-full object-cover"
           />
@@ -187,10 +89,10 @@
         </div>
 
         <div class="flex flex-col min-w-0">
-          <h1 class="text-[22px] sm:text-[30px] font-extrabold leading-none tracking-tight text-navy">
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight text-navy truncate">
             E4A Study Class
           </h1>
-          <p class="text-[11.5px] sm:text-[13.5px] leading-snug mt-0.5">
+          <p class="text-[12px] sm:text-[14px] leading-snug">
             <span class="block font-bold text-navy/85">Education for All</span>
             <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
           </p>
@@ -711,12 +613,15 @@
       }
     }
 
+    /**
+     * Loads the brand logo using ?v=2 (matching index.html so the browser reuses the cached image).
+     */
     function loadBrandLogo() {
       const logoImg = document.getElementById("brand-logo");
       const logoFallback = document.getElementById("logo-fallback");
       if (!logoImg || !logoFallback) return;
 
-      const cacheBust = "?v=1";
+      const cacheBust = "?v=2";
       const candidatePaths = [
         `../assets/logo.png${cacheBust}`,
         `../assets/Logo.png${cacheBust}`,
@@ -747,13 +652,25 @@
       }
     }
 
+    /**
+     * Reveals the page cleanly only after render() and Tailwind styles finish painting.
+     */
+    function revealPage() {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.body.classList.add("e4a-ready");
+        });
+      });
+    }
+
     function init() {
       loadBrandLogo();
       btnLangHi.addEventListener("click", () => setLanguage("hi"));
       btnLangOr.addEventListener("click", () => setLanguage("or"));
       render();
-      requestAnimationFrame(() => document.body.classList.add("e4a-ready"));
-      setTimeout(() => document.body.classList.add("e4a-ready"), 500);
+      revealPage();
+      // Safety fallback in case requestAnimationFrame is throttled
+      setTimeout(() => document.body.classList.add("e4a-ready"), 400);
     }
 
     if (document.readyState === "loading") {
