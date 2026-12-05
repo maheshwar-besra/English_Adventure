@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Was, Were &amp; Has, Have (Level 2 · Intermediate) – E4A Study Class</title>
+
+  <!-- Load Tailwind CSS for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Baloo 2, Noto Sans Devanagari (Hindi), and Noto Sans Oriya (Odia) fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["'Baloo 2'", "'Noto Sans Devanagari'", "'Noto Sans Oriya'", "system-ui", "sans-serif"],
+          },
+          colors: {
+            navy: "#1B2A4E",
+            slateBlue: "#3A4A72",
+            skyBg: "#E8F3FF",
+            brandBlue: "#2F6BFF",
+            sunny: "#FFD23F",
+            warmOrange: "#D9531E",
+            mintOk: "#2EC4B6",
+            softAmber: "#FDE68A",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Prevent FOUC and language-switch flash before Tailwind and JS finish rendering */
+    html { background-color: #faf9f5; }
+    body { opacity: 0; transition: opacity 0.16s ease-out; }
+    body.e4a-ready { opacity: 1; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-center justify-center p-2 sm:p-6">
+
+  <!-- Main 9:16 Helping Verbs Level 2 Container -->
+  <main
+    class="w-full max-w-[540px] bg-skyBg rounded-3xl shadow-xl p-4 sm:p-7 flex flex-col gap-3.5 overflow-hidden border border-blue-100"
+    aria-label="Was Were Has Have Level 2 Intermediate Banner"
+  >
+    <!-- Header Section: Brand Logo & Author on Left, Toggle + Home Stacked on Right -->
+    <header class="flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="w-16 h-16 sm:w-[78px] sm:h-[78px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-brandBlue/20"
+          aria-label="E4A Study Class logo"
+        >
+          <img
+            id="brand-logo"
+            src="../assets/logo.png?v=2"
+            alt="E4A Study Class logo"
+            class="w-full h-full object-cover"
+          />
+          <svg
+            id="logo-fallback"
+            viewBox="0 0 80 80"
+            class="hidden w-14 h-14 sm:w-16 sm:h-16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="40" cy="40" r="36" fill="#E8F3FF" />
+            <path d="M18 32L40 20L62 32L40 44L18 32Z" fill="#2F6BFF" />
+            <path d="M26 38V50C26 53 32 57 40 57C48 57 54 53 54 50V38" stroke="#1B2A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="62" cy="44" r="3.5" fill="#FFD23F" />
+            <path d="M62 32V42" stroke="#1B2A4E" stroke-width="2.5" stroke-linecap="round" />
+            <text x="40" y="71" text-anchor="middle" fill="#1B2A4E" font-size="13" font-weight="800" font-family="Baloo 2, sans-serif">E4A</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-col min-w-0">
+          <h1 class="text-[22px] sm:text-[30px] font-extrabold leading-none tracking-tight text-navy">
+            E4A Study Class
+          </h1>
+          <p class="text-[11.5px] sm:text-[13.5px] leading-snug mt-0.5">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Action Stack: Hindi/Odia Toggle on Top, Home Button Below -->
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <div
+          class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            id="btn-lang-hi"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="true"
+          >
+            हिन्दी
+          </button>
+          <button
+            id="btn-lang-or"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="false"
+          >
+            ଓଡ଼ିଆ
+          </button>
+        </div>
+
+        <a
+          id="btn-home-link"
+          href="../index.html?lang=hi&level=2"
+          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy whitespace-nowrap"
+          aria-label="Back to Home"
+        >
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+          </svg>
+          <span id="btn-home-label">Home · पाठ</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Lesson Title Banner -->
+    <section class="bg-brandBlue rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col gap-1 shadow-sm">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-eyebrow" class="text-[14px] sm:text-[16px] font-bold text-sunny leading-tight">
+          Level 2 · Intermediate · मध्यम स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <a id="jump-l1" href="../l1/helping_verbs_L1.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L1</a>
+          <span class="bg-sunny text-navy px-2 py-0.5 rounded-full">L2</span>
+          <a id="jump-l3" href="../l3/helping_verbs_L3.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L3</a>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 sm:gap-4 flex-wrap">
+        <span class="text-3xl sm:text-[42px] font-extrabold leading-none">Was, Were &amp; Has, Have</span>
+        <span id="lesson-local-title" class="text-2xl sm:text-[28px] font-extrabold leading-tight">बीता समय व अधिकार</span>
+      </div>
+    </section>
+
+    <!-- Overview & Past vs Possession Comparison Card -->
+    <section class="bg-white rounded-[24px] p-4 sm:px-5 sm:py-4 flex flex-col gap-2 shadow-sm">
+      <p class="text-[16px] sm:text-[18.5px] font-bold leading-snug">
+        Use <span class="text-brandBlue">Was / Were</span> for the <strong>past time</strong>, and <span class="text-warmOrange">Has / Have</span> to show what someone <strong>owns</strong>.
+      </p>
+      <p id="def-local" class="text-[14.5px] sm:text-[16px] font-medium leading-snug text-slateBlue">
+        बीते समय के लिए <span class="text-brandBlue font-bold">Was / Were</span> और पास होने (अधिकार) के लिए <span class="text-warmOrange font-bold">Has / Have</span> का प्रयोग होता है।
+      </p>
+
+      <!-- Side-by-Side Comparison -->
+      <div class="grid grid-cols-2 gap-2.5 mt-1">
+        <div class="bg-[#E6F0FF] border border-blue-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-past" class="text-[11px] font-extrabold text-[#1D4ED8] uppercase tracking-wide mb-0.5">
+            PAST · बीता समय
+          </div>
+          <strong class="font-extrabold">I/He was · They were</strong>
+          <div id="note-past" class="text-[12px] font-semibold text-[#1D4ED8] mt-0.5">था / थी / थे</div>
+        </div>
+        <div class="bg-[#DDF7F1] border border-teal-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-own" class="text-[11px] font-extrabold text-[#0B6B5D] uppercase tracking-wide mb-0.5">
+            OWNING · पास होना
+          </div>
+          <strong class="font-extrabold">She has · I/We have</strong>
+          <div id="note-own" class="text-[12px] font-semibold text-[#0B6B5D] mt-0.5">1 के साथ has, बाकी have</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 4-Tab Rule Selector -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-base sm:text-[17px] font-bold text-navy">
+        Tap a helping verb! · एक सहायक क्रिया चुनें!
+      </div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="group" aria-label="Was Were Has Have rules">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Dynamic Example & 6 Word-Pills Card -->
+    <section
+      id="example-card"
+      class="rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm transition-colors duration-200"
+      aria-live="polite"
+    >
+      <div id="ex-eyebrow" class="text-[12px] sm:text-[13px] font-extrabold tracking-wider uppercase text-navy"></div>
+
+      <div class="text-lg sm:text-[22px] font-extrabold leading-snug text-navy">
+        <span id="ex-pre"></span><span id="ex-word" class="bg-white rounded-xl px-2.5 py-0.5 text-warmOrange inline-block shadow-sm"></span><span id="ex-post"></span>
+      </div>
+
+      <div id="ex-local" class="text-sm sm:text-[16.5px] font-medium leading-snug text-slateBlue"></div>
+
+      <!-- 6 Bilingual Example Word Pills -->
+      <div id="ex-pills" class="flex flex-wrap gap-2 mt-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Interactive Quick Quiz Card -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm">
+      <div id="quiz-eyebrow" class="text-[12px] font-extrabold text-warmOrange tracking-widest uppercase">
+        QUICK QUIZ · छोटा सवाल
+      </div>
+      <div id="qz-en" class="text-base sm:text-[18px] font-extrabold leading-snug text-navy"></div>
+      <div id="qz-local" class="text-sm sm:text-[15px] font-medium text-slateBlue"></div>
+
+      <!-- Quiz Option Buttons -->
+      <div id="quiz-options" class="grid grid-cols-3 gap-2 mt-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Quiz Feedback Banner -->
+      <div
+        id="quiz-feedback"
+        class="hidden text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5"
+        aria-live="polite"
+      ></div>
+    </section>
+  </main>
+
+  <script>
+    const LANG_STORAGE_KEY = "e4a_lang";
+
+    function getInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem(LANG_STORAGE_KEY, urlLang); } catch (_) {}
+          return urlLang;
+        }
+      } catch (_) {}
+
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (_) {}
+
+      return "hi";
+    }
+
+    function persistLanguage(lang) {
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+    }
+
+    const UI_TEXT = {
+      hi: {
+        homeLabel: "Home · पाठ",
+        lessonEyebrow: "Level 2 · Intermediate · मध्यम स्तर",
+        lessonLocalTitle: "बीता समय व अधिकार",
+        defLocalHtml: 'बीते समय के लिए <span class="text-brandBlue font-bold">Was / Were</span> और पास होने (अधिकार) के लिए <span class="text-warmOrange font-bold">Has / Have</span> का प्रयोग होता है।',
+        badgePast: "PAST · बीता समय",
+        notePast: "था / थी / थे",
+        badgeOwn: "OWNING · पास होना",
+        noteOwn: "1 के साथ has, बाकी have",
+        tapPrompt: "Tap a helping verb! · एक सहायक क्रिया चुनें!",
+        quizEyebrow: "QUICK QUIZ · छोटा सवाल",
+      },
+      or: {
+        homeLabel: "Home · ପାଠ",
+        lessonEyebrow: "Level 2 · Intermediate · ମଧ୍ୟମ ସ୍ତର",
+        lessonLocalTitle: "ଅତୀତ ସମୟ ଓ ଅଧିକାର",
+        defLocalHtml: 'ଅତୀତ ସମୟ ପାଇଁ <span class="text-brandBlue font-bold">Was / Were</span> ଏବଂ ପାଖରେ ଥିବା (ଅଧିକାର) ପାଇଁ <span class="text-warmOrange font-bold">Has / Have</span> ବ୍ୟବହାର ହୁଏ।',
+        badgePast: "PAST · ଅତୀତ ସମୟ",
+        notePast: "ଥିଲା / ଥିଲେ",
+        badgeOwn: "OWNING · ପାଖରେ ଥିବା",
+        noteOwn: "1 ସହ has, ବାକି have",
+        tapPrompt: "Tap a helping verb! · ଗୋଟିଏ ସହାୟକ କ୍ରିୟା ବାଛନ୍ତୁ!",
+        quizEyebrow: "QUICK QUIZ · ଛୋଟ ପ୍ରଶ୍ନ",
+      },
+    };
+
+    const HV_L2_DATA = [
+      {
+        en: "Was",
+        hi: "था / थी (1)",
+        or: "ଥିଲା (1)",
+        cardBg: "#CFE4FF",
+        eyebrow: {
+          hi: "USE 'WAS' WITH I, HE, SHE, IT & SINGULAR (PAST)",
+          or: "USE 'WAS' WITH I, HE, SHE, IT ଓ ଏକବଚନ (ଅତୀତ)",
+        },
+        pre: "I ",
+        word: "was",
+        post: " at my grandmother's house yesterday.",
+        sentenceLocal: {
+          hi: "मैं कल अपनी दादी के घर पर था। (I, He, She, It और एक नाम के साथ 'was')",
+          or: "ମୁଁ ଗତକାଲି ଜେଜେମାଆଙ୍କ ଘରେ ଥିଲି। (I, He, She, It ଓ ଏକବଚନ ସହ 'was')",
+        },
+        pills: {
+          hi: ["I was happy · मैं खुश था", "He was late · वह देर से था", "She was ill · वह बीमार थी", "It was rainy · बारिश हो रही थी", "Ravi was here · रवि यहाँ था", "The dog was cute · कुत्ता प्यारा था"],
+          or: ["I was happy · ମୁଁ ଖୁସି ଥିଲି", "He was late · ସେ ଡେରି ଥିଲା", "She was ill · ସେ ଅସୁସ୍ଥ ଥିଲା", "It was rainy · ବର୍ଷା ହେଉଥିଲା", "Ravi was here · ରବି ଏଠାରେ ଥିଲା", "The dog was cute · କୁକୁର ସୁନ୍ଦର ଥିଲା"],
+        },
+        quiz: {
+          en: "Meera ____ very excited on her birthday.",
+          hi: "मीरा अपने जन्मदिन पर बहुत खुश ____।",
+          or: "ମୀରା ତା' ଜନ୍ମଦିନରେ ବହୁତ ଖୁସି ____।",
+          opts: ["was", "were", "have"],
+          ok: "was",
+          right: {
+            hi: "शाबाश! 'Meera' एकवचन (singular) है और बात बीते समय की है, इसलिए 'was' सही है।",
+            or: "ଶାବାସ୍! 'Meera' ଏକବଚନ ଏବଂ ଅତୀତ ସମୟ, ତେଣୁ 'was' ସଠିକ୍ ଅଟେ।",
+          },
+          wrong: {
+            hi: "ध्यान दें! एक व्यक्ति के बीते समय के लिए 'was' का प्रयोग होता है।",
+            or: "ଧ୍ୟାନ ଦିଅନ୍ତୁ! ଜଣେ ବ୍ୟକ୍ତିର ଅତୀତ ସମୟ ପାଇଁ 'was' ବ୍ୟବହାର ହୁଏ।",
+          },
+        },
+      },
+      {
+        en: "Were",
+        hi: "थे / थीं (अनेक)",
+        or: "ଥିଲେ (ଅନେକ)",
+        cardBg: "#DDF7F1",
+        eyebrow: {
+          hi: "USE 'WERE' WITH YOU, WE, THEY & PLURAL (PAST)",
+          or: "USE 'WERE' WITH YOU, WE, THEY ଓ ବହୁବଚନ (ଅତୀତ)",
+        },
+        pre: "The students ",
+        word: "were",
+        post: " cheering for their team.",
+        sentenceLocal: {
+          hi: "छात्र अपनी टीम का उत्साह बढ़ा रहे थे। (You, We, They और अनेक के साथ 'were')",
+          or: "ଛାତ୍ରମାନେ ନିଜ ଦଳକୁ ଉତ୍ସାହିତ କରୁଥିଲେ। (You, We, They ଓ ବହୁବଚନ ସହ 'were')",
+        },
+        pills: {
+          hi: ["You were kind · तुम दयालु थे", "We were ready · हम तैयार थे", "They were playing · वे खेल रहे थे", "Stars were bright · तारे चमकीले थे", "Boys were loud · लड़के शोर कर रहे थे", "Two birds were there · दो पक्षी थे"],
+          or: ["You were kind · ତୁମେ ଦୟାଳୁ ଥିଲ", "We were ready · ଆମେ ପ୍ରସ୍ତୁତ ଥିଲୁ", "They were playing · ସେମାନେ ଖେଳୁଥିଲେ", "Stars were bright · ତାରା ଉଜ୍ଜ୍ୱଳ ଥିଲା", "Boys were loud · ପିଲାମାନେ ପାଟି କରୁଥିଲେ", "Two birds were there · ଦୁଇ ପକ୍ଷୀ ଥିଲେ"],
+        },
+        quiz: {
+          en: "Where ____ you yesterday evening?",
+          hi: "तुम कल शाम कहाँ ____?",
+          or: "ତୁମେ ଗତକାଲି ସନ୍ଧ୍ୟାରେ କେଉଁଠି ____?",
+          opts: ["was", "were", "is"],
+          ok: "were",
+          right: {
+            hi: "बहुत बढ़िया! बीते समय में 'you' के साथ हमेशा 'were' लगता है।",
+            or: "ବହୁତ ଭଲ! ଅତୀତ ସମୟରେ 'you' ସହିତ ସବୁବେଳେ 'were' ବସେ।",
+          },
+          wrong: {
+            hi: "याद रखें! 'you' के साथ बीते समय में कभी 'was' नहीं, हमेशा 'were' आता है।",
+            or: "ମନେରଖନ୍ତୁ! 'you' ସହିତ ଅତୀତ ସମୟରେ ସବୁବେଳେ 'were' ବସେ।",
+          },
+        },
+      },
+      {
+        en: "Has",
+        hi: "पास है (1)",
+        or: "ଅଛି (1)",
+        cardBg: "#FFF1B8",
+        eyebrow: {
+          hi: "USE 'HAS' WITH HE, SHE, IT & SINGULAR NOUNS",
+          or: "USE 'HAS' WITH HE, SHE, IT ଓ ଏକବଚନ",
+        },
+        pre: "Rohan ",
+        word: "has",
+        post: " a bright red bicycle.",
+        sentenceLocal: {
+          hi: "रोहन के पास एक चमकीली लाल साइकिल है। (He, She, It या एक नाम के साथ 'has')",
+          or: "ରୋହନ ପାଖରେ ଗୋଟିଏ ଲାଲ୍ ସାଇକେଲ୍ ଅଛି। (He, She, It ବା ଗୋଟିଏ ନାମ ସହ 'has')",
+        },
+        pills: {
+          hi: ["He has a bat · उसके पास बैट है", "She has long hair · उसके लंबे बाल हैं", "It has four legs · इसके 4 पैर हैं", "A cow has horns · गाय के सींग होते हैं", "Riya has a doll · रिया के पास गुड़िया है", "A week has 7 days · सप्ताह में 7 दिन"],
+          or: ["He has a bat · ତା' ପାଖରେ ବ୍ୟାଟ୍ ଅଛି", "She has long hair · ତା'ର ଲମ୍ବା ଚୁଟି", "It has four legs · ଏହାର 4 ଗୋଡ଼", "A cow has horns · ଗାଈର ଶିଙ୍ଗ ଅଛି", "Riya has a doll · ରିୟା ପାଖରେ କଣ୍ଢେଇ", "A week has 7 days · ସପ୍ତାହରେ 7 ଦିନ"],
+        },
+        quiz: {
+          en: "An elephant ____ a long trunk.",
+          hi: "एक हाथी की लंबी सूँड़ होती है। (An elephant ____ ...)",
+          or: "ଗୋଟିଏ ହାତୀର ଲମ୍ବା ଶୁଣ୍ଢ ଅଛି। (An elephant ____ ...)",
+          opts: ["have", "has", "were"],
+          ok: "has",
+          right: {
+            hi: "शाबाश! 'An elephant' एकवचन (singular) है, इसलिए 'has' बिल्कुल सही है।",
+            or: "ଶାବାସ୍! 'An elephant' ଏକବଚନ ଅଟେ, ତେଣୁ 'has' ସମ୍ପୂର୍ଣ୍ଣ ସଠିକ୍।",
+          },
+          wrong: {
+            hi: "संकेत: एक व्यक्ति, जानवर या वस्तु के पास कुछ होने पर 'has' लगाते हैं।",
+            or: "ସଂକେତ: ଜଣେ ବ୍ୟକ୍ତି, ପଶୁ ବା ଗୋଟିଏ ବସ୍ତୁ ପାଇଁ 'has' ବ୍ୟବହାର ହୁଏ।",
+          },
+        },
+      },
+      {
+        en: "Have",
+        hi: "पास है (I/अनेक)",
+        or: "ଅଛି (I/ଅନେକ)",
+        cardBg: "#E2DBFF",
+        eyebrow: {
+          hi: "USE 'HAVE' WITH I, YOU, WE, THEY & PLURAL NOUNS",
+          or: "USE 'HAVE' WITH I, YOU, WE, THEY ଓ ବହୁବଚନ",
+        },
+        pre: "We ",
+        word: "have",
+        post: " a music class every Friday.",
+        sentenceLocal: {
+          hi: "हमारी हर शुक्रवार को संगीत की कक्षा होती है। (I, You, We, They और अनेक के साथ 'have')",
+          or: "ଆମର ପ୍ରତି ଶୁକ୍ରବାର ସଙ୍ଗୀତ କ୍ଲାସ୍ ଅଛି। (I, You, We, They ଓ ବହୁବଚନ ସହ 'have')",
+        },
+        pills: {
+          hi: ["I have a pen · मेरे पास पेन है", "You have a smile · तुम्हारी मुस्कान है", "We have books · हमारे पास किताबें हैं", "They have a car · उनके पास कार है", "Birds have wings · पक्षियों के पंख हैं", "Had = पास्ट (सबके साथ)"],
+          or: ["I have a pen · ମୋ ପାଖରେ କଲମ ଅଛି", "You have a smile · ତୁମ ହସ ସୁନ୍ଦର", "We have books · ଆମ ପାଖରେ ବହି ଅଛି", "They have a car · ତାଙ୍କ ପାଖରେ କାର୍", "Birds have wings · ପକ୍ଷୀଙ୍କର ଡେଣା", "Had = ଅତୀତ (ସମସ୍ତଙ୍କ ସହ)"],
+        },
+        quiz: {
+          en: "I ____ two storybooks in my bag.",
+          hi: "मेरे बैग में दो कहानी की किताबें हैं। (I ____ ...)",
+          or: "ମୋ ବ୍ୟାଗ୍‌ରେ ଦୁଇଟି ଗପ ବହି ଅଛି। (I ____ ...)",
+          opts: ["has", "have", "was"],
+          ok: "have",
+          right: {
+            hi: "शानदार! 'I' और 'You' के साथ हमेशा 'have' का प्रयोग होता है।",
+            or: "ବହୁତ ସୁନ୍ଦର! 'I' ଏବଂ 'You' ସହିତ ସବୁବେଳେ 'have' ବ୍ୟବହାର ହୁଏ।",
+          },
+          wrong: {
+            hi: "याद रखें! I, You, We, They के साथ हमेशा 'have' लगता है (has नहीं)।",
+            or: "ମନେରଖନ୍ତୁ! I, You, We, They ସହିତ ସବୁବେଳେ 'have' ବସେ (has ନୁହେଁ)।",
+          },
+        },
+      },
+    ];
+
+    const state = {
+      lang: getInitialLanguage(),
+      selectedIndex: 0,
+      selectedAnswer: "",
+    };
+
+    const btnHomeLink = document.getElementById("btn-home-link");
+    const btnHomeLabel = document.getElementById("btn-home-label");
+    const btnLangHi = document.getElementById("btn-lang-hi");
+    const btnLangOr = document.getElementById("btn-lang-or");
+    const jumpL1 = document.getElementById("jump-l1");
+    const jumpL3 = document.getElementById("jump-l3");
+    const lessonEyebrow = document.getElementById("lesson-eyebrow");
+    const lessonLocalTitle = document.getElementById("lesson-local-title");
+    const defLocal = document.getElementById("def-local");
+    const badgePast = document.getElementById("badge-past");
+    const notePast = document.getElementById("note-past");
+    const badgeOwn = document.getElementById("badge-own");
+    const noteOwn = document.getElementById("note-own");
+    const tapPrompt = document.getElementById("tap-prompt");
+    const quizEyebrow = document.getElementById("quiz-eyebrow");
+
+    const chipsContainer = document.getElementById("chips-container");
+    const exampleCard = document.getElementById("example-card");
+    const exEyebrow = document.getElementById("ex-eyebrow");
+    const exPre = document.getElementById("ex-pre");
+    const exWord = document.getElementById("ex-word");
+    const exPost = document.getElementById("ex-post");
+    const exLocal = document.getElementById("ex-local");
+    const exPills = document.getElementById("ex-pills");
+
+    const qzEn = document.getElementById("qz-en");
+    const qzLocal = document.getElementById("qz-local");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizFeedback = document.getElementById("quiz-feedback");
+
+    function setLanguage(newLang) {
+      if (state.lang === newLang) return;
+      state.lang = newLang;
+      persistLanguage(newLang);
+      render();
+    }
+
+    function render() {
+      try {
+        const lang = state.lang;
+        const ui = UI_TEXT[lang];
+        const current = HV_L2_DATA[state.selectedIndex];
+
+        const isHi = lang === "hi";
+        btnLangHi.setAttribute("aria-pressed", String(isHi));
+        btnLangOr.setAttribute("aria-pressed", String(!isHi));
+
+        btnLangHi.className = isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnLangOr.className = !isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnHomeLink.href = `../index.html?lang=${lang}&level=2`;
+        jumpL1.href = `../l1/helping_verbs_L1.html?lang=${lang}`;
+        jumpL3.href = `../l3/helping_verbs_L3.html?lang=${lang}`;
+
+        btnHomeLabel.textContent = ui.homeLabel;
+        lessonEyebrow.textContent = ui.lessonEyebrow;
+        lessonLocalTitle.textContent = ui.lessonLocalTitle;
+        defLocal.innerHTML = ui.defLocalHtml;
+        badgePast.textContent = ui.badgePast;
+        notePast.textContent = ui.notePast;
+        badgeOwn.textContent = ui.badgeOwn;
+        noteOwn.textContent = ui.noteOwn;
+        tapPrompt.textContent = ui.tapPrompt;
+        quizEyebrow.textContent = ui.quizEyebrow;
+
+        chipsContainer.innerHTML = "";
+        HV_L2_DATA.forEach((item, index) => {
+          const isSelected = index === state.selectedIndex;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          btn.style.backgroundColor = isSelected ? item.cardBg : "#FFFFFF";
+          btn.className = [
+            "min-h-[54px] px-1 py-1.5 rounded-2xl border-2 border-navy text-navy font-extrabold leading-tight",
+            "flex flex-col items-center justify-center transition-all active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            isSelected ? "shadow-md -translate-y-0.5" : "hover:bg-blue-50",
+          ].join(" ");
+
+          btn.innerHTML = `
+            <span class="text-[12.5px] sm:text-[15px]">${item.en}</span>
+            <span class="text-[10.5px] sm:text-[11.5px] font-bold text-slateBlue">${item[lang]}</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            state.selectedIndex = index;
+            state.selectedAnswer = "";
+            render();
+          });
+
+          chipsContainer.appendChild(btn);
+        });
+
+        exampleCard.style.backgroundColor = current.cardBg;
+        exEyebrow.textContent = current.eyebrow[lang];
+        exPre.textContent = current.pre;
+        exWord.textContent = current.word;
+        exPost.textContent = current.post;
+        exLocal.textContent = current.sentenceLocal[lang];
+
+        exPills.innerHTML = "";
+        current.pills[lang].forEach((pillText) => {
+          const pill = document.createElement("span");
+          pill.className =
+            "bg-white text-navy text-xs sm:text-[13.5px] font-bold px-3 py-1 rounded-full shadow-xs border border-navy/10";
+          pill.textContent = pillText;
+          exPills.appendChild(pill);
+        });
+
+        const cq = current.quiz;
+        qzEn.textContent = cq.en;
+        qzLocal.textContent = cq[lang];
+
+        quizOptions.innerHTML = "";
+        cq.opts.forEach((label) => {
+          const isChosen = state.selectedAnswer === label;
+          const isCorrect = isChosen && label === cq.ok;
+
+          let bgClass = "bg-[#F2F6FF] hover:bg-blue-100";
+          if (isChosen) {
+            bgClass = isCorrect ? "bg-mintOk" : "bg-softAmber";
+          }
+
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.textContent = label;
+          optBtn.className = [
+            "w-full min-h-[48px] px-2 rounded-2xl border-2 border-navy text-navy text-sm sm:text-[16px] font-extrabold",
+            "transition-transform active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            bgClass,
+          ].join(" ");
+
+          optBtn.addEventListener("click", () => {
+            state.selectedAnswer = label;
+            render();
+          });
+
+          quizOptions.appendChild(optBtn);
+        });
+
+        if (state.selectedAnswer === "") {
+          quizFeedback.classList.add("hidden");
+          quizFeedback.textContent = "";
+        } else if (state.selectedAnswer === cq.ok) {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#DDF7F1] text-[#0B6B5D]";
+          quizFeedback.textContent = cq.right[lang];
+        } else {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#FEF3C7] text-[#92400E]";
+          quizFeedback.textContent = cq.wrong[lang];
+        }
+      } catch (error) {
+        console.error("Failed to render Helping Verbs Level 2:", error);
+      }
+    }
+
+    function loadBrandLogo() {
+      const logoImg = document.getElementById("brand-logo");
+      const logoFallback = document.getElementById("logo-fallback");
+      if (!logoImg || !logoFallback) return;
+
+      const cacheBust = "?v=2";
+      const candidatePaths = [
+        `../assets/logo.png${cacheBust}`,
+        `../assets/Logo.png${cacheBust}`,
+        `../Assets/logo.png${cacheBust}`,
+        `../assets/logo.jpg${cacheBust}`,
+      ];
+      let attempt = 0;
+
+      const handleLogoError = () => {
+        attempt += 1;
+        if (attempt < candidatePaths.length) {
+          logoImg.src = candidatePaths[attempt];
+        } else {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+        }
+      };
+
+      logoImg.addEventListener("error", handleLogoError);
+
+      logoImg.addEventListener("load", () => {
+        logoImg.classList.remove("hidden");
+        logoFallback.classList.add("hidden");
+      });
+
+      if (logoImg.complete && logoImg.naturalWidth === 0) {
+        handleLogoError();
+      }
+    }
+
+    function init() {
+      loadBrandLogo();
+      btnLangHi.addEventListener("click", () => setLanguage("hi"));
+      btnLangOr.addEventListener("click", () => setLanguage("or"));
+      render();
+      requestAnimationFrame(() => document.body.classList.add("e4a-ready"));
+      setTimeout(() => document.body.classList.add("e4a-ready"), 500);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
