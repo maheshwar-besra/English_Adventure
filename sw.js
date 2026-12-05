@@ -8,7 +8,7 @@
  * - HTML pages, Tailwind CDN & Google Fonts: Stale-While-Revalidate with offline fallback
  */
 
-const CACHE_NAME = "e4a-grammar-v6";
+const CACHE_NAME = "e4a-grammar-v7";
 
 // Core app shell files (must cache for offline launch)
 const CORE_ASSETS = [
