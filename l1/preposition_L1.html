@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Preposition (Level 1 · Basic) – E4A Study Class</title>
+
+  <!-- Load Tailwind CSS for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Baloo 2, Noto Sans Devanagari (Hindi), and Noto Sans Oriya (Odia) fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["'Baloo 2'", "'Noto Sans Devanagari'", "'Noto Sans Oriya'", "system-ui", "sans-serif"],
+          },
+          colors: {
+            navy: "#1B2A4E",
+            slateBlue: "#3A4A72",
+            skyBg: "#E8F3FF",
+            brandBlue: "#2F6BFF",
+            sunny: "#FFD23F",
+            warmOrange: "#D9531E",
+            mintOk: "#2EC4B6",
+            softAmber: "#FDE68A",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Prevent FOUC and language-switch flash before Tailwind and JS finish rendering */
+    html { background-color: #faf9f5; }
+    body { opacity: 0; transition: opacity 0.16s ease-out; }
+    body.e4a-ready { opacity: 1; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-center justify-center p-2 sm:p-6">
+
+  <!-- Main 9:16 Preposition Level 1 Container -->
+  <main
+    class="w-full max-w-[540px] bg-skyBg rounded-3xl shadow-xl p-4 sm:p-7 flex flex-col gap-3.5 overflow-hidden border border-blue-100"
+    aria-label="Preposition Level 1 Basic Banner"
+  >
+    <!-- Header Section -->
+    <header class="flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="w-16 h-16 sm:w-[78px] sm:h-[78px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-brandBlue/20"
+          aria-label="E4A Study Class logo"
+        >
+          <img
+            id="brand-logo"
+            src="../assets/logo.png?v=2"
+            alt="E4A Study Class logo"
+            class="w-full h-full object-cover"
+          />
+          <svg
+            id="logo-fallback"
+            viewBox="0 0 80 80"
+            class="hidden w-14 h-14 sm:w-16 sm:h-16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="40" cy="40" r="36" fill="#E8F3FF" />
+            <path d="M18 32L40 20L62 32L40 44L18 32Z" fill="#2F6BFF" />
+            <path d="M26 38V50C26 53 32 57 40 57C48 57 54 53 54 50V38" stroke="#1B2A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="62" cy="44" r="3.5" fill="#FFD23F" />
+            <path d="M62 32V42" stroke="#1B2A4E" stroke-width="2.5" stroke-linecap="round" />
+            <text x="40" y="71" text-anchor="middle" fill="#1B2A4E" font-size="13" font-weight="800" font-family="Baloo 2, sans-serif">E4A</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-col min-w-0">
+          <h1 class="text-[22px] sm:text-[30px] font-extrabold leading-none tracking-tight text-navy">
+            E4A Study Class
+          </h1>
+          <p class="text-[11.5px] sm:text-[13.5px] leading-snug mt-0.5">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Action Stack -->
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <div
+          class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            id="btn-lang-hi"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="true"
+          >
+            हिन्दी
+          </button>
+          <button
+            id="btn-lang-or"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="false"
+          >
+            ଓଡ଼ିଆ
+          </button>
+        </div>
+
+        <a
+          id="btn-home-link"
+          href="../index.html?lang=hi&level=1"
+          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy whitespace-nowrap"
+          aria-label="Back to Home"
+        >
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+          </svg>
+          <span id="btn-home-label">Home · पाठ</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Lesson Title Banner -->
+    <section class="bg-brandBlue rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col gap-1 shadow-sm">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-eyebrow" class="text-[14px] sm:text-[16px] font-bold text-sunny leading-tight">
+          Level 1 · Basic · बुनियादी स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <span class="bg-sunny text-navy px-2 py-0.5 rounded-full">L1</span>
+          <a id="jump-l2" href="../l2/preposition_L2.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L2</a>
+          <a id="jump-l3" href="../l3/preposition_L3.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L3</a>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 sm:gap-4 flex-wrap">
+        <span class="text-4xl sm:text-[48px] font-extrabold leading-none">Preposition</span>
+        <span id="lesson-local-title" class="text-2xl sm:text-[30px] font-extrabold leading-tight">संबंधसूचक</span>
+      </div>
+    </section>
+
+    <!-- Definition & Quick Visual Guide Card -->
+    <section class="bg-white rounded-[24px] p-4 sm:px-5 sm:py-4 flex flex-col gap-2 shadow-sm">
+      <p class="text-[16px] sm:text-[19px] font-bold leading-snug">
+        A preposition is a <span class="text-warmOrange">position word</span> that tells us <span class="text-brandBlue">where</span> a person, animal, or thing is.
+      </p>
+      <p id="def-local" class="text-[14.5px] sm:text-[16.5px] font-medium leading-snug text-slateBlue">
+        संबंधसूचक (Preposition) वे शब्द हैं जो बताते हैं कि कोई वस्तु या व्यक्ति <span class="text-warmOrange font-bold">कहाँ स्थित है</span>।
+      </p>
+
+      <!-- Side-by-Side Comparison -->
+      <div class="grid grid-cols-2 gap-2.5 mt-1">
+        <div class="bg-[#E6F0FF] border border-blue-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-in-on" class="text-[11px] font-extrabold text-[#1D4ED8] uppercase tracking-wide mb-0.5">
+            IN / ON · अंदर / ऊपर
+          </div>
+          <strong class="font-extrabold">in the box · on the desk</strong>
+          <div id="note-in-on" class="text-[12px] font-semibold text-[#1D4ED8] mt-0.5">भीतर या सतह पर</div>
+        </div>
+        <div class="bg-[#DDF7F1] border border-teal-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-under-near" class="text-[11px] font-extrabold text-[#0B6B5D] uppercase tracking-wide mb-0.5">
+            UNDER / NEAR · नीचे / पास
+          </div>
+          <strong class="font-extrabold">under a tree · near home</strong>
+          <div id="note-under-near" class="text-[12px] font-semibold text-[#0B6B5D] mt-0.5">नीचे या नज़दीक</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 4-Tab Selector -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-base sm:text-[17px] font-bold text-navy">
+        Tap a position group! · एक स्थान समूह पर टैप करो!
+      </div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="group" aria-label="Basic preposition groups">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Dynamic Example & 6 Word-Pills Card -->
+    <section
+      id="example-card"
+      class="rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm transition-colors duration-200"
+      aria-live="polite"
+    >
+      <div id="ex-eyebrow" class="text-[12px] sm:text-[13px] font-extrabold tracking-wider uppercase text-navy"></div>
+
+      <div class="text-lg sm:text-[22px] font-extrabold leading-snug text-navy">
+        <span id="ex-pre"></span><span id="ex-word" class="bg-white rounded-xl px-2.5 py-0.5 text-warmOrange inline-block shadow-sm"></span><span id="ex-post"></span>
+      </div>
+
+      <div id="ex-local" class="text-sm sm:text-[16.5px] font-medium leading-snug text-slateBlue"></div>
+
+      <!-- 6 Bilingual Example Word Pills -->
+      <div id="ex-pills" class="flex flex-wrap gap-2 mt-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Interactive Quick Quiz Card -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm">
+      <div id="quiz-eyebrow" class="text-[12px] font-extrabold text-warmOrange tracking-widest uppercase">
+        QUICK QUIZ · छोटा सवाल
+      </div>
+      <div id="qz-en" class="text-base sm:text-[18px] font-extrabold leading-snug text-navy"></div>
+      <div id="qz-local" class="text-sm sm:text-[15px] font-medium text-slateBlue"></div>
+
+      <!-- Quiz Option Buttons -->
+      <div id="quiz-options" class="grid grid-cols-3 gap-2 mt-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Quiz Feedback Banner -->
+      <div
+        id="quiz-feedback"
+        class="hidden text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5"
+        aria-live="polite"
+      ></div>
+    </section>
+  </main>
+
+  <script>
+    const LANG_STORAGE_KEY = "e4a_lang";
+
+    function getInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem(LANG_STORAGE_KEY, urlLang); } catch (_) {}
+          return urlLang;
+        }
+      } catch (_) {}
+
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (_) {}
+
+      return "hi";
+    }
+
+    function persistLanguage(lang) {
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+    }
+
+    const UI_TEXT = {
+      hi: {
+        homeLabel: "Home · पाठ",
+        lessonEyebrow: "Level 1 · Basic · बुनियादी स्तर",
+        lessonLocalTitle: "संबंधसूचक",
+        defLocalHtml: 'संबंधसूचक (Preposition) वे शब्द हैं जो बताते हैं कि कोई वस्तु या व्यक्ति <span class="text-warmOrange font-bold">कहाँ स्थित है</span>।',
+        badgeInOn: "IN / ON · अंदर / ऊपर",
+        noteInOn: "भीतर या सतह पर",
+        badgeUnderNear: "UNDER / NEAR · नीचे / पास",
+        noteUnderNear: "नीचे या नज़दीक",
+        tapPrompt: "Tap a position group! · एक स्थान समूह पर टैप करो!",
+        quizEyebrow: "QUICK QUIZ · छोटा सवाल",
+      },
+      or: {
+        homeLabel: "Home · ପାଠ",
+        lessonEyebrow: "Level 1 · Basic · ମୌଳିକ ସ୍ତର",
+        lessonLocalTitle: "ସମ୍ବନ୍ଧସୂଚକ",
+        defLocalHtml: 'ସମ୍ବନ୍ଧସୂଚକ (Preposition) ସେହି ଶବ୍ଦ ଯାହା ବୁଝାଏ ଯେ କୌଣସି ବସ୍ତୁ ବା ବ୍ୟକ୍ତି <span class="text-warmOrange font-bold">କେଉଁଠି ଅଛି</span>।',
+        badgeInOn: "IN / ON · ଭିତରେ / ଉପରେ",
+        noteInOn: "ଭିତରେ ବା ପୃଷ୍ଠ ଉପରେ",
+        badgeUnderNear: "UNDER / NEAR · ତଳେ / ପାଖରେ",
+        noteUnderNear: "ତଳେ ବା ନିକଟରେ",
+        tapPrompt: "Tap a position group! · ଗୋଟିଏ ସ୍ଥାନ ଦଳରେ ଟ୍ୟାପ୍ କର!",
+        quizEyebrow: "QUICK QUIZ · ଛୋଟ ପ୍ରଶ୍ନ",
+      },
+    };
+
+    const PREP_L1_DATA = [
+      {
+        en: "In / On",
+        hi: "अंदर / ऊपर",
+        or: "ଭିତରେ / ଉପରେ",
+        cardBg: "#CFE4FF",
+        eyebrow: {
+          hi: "IN (अंदर) & ON (सतह के ऊपर)",
+          or: "IN (ଭିତରେ) ଏବଂ ON (ଉପରେ)",
+        },
+        pre: "The red apples are ",
+        word: "in",
+        post: " the basket.",
+        sentenceLocal: {
+          hi: "लाल सेब टोकरी के अंदर हैं। ('in' = अंदर, 'on' = ऊपर रखा हुआ)",
+          or: "ଲାଲ୍ ସେଓଗୁଡ଼ିକ ଟୋକେଇ ଭିତରେ ଅଛି। ('in' = ଭିତରେ, 'on' = ଉପରେ)",
+        },
+        pills: {
+          hi: ["in the bag · बैग में", "in the box · डिब्बे में", "in the water · पानी में", "on the table · मेज़ पर", "on the chair · कुर्सी पर", "on the wall · दीवार पर"],
+          or: ["in the bag · ବ୍ୟାଗ୍ ଭିତରେ", "in the box · ବାକ୍ସ ଭିତରେ", "in the water · ପାଣିରେ", "on the table · ଟେବୁଲ୍ ଉପରେ", "on the chair · ଚୌକି ଉପରେ", "on the wall · କାନ୍ଥରେ"],
+        },
+        quiz: {
+          en: "The notebook is kept ____ the table.",
+          hi: "कॉपी मेज़ के ऊपर (सतह पर) रखी है।",
+          or: "ଖାତାଟି ଟେବୁଲ୍ ଉପରେ ରଖାଯାଇଛି।",
+          opts: ["in", "on", "under"],
+          ok: "on",
+          right: {
+            hi: "शाबाश! किसी चीज़ की ऊपरी सतह पर रखे होने के लिए 'on' सही है।",
+            or: "ଶାବାସ୍! କୌଣସି ଜିନିଷର ଉପରିଭାଗରେ ଥିଲେ 'on' ସଠିକ୍ ଅଟେ।",
+          },
+          wrong: {
+            hi: "फिर से सोचो! कॉपी मेज़ के अंदर या नीचे नहीं, मेज़ के ऊपर रखी है।",
+            or: "ପୁଣି ଭାବ! ଖାତାଟି ଟେବୁଲ୍ ଭିତରେ ବା ତଳେ ନୁହେଁ, ଉପରେ ରଖାଯାଇଛି।",
+          },
+        },
+      },
+      {
+        en: "Under/Over",
+        hi: "नीचे / ऊपर से",
+        or: "ତଳେ / ଉପର ଦେଇ",
+        cardBg: "#DDF7F1",
+        eyebrow: {
+          hi: "UNDER (नीचे) & OVER (बिना छुए ऊपर से)",
+          or: "UNDER (ତଳେ) ଏବଂ OVER (ଉପର ଦେଇ)",
+        },
+        pre: "The cat is sleeping ",
+        word: "under",
+        post: " the wooden chair.",
+        sentenceLocal: {
+          hi: "बिल्ली लकड़ी की कुर्सी के नीचे सो रही है। ('under' = नीचे, 'over' = ऊपर से)",
+          or: "ବିଲେଇଟି କାଠ ଚୌକି ତଳେ ଶୋଇଛି। ('under' = ତଳେ, 'over' = ଉପର ଦେଇ)",
+        },
+        pills: {
+          hi: ["under the tree · पेड़ के नीचे", "under the bed · बिस्तर के नीचे", "under the roof · छत के नीचे", "over the wall · दीवार के ऊपर से", "over the river · नदी के ऊपर", "over the bridge · पुल के ऊपर"],
+          or: ["under the tree · ଗଛ ତଳେ", "under the bed · ଖଟ ତଳେ", "under the roof · ଛାତ ତଳେ", "over the wall · କାନ୍ଥ ଉପର ଦେଇ", "over the river · ନଦୀ ଉପରେ", "over the bridge · ପୋଲ ଉପରେ"],
+        },
+        quiz: {
+          en: "The cow is resting ____ the shady tree.",
+          hi: "गाय छायादार पेड़ के नीचे आराम कर रही है।",
+          or: "ଗାଈଟି ଛାଇ ଗଛ ତଳେ ବିଶ୍ରାମ କରୁଛି।",
+          opts: ["on", "under", "in"],
+          ok: "under",
+          right: {
+            hi: "बहुत बढ़िया! पेड़ के नीचे आराम करने के लिए 'under' सही है।",
+            or: "ବହୁତ ଭଲ! ଗଛ ତଳେ ବିଶ୍ରାମ କରିବା ପାଇଁ 'under' ସଠିକ୍ ଅଟେ।",
+          },
+          wrong: {
+            hi: "ध्यान दो! गाय पेड़ के ऊपर नहीं, बल्कि पेड़ के नीचे बैठती है।",
+            or: "ଧ୍ୟାନ ଦିଅ! ଗାଈ ଗଛ ଉପରେ ନୁହେଁ, ଗଛ ତଳେ ବସେ।",
+          },
+        },
+      },
+      {
+        en: "Near/Behind",
+        hi: "पास / पीछे",
+        or: "ପାଖରେ / ପଛରେ",
+        cardBg: "#FFF1B8",
+        eyebrow: {
+          hi: "NEAR (पास), BEHIND (पीछे) & IN FRONT OF (सामने)",
+          or: "NEAR (ପାଖରେ), BEHIND (ପଛରେ) ଓ IN FRONT OF (ସାମ୍ନାରେ)",
+        },
+        pre: "My school is ",
+        word: "near",
+        post: " the big park.",
+        sentenceLocal: {
+          hi: "मेरा स्कूल बड़े पार्क के पास है। ('near' = पास, 'behind' = पीछे)",
+          or: "ମୋ ବିଦ୍ୟାଳୟ ବଡ଼ ପାର୍କ ପାଖରେ ଅଛି। ('near' = ପାଖରେ, 'behind' = ପଛରେ)",
+        },
+        pills: {
+          hi: ["near the gate · गेट के पास", "near the river · नदी के पास", "behind the tree · पेड़ के पीछे", "behind the door · दरवाज़े के पीछे", "in front of · के सामने", "next to · के बगल में"],
+          or: ["near the gate · ଗେଟ୍ ପାଖରେ", "near the river · ନଦୀ ପାଖରେ", "behind the tree · ଗଛ ପଛରେ", "behind the door · କବାଟ ପଛରେ", "in front of · ସାମ୍ନାରେ", "next to · ପାଖରେ"],
+        },
+        quiz: {
+          en: "The little boy is hiding ____ the curtain.",
+          hi: "छोटा लड़का पर्दे के पीछे छिपा हुआ है।",
+          or: "ଛୋଟ ପୁଅଟି ପରଦା ପଛରେ ଲୁଚିଛି।",
+          opts: ["behind", "on", "over"],
+          ok: "behind",
+          right: {
+            hi: "शाबाश! पर्दे के पीछे छिपने के लिए 'behind' बिल्कुल सही है।",
+            or: "ଶାବାସ୍! ପରଦା ପଛରେ ଲୁଚିବା ପାଇଁ 'behind' ସମ୍ପୂର୍ଣ୍ଣ ସଠିକ୍।",
+          },
+          wrong: {
+            hi: "संकेत: कोई पर्दे के 'पीछे' छिपता है—पीछे के लिए 'behind' आता है।",
+            or: "ସଂକେତ: ପରଦା 'ପଛରେ' ଲୁଚାଯାଏ—ପଛରେ ପାଇଁ 'behind' ବସେ।",
+          },
+        },
+      },
+      {
+        en: "Between",
+        hi: "बीच में",
+        or: "ମଝିରେ",
+        cardBg: "#E2DBFF",
+        eyebrow: {
+          hi: "BETWEEN (दो के बीच में) & INSIDE / OUTSIDE",
+          or: "BETWEEN (ଦୁଇଟି ମଝିରେ) ଓ INSIDE / OUTSIDE",
+        },
+        pre: "Ravi is sitting ",
+        word: "between",
+        post: " Aman and Riya.",
+        sentenceLocal: {
+          hi: "रवि अमन और रिया के बीच में बैठा है। (दो लोगों या चीज़ों के बीच = between)",
+          or: "ରବି ଅମନ ଏବଂ ରିୟା ମଝିରେ ବସିଛି। (ଦୁଇଜଣଙ୍କ ମଝିରେ = between)",
+        },
+        pills: {
+          hi: ["between two trees · 2 पेड़ों के बीच", "between two hills · 2 पहाड़ियों के बीच", "inside the house · घर के अंदर", "outside the gate · गेट के बाहर", "beside me · मेरे बगल में", "up and down · ऊपर और नीचे"],
+          or: ["between two trees · 2 ଗଛ ମଝିରେ", "between two hills · 2 ପାହାଡ଼ ମଝିରେ", "inside the house · ଘର ଭିତରେ", "outside the gate · ଗେଟ୍ ବାହାରେ", "beside me · ମୋ ପାଖରେ", "up and down · ଉପର ଓ ତଳ"],
+        },
+        quiz: {
+          en: "The red ball rolled ____ the two chairs.",
+          hi: "लाल गेंद दो कुर्सियों के बीच में लुढ़क गई।",
+          or: "ଲାଲ୍ ବଲ୍‌ଟି ଦୁଇଟି ଚୌକି ମଝିକୁ ଗଡ଼ିଗଲା।",
+          opts: ["on", "between", "over"],
+          ok: "between",
+          right: {
+            hi: "शानदार! दो चीज़ों ('two chairs') के बीच में होने पर 'between' लगता है।",
+            or: "ବହୁତ ସୁନ୍ଦର! ଦୁଇଟି ଜିନିଷ ('two chairs') ମଝିରେ ଥିଲେ 'between' ବସେ।",
+          },
+          wrong: {
+            hi: "याद रखो! जब कोई चीज़ दो चीज़ों के बीच में हो, तो 'between' का प्रयोग होता है।",
+            or: "ମନେରଖ! ଦୁଇଟି ଜିନିଷ ମଝିରେ ଥିଲେ 'between' ବ୍ୟବହାର ହୁଏ।",
+          },
+        },
+      },
+    ];
+
+    const state = {
+      lang: getInitialLanguage(),
+      selectedIndex: 0,
+      selectedAnswer: "",
+    };
+
+    const btnHomeLink = document.getElementById("btn-home-link");
+    const btnHomeLabel = document.getElementById("btn-home-label");
+    const btnLangHi = document.getElementById("btn-lang-hi");
+    const btnLangOr = document.getElementById("btn-lang-or");
+    const jumpL2 = document.getElementById("jump-l2");
+    const jumpL3 = document.getElementById("jump-l3");
+    const lessonEyebrow = document.getElementById("lesson-eyebrow");
+    const lessonLocalTitle = document.getElementById("lesson-local-title");
+    const defLocal = document.getElementById("def-local");
+    const badgeInOn = document.getElementById("badge-in-on");
+    const noteInOn = document.getElementById("note-in-on");
+    const badgeUnderNear = document.getElementById("badge-under-near");
+    const noteUnderNear = document.getElementById("note-under-near");
+    const tapPrompt = document.getElementById("tap-prompt");
+    const quizEyebrow = document.getElementById("quiz-eyebrow");
+
+    const chipsContainer = document.getElementById("chips-container");
+    const exampleCard = document.getElementById("example-card");
+    const exEyebrow = document.getElementById("ex-eyebrow");
+    const exPre = document.getElementById("ex-pre");
+    const exWord = document.getElementById("ex-word");
+    const exPost = document.getElementById("ex-post");
+    const exLocal = document.getElementById("ex-local");
+    const exPills = document.getElementById("ex-pills");
+
+    const qzEn = document.getElementById("qz-en");
+    const qzLocal = document.getElementById("qz-local");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizFeedback = document.getElementById("quiz-feedback");
+
+    function setLanguage(newLang) {
+      if (state.lang === newLang) return;
+      state.lang = newLang;
+      persistLanguage(newLang);
+      render();
+    }
+
+    function render() {
+      try {
+        const lang = state.lang;
+        const ui = UI_TEXT[lang];
+        const current = PREP_L1_DATA[state.selectedIndex];
+
+        const isHi = lang === "hi";
+        btnLangHi.setAttribute("aria-pressed", String(isHi));
+        btnLangOr.setAttribute("aria-pressed", String(!isHi));
+
+        btnLangHi.className = isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnLangOr.className = !isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnHomeLink.href = `../index.html?lang=${lang}&level=1`;
+        jumpL2.href = `../l2/preposition_L2.html?lang=${lang}`;
+        jumpL3.href = `../l3/preposition_L3.html?lang=${lang}`;
+
+        btnHomeLabel.textContent = ui.homeLabel;
+        lessonEyebrow.textContent = ui.lessonEyebrow;
+        lessonLocalTitle.textContent = ui.lessonLocalTitle;
+        defLocal.innerHTML = ui.defLocalHtml;
+        badgeInOn.textContent = ui.badgeInOn;
+        noteInOn.textContent = ui.noteInOn;
+        badgeUnderNear.textContent = ui.badgeUnderNear;
+        noteUnderNear.textContent = ui.noteUnderNear;
+        tapPrompt.textContent = ui.tapPrompt;
+        quizEyebrow.textContent = ui.quizEyebrow;
+
+        chipsContainer.innerHTML = "";
+        PREP_L1_DATA.forEach((item, index) => {
+          const isSelected = index === state.selectedIndex;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          btn.style.backgroundColor = isSelected ? item.cardBg : "#FFFFFF";
+          btn.className = [
+            "min-h-[54px] px-1 py-1.5 rounded-2xl border-2 border-navy text-navy font-extrabold leading-tight",
+            "flex flex-col items-center justify-center transition-all active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            isSelected ? "shadow-md -translate-y-0.5" : "hover:bg-blue-50",
+          ].join(" ");
+
+          btn.innerHTML = `
+            <span class="text-[11.5px] sm:text-[14px]">${item.en}</span>
+            <span class="text-[10px] sm:text-[11px] font-bold text-slateBlue">${item[lang]}</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            state.selectedIndex = index;
+            state.selectedAnswer = "";
+            render();
+          });
+
+          chipsContainer.appendChild(btn);
+        });
+
+        exampleCard.style.backgroundColor = current.cardBg;
+        exEyebrow.textContent = current.eyebrow[lang];
+        exPre.textContent = current.pre;
+        exWord.textContent = current.word;
+        exPost.textContent = current.post;
+        exLocal.textContent = current.sentenceLocal[lang];
+
+        exPills.innerHTML = "";
+        current.pills[lang].forEach((pillText) => {
+          const pill = document.createElement("span");
+          pill.className =
+            "bg-white text-navy text-xs sm:text-[13.5px] font-bold px-3 py-1 rounded-full shadow-xs border border-navy/10";
+          pill.textContent = pillText;
+          exPills.appendChild(pill);
+        });
+
+        const cq = current.quiz;
+        qzEn.textContent = cq.en;
+        qzLocal.textContent = cq[lang];
+
+        quizOptions.innerHTML = "";
+        cq.opts.forEach((label) => {
+          const isChosen = state.selectedAnswer === label;
+          const isCorrect = isChosen && label === cq.ok;
+
+          let bgClass = "bg-[#F2F6FF] hover:bg-blue-100";
+          if (isChosen) {
+            bgClass = isCorrect ? "bg-mintOk" : "bg-softAmber";
+          }
+
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.textContent = label;
+          optBtn.className = [
+            "w-full min-h-[48px] px-2 rounded-2xl border-2 border-navy text-navy text-sm sm:text-[16px] font-extrabold",
+            "transition-transform active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            bgClass,
+          ].join(" ");
+
+          optBtn.addEventListener("click", () => {
+            state.selectedAnswer = label;
+            render();
+          });
+
+          quizOptions.appendChild(optBtn);
+        });
+
+        if (state.selectedAnswer === "") {
+          quizFeedback.classList.add("hidden");
+          quizFeedback.textContent = "";
+        } else if (state.selectedAnswer === cq.ok) {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#DDF7F1] text-[#0B6B5D]";
+          quizFeedback.textContent = cq.right[lang];
+        } else {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#FEF3C7] text-[#92400E]";
+          quizFeedback.textContent = cq.wrong[lang];
+        }
+      } catch (error) {
+        console.error("Failed to render Preposition Level 1:", error);
+      }
+    }
+
+    function loadBrandLogo() {
+      const logoImg = document.getElementById("brand-logo");
+      const logoFallback = document.getElementById("logo-fallback");
+      if (!logoImg || !logoFallback) return;
+
+      const cacheBust = "?v=2";
+      const candidatePaths = [
+        `../assets/logo.png${cacheBust}`,
+        `../assets/Logo.png${cacheBust}`,
+        `../Assets/logo.png${cacheBust}`,
+        `../assets/logo.jpg${cacheBust}`,
+      ];
+      let attempt = 0;
+
+      const handleLogoError = () => {
+        attempt += 1;
+        if (attempt < candidatePaths.length) {
+          logoImg.src = candidatePaths[attempt];
+        } else {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+        }
+      };
+
+      logoImg.addEventListener("error", handleLogoError);
+
+      logoImg.addEventListener("load", () => {
+        logoImg.classList.remove("hidden");
+        logoFallback.classList.add("hidden");
+      });
+
+      if (logoImg.complete && logoImg.naturalWidth === 0) {
+        handleLogoError();
+      }
+    }
+
+    function init() {
+      loadBrandLogo();
+      btnLangHi.addEventListener("click", () => setLanguage("hi"));
+      btnLangOr.addEventListener("click", () => setLanguage("or"));
+      render();
+      requestAnimationFrame(() => document.body.classList.add("e4a-ready"));
+      setTimeout(() => document.body.classList.add("e4a-ready"), 500);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
