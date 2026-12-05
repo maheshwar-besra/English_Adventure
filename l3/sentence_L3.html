@@ -40,7 +40,7 @@
   <style>
     body {
       margin: 0;
-      background: #faf9f5;
+      background: #DCEBFF;
       font-family: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Sans Oriya', system-ui, sans-serif;
     }
     button:focus-visible, a:focus-visible {
@@ -67,6 +67,8 @@
     background-color: #DCEBFF !important;
   }
   body {
+    opacity: 1 !important;
+    transition: none !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -114,6 +116,9 @@
     font-size: 12px !important;
     line-height: 1.375 !important;
     margin-top: 0 !important;
+  }
+  main > header p span:last-child {
+    font-weight: 400 !important;
   }
   /* Normalize Language Toggle & Home Button across all 39 topics (including Sentence L1-L3) */
   main > header [role="group"] {
@@ -175,7 +180,7 @@
       <div class="flex items-center gap-3 min-w-0">
         <img
           id="brand-logo"
-          src="../assets/logo.png"
+          src="../assets/logo.png?v=2"
           alt="E4A Study Class logo"
           class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full object-cover flex-none bg-white shadow-sm border-2 border-white"
         />

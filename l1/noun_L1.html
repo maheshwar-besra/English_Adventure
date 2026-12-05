@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&family=Noto+Sans+Oriya:wght@500;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -44,6 +44,8 @@
     background-color: #DCEBFF !important;
   }
   body {
+    opacity: 1 !important;
+    transition: none !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -91,6 +93,9 @@
     font-size: 12px !important;
     line-height: 1.375 !important;
     margin-top: 0 !important;
+  }
+  main > header p span:last-child {
+    font-weight: 400 !important;
   }
   /* Normalize Language Toggle & Home Button across all 39 topics (including Sentence L1-L3) */
   main > header [role="group"] {
@@ -144,7 +149,7 @@
   }
 </style>
 </head>
-<body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-center justify-center p-2 sm:p-6">
+<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex items-center justify-center p-2 sm:p-6">
 
   <!-- Main 9:16 Noun Banner Container -->
   <main
@@ -161,7 +166,7 @@
         >
           <img
             id="brand-logo"
-            src="../assets/logo.png"
+            src="../assets/logo.png?v=2"
             alt="E4A Study Class logo"
             class="w-full h-full object-cover"
           />
@@ -704,7 +709,7 @@
       const logoFallback = document.getElementById("logo-fallback");
       if (!logoImg || !logoFallback) return;
 
-      const cacheBust = `?v=${Date.now()}`;
+      const cacheBust = "?v=2";
       const candidatePaths = [
         `../assets/logo.png${cacheBust}`,
         `../assets/Logo.png${cacheBust}`,

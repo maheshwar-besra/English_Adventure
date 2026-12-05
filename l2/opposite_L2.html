@@ -40,7 +40,7 @@
   </script>
   <style>
     /* Prevent FOUC and language-switch flash before Tailwind and JS finish rendering */
-    html { background-color: #faf9f5; }
+    html { background-color: #DCEBFF; }
     body { opacity: 0; transition: opacity 0.16s ease-out; }
     body.e4a-ready { opacity: 1; }
   </style>
@@ -50,6 +50,8 @@
     background-color: #DCEBFF !important;
   }
   body {
+    opacity: 1 !important;
+    transition: none !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -97,6 +99,9 @@
     font-size: 12px !important;
     line-height: 1.375 !important;
     margin-top: 0 !important;
+  }
+  main > header p span:last-child {
+    font-weight: 400 !important;
   }
   /* Normalize Language Toggle & Home Button across all 39 topics (including Sentence L1-L3) */
   main > header [role="group"] {
@@ -150,7 +155,7 @@
   }
 </style>
 </head>
-<body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-center justify-center p-2 sm:p-6">
+<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex items-center justify-center p-2 sm:p-6">
 
   <!-- Main 9:16 Opposite Words Level 2 Container -->
   <main
