@@ -115,6 +115,30 @@
     line-height: 1.375 !important;
     margin-top: 0 !important;
   }
+  /* Normalize Language Toggle & Home Button across all 39 topics (including Sentence L1-L3) */
+  main > header [role="group"] {
+    padding: 2px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #1B2A4E !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  main > header [role="group"] button {
+    padding: 2px 8px !important;
+    border-radius: 8px !important;
+    font-size: 11px !important;
+    line-height: 16px !important;
+    font-weight: 800 !important;
+  }
+  main > header a[id*="home"] {
+    padding: 2px 8px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #1B2A4E !important;
+    font-size: 10px !important;
+    line-height: 15px !important;
+    font-weight: 800 !important;
+  }
   @media (min-width: 640px) {
     body {
       padding: 24px 16px !important;
@@ -133,6 +157,12 @@
     }
     main > header p {
       font-size: 14px !important;
+    }
+    main > header [role="group"] button {
+      font-size: 12px !important;
+    }
+    main > header a[id*="home"] {
+      font-size: 11px !important;
     }
   }
 </style>
@@ -176,7 +206,7 @@
           class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-2 border-navy rounded-full px-2.5 py-0.5 text-[11px] sm:text-[12px] font-extrabold shadow-sm transition-colors whitespace-nowrap"
         >
           <span>&larr;</span>
-          <span id="home-label">Home · पाठ</span>
+          <span id="home-label">Home · होम</span>
         </a>
       </div>
     </header>
@@ -293,7 +323,7 @@
 
     const UI_TEXT = {
       hi: {
-        homeLabel: "Home · पाठ",
+        homeLabel: "Home · होम",
         lessonKicker: "Level 2 · Intermediate · मध्यम स्तर",
         lessonTitleLocal: "वाक्य के प्रकार",
         defLocalHtml: 'हर वाक्य में <span class="text-brandBlue font-bold">कर्ता (Subject)</span> और <span class="text-mintText font-bold">विधेय (Predicate)</span> होता है।',
@@ -305,7 +335,7 @@
         quizKicker: "QUICK QUIZ · छोटा सवाल"
       },
       or: {
-        homeLabel: "Home · ପାଠ",
+        homeLabel: "Home · ହୋମ୍",
         lessonKicker: "Level 2 · Intermediate · ମଧ୍ୟମ ସ୍ତର",
         lessonTitleLocal: "ବାକ୍ୟର ପ୍ରକାର",
         defLocalHtml: 'ପ୍ରତ୍ୟେକ ବାକ୍ୟରେ <span class="text-brandBlue font-bold">କର୍ତ୍ତା (Subject)</span> ଏବଂ <span class="text-mintText font-bold">ବିଧେୟ (Predicate)</span> ଥାଏ।',

@@ -98,6 +98,30 @@
     line-height: 1.375 !important;
     margin-top: 0 !important;
   }
+  /* Normalize Language Toggle & Home Button across all 39 topics (including Sentence L1-L3) */
+  main > header [role="group"] {
+    padding: 2px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #1B2A4E !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  main > header [role="group"] button {
+    padding: 2px 8px !important;
+    border-radius: 8px !important;
+    font-size: 11px !important;
+    line-height: 16px !important;
+    font-weight: 800 !important;
+  }
+  main > header a[id*="home"] {
+    padding: 2px 8px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #1B2A4E !important;
+    font-size: 10px !important;
+    line-height: 15px !important;
+    font-weight: 800 !important;
+  }
   @media (min-width: 640px) {
     body {
       padding: 24px 16px !important;
@@ -116,6 +140,12 @@
     }
     main > header p {
       font-size: 14px !important;
+    }
+    main > header [role="group"] button {
+      font-size: 12px !important;
+    }
+    main > header a[id*="home"] {
+      font-size: 11px !important;
     }
   }
 </style>
@@ -201,7 +231,7 @@
           <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
           </svg>
-          <span id="btn-home-label">Home · पाठ</span>
+          <span id="btn-home-label">Home · होम</span>
         </a>
       </div>
     </header>
@@ -336,7 +366,7 @@
 
     const UI_TEXT = {
       hi: {
-        homeLabel: "Home · पाठ",
+        homeLabel: "Home · होम",
         lessonEyebrow: "Level 2 · Intermediate · मध्यम स्तर",
         lessonLocalTitle: "क्रिया विशेषण के भेद",
         defLocalHtml: 'क्रिया विशेषण हमें बताते हैं कि काम <span class="text-brandBlue font-bold">कैसे</span>, <span class="text-warmOrange font-bold">कब</span> और <span class="text-[#0B6B5D] font-bold">कहाँ</span> हुआ।',
@@ -348,7 +378,7 @@
         quizEyebrow: "QUICK QUIZ · छोटा सवाल",
       },
       or: {
-        homeLabel: "Home · ପାଠ",
+        homeLabel: "Home · ହୋମ୍",
         lessonEyebrow: "Level 2 · Intermediate · ମଧ୍ୟମ ସ୍ତର",
         lessonLocalTitle: "କ୍ରିୟା ବିଶେଷଣର ପ୍ରକାର",
         defLocalHtml: 'କ୍ରିୟା ବିଶେଷଣ ଆମକୁ କହେ ଯେ କାମ <span class="text-brandBlue font-bold">କିପରି</span>, <span class="text-warmOrange font-bold">କେବେ</span> ଏବଂ <span class="text-[#0B6B5D] font-bold">କେଉଁଠି</span> ହେଲା।',
