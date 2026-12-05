@@ -48,8 +48,6 @@
     body { opacity: 0; transition: opacity 0.16s ease-out; }
     body.e4a-ready { opacity: 1; }
 
-    /* Clean developer trigger link: no highlight, underline, visited color change, or tap flash */
-    .dev-credit-link,
     /* Clean developer trigger: no highlight, underline, visited color change, or tap flash */
     .dev-credit-link,
     .dev-credit-link:hover,
@@ -224,11 +222,11 @@
     <!-- Header: Brand Logo, Name, Author Credit & Hindi/Odia Toggle -->
     <header class="flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-3 min-w-0">
-        <!-- Brand Logo loaded from ./assets/logo.png with SVG fallback -->
+        <!-- Brand Logo loaded from ./assets/logo.png?v=2 with SVG fallback -->
         <div class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm ring-2 ring-navy/10 overflow-hidden flex-none flex items-center justify-center">
           <img
             id="brand-logo"
-            src="./assets/logo.png?v=1"
+            src="./assets/logo.png?v=2"
             alt="E4A Study Class logo"
             class="w-full h-full object-cover"
           />
@@ -317,8 +315,8 @@
         id="open-dev-link"
         type="button"
         aria-label="About the Developer – Maheshwar Besra"
-        class="dev-credit-link w-full rounded-[22px] px-5 py-4 text-center flex flex-col items-center justify-center gap-1.5 shadow-sm border border-[#BFDBFE] transition-transform active:scale-[0.99]"
-        style="background: linear-gradient(135deg, #FFFFFF 0%, #F1F7FF 55%, #DCEBFF 100%);"
+        class="dev-credit-link w-full rounded-[22px] px-5 py-4 text-center flex flex-col items-center justify-center gap-1.5 shadow-sm border border-[#C6DDFC] transition-transform active:scale-[0.99]"
+        style="background: linear-gradient(180deg, #F7FBFF 0%, #EEF5FF 100%);"
       >
         <div class="flex items-center justify-center gap-2 text-[13.5px] sm:text-[14.5px] font-extrabold text-navy tracking-wide leading-tight">
           <span class="text-royalBlue">©2026</span>
@@ -403,13 +401,13 @@
 
   <script>
     /**
-     * Logo Loader: Uses a fixed version (?v=1) so the browser caches logo.png
-     * across page transitions without re-downloading or flickering.
+     * Logo Loader: Uses version ?v=2 so browsers load the freshly uploaded logo.png
+     * and keep it cached across page transitions without flickering.
      */
     (function loadBrandLogo() {
       const img = document.getElementById("brand-logo");
       if (!img) return;
-      const version = "v=1";
+      const version = "v=2";
       const candidates = [
         "./assets/logo.png?" + version,
         "./assets/Logo.png?" + version,
@@ -689,7 +687,11 @@
           3: { hi: "Transitive, Intransitive और Subject-Verb Agreement", or: "Transitive, Intransitive ଓ Subject-Verb Agreement" },
         },
         numBg: "#FFF1B8",
-        links: { 1: null, 2: null, 3: null },
+        links: {
+          1: "./l1/verb_L1.html",
+          2: "./l2/verb_L2.html",
+          3: "./l3/verb_L3.html",
+        },
       },
       {
         num: "09",
@@ -702,7 +704,11 @@
           3: { hi: "Do, Does, Did और Can, May, Must", or: "Do, Does, Did ଏବଂ Can, May, Must" },
         },
         numBg: "#DCEBFF",
-        links: { 1: null, 2: null, 3: null },
+        links: {
+          1: "./l1/helping_verbs_L1.html",
+          2: "./l2/helping_verbs_L2.html",
+          3: "./l3/helping_verbs_L3.html",
+        },
       },
       {
         num: "10",
