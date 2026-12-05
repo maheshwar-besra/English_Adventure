@@ -1,0 +1,47 @@
+name: Sync Unified E4A Layout Across All Topics
+​on:
+workflow_dispatch:
+push:
+paths:
+- ".github/workflows/sync-layout.yml"
+​permissions:
+contents: write
+​jobs:
+sync-layout:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout repository
+uses: actions/checkout@v4
+​- name: Apply unified index.html background, card shadow, logo ring, and locked header to l1, l2, l3
+run: |
+node -e '
+const fs = require("fs");
+const path = require("path");
+​const UNIFIED_CSS = <style id="e4a-unified-layout"> /* Match index.html outer background, top alignment, and padding so header never shifts */ html { background-color: #DCEBFF !important; scrollbar-gutter: stable; } body { background-color: #DCEBFF !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; padding: 12px 10px !important; } /* Match index.html main card frame, border, and shadow */ main { width: 100% !important; max-width: 540px !important; background-color: #E8F3FF !important; border-radius: 28px !important; border: 2px solid rgba(255, 255, 255, 0.8) !important; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important; padding: 16px !important; } /* Lock header spacing, logo ring, and typography to match index.html pixel-for-pixel */ main > header { gap: 10px !important; } main > header > div:first-child { gap: 12px !important; } main > header [aria-label="E4A Study Class logo"], main > header > div:first-child > img#brand-logo { width: 64px !important; height: 64px !important; border-radius: 9999px !important; background-color: #ffffff !important; border: none !important; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 0 0 2px rgba(27, 42, 78, 0.1) !important; overflow: hidden !important; flex: none !important; } main > header [aria-label="E4A Study Class logo"] img { border: none !important; box-shadow: none !important; } main > header h1 { font-size: 22px !important; line-height: 1.25 !important; font-weight: 800 !important; letter-spacing: -0.025em !important; margin: 0 !important; } main > header p { font-size: 12px !important; line-height: 1.375 !important; margin: 0 !important; } @media (min-width: 640px) { body { padding: 24px 16px !important; } main { border-radius: 32px !important; padding: 24px !important; } main > header [aria-label="E4A Study Class logo"], main > header > div:first-child > img#brand-logo { width: 76px !important; height: 76px !important; } main > header h1 { font-size: 29px !important; } main > header p { font-size: 14px !important; } } </style>;
+​const folders = ["l1", "l2", "l3"];
+let updated = 0;
+​for (const dir of folders) {
+if (!fs.existsSync(dir)) continue;
+for (const file of fs.readdirSync(dir)) {
+if (!file.endsWith(".html")) continue;
+const filePath = path.join(dir, file);
+let html = fs.readFileSync(filePath, "utf8");
+​// Remove previous unified block if re-running
+html = html.replace(/<style id="e4a-unified-layout">[\s\S]?</style>\s/g, "");
+​// Inject right before </head>
+if (html.includes("</head>")) {
+html = html.replace("</head>", ${UNIFIED_CSS}\n</head>);
+fs.writeFileSync(filePath, html, "utf8");
+updated++;
+}
+}
+}
+console.log(Updated ${updated} lesson files.);
+'
+​- name: Commit updated lesson files
+run: |
+git config user.name "github-actions[bot]"
+git config user.email "github-actions[bot]@users.noreply.github.com"
+git add l1 l2 l3
+git diff --cached --quiet || git commit -m "Unify background, card shadow, logo ring, and header position across all 39 topics"
+git push
