@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Preposition (Level 3 · Advanced) – E4A Study Class</title>
+
+  <!-- Load Tailwind CSS for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Baloo 2, Noto Sans Devanagari (Hindi), and Noto Sans Oriya (Odia) fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["'Baloo 2'", "'Noto Sans Devanagari'", "'Noto Sans Oriya'", "system-ui", "sans-serif"],
+          },
+          colors: {
+            navy: "#1B2A4E",
+            slateBlue: "#3A4A72",
+            skyBg: "#E8F3FF",
+            brandBlue: "#2F6BFF",
+            sunny: "#FFD23F",
+            warmOrange: "#D9531E",
+            mintOk: "#2EC4B6",
+            softAmber: "#FDE68A",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Prevent FOUC and language-switch flash before Tailwind and JS finish rendering */
+    html { background-color: #faf9f5; }
+    body { opacity: 0; transition: opacity 0.16s ease-out; }
+    body.e4a-ready { opacity: 1; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-center justify-center p-2 sm:p-6">
+
+  <!-- Main 9:16 Preposition Level 3 Container -->
+  <main
+    class="w-full max-w-[540px] bg-skyBg rounded-3xl shadow-xl p-4 sm:p-7 flex flex-col gap-3.5 overflow-hidden border border-blue-100"
+    aria-label="Preposition Level 3 Advanced Banner"
+  >
+    <!-- Header Section -->
+    <header class="flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="w-16 h-16 sm:w-[78px] sm:h-[78px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-brandBlue/20"
+          aria-label="E4A Study Class logo"
+        >
+          <img
+            id="brand-logo"
+            src="../assets/logo.png?v=2"
+            alt="E4A Study Class logo"
+            class="w-full h-full object-cover"
+          />
+          <svg
+            id="logo-fallback"
+            viewBox="0 0 80 80"
+            class="hidden w-14 h-14 sm:w-16 sm:h-16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="40" cy="40" r="36" fill="#E8F3FF" />
+            <path d="M18 32L40 20L62 32L40 44L18 32Z" fill="#2F6BFF" />
+            <path d="M26 38V50C26 53 32 57 40 57C48 57 54 53 54 50V38" stroke="#1B2A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="62" cy="44" r="3.5" fill="#FFD23F" />
+            <path d="M62 32V42" stroke="#1B2A4E" stroke-width="2.5" stroke-linecap="round" />
+            <text x="40" y="71" text-anchor="middle" fill="#1B2A4E" font-size="13" font-weight="800" font-family="Baloo 2, sans-serif">E4A</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-col min-w-0">
+          <h1 class="text-[22px] sm:text-[30px] font-extrabold leading-none tracking-tight text-navy">
+            E4A Study Class
+          </h1>
+          <p class="text-[11.5px] sm:text-[13.5px] leading-snug mt-0.5">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Action Stack -->
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <div
+          class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            id="btn-lang-hi"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="true"
+          >
+            हिन्दी
+          </button>
+          <button
+            id="btn-lang-or"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="false"
+          >
+            ଓଡ଼ିଆ
+          </button>
+        </div>
+
+        <a
+          id="btn-home-link"
+          href="../index.html?lang=hi&level=3"
+          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy whitespace-nowrap"
+          aria-label="Back to Home"
+        >
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+          </svg>
+          <span id="btn-home-label">Home · पाठ</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Lesson Title Banner -->
+    <section class="bg-brandBlue rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col gap-1 shadow-sm">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-eyebrow" class="text-[14px] sm:text-[16px] font-bold text-sunny leading-tight">
+          Level 3 · Advanced · उच्च स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <a id="jump-l1" href="../l1/preposition_L1.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L1</a>
+          <a id="jump-l2" href="../l2/preposition_L2.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L2</a>
+          <span class="bg-sunny text-navy px-2 py-0.5 rounded-full">L3</span>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 sm:gap-4 flex-wrap">
+        <span class="text-3xl sm:text-[42px] font-extrabold leading-none">Movement &amp; Usage</span>
+        <span id="lesson-local-title" class="text-2xl sm:text-[26px] font-extrabold leading-tight">दिशा, अवधि व विशेष प्रयोग</span>
+      </div>
+    </section>
+
+    <!-- Overview & Comparison Card -->
+    <section class="bg-white rounded-[24px] p-4 sm:px-5 sm:py-4 flex flex-col gap-2 shadow-sm">
+      <p class="text-[16px] sm:text-[18.5px] font-bold leading-snug">
+        Advanced prepositions show <span class="text-brandBlue">movement</span> (into, through), <span class="text-warmOrange">duration</span> (since, for), and <span class="text-[#0B6B5D]">fixed pairs</span>.
+      </p>
+      <p id="def-local" class="text-[14.5px] sm:text-[16px] font-medium leading-snug text-slateBlue">
+        उच्च स्तर पर संबंधसूचक <span class="text-brandBlue font-bold">गति/दिशा</span>, <span class="text-warmOrange font-bold">समय अवधि</span> और <span class="text-[#0B6B5D] font-bold">निश्चित शब्द-जोड़ों</span> को बताते हैं।
+      </p>
+
+      <!-- Side-by-Side Comparison -->
+      <div class="grid grid-cols-2 gap-2.5 mt-1">
+        <div class="bg-[#E6F0FF] border border-blue-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-in-into" class="text-[11px] font-extrabold text-[#1D4ED8] uppercase tracking-wide mb-0.5">
+            IN VS INTO · स्थिर vs गति
+          </div>
+          <strong class="font-extrabold">in room · jumped into</strong>
+          <div id="note-in-into" class="text-[12px] font-semibold text-[#1D4ED8] mt-0.5">अंदर जाने की गति = into</div>
+        </div>
+        <div class="bg-[#DDF7F1] border border-teal-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-since-for" class="text-[11px] font-extrabold text-[#0B6B5D] uppercase tracking-wide mb-0.5">
+            SINCE VS FOR · अवधि
+          </div>
+          <strong class="font-extrabold">since 2020 · for 2 hrs</strong>
+          <div id="note-since-for" class="text-[12px] font-semibold text-[#0B6B5D] mt-0.5">शुरुआत = since, कुल = for</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 4-Tab Rule Selector -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-base sm:text-[17px] font-bold text-navy">
+        Tap a concept! · एक नियम चुनें!
+      </div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="group" aria-label="Advanced preposition concepts">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Dynamic Example & 6 Word-Pills Card -->
+    <section
+      id="example-card"
+      class="rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm transition-colors duration-200"
+      aria-live="polite"
+    >
+      <div id="ex-eyebrow" class="text-[12px] sm:text-[13px] font-extrabold tracking-wider uppercase text-navy"></div>
+
+      <div class="text-lg sm:text-[22px] font-extrabold leading-snug text-navy">
+        <span id="ex-pre"></span><span id="ex-word" class="bg-white rounded-xl px-2.5 py-0.5 text-warmOrange inline-block shadow-sm"></span><span id="ex-post"></span>
+      </div>
+
+      <div id="ex-local" class="text-sm sm:text-[16.5px] font-medium leading-snug text-slateBlue"></div>
+
+      <!-- 6 Bilingual Example Word Pills -->
+      <div id="ex-pills" class="flex flex-wrap gap-2 mt-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Interactive Quick Quiz Card -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm">
+      <div id="quiz-eyebrow" class="text-[12px] font-extrabold text-warmOrange tracking-widest uppercase">
+        QUICK QUIZ · छोटा सवाल
+      </div>
+      <div id="qz-en" class="text-base sm:text-[18px] font-extrabold leading-snug text-navy"></div>
+      <div id="qz-local" class="text-sm sm:text-[15px] font-medium text-slateBlue"></div>
+
+      <!-- Quiz Option Buttons -->
+      <div id="quiz-options" class="grid grid-cols-3 gap-2 mt-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Quiz Feedback Banner -->
+      <div
+        id="quiz-feedback"
+        class="hidden text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5"
+        aria-live="polite"
+      ></div>
+    </section>
+  </main>
+
+  <script>
+    const LANG_STORAGE_KEY = "e4a_lang";
+
+    function getInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem(LANG_STORAGE_KEY, urlLang); } catch (_) {}
+          return urlLang;
+        }
+      } catch (_) {}
+
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (_) {}
+
+      return "hi";
+    }
+
+    function persistLanguage(lang) {
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+    }
+
+    const UI_TEXT = {
+      hi: {
+        homeLabel: "Home · पाठ",
+        lessonEyebrow: "Level 3 · Advanced · उच्च स्तर",
+        lessonLocalTitle: "दिशा, अवधि व विशेष प्रयोग",
+        defLocalHtml: 'उच्च स्तर पर संबंधसूचक <span class="text-brandBlue font-bold">गति/दिशा</span>, <span class="text-warmOrange font-bold">समय अवधि</span> और <span class="text-[#0B6B5D] font-bold">निश्चित शब्द-जोड़ों</span> को बताते हैं।',
+        badgeInInto: "IN VS INTO · स्थिर vs गति",
+        noteInInto: "अंदर जाने की गति = into",
+        badgeSinceFor: "SINCE VS FOR · अवधि",
+        noteSinceFor: "शुरुआत = since, कुल = for",
+        tapPrompt: "Tap a concept! · एक नियम चुनें!",
+        quizEyebrow: "QUICK QUIZ · छोटा सवाल",
+      },
+      or: {
+        homeLabel: "Home · ପାଠ",
+        lessonEyebrow: "Level 3 · Advanced · ଉଚ୍ଚ ସ୍ତର",
+        lessonLocalTitle: "ଦିଗ, ଅବଧି ଓ ବିଶେଷ ପ୍ରୟୋଗ",
+        defLocalHtml: 'ଉଚ୍ଚ ସ୍ତରରେ ସମ୍ବନ୍ଧସୂଚକ <span class="text-brandBlue font-bold">ଗତି/ଦିଗ</span>, <span class="text-warmOrange font-bold">ସମୟ ଅବଧି</span> ଏବଂ <span class="text-[#0B6B5D] font-bold">ନିର୍ଦ୍ଦିଷ୍ଟ ଯୋଡ଼ି</span> ବୁଝାଏ।',
+        badgeInInto: "IN VS INTO · ସ୍ଥିର vs ଗତି",
+        noteInInto: "ଭିତରକୁ ଯିବା ଗତି = into",
+        badgeSinceFor: "SINCE VS FOR · ଅବଧି",
+        noteSinceFor: "ଆରମ୍ଭ = since, ମୋଟ = for",
+        tapPrompt: "Tap a concept! · ଗୋଟିଏ ନିୟମ ବାଛନ୍ତୁ!",
+        quizEyebrow: "QUICK QUIZ · ଛୋଟ ପ୍ରଶ୍ନ",
+      },
+    };
+
+    const PREP_L3_DATA = [
+      {
+        en: "Movement",
+        hi: "दिशा / गति",
+        or: "ଦିଗ / ଗତି",
+        cardBg: "#CFE4FF",
+        eyebrow: {
+          hi: "PREPOSITIONS OF MOVEMENT · INTO, ACROSS & THROUGH",
+          or: "PREPOSITIONS OF MOVEMENT · INTO, ACROSS ଓ THROUGH",
+        },
+        pre: "The green frog jumped ",
+        word: "into",
+        post: " the cool pond.",
+        sentenceLocal: {
+          hi: "हरा मेंढक ठंडे तालाब के अंदर कूद गया। (बाहर से अंदर जाने की गति = into)",
+          or: "ସବୁଜ ବେଙ୍ଗଟି ଥଣ୍ଡା ପୋଖରୀ ଭିତରକୁ ଡେଇଁପଡ଼ିଲା। (ବାହାରୁ ଭିତରକୁ ଗତି = into)",
+        },
+        pills: {
+          hi: ["into · अंदर की ओर", "onto · ऊपर की ओर", "across · एक पार से दूसरे पार", "through · बीच से होकर", "towards · की ओर", "along · के किनारे-किनारे"],
+          or: ["into · ଭିତରକୁ", "onto · ଉପରକୁ", "across · ଏପାରରୁ ସେପାର", "through · ମଧ୍ୟ ଦେଇ", "towards · ଆଡ଼କୁ", "along · କୂଳେ କୂଳେ"],
+        },
+        quiz: {
+          en: "The express train passed ____ a long dark tunnel.",
+          hi: "एक्सप्रेस ट्रेन एक लंबी अंधेरी सुरंग के बीच से होकर गुजरी।",
+          or: "ଏକ୍ସପ୍ରେସ୍ ଟ୍ରେନ୍ ଗୋଟିଏ ଲମ୍ବା ସୁଡ଼ଙ୍ଗ ମଧ୍ୟ ଦେଇ ଗଲା।",
+          opts: ["on", "through", "between"],
+          ok: "through",
+          right: {
+            hi: "शाबाश! किसी बंद रास्ते या सुरंग के आर-पार जाने के लिए 'through' सही है।",
+            or: "ଶାବାସ୍! କୌଣସି ସୁଡ଼ଙ୍ଗ ବା ବନ୍ଦ ରାସ୍ତା ମଧ୍ୟ ଦେଇ ଯିବା ପାଇଁ 'through' ସଠିକ୍।",
+          },
+          wrong: {
+            hi: "संकेत: सुरंग (tunnel) या जंगल के बीच से होकर गुजरने के लिए 'through' आता है।",
+            or: "ସଂକେତ: ସୁଡ଼ଙ୍ଗ (tunnel) ବା ଜଙ୍ଗଲ ମଧ୍ୟ ଦେଇ ଯିବା ପାଇଁ 'through' ବସେ।",
+          },
+        },
+      },
+      {
+        en: "Since / For",
+        hi: "समय अवधि",
+        or: "ସମୟ ଅବଧି",
+        cardBg: "#DDF7F1",
+        eyebrow: {
+          hi: "SINCE (STARTING POINT) VS FOR (TOTAL DURATION)",
+          or: "SINCE (ଆରମ୍ଭ ସମୟ) ବନାମ FOR (ମୋଟ ସମୟ)",
+        },
+        pre: "It has been raining ",
+        word: "since",
+        post: " early morning.",
+        sentenceLocal: {
+          hi: "सुबह से बारिश हो रही है। (शुरुआती बिंदु = since, कुल गिनती का समय = for)",
+          or: "ସକାଳୁ ବର୍ଷା ହେଉଛି। (ଆରମ୍ଭ ସମୟ = since, ମୋଟ ସମୟ = for)",
+        },
+        pills: {
+          hi: ["since morning · सुबह से", "since 2022 · 2022 से", "since Monday · सोमवार से", "for two hours · 2 घंटों से", "for five days · 5 दिनों से", "until / till · जब तक"],
+          or: ["since morning · ସକାଳୁ", "since 2022 · 2022 ରୁ", "since Monday · ସୋମବାରଠାରୁ", "for two hours · 2 ଘଣ୍ଟା ଧରି", "for five days · 5 ଦିନ ଧରି", "until / till · ପର୍ଯ୍ୟନ୍ତ"],
+        },
+        quiz: {
+          en: "Rohan has lived in this city ____ five years.",
+          hi: "रोहन पाँच साल से इस शहर में रह रहा है।",
+          or: "ରୋହନ ପାଞ୍ଚ ବର୍ଷ ଧରି ଏହି ସହରରେ ରହୁଛି।",
+          opts: ["since", "for", "from"],
+          ok: "for",
+          right: {
+            hi: "बहुत बढ़िया! 'five years' कुल अवधि (duration) है, इसलिए 'for' बिल्कुल सही है।",
+            or: "ବହୁତ ଭଲ! 'five years' ମୋଟ ସମୟ ଅବଧି ଅଟେ, ତେଣୁ 'for' ସମ୍ପୂର୍ଣ୍ଣ ସଠିକ୍।",
+          },
+          wrong: {
+            hi: "याद रखें! साल की गिनती (for 5 years, for 2 hours) के साथ 'for' लगता है, 'since' नहीं।",
+            or: "ମନେରଖନ୍ତୁ! ମୋଟ ସମୟ ଗଣନା (for 5 years) ସହିତ 'for' ବସେ, 'since' ନୁହେଁ।",
+          },
+        },
+      },
+      {
+        en: "By / With",
+        hi: "द्वारा / से",
+        or: "ଦ୍ୱାରା / ସହ",
+        cardBg: "#FFF1B8",
+        eyebrow: {
+          hi: "BY (DOER / TRANSPORT) VS WITH (TOOL / INSTRUMENT)",
+          or: "BY (କର୍ତ୍ତା / ଯାନ) ବନାମ WITH (ଯନ୍ତ୍ର / ଉପକରଣ)",
+        },
+        pre: "She cut the coloured paper ",
+        word: "with",
+        post: " sharp scissors.",
+        sentenceLocal: {
+          hi: "उसने तेज़ कैंची से रंगीन कागज़ काटा। (औज़ार = with, वाहन/कर्ता = by)",
+          or: "ସେ ଧାରୁଆ କଇଁଚିରେ ରଙ୍ଗୀନ କାଗଜ କାଟିଲା। (ଉପକରଣ = with, ଯାନ/କର୍ତ୍ତା = by)",
+        },
+        pills: {
+          hi: ["with a pen · पेन से", "with a knife · चाकू से", "by bus / train · बस/ट्रेन से", "by Ravi · रवि द्वारा", "on foot · पैदल चलकर", "from ... to · से ... तक"],
+          or: ["with a pen · କଲମରେ", "with a knife · ଛୁରୀରେ", "by bus / train · ବସ୍/ଟ୍ରେନ୍‌ରେ", "by Ravi · ରବି ଦ୍ୱାରା", "on foot · ଚାଲିଚାଲି", "from ... to · ଠାରୁ ... ପର୍ଯ୍ୟନ୍ତ"],
+        },
+        quiz: {
+          en: "We travel to school ____ bicycle every day.",
+          hi: "हम रोज़ साइकिल से स्कूल जाते हैं।",
+          or: "ଆମେ ପ୍ରତିଦିନ ସାଇକେଲ୍‌ରେ ସ୍କୁଲ୍ ଯାଉ।",
+          opts: ["with", "by", "in"],
+          ok: "by",
+          right: {
+            hi: "शाबाश! यातायात के साधन (by bus, by train, by bicycle) के साथ 'by' आता है।",
+            or: "ଶାବାସ୍! ଯାତାୟାତ ମାଧ୍ୟମ (by bus, by train, by bicycle) ସହିତ 'by' ବସେ।",
+          },
+          wrong: {
+            hi: "संकेत: यात्रा के वाहन (bicycle, bus, car) से पहले 'by' का प्रयोग होता है।",
+            or: "ସଂକେତ: ଯାତାୟାତ ଯାନ (bicycle, bus, car) ପୂର୍ବରୁ 'by' ବ୍ୟବହାର ହୁଏ।",
+          },
+        },
+      },
+      {
+        en: "Fixed Pairs",
+        hi: "निश्चित जोड़े",
+        or: "ନିର୍ଦ୍ଦିଷ୍ଟ ଯୋଡ଼ି",
+        cardBg: "#E2DBFF",
+        eyebrow: {
+          hi: "FIXED PREPOSITION PAIRS · हमेशा साथ आने वाले शब्द",
+          or: "FIXED PREPOSITION PAIRS · ସବୁବେଳେ ସାଙ୍ଗରେ ବସୁଥିବା ଶବ୍ଦ",
+        },
+        pre: "Riya is very ",
+        word: "good at",
+        post: " drawing and mathematics.",
+        sentenceLocal: {
+          hi: "रिया चित्रकारी और गणित में बहुत अच्छी है। (याद रखें: 'good in' नहीं, 'good at'!)",
+          or: "ରିୟା ଚିତ୍ର ଆଙ୍କିବା ଓ ଗଣିତରେ ବହୁତ ଭଲ। (ମନେରଖନ୍ତୁ: 'good in' ନୁହେଁ, 'good at'!)",
+        },
+        pills: {
+          hi: ["good at · में अच्छा", "afraid of · से डरना", "fond of · का शौकीन", "listen to · को सुनना", "wait for · इंतज़ार करना", "proud of · पर गर्व"],
+          or: ["good at · ରେ ଭଲ", "afraid of · କୁ ଡରିବା", "fond of · ର ସଉକ", "listen to · କୁ ଶୁଣିବା", "wait for · ଅପେକ୍ଷା କରିବା", "proud of · ପାଇଁ ଗର୍ବ"],
+        },
+        quiz: {
+          en: "Our teachers and parents are very proud ____ us.",
+          hi: "हमारे शिक्षकों और माता-पिता को हम पर बहुत गर्व है।",
+          or: "ଆମ ଶିକ୍ଷକ ଏବଂ ବାପାମାଆ ଆମ ପାଇଁ ବହୁତ ଗର୍ବିତ।",
+          opts: ["on", "of", "with"],
+          ok: "of",
+          right: {
+            hi: "शानदार! 'proud' के साथ हमेशा निश्चित संबंधसूचक 'of' (proud of) लगता है।",
+            or: "ବହୁତ ସୁନ୍ଦର! 'proud' ସହିତ ସବୁବେଳେ 'of' (proud of) ବ୍ୟବହାର ହୁଏ।",
+          },
+          wrong: {
+            hi: "याद रखें! 'proud of', 'afraid of' और 'fond of' हमेशा 'of' के साथ आते हैं।",
+            or: "ମନେରଖନ୍ତୁ! 'proud of', 'afraid of' ଏବଂ 'fond of' ସବୁବେଳେ 'of' ସହ ବସନ୍ତି।",
+          },
+        },
+      },
+    ];
+
+    const state = {
+      lang: getInitialLanguage(),
+      selectedIndex: 0,
+      selectedAnswer: "",
+    };
+
+    const btnHomeLink = document.getElementById("btn-home-link");
+    const btnHomeLabel = document.getElementById("btn-home-label");
+    const btnLangHi = document.getElementById("btn-lang-hi");
+    const btnLangOr = document.getElementById("btn-lang-or");
+    const jumpL1 = document.getElementById("jump-l1");
+    const jumpL2 = document.getElementById("jump-l2");
+    const lessonEyebrow = document.getElementById("lesson-eyebrow");
+    const lessonLocalTitle = document.getElementById("lesson-local-title");
+    const defLocal = document.getElementById("def-local");
+    const badgeInInto = document.getElementById("badge-in-into");
+    const noteInInto = document.getElementById("note-in-into");
+    const badgeSinceFor = document.getElementById("badge-since-for");
+    const noteSinceFor = document.getElementById("note-since-for");
+    const tapPrompt = document.getElementById("tap-prompt");
+    const quizEyebrow = document.getElementById("quiz-eyebrow");
+
+    const chipsContainer = document.getElementById("chips-container");
+    const exampleCard = document.getElementById("example-card");
+    const exEyebrow = document.getElementById("ex-eyebrow");
+    const exPre = document.getElementById("ex-pre");
+    const exWord = document.getElementById("ex-word");
+    const exPost = document.getElementById("ex-post");
+    const exLocal = document.getElementById("ex-local");
+    const exPills = document.getElementById("ex-pills");
+
+    const qzEn = document.getElementById("qz-en");
+    const qzLocal = document.getElementById("qz-local");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizFeedback = document.getElementById("quiz-feedback");
+
+    function setLanguage(newLang) {
+      if (state.lang === newLang) return;
+      state.lang = newLang;
+      persistLanguage(newLang);
+      render();
+    }
+
+    function render() {
+      try {
+        const lang = state.lang;
+        const ui = UI_TEXT[lang];
+        const current = PREP_L3_DATA[state.selectedIndex];
+
+        const isHi = lang === "hi";
+        btnLangHi.setAttribute("aria-pressed", String(isHi));
+        btnLangOr.setAttribute("aria-pressed", String(!isHi));
+
+        btnLangHi.className = isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnLangOr.className = !isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnHomeLink.href = `../index.html?lang=${lang}&level=3`;
+        jumpL1.href = `../l1/preposition_L1.html?lang=${lang}`;
+        jumpL2.href = `../l2/preposition_L2.html?lang=${lang}`;
+
+        btnHomeLabel.textContent = ui.homeLabel;
+        lessonEyebrow.textContent = ui.lessonEyebrow;
+        lessonLocalTitle.textContent = ui.lessonLocalTitle;
+        defLocal.innerHTML = ui.defLocalHtml;
+        badgeInInto.textContent = ui.badgeInInto;
+        noteInInto.textContent = ui.noteInInto;
+        badgeSinceFor.textContent = ui.badgeSinceFor;
+        noteSinceFor.textContent = ui.noteSinceFor;
+        tapPrompt.textContent = ui.tapPrompt;
+        quizEyebrow.textContent = ui.quizEyebrow;
+
+        chipsContainer.innerHTML = "";
+        PREP_L3_DATA.forEach((item, index) => {
+          const isSelected = index === state.selectedIndex;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          btn.style.backgroundColor = isSelected ? item.cardBg : "#FFFFFF";
+          btn.className = [
+            "min-h-[54px] px-1 py-1.5 rounded-2xl border-2 border-navy text-navy font-extrabold leading-tight",
+            "flex flex-col items-center justify-center transition-all active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            isSelected ? "shadow-md -translate-y-0.5" : "hover:bg-blue-50",
+          ].join(" ");
+
+          btn.innerHTML = `
+            <span class="text-[11.5px] sm:text-[13.5px]">${item.en}</span>
+            <span class="text-[10px] sm:text-[11px] font-bold text-slateBlue">${item[lang]}</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            state.selectedIndex = index;
+            state.selectedAnswer = "";
+            render();
+          });
+
+          chipsContainer.appendChild(btn);
+        });
+
+        exampleCard.style.backgroundColor = current.cardBg;
+        exEyebrow.textContent = current.eyebrow[lang];
+        exPre.textContent = current.pre;
+        exWord.textContent = current.word;
+        exPost.textContent = current.post;
+        exLocal.textContent = current.sentenceLocal[lang];
+
+        exPills.innerHTML = "";
+        current.pills[lang].forEach((pillText) => {
+          const pill = document.createElement("span");
+          pill.className =
+            "bg-white text-navy text-xs sm:text-[13.5px] font-bold px-3 py-1 rounded-full shadow-xs border border-navy/10";
+          pill.textContent = pillText;
+          exPills.appendChild(pill);
+        });
+
+        const cq = current.quiz;
+        qzEn.textContent = cq.en;
+        qzLocal.textContent = cq[lang];
+
+        quizOptions.innerHTML = "";
+        cq.opts.forEach((label) => {
+          const isChosen = state.selectedAnswer === label;
+          const isCorrect = isChosen && label === cq.ok;
+
+          let bgClass = "bg-[#F2F6FF] hover:bg-blue-100";
+          if (isChosen) {
+            bgClass = isCorrect ? "bg-mintOk" : "bg-softAmber";
+          }
+
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.textContent = label;
+          optBtn.className = [
+            "w-full min-h-[48px] px-2 rounded-2xl border-2 border-navy text-navy text-sm sm:text-[16px] font-extrabold",
+            "transition-transform active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            bgClass,
+          ].join(" ");
+
+          optBtn.addEventListener("click", () => {
+            state.selectedAnswer = label;
+            render();
+          });
+
+          quizOptions.appendChild(optBtn);
+        });
+
+        if (state.selectedAnswer === "") {
+          quizFeedback.classList.add("hidden");
+          quizFeedback.textContent = "";
+        } else if (state.selectedAnswer === cq.ok) {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#DDF7F1] text-[#0B6B5D]";
+          quizFeedback.textContent = cq.right[lang];
+        } else {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#FEF3C7] text-[#92400E]";
+          quizFeedback.textContent = cq.wrong[lang];
+        }
+      } catch (error) {
+        console.error("Failed to render Preposition Level 3:", error);
+      }
+    }
+
+    function loadBrandLogo() {
+      const logoImg = document.getElementById("brand-logo");
+      const logoFallback = document.getElementById("logo-fallback");
+      if (!logoImg || !logoFallback) return;
+
+      const cacheBust = "?v=2";
+      const candidatePaths = [
+        `../assets/logo.png${cacheBust}`,
+        `../assets/Logo.png${cacheBust}`,
+        `../Assets/logo.png${cacheBust}`,
+        `../assets/logo.jpg${cacheBust}`,
+      ];
+      let attempt = 0;
+
+      const handleLogoError = () => {
+        attempt += 1;
+        if (attempt < candidatePaths.length) {
+          logoImg.src = candidatePaths[attempt];
+        } else {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+        }
+      };
+
+      logoImg.addEventListener("error", handleLogoError);
+
+      logoImg.addEventListener("load", () => {
+        logoImg.classList.remove("hidden");
+        logoFallback.classList.add("hidden");
+      });
+
+      if (logoImg.complete && logoImg.naturalWidth === 0) {
+        handleLogoError();
+      }
+    }
+
+    function init() {
+      loadBrandLogo();
+      btnLangHi.addEventListener("click", () => setLanguage("hi"));
+      btnLangOr.addEventListener("click", () => setLanguage("or"));
+      render();
+      requestAnimationFrame(() => document.body.classList.add("e4a-ready"));
+      setTimeout(() => document.body.classList.add("e4a-ready"), 500);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
