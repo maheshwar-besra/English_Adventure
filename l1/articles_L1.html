@@ -39,134 +39,28 @@
     };
   </script>
   <style>
-    /* Prevent FOUC and language-switch flash before Tailwind and JS finish rendering */
-    html { background-color: #DCEBFF; }
-    body { opacity: 0; transition: opacity 0.16s ease-out; }
-    body.e4a-ready { opacity: 1; }
-  </style>
-
-  <style id="e4a-unified-layout">
-  html, body {
-    background-color: #DCEBFF !important;
-  }
-  body {
-    opacity: 1 !important;
-    transition: none !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    min-height: 100vh !important;
-    padding: 12px 10px !important;
-  }
-  main {
-    width: 100% !important;
-    max-width: 540px !important;
-    background-color: #E8F3FF !important;
-    border-radius: 28px !important;
-    border: 2px solid rgba(255, 255, 255, 0.8) !important;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
-    padding: 16px !important;
-  }
-  main > header {
-    gap: 10px !important;
-  }
-  main > header > div:first-child {
-    gap: 12px !important;
-  }
-  main > header [aria-label*="logo"],
-  main > header > div:first-child > img#brand-logo {
-    width: 64px !important;
-    height: 64px !important;
-    border-radius: 9999px !important;
-    background-color: #ffffff !important;
-    border: 2px solid #ffffff !important;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
-    overflow: hidden !important;
-    flex: none !important;
-  }
-  main > header [aria-label*="logo"] img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-  }
-  main > header h1 {
-    font-size: 22px !important;
-    line-height: 1.25 !important;
-    letter-spacing: -0.025em !important;
-  }
-  main > header p {
-    font-size: 12px !important;
-    line-height: 1.375 !important;
-    margin-top: 0 !important;
-  }
-  main > header p span:last-child {
-    font-weight: 400 !important;
-  }
-  /* Normalize Language Toggle & Home Button across all 39 topics (including Sentence L1-L3) */
-  main > header [role="group"] {
-    padding: 2px !important;
-    border-radius: 12px !important;
-    border: 1.5px solid #1B2A4E !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-  main > header [role="group"] button {
-    padding: 2px 8px !important;
-    border-radius: 8px !important;
-    font-size: 11px !important;
-    line-height: 16px !important;
-    font-weight: 800 !important;
-  }
-  main > header a[id*="home"] {
-    padding: 2px 8px !important;
-    border-radius: 12px !important;
-    border: 1.5px solid #1B2A4E !important;
-    font-size: 10px !important;
-    line-height: 15px !important;
-    font-weight: 800 !important;
-  }
-  @media (min-width: 640px) {
+    /* Unified E4A layout: instant paint on #DCEBFF with zero blank-screen flicker */
+    html, body {
+      background-color: #DCEBFF;
+    }
     body {
-      padding: 24px 16px !important;
+      opacity: 1;
+      transition: none;
     }
-    main {
-      border-radius: 32px !important;
-      padding: 24px !important;
-    }
-    main > header [aria-label*="logo"],
-    main > header > div:first-child > img#brand-logo {
-      width: 76px !important;
-      height: 76px !important;
-    }
-    main > header h1 {
-      font-size: 29px !important;
-    }
-    main > header p {
-      font-size: 14px !important;
-    }
-    main > header [role="group"] button {
-      font-size: 12px !important;
-    }
-    main > header a[id*="home"] {
-      font-size: 11px !important;
-    }
-  }
-</style>
+  </style>
 </head>
-<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex items-center justify-center p-2 sm:p-6">
+<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
 
   <!-- Main 9:16 Articles Level 1 Container -->
   <main
-    class="w-full max-w-[540px] bg-skyBg rounded-3xl shadow-xl p-4 sm:p-7 flex flex-col gap-3.5 overflow-hidden border border-blue-100"
+    class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl border-2 border-white/80 p-4 sm:p-6 flex flex-col gap-3.5 overflow-hidden"
     aria-label="Articles Level 1 Basic Banner"
   >
     <!-- Header Section: Brand Logo & Author on Left, Toggle + Home Stacked on Right -->
-    <header class="flex items-center justify-between gap-2 sm:gap-3">
+    <header class="flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-3 min-w-0">
         <div
-          class="w-16 h-16 sm:w-[78px] sm:h-[78px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-brandBlue/20"
+          class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-white"
           aria-label="E4A Study Class logo"
         >
           <img
@@ -192,10 +86,10 @@
         </div>
 
         <div class="flex flex-col min-w-0">
-          <h1 class="text-[22px] sm:text-[30px] font-extrabold leading-none tracking-tight text-navy">
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight text-navy truncate">
             E4A Study Class
           </h1>
-          <p class="text-[11.5px] sm:text-[13.5px] leading-snug mt-0.5">
+          <p class="text-[12px] sm:text-[14px] leading-snug">
             <span class="block font-bold text-navy/85">Education for All</span>
             <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
           </p>
@@ -272,17 +166,17 @@
       <div class="grid grid-cols-2 gap-2.5 mt-1">
         <div class="bg-[#E6F0FF] border border-blue-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
           <div id="badge-a" class="text-[11px] font-extrabold text-[#1D4ED8] uppercase tracking-wide mb-0.5">
-            USE 'A' · व्यंजन से पहले
+            USE 'A' · व्यंजन ध्वनि से पहले
           </div>
           <strong class="font-extrabold">a ball, a cat, a pen</strong>
-          <div id="note-a" class="text-[12px] font-semibold text-[#1D4ED8] mt-0.5">Consonant letters</div>
+          <div id="note-a" class="text-[12px] font-semibold text-[#1D4ED8] mt-0.5">Consonant sounds</div>
         </div>
         <div class="bg-[#DDF7F1] border border-teal-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
           <div id="badge-an" class="text-[11px] font-extrabold text-[#0B6B5D] uppercase tracking-wide mb-0.5">
-            USE 'AN' · स्वर से पहले
+            USE 'AN' · स्वर ध्वनि से पहले
           </div>
           <strong class="font-extrabold">an apple, an owl</strong>
-          <div id="note-an" class="text-[12px] font-semibold text-[#0B6B5D] mt-0.5">Vowels: a, e, i, o, u</div>
+          <div id="note-an" class="text-[12px] font-semibold text-[#0B6B5D] mt-0.5">Vowel sounds (often a, e, i, o, u)</div>
         </div>
       </div>
     </section>
@@ -375,10 +269,10 @@
         lessonEyebrow: "Level 1 · Basic · बुनियादी स्तर",
         lessonLocalTitle: "आर्टिकल",
         defLocalHtml: 'हम किसी <strong>एक</strong> वस्तु या नाम से पहले <span class="text-brandBlue font-bold">A</span> या <span class="text-warmOrange font-bold">An</span> लगाते हैं।',
-        badgeA: "USE 'A' · व्यंजन से पहले",
-        noteA: "Consonant letters",
-        badgeAn: "USE 'AN' · स्वर से पहले",
-        noteAn: "Vowels: a, e, i, o, u",
+        badgeA: "USE 'A' · व्यंजन ध्वनि से पहले",
+        noteA: "Consonant sounds",
+        badgeAn: "USE 'AN' · स्वर ध्वनि से पहले",
+        noteAn: "Vowel sounds (often a, e, i, o, u)",
         tapPrompt: "Tap a rule! · एक नियम पर टैप करो!",
         quizEyebrow: "QUICK QUIZ · छोटा सवाल",
       },
@@ -387,10 +281,10 @@
         lessonEyebrow: "Level 1 · Basic · ମୌଳିକ ସ୍ତର",
         lessonLocalTitle: "ଆର୍ଟିକିଲ୍",
         defLocalHtml: 'ଆମେ କୌଣସି <strong>ଗୋଟିଏ</strong> ନାମ ପୂର୍ବରୁ <span class="text-brandBlue font-bold">A</span> କିମ୍ବା <span class="text-warmOrange font-bold">An</span> ବ୍ୟବହାର କରୁ।',
-        badgeA: "USE 'A' · ବ୍ୟଞ୍ଜନ ପୂର୍ବରୁ",
-        noteA: "Consonant letters",
-        badgeAn: "USE 'AN' · ସ୍ୱର ପୂର୍ବରୁ",
-        noteAn: "Vowels: a, e, i, o, u",
+        badgeA: "USE 'A' · ବ୍ୟଞ୍ଜନ ଧ୍ୱନି ପୂର୍ବରୁ",
+        noteA: "Consonant sounds",
+        badgeAn: "USE 'AN' · ସ୍ୱର ଧ୍ୱନି ପୂର୍ବରୁ",
+        noteAn: "Vowel sounds (often a, e, i, o, u)",
         tapPrompt: "Tap a rule! · ଗୋଟିଏ ନିୟମରେ ଟ୍ୟାପ୍ କର!",
         quizEyebrow: "QUICK QUIZ · ଛୋଟ ପ୍ରଶ୍ନ",
       },
@@ -403,15 +297,15 @@
         or: "ବ୍ୟଞ୍ଜନ (A)",
         cardBg: "#CFE4FF",
         eyebrow: {
-          hi: "USE 'A' BEFORE CONSONANTS · व्यंजन से शुरू होने वाले शब्द",
-          or: "USE 'A' BEFORE CONSONANTS · ବ୍ୟଞ୍ଜନରୁ ଆରମ୍ଭ ଶବ୍ଦ",
+          hi: "USE 'A' BEFORE CONSONANT SOUNDS · व्यंजन ध्वनि से शुरू होने वाले शब्द",
+          or: "USE 'A' BEFORE CONSONANT SOUNDS · ବ୍ୟଞ୍ଜନ ଧ୍ୱନିରୁ ଆରମ୍ଭ ଶବ୍ଦ",
         },
         pre: "Riya has ",
         word: "a red kite",
         post: ".",
         sentenceLocal: {
-          hi: "रिया के पास एक लाल पतंग है। (b, c, d, f, k, p, r... से पहले 'a')",
-          or: "ରିୟା ପାଖରେ ଗୋଟିଏ ଲାଲ୍ ଗୁଡ଼ି ଅଛି। (b, c, d, f, k, p, r... ପୂର୍ବରୁ 'a')",
+          hi: "रिया के पास एक लाल पतंग है। (व्यंजन ध्वनि जैसे b, c, d, f, k, p, r... से पहले 'a')",
+          or: "ରିୟା ପାଖରେ ଗୋଟିଏ ଲାଲ୍ ଗୁଡ଼ି ଅଛି। (ବ୍ୟଞ୍ଜନ ଧ୍ୱନି b, c, d, f, k, p, r... ପୂର୍ବରୁ 'a')",
         },
         pills: {
           hi: ["a book · एक किताब", "a dog · एक कुत्ता", "a tree · एक पेड़", "a cup · एक कप", "a girl · एक लड़की", "a mango · एक आम"],
@@ -424,12 +318,12 @@
           opts: ["a", "an", "two"],
           ok: "a",
           right: {
-            hi: "शाबाश! 'big' व्यंजन 'b' से शुरू होता है, इसलिए 'a' सही है।",
-            or: "ଶାବାସ୍! 'big' ବ୍ୟଞ୍ଜନ 'b' ରୁ ଆରମ୍ଭ ହୋଇଛି, ତେଣୁ 'a' ସଠିକ୍ ଅଟେ।",
+            hi: "शाबाश! 'big' की पहली ध्वनि व्यंजन ('b') है, इसलिए 'a' सही है।",
+            or: "ଶାବାସ୍! 'big' ର ପ୍ରଥମ ଧ୍ୱନି ବ୍ୟଞ୍ଜନ ('b'), ତେଣୁ 'a' ସଠିକ୍ ଅଟେ।",
           },
           wrong: {
-            hi: "फिर से कोशिश करो! 'big' शब्द 'b' (consonant) से शुरू होता है।",
-            or: "ପୁଣି ଚେଷ୍ଟା କର! 'big' ଶବ୍ଦ 'b' (consonant) ରୁ ଆରମ୍ଭ ହୋଇଛି।",
+            hi: "फिर से कोशिश करो! 'big' शब्द व्यंजन ध्वनि ('b') से शुरू होता है।",
+            or: "ପୁଣି ଚେଷ୍ଟା କର! 'big' ଶବ୍ଦ ବ୍ୟଞ୍ଜନ ଧ୍ୱନି ('b') ରୁ ଆରମ୍ଭ ହୋଇଛି।",
           },
         },
       },
@@ -439,15 +333,15 @@
         or: "ସ୍ୱର (An)",
         cardBg: "#DDF7F1",
         eyebrow: {
-          hi: "USE 'AN' BEFORE VOWELS (A, E, I, O, U)",
-          or: "USE 'AN' BEFORE VOWELS (A, E, I, O, U)",
+          hi: "USE 'AN' BEFORE VOWEL SOUNDS · स्वर ध्वनि से पहले",
+          or: "USE 'AN' BEFORE VOWEL SOUNDS · ସ୍ୱର ଧ୍ୱନି ପୂର୍ବରୁ",
         },
         pre: "Ravi eats ",
         word: "an apple",
         post: " every morning.",
         sentenceLocal: {
-          hi: "रवि रोज़ सुबह एक सेब खाता है। (a, e, i, o, u से पहले 'an')",
-          or: "ରବି ପ୍ରତିଦିନ ସକାଳେ ଗୋଟିଏ ସେଓ ଖାଏ। (a, e, i, o, u ପୂର୍ବରୁ 'an')",
+          hi: "रवि रोज़ सुबह एक सेब खाता है। (स्वर ध्वनि a, e, i, o, u से पहले 'an')",
+          or: "ରବି ପ୍ରତିଦିନ ସକାଳେ ଗୋଟିଏ ସେଓ ଖାଏ। (ସ୍ୱର ଧ୍ୱନି a, e, i, o, u ପୂର୍ବରୁ 'an')",
         },
         pills: {
           hi: ["an ant · एक चींटी", "an egg · एक अंडा", "an igloo · एक इग्लू", "an orange · एक संतरा", "an umbrella · एक छाता", "an elephant · एक हाथी"],
@@ -460,12 +354,12 @@
           opts: ["a", "an", "the"],
           ok: "an",
           right: {
-            hi: "बहुत बढ़िया! 'umbrella' स्वर 'u' से शुरू होता है, इसलिए 'an' सही है।",
-            or: "ବହୁତ ଭଲ! 'umbrella' ସ୍ୱର 'u' ରୁ ଆରମ୍ଭ ହୋଇଛି, ତେଣୁ 'an' ସଠିକ୍ ଅଟେ।",
+            hi: "बहुत बढ़िया! 'umbrella' की पहली ध्वनि स्वर ('u') है, इसलिए 'an' सही है।",
+            or: "ବହୁତ ଭଲ! 'umbrella' ର ପ୍ରଥମ ଧ୍ୱନି ସ୍ୱର ('u'), ତେଣୁ 'an' ସଠିକ୍ ଅଟେ।",
           },
           wrong: {
-            hi: "याद रखो! a, e, i, o, u (vowels) से शुरू होने वाले शब्दों से पहले 'an' आता है।",
-            or: "ମନେରଖ! a, e, i, o, u (vowels) ରୁ ଆରମ୍ଭ ଶବ୍ଦ ପୂର୍ବରୁ 'an' ବସେ।",
+            hi: "याद रखो! स्वर ध्वनि (a, e, i, o, u) से शुरू होने वाले शब्दों से पहले 'an' आता है।",
+            or: "ମନେରଖ! ସ୍ୱର ଧ୍ୱନି (a, e, i, o, u) ରୁ ଆରମ୍ଭ ଶବ୍ଦ ପୂର୍ବରୁ 'an' ବସେ।",
           },
         },
       },
@@ -482,26 +376,26 @@
         word: "an owl",
         post: " sitting on the branch!",
         sentenceLocal: {
-          hi: "डाली पर बैठे एक उल्लू को देखो! ('owl' स्वर 'o' से शुरू होता है)",
-          or: "ଡାଳରେ ବସିଥିବା ଗୋଟିଏ ପେଚାକୁ ଦେଖ! ('owl' ସ୍ୱର 'o' ରୁ ଆରମ୍ଭ)",
+          hi: "डाली पर बैठे एक उल्लू को देखो! ('owl' स्वर ध्वनि 'o' से शुरू होता है)",
+          or: "ଡାଳରେ ବସିଥିବା ଗୋଟିଏ ପେଚାକୁ ଦେଖ! ('owl' ସ୍ୱର ଧ୍ୱନି 'o' ରୁ ଆରମ୍ଭ)",
         },
         pills: {
-          hi: ["A → an axe", "E → an engine", "I → an ice-cream", "O → an onion", "U → an urn", "21 others → A"],
-          or: ["A → an axe", "E → an engine", "I → an ice-cream", "O → an onion", "U → an urn", "21 others → A"],
+          hi: ["A → an axe", "E → an engine", "I → an inkpot", "O → an onion", "U → an urn", "Consonant sounds → A"],
+          or: ["A → an axe", "E → an engine", "I → an inkpot", "O → an onion", "U → an urn", "Consonant sounds → A"],
         },
         quiz: {
           en: "Which word needs 'an' before it?",
           hi: "इनमें से किस शब्द से पहले 'an' लगेगा?",
           or: "ଏଥିରୁ କେଉଁ ଶବ୍ଦ ପୂର୍ବରୁ 'an' ଲାଗିବ?",
-          opts: ["parrot", "ice-cream", "pencil"],
-          ok: "ice-cream",
+          opts: ["parrot", "insect", "pencil"],
+          ok: "insect",
           right: {
-            hi: "शाबाश! 'ice-cream' स्वर 'i' से शुरू होता है, इसलिए 'an ice-cream' सही है।",
-            or: "ଶାବାସ୍! 'ice-cream' ସ୍ୱର 'i' ରୁ ଆରମ୍ଭ, ତେଣୁ 'an ice-cream' ସଠିକ୍ ଅଟେ।",
+            hi: "शाबाश! 'insect' की शुरुआत स्वर ध्वनि ('i') से होती है, इसलिए 'an insect' सही है।",
+            or: "ଶାବାସ୍! 'insect' ର ଆରମ୍ଭ ସ୍ୱର ଧ୍ୱନି ('i') ରୁ ହୁଏ, ତେଣୁ 'an insect' ସଠିକ୍ ଅଟେ।",
           },
           wrong: {
-            hi: "संकेत: वह शब्द ढूँढो जो a, e, i, o या u से शुरू होता है।",
-            or: "ସଂକେତ: ସେହି ଶବ୍ଦ ଖୋଜ ଯାହା a, e, i, o କିମ୍ବା u ରୁ ଆରମ୍ଭ ହୋଇଛି।",
+            hi: "संकेत: वह शब्द ढूँढो जो स्वर ध्वनि (a, e, i, o या u) से शुरू होता है।",
+            or: "ସଂକେତ: ସେହି ଶବ୍ଦ ଖୋଜ ଯାହା ସ୍ୱର ଧ୍ୱନି (a, e, i, o କିମ୍ବା u) ରୁ ଆରମ୍ଭ ହୋଇଛି।",
           },
         },
       },
