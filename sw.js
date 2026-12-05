@@ -8,7 +8,7 @@
  * - HTML pages, Tailwind CDN & Google Fonts: Stale-While-Revalidate with offline fallback
  */
 
-const CACHE_NAME = "e4a-grammar-v15";
+const CACHE_NAME = "e4a-grammar-v16";
 
 // Core app shell files (must cache for offline launch)
 const CORE_ASSETS = [
@@ -116,7 +116,7 @@ self.addEventListener("install", (event) => {
   );
 });
 
-// Activate: delete older cache versions (including old logo.png) and take control of open tabs
+// Activate: delete older cache versions and take control of open tabs
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
@@ -178,7 +178,6 @@ self.addEventListener("fetch", (event) => {
             })
             .catch(() => cached || cache.match("./index.html"));
 
-          // Serve immediately from cache if available; otherwise wait for network
           return cached || networkFetch;
         })
       )
@@ -198,7 +197,6 @@ self.addEventListener("fetch", (event) => {
         cache.match(req).then((cached) => {
           const networkFetch = fetch(req)
             .then((res) => {
-              // Cache both normal (200) and opaque CORS responses
               if (res && (res.ok || res.type === "opaque")) {
                 cache.put(req, res.clone());
               }
