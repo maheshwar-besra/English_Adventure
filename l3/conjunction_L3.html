@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Conjunction (Level 3 · Advanced) – E4A Study Class</title>
+
+  <!-- Load Tailwind CSS for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Baloo 2, Noto Sans Devanagari (Hindi), and Noto Sans Oriya (Odia) fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["'Baloo 2'", "'Noto Sans Devanagari'", "'Noto Sans Oriya'", "system-ui", "sans-serif"],
+          },
+          colors: {
+            navy: "#1B2A4E",
+            slateBlue: "#3A4A72",
+            skyBg: "#E8F3FF",
+            brandBlue: "#2F6BFF",
+            sunny: "#FFD23F",
+            warmOrange: "#D9531E",
+            mintOk: "#2EC4B6",
+            softAmber: "#FDE68A",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Prevent FOUC and language-switch flash before Tailwind and JS finish rendering */
+    html { background-color: #faf9f5; }
+    body { opacity: 0; transition: opacity 0.16s ease-out; }
+    body.e4a-ready { opacity: 1; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#faf9f5] font-display text-navy flex items-center justify-center p-2 sm:p-6">
+
+  <!-- Main 9:16 Conjunction Level 3 Container -->
+  <main
+    class="w-full max-w-[540px] bg-skyBg rounded-3xl shadow-xl p-4 sm:p-7 flex flex-col gap-3.5 overflow-hidden border border-blue-100"
+    aria-label="Conjunction Level 3 Advanced Banner"
+  >
+    <!-- Header Section -->
+    <header class="flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="w-16 h-16 sm:w-[78px] sm:h-[78px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-brandBlue/20"
+          aria-label="E4A Study Class logo"
+        >
+          <img
+            id="brand-logo"
+            src="../assets/logo.png?v=2"
+            alt="E4A Study Class logo"
+            class="w-full h-full object-cover"
+          />
+          <svg
+            id="logo-fallback"
+            viewBox="0 0 80 80"
+            class="hidden w-14 h-14 sm:w-16 sm:h-16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="40" cy="40" r="36" fill="#E8F3FF" />
+            <path d="M18 32L40 20L62 32L40 44L18 32Z" fill="#2F6BFF" />
+            <path d="M26 38V50C26 53 32 57 40 57C48 57 54 53 54 50V38" stroke="#1B2A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="62" cy="44" r="3.5" fill="#FFD23F" />
+            <path d="M62 32V42" stroke="#1B2A4E" stroke-width="2.5" stroke-linecap="round" />
+            <text x="40" y="71" text-anchor="middle" fill="#1B2A4E" font-size="13" font-weight="800" font-family="Baloo 2, sans-serif">E4A</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-col min-w-0">
+          <h1 class="text-[22px] sm:text-[30px] font-extrabold leading-none tracking-tight text-navy">
+            E4A Study Class
+          </h1>
+          <p class="text-[11.5px] sm:text-[13.5px] leading-snug mt-0.5">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Action Stack -->
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <div
+          class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            id="btn-lang-hi"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="true"
+          >
+            हिन्दी
+          </button>
+          <button
+            id="btn-lang-or"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="false"
+          >
+            ଓଡ଼ିଆ
+          </button>
+        </div>
+
+        <a
+          id="btn-home-link"
+          href="../index.html?lang=hi&level=3"
+          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy whitespace-nowrap"
+          aria-label="Back to Home"
+        >
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+          </svg>
+          <span id="btn-home-label">Home · पाठ</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Lesson Title Banner -->
+    <section class="bg-brandBlue rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col gap-1 shadow-sm">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-eyebrow" class="text-[14px] sm:text-[16px] font-bold text-sunny leading-tight">
+          Level 3 · Advanced · उच्च स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <a id="jump-l1" href="../l1/conjunction_L1.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L1</a>
+          <a id="jump-l2" href="../l2/conjunction_L2.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L2</a>
+          <span class="bg-sunny text-navy px-2 py-0.5 rounded-full">L3</span>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 sm:gap-4 flex-wrap">
+        <span class="text-3xl sm:text-[40px] font-extrabold leading-none">Advanced Conjunctions</span>
+        <span id="lesson-local-title" class="text-2xl sm:text-[26px] font-extrabold leading-tight">उच्च समुच्चयबोधक</span>
+      </div>
+    </section>
+
+    <!-- Overview & Comparison Card -->
+    <section class="bg-white rounded-[24px] p-4 sm:px-5 sm:py-4 flex flex-col gap-2 shadow-sm">
+      <p class="text-[16px] sm:text-[18.5px] font-bold leading-snug">
+        Advanced conjunctions show <span class="text-brandBlue">contrast</span> (although), <span class="text-warmOrange">conditions</span> (unless), and <span class="text-[#0B6B5D]">correlative pairs</span>.
+      </p>
+      <p id="def-local" class="text-[14.5px] sm:text-[16px] font-medium leading-snug text-slateBlue">
+        उच्च समुच्चयबोधक <span class="text-brandBlue font-bold">विरोधाभास</span> (although), <span class="text-warmOrange font-bold">नकारात्मक शर्त</span> (unless) और <span class="text-[#0B6B5D] font-bold">युग्म जोड़ों</span> को जोड़ते हैं।
+      </p>
+
+      <!-- Side-by-Side Comparison -->
+      <div class="grid grid-cols-2 gap-2.5 mt-1">
+        <div class="bg-[#E6F0FF] border border-blue-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-sub" class="text-[11px] font-extrabold text-[#1D4ED8] uppercase tracking-wide mb-0.5">
+            SUBORDINATING · आश्रित
+          </div>
+          <strong class="font-extrabold">although, unless, while</strong>
+          <div id="note-sub" class="text-[12px] font-semibold text-[#1D4ED8] mt-0.5">मुख्य वाक्य से जोड़ें</div>
+        </div>
+        <div class="bg-[#DDF7F1] border border-teal-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-corr" class="text-[11px] font-extrabold text-[#0B6B5D] uppercase tracking-wide mb-0.5">
+            CORRELATIVE · जोड़े
+          </div>
+          <strong class="font-extrabold">either...or · neither...nor</strong>
+          <div id="note-corr" class="text-[12px] font-semibold text-[#0B6B5D] mt-0.5">हमेशा जोड़े में आते हैं</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 4-Tab Rule Selector -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-base sm:text-[17px] font-bold text-navy">
+        Tap a conjunction rule! · एक नियम चुनें!
+      </div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="group" aria-label="Advanced conjunction rules">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Dynamic Example & 6 Word-Pills Card -->
+    <section
+      id="example-card"
+      class="rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm transition-colors duration-200"
+      aria-live="polite"
+    >
+      <div id="ex-eyebrow" class="text-[12px] sm:text-[13px] font-extrabold tracking-wider uppercase text-navy"></div>
+
+      <div class="text-lg sm:text-[22px] font-extrabold leading-snug text-navy">
+        <span id="ex-pre"></span><span id="ex-word" class="bg-white rounded-xl px-2.5 py-0.5 text-warmOrange inline-block shadow-sm"></span><span id="ex-post"></span>
+      </div>
+
+      <div id="ex-local" class="text-sm sm:text-[16.5px] font-medium leading-snug text-slateBlue"></div>
+
+      <!-- 6 Bilingual Example Word Pills -->
+      <div id="ex-pills" class="flex flex-wrap gap-2 mt-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Interactive Quick Quiz Card -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm">
+      <div id="quiz-eyebrow" class="text-[12px] font-extrabold text-warmOrange tracking-widest uppercase">
+        QUICK QUIZ · छोटा सवाल
+      </div>
+      <div id="qz-en" class="text-base sm:text-[18px] font-extrabold leading-snug text-navy"></div>
+      <div id="qz-local" class="text-sm sm:text-[15px] font-medium text-slateBlue"></div>
+
+      <!-- Quiz Option Buttons -->
+      <div id="quiz-options" class="grid grid-cols-3 gap-2 mt-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Quiz Feedback Banner -->
+      <div
+        id="quiz-feedback"
+        class="hidden text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5"
+        aria-live="polite"
+      ></div>
+    </section>
+  </main>
+
+  <script>
+    const LANG_STORAGE_KEY = "e4a_lang";
+
+    function getInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem(LANG_STORAGE_KEY, urlLang); } catch (_) {}
+          return urlLang;
+        }
+      } catch (_) {}
+
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (_) {}
+
+      return "hi";
+    }
+
+    function persistLanguage(lang) {
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+    }
+
+    const UI_TEXT = {
+      hi: {
+        homeLabel: "Home · पाठ",
+        lessonEyebrow: "Level 3 · Advanced · उच्च स्तर",
+        lessonLocalTitle: "उच्च समुच्चयबोधक",
+        defLocalHtml: 'उच्च समुच्चयबोधक <span class="text-brandBlue font-bold">विरोधाभास</span> (although), <span class="text-warmOrange font-bold">नकारात्मक शर्त</span> (unless) और <span class="text-[#0B6B5D] font-bold">युग्म जोड़ों</span> को जोड़ते हैं।',
+        badgeSub: "SUBORDINATING · आश्रित",
+        noteSub: "मुख्य वाक्य से जोड़ें",
+        badgeCorr: "CORRELATIVE · जोड़े",
+        noteCorr: "हमेशा जोड़े में आते हैं",
+        tapPrompt: "Tap a conjunction rule! · एक नियम चुनें!",
+        quizEyebrow: "QUICK QUIZ · छोटा सवाल",
+      },
+      or: {
+        homeLabel: "Home · ପାଠ",
+        lessonEyebrow: "Level 3 · Advanced · ଉଚ୍ଚ ସ୍ତର",
+        lessonLocalTitle: "ଉଚ୍ଚ ସଂଯୋଜକ",
+        defLocalHtml: 'ଉଚ୍ଚ ସଂଯୋଜକ <span class="text-brandBlue font-bold">ବିରୋଧାଭାସ</span> (although), <span class="text-warmOrange font-bold">ନାସ୍ତିବାଚକ ସର୍ତ୍ତ</span> (unless) ଏବଂ <span class="text-[#0B6B5D] font-bold">ଯୁଗ୍ମ ଯୋଡ଼ି</span> ଯୋଡ଼ିଥାଏ।',
+        badgeSub: "SUBORDINATING · ଆଶ୍ରିତ",
+        noteSub: "ମୁଖ୍ୟ ବାକ୍ୟ ସହ ଯୋଡ଼େ",
+        badgeCorr: "CORRELATIVE · ଯୋଡ଼ି",
+        noteCorr: "ସବୁବେଳେ ଯୋଡ଼ିରେ ଆସନ୍ତି",
+        tapPrompt: "Tap a conjunction rule! · ଗୋଟିଏ ନିୟମ ବାଛନ୍ତୁ!",
+        quizEyebrow: "QUICK QUIZ · ଛୋଟ ପ୍ରଶ୍ନ",
+      },
+    };
+
+    const CONJ_L3_DATA = [
+      {
+        en: "Although",
+        hi: "हालाँकि",
+        or: "ଯଦିଓ",
+        cardBg: "#CFE4FF",
+        eyebrow: {
+          hi: "CONTRAST: ALTHOUGH / THOUGH · NEVER USE 'BUT' WITH IT!",
+          or: "CONTRAST: ALTHOUGH / THOUGH · ଏହା ସହ 'BUT' ଲାଗେ ନାହିଁ!",
+        },
+        pre: "",
+        word: "Although",
+        post: " it was raining, they played the match.",
+        sentenceLocal: {
+          hi: "हालाँकि बारिश हो रही थी, फिर भी उन्होंने मैच खेला। (Although के साथ कभी 'but' न लगाएँ!)",
+          or: "ଯଦିଓ ବର୍ଷା ହେଉଥିଲା, ତଥାପି ସେମାନେ ମ୍ୟାଚ୍ ଖେଳିଲେ। (Although ସହ କେବେ 'but' ବସେ ନାହିଁ!)",
+        },
+        pills: {
+          hi: ["although · हालाँकि", "though · यद्यपि", "even though · भले ही", "yet · फिर भी", "✗ Although..., but...", "✓ Although..., yet..."],
+          or: ["although · ଯଦିଓ", "though · ଯଦ୍ୟପି", "even though · ଏପରିକି ଯଦିଓ", "yet · ତଥାପି", "✗ Although..., but...", "✓ Although..., yet..."],
+        },
+        quiz: {
+          en: "____ he was very tired, he completed his science project.",
+          hi: "____ वह बहुत थका हुआ था, उसने अपना विज्ञान प्रोजेक्ट पूरा किया।",
+          or: "____ ସେ ବହୁତ କ୍ଳାନ୍ତ ଥିଲା, ସେ ତା' ବିଜ୍ଞାନ ପ୍ରୋଜେକ୍ଟ ସାରିଲା।",
+          opts: ["Although", "Because", "Unless"],
+          ok: "Although",
+          right: {
+            hi: "शाबाश! थके होने के बावजूद काम पूरा करना विरोधाभास है, इसलिए 'Although' सही है।",
+            or: "ଶାବାସ୍! କ୍ଳାନ୍ତ ହୋଇ ମଧ୍ୟ କାମ ସାରିବା ବିରୋଧାଭାସ, ତେଣୁ 'Although' ସଠିକ୍।",
+          },
+          wrong: {
+            hi: "संकेत: दो विपरीत बातों को वाक्य की शुरुआत से जोड़ने के लिए 'Although' आता है।",
+            or: "ସଂକେତ: ଦୁଇଟି ବିପରୀତ କଥାକୁ ବାକ୍ୟ ଆରମ୍ଭରୁ ଯୋଡ଼ିବାକୁ 'Although' ବସେ।",
+          },
+        },
+      },
+      {
+        en: "Unless",
+        hi: "जब तक नहीं",
+        or: "ଯଦି ନ",
+        cardBg: "#DDF7F1",
+        eyebrow: {
+          hi: "UNLESS = IF ... NOT · नकारात्मक शर्त (NO 'NOT' AFTER UNLESS)",
+          or: "UNLESS = IF ... NOT · ନାସ୍ତିବାଚକ ସର୍ତ୍ତ ('NOT' ଲାଗେ ନାହିଁ)",
+        },
+        pre: "You will not succeed ",
+        word: "unless",
+        post: " you work hard.",
+        sentenceLocal: {
+          hi: "जब तक तुम कड़ी मेहनत नहीं करोगे, सफल नहीं होगे। ('unless' में पहले से 'not' छिपा है)",
+          or: "ଯଦି ତୁମେ କଠିନ ପରିଶ୍ରମ ନ କର, ତେବେ ସଫଳ ହେବ ନାହିଁ। ('unless' ଭିତରେ 'not' ଥାଏ)",
+        },
+        pills: {
+          hi: ["unless · यदि ... नहीं", "until · जब तक (समय)", "unless you hurry · यदि जल्दी न करो", "wait until 5 pm · 5 बजे तक", "✗ unless you don't", "✓ unless you do"],
+          or: ["unless · ଯଦି ... ନ", "until · ପର୍ଯ୍ୟନ୍ତ (ସମୟ)", "unless you hurry · ଯଦି ଶୀଘ୍ର ନ କର", "wait until 5 pm · 5ଟା ପର୍ଯ୍ୟନ୍ତ", "✗ unless you don't", "✓ unless you do"],
+        },
+        quiz: {
+          en: "You cannot win the race ____ you practice every day.",
+          hi: "तुम दौड़ नहीं जीत सकते ____ तुम रोज़ अभ्यास करो।",
+          or: "ତୁମେ ଦୌଡ଼ ଜିତିପାରିବ ନାହିଁ ____ ତୁମେ ପ୍ରତିଦିନ ଅଭ୍ୟାସ କର।",
+          opts: ["unless", "so", "and"],
+          ok: "unless",
+          right: {
+            hi: "बहुत बढ़िया! 'unless you practice' का अर्थ है 'यदि तुम अभ्यास नहीं करोगे'।",
+            or: "ବହୁତ ଭଲ! 'unless you practice' ଅର୍ଥ 'ଯଦି ତୁମେ ଅଭ୍ୟାସ ନ କର'।",
+          },
+          wrong: {
+            hi: "याद रखें! 'यदि ... नहीं' (if not) का भाव देने के लिए 'unless' का प्रयोग होता है।",
+            or: "ମନେରଖନ୍ତୁ! 'ଯଦି ... ନ' (if not) ଅର୍ଥ ପାଇଁ 'unless' ବ୍ୟବହାର ହୁଏ।",
+          },
+        },
+      },
+      {
+        en: "While",
+        hi: "दौरान / जबकि",
+        or: "ସେହି ସମୟରେ",
+        cardBg: "#FFF1B8",
+        eyebrow: {
+          hi: "WHILE (TWO ACTIONS TOGETHER) & AS SOON AS",
+          or: "WHILE (ଏକାସାଙ୍ଗରେ ଦୁଇ କାମ) ଓ AS SOON AS",
+        },
+        pre: "Mom was cooking dinner ",
+        word: "while",
+        post: " I was studying.",
+        sentenceLocal: {
+          hi: "मम्मी रात का खाना बना रही थीं जब मैं पढ़ रहा था। (दो काम एक साथ चल रहे हों = while)",
+          or: "ମାଆ ରାତ୍ରୀ ଭୋଜନ ରାନ୍ଧୁଥିଲେ ସେହି ସମୟରେ ମୁଁ ପଢ଼ୁଥିଲି। (ଦୁଇ କାମ ଏକାସାଙ୍ଗରେ = while)",
+        },
+        pills: {
+          hi: ["while · के दौरान / जबकि", "as soon as · जैसे ही", "since · चूँकि / जब से", "as · जैसे ही / क्योंकि", "till / until · जब तक", "two ongoing actions"],
+          or: ["while · ସେହି ସମୟରେ", "as soon as · ଯେମିତି ହିଁ", "since · ଯେହେତୁ / ଠାରୁ", "as · ଯେପରି / କାରଣ", "till / until · ପର୍ଯ୍ୟନ୍ତ", "two ongoing actions"],
+        },
+        quiz: {
+          en: "The baby fell asleep ____ her mother was singing a lullaby.",
+          hi: "बच्ची सो गई ____ उसकी माँ लोरी गा रही थी।",
+          or: "ଶିଶୁଟି ଶୋଇପଡ଼ିଲା ____ ତା' ମାଆ ଗୀତ ଗାଉଥିଲେ।",
+          opts: ["while", "or", "unless"],
+          ok: "while",
+          right: {
+            hi: "शाबाश! जब कोई काम चल रहा हो ('was singing'), तो उसके साथ 'while' आता है।",
+            or: "ଶାବାସ୍! କୌଣସି କାମ ଚାଲୁଥିବା ସମୟରେ ('was singing') 'while' ବସେ।",
+          },
+          wrong: {
+            hi: "संकेत: एक चलते हुए काम ('was singing') के दौरान दूसरी घटना होने पर 'while' लगाते हैं।",
+            or: "ସଂକେତ: ଗୋଟିଏ କାମ ଚାଲିଥିବା ସମୟରେ ଅନ୍ୟ ଘଟଣା ଘଟିଲେ 'while' ବ୍ୟବହାର ହୁଏ।",
+          },
+        },
+      },
+      {
+        en: "Pairs",
+        hi: "युग्म जोड़े",
+        or: "ଯୁଗ୍ମ ଯୋଡ଼ି",
+        cardBg: "#E2DBFF",
+        eyebrow: {
+          hi: "CORRELATIVE CONJUNCTIONS · हमेशा जोड़े में आने वाले शब्द",
+          or: "CORRELATIVE CONJUNCTIONS · ସବୁବେଳେ ଯୋଡ଼ିରେ ଆସୁଥିବା ଶବ୍ଦ",
+        },
+        pre: "",
+        word: "Either",
+        post: " Ravi or Aman will lead the assembly.",
+        sentenceLocal: {
+          hi: "या तो रवि या अमन प्रार्थना सभा का नेतृत्व करेंगे। (either...or, neither...nor, both...and)",
+          or: "ରବି କିମ୍ବା ଅମନ ପ୍ରାର୍ଥନା ସଭାର ନେତୃତ୍ୱ ନେବେ। (either...or, neither...nor, both...and)",
+        },
+        pills: {
+          hi: ["either ... or · या तो ... या", "neither ... nor · न तो ... न ही", "both ... and · दोनों ... और", "not only ... but also · न केवल ... बल्कि", "either tea or milk", "neither cold nor hot"],
+          or: ["either ... or · ହୁଏତ ... କିମ୍ବା", "neither ... nor · ନା ... ନା", "both ... and · ଉଭୟ ... ଏବଂ", "not only ... but also · କେବଳ ନୁହେଁ ... ବରଂ", "either tea or milk", "neither cold nor hot"],
+        },
+        quiz: {
+          en: "____ Ravi nor Aman was absent from class today.",
+          hi: "न तो रवि और न ही अमन आज कक्षा से अनुपस्थित था।",
+          or: "ନା ରବି ନା ଅମନ ଆଜି ଶ୍ରେଣୀରେ ଅନୁପସ୍ଥିତ ଥିଲେ।",
+          opts: ["Either", "Neither", "Both"],
+          ok: "Neither",
+          right: {
+            hi: "शानदार! 'nor' का पक्का जोड़ीदार हमेशा 'Neither' (Neither ... nor) होता है।",
+            or: "ବହୁତ ସୁନ୍ଦର! 'nor' ର ସଠିକ୍ ଯୋଡ଼ି ସବୁବେଳେ 'Neither' (Neither ... nor) ଅଟେ।",
+          },
+          wrong: {
+            hi: "याद रखें! Either के साथ 'or', Both के साथ 'and', और Neither के साथ 'nor' लगता है।",
+            or: "ମନେରଖନ୍ତୁ! Either ସହ 'or', Both ସହ 'and', ଏବଂ Neither ସହ 'nor' ବସେ।",
+          },
+        },
+      },
+    ];
+
+    const state = {
+      lang: getInitialLanguage(),
+      selectedIndex: 0,
+      selectedAnswer: "",
+    };
+
+    const btnHomeLink = document.getElementById("btn-home-link");
+    const btnHomeLabel = document.getElementById("btn-home-label");
+    const btnLangHi = document.getElementById("btn-lang-hi");
+    const btnLangOr = document.getElementById("btn-lang-or");
+    const jumpL1 = document.getElementById("jump-l1");
+    const jumpL2 = document.getElementById("jump-l2");
+    const lessonEyebrow = document.getElementById("lesson-eyebrow");
+    const lessonLocalTitle = document.getElementById("lesson-local-title");
+    const defLocal = document.getElementById("def-local");
+    const badgeSub = document.getElementById("badge-sub");
+    const noteSub = document.getElementById("note-sub");
+    const badgeCorr = document.getElementById("badge-corr");
+    const noteCorr = document.getElementById("note-corr");
+    const tapPrompt = document.getElementById("tap-prompt");
+    const quizEyebrow = document.getElementById("quiz-eyebrow");
+
+    const chipsContainer = document.getElementById("chips-container");
+    const exampleCard = document.getElementById("example-card");
+    const exEyebrow = document.getElementById("ex-eyebrow");
+    const exPre = document.getElementById("ex-pre");
+    const exWord = document.getElementById("ex-word");
+    const exPost = document.getElementById("ex-post");
+    const exLocal = document.getElementById("ex-local");
+    const exPills = document.getElementById("ex-pills");
+
+    const qzEn = document.getElementById("qz-en");
+    const qzLocal = document.getElementById("qz-local");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizFeedback = document.getElementById("quiz-feedback");
+
+    function setLanguage(newLang) {
+      if (state.lang === newLang) return;
+      state.lang = newLang;
+      persistLanguage(newLang);
+      render();
+    }
+
+    function render() {
+      try {
+        const lang = state.lang;
+        const ui = UI_TEXT[lang];
+        const current = CONJ_L3_DATA[state.selectedIndex];
+
+        const isHi = lang === "hi";
+        btnLangHi.setAttribute("aria-pressed", String(isHi));
+        btnLangOr.setAttribute("aria-pressed", String(!isHi));
+
+        btnLangHi.className = isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnLangOr.className = !isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnHomeLink.href = `../index.html?lang=${lang}&level=3`;
+        jumpL1.href = `../l1/conjunction_L1.html?lang=${lang}`;
+        jumpL2.href = `../l2/conjunction_L2.html?lang=${lang}`;
+
+        btnHomeLabel.textContent = ui.homeLabel;
+        lessonEyebrow.textContent = ui.lessonEyebrow;
+        lessonLocalTitle.textContent = ui.lessonLocalTitle;
+        defLocal.innerHTML = ui.defLocalHtml;
+        badgeSub.textContent = ui.badgeSub;
+        noteSub.textContent = ui.noteSub;
+        badgeCorr.textContent = ui.badgeCorr;
+        noteCorr.textContent = ui.noteCorr;
+        tapPrompt.textContent = ui.tapPrompt;
+        quizEyebrow.textContent = ui.quizEyebrow;
+
+        chipsContainer.innerHTML = "";
+        CONJ_L3_DATA.forEach((item, index) => {
+          const isSelected = index === state.selectedIndex;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          btn.style.backgroundColor = isSelected ? item.cardBg : "#FFFFFF";
+          btn.className = [
+            "min-h-[54px] px-1 py-1.5 rounded-2xl border-2 border-navy text-navy font-extrabold leading-tight",
+            "flex flex-col items-center justify-center transition-all active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            isSelected ? "shadow-md -translate-y-0.5" : "hover:bg-blue-50",
+          ].join(" ");
+
+          btn.innerHTML = `
+            <span class="text-[12px] sm:text-[14.5px]">${item.en}</span>
+            <span class="text-[10px] sm:text-[11px] font-bold text-slateBlue">${item[lang]}</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            state.selectedIndex = index;
+            state.selectedAnswer = "";
+            render();
+          });
+
+          chipsContainer.appendChild(btn);
+        });
+
+        exampleCard.style.backgroundColor = current.cardBg;
+        exEyebrow.textContent = current.eyebrow[lang];
+        exPre.textContent = current.pre;
+        exWord.textContent = current.word;
+        exPost.textContent = current.post;
+        exLocal.textContent = current.sentenceLocal[lang];
+
+        exPills.innerHTML = "";
+        current.pills[lang].forEach((pillText) => {
+          const pill = document.createElement("span");
+          pill.className =
+            "bg-white text-navy text-xs sm:text-[13.5px] font-bold px-3 py-1 rounded-full shadow-xs border border-navy/10";
+          pill.textContent = pillText;
+          exPills.appendChild(pill);
+        });
+
+        const cq = current.quiz;
+        qzEn.textContent = cq.en;
+        qzLocal.textContent = cq[lang];
+
+        quizOptions.innerHTML = "";
+        cq.opts.forEach((label) => {
+          const isChosen = state.selectedAnswer === label;
+          const isCorrect = isChosen && label === cq.ok;
+
+          let bgClass = "bg-[#F2F6FF] hover:bg-blue-100";
+          if (isChosen) {
+            bgClass = isCorrect ? "bg-mintOk" : "bg-softAmber";
+          }
+
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.textContent = label;
+          optBtn.className = [
+            "w-full min-h-[48px] px-2 rounded-2xl border-2 border-navy text-navy text-sm sm:text-[16px] font-extrabold",
+            "transition-transform active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            bgClass,
+          ].join(" ");
+
+          optBtn.addEventListener("click", () => {
+            state.selectedAnswer = label;
+            render();
+          });
+
+          quizOptions.appendChild(optBtn);
+        });
+
+        if (state.selectedAnswer === "") {
+          quizFeedback.classList.add("hidden");
+          quizFeedback.textContent = "";
+        } else if (state.selectedAnswer === cq.ok) {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#DDF7F1] text-[#0B6B5D]";
+          quizFeedback.textContent = cq.right[lang];
+        } else {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#FEF3C7] text-[#92400E]";
+          quizFeedback.textContent = cq.wrong[lang];
+        }
+      } catch (error) {
+        console.error("Failed to render Conjunction Level 3:", error);
+      }
+    }
+
+    function loadBrandLogo() {
+      const logoImg = document.getElementById("brand-logo");
+      const logoFallback = document.getElementById("logo-fallback");
+      if (!logoImg || !logoFallback) return;
+
+      const cacheBust = "?v=2";
+      const candidatePaths = [
+        `../assets/logo.png${cacheBust}`,
+        `../assets/Logo.png${cacheBust}`,
+        `../Assets/logo.png${cacheBust}`,
+        `../assets/logo.jpg${cacheBust}`,
+      ];
+      let attempt = 0;
+
+      const handleLogoError = () => {
+        attempt += 1;
+        if (attempt < candidatePaths.length) {
+          logoImg.src = candidatePaths[attempt];
+        } else {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+        }
+      };
+
+      logoImg.addEventListener("error", handleLogoError);
+
+      logoImg.addEventListener("load", () => {
+        logoImg.classList.remove("hidden");
+        logoFallback.classList.add("hidden");
+      });
+
+      if (logoImg.complete && logoImg.naturalWidth === 0) {
+        handleLogoError();
+      }
+    }
+
+    function init() {
+      loadBrandLogo();
+      btnLangHi.addEventListener("click", () => setLanguage("hi"));
+      btnLangOr.addEventListener("click", () => setLanguage("or"));
+      render();
+      requestAnimationFrame(() => document.body.classList.add("e4a-ready"));
+      setTimeout(() => document.body.classList.add("e4a-ready"), 500);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
