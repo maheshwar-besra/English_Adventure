@@ -7,7 +7,7 @@
  * - HTML pages, Tailwind CDN & Google Fonts: Stale-While-Revalidate
  */
 
-const CACHE_NAME = "e4a-grammar-v2";
+const CACHE_NAME = "e4a-grammar-v3";
 
 // Core assets to pre-cache on first visit (relative paths work on GitHub Pages)
 const CORE_ASSETS = [
