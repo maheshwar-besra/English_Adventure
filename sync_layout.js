@@ -59,6 +59,30 @@ const UNIFIED_CSS = `<style id="e4a-unified-layout">
     line-height: 1.375 !important;
     margin-top: 0 !important;
   }
+  /* Normalize Language Toggle & Home Button across all 39 topics (including Sentence L1-L3) */
+  main > header [role="group"] {
+    padding: 2px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #1B2A4E !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  main > header [role="group"] button {
+    padding: 2px 8px !important;
+    border-radius: 8px !important;
+    font-size: 11px !important;
+    line-height: 16px !important;
+    font-weight: 800 !important;
+  }
+  main > header a[id*="home"] {
+    padding: 2px 8px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #1B2A4E !important;
+    font-size: 10px !important;
+    line-height: 15px !important;
+    font-weight: 800 !important;
+  }
   @media (min-width: 640px) {
     body {
       padding: 24px 16px !important;
@@ -77,6 +101,12 @@ const UNIFIED_CSS = `<style id="e4a-unified-layout">
     }
     main > header p {
       font-size: 14px !important;
+    }
+    main > header [role="group"] button {
+      font-size: 12px !important;
+    }
+    main > header a[id*="home"] {
+      font-size: 11px !important;
     }
   }
 </style>`;
@@ -97,6 +127,10 @@ try {
     for (const file of files) {
       const filePath = path.join(dir, file);
       let html = fs.readFileSync(filePath, "utf8");
+
+      // Fix Home button labels across all 39 lessons (Hindi & Odia)
+      html = html.replace(/Home · पाठ/g, "Home · होम");
+      html = html.replace(/Home · ପାଠ/g, "Home · ହୋମ୍");
 
       // Remove any previous injected block so repeated runs stay clean
       html = html.replace(/\s*<style id="e4a-unified-layout">[\s\S]*?<\/style>/g, "");
