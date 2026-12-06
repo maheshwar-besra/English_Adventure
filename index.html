@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" translate="no" class="notranslate">
 <head>
+  <style id="e4a-critical-bg">
+    html, body { background-color: #DCEBFF !important; margin: 0; }
+    @view-transition { navigation: auto; }
+  </style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
@@ -52,17 +56,11 @@
     };
   </script>
   <style>
-    /* Smooth native cross-page transition to eliminate flicker */
-    @view-transition {
-      navigation: auto;
-    }
-
-    /* Prevent FOUC and language-switch flash before Tailwind and JS finish rendering */
+    @view-transition { navigation: auto; }
     html { background-color: #DCEBFF; }
     body { opacity: 0; transition: opacity 0.08s ease-out; }
     body.e4a-ready { opacity: 1; }
 
-    /* Clean developer trigger: no highlight, underline, visited color change, or tap flash */
     .dev-credit-link,
     .dev-credit-link:hover,
     .dev-credit-link:active,
@@ -74,9 +72,6 @@
       cursor: pointer;
     }
 
-    /* =====================================================
-       MEET THE DEV OVERLAY
-       ===================================================== */
     .dev-overlay {
       position: fixed;
       inset: 0;
@@ -94,13 +89,7 @@
       visibility: visible;
       transition: opacity 0.3s ease, visibility 0.3s ease;
     }
-
-    .dev-overlay.dev-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
+    .dev-overlay.dev-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .dev-box {
       background: #111b21;
       border-radius: 7px;
@@ -113,187 +102,48 @@
       box-shadow: 0 0 20px rgba(0, 123, 255, 0.2), 0 15px 40px rgba(0,0,0,0.8);
       border: 2px solid #007bff;
     }
-
-    .dev-box-title {
-      font-size: 23px;
-      font-weight: 620;
-      color: #ffffff;
-      text-align: center;
-      margin: 0 0 45px 0;
-    }
-
+    .dev-box-title { font-size: 23px; font-weight: 620; color: #ffffff; text-align: center; margin: 0 0 45px 0; }
     .dev-profile-pic {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background-color: #00A36C;
-      color: #ffffff;
-      font-size: 32px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
+      width: 80px; height: 80px; border-radius: 50%; background-color: #00A36C; color: #ffffff;
+      font-size: 32px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
     }
-
-    .dev-name {
-      font-size: 20px;
-      font-weight: 600;
-      color: #ffffff;
-      margin: 0 0 6px 0;
-    }
-
-    .dev-description {
-      font-size: clamp(9.5px, 3.5vw, 12.5px);
-      font-weight: 600;
-      color: #8696a0;
-      text-align: center;
-      margin: 0 0 25px 0;
-      line-height: 1.5;
-      white-space: normal;
-    }
-
-    .dev-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    .dev-action-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-decoration: none;
-      gap: 8px;
-      flex: 1;
-      min-width: 0;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .icon-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background-color: #232d36;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease;
-    }
-
-    .dev-action-btn:active .icon-circle {
-      background-color: #33404a;
-    }
-
-    .icon-circle svg {
-      width: 20px;
-      height: 20px;
-      stroke: #ffffff;
-      fill: none;
-    }
-
-    .icon-circle svg.filled {
-      fill: #ffffff;
-      stroke: none;
-    }
-
-    .dev-action-btn span {
-      font-size: clamp(9px, 2.8vw, 12px);
-      white-space: nowrap;
-      color: #8696a0;
-    }
-
+    .dev-name { font-size: 20px; font-weight: 600; color: #ffffff; margin: 0 0 6px 0; }
+    .dev-description { font-size: clamp(9.5px, 3.5vw, 12.5px); font-weight: 600; color: #8696a0; text-align: center; margin: 0 0 25px 0; line-height: 1.5; white-space: normal; }
+    .dev-actions { display: flex; gap: 10px; justify-content: space-between; width: 100%; }
+    .dev-action-btn { display: flex; flex-direction: column; align-items: center; text-decoration: none; gap: 8px; flex: 1; min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .icon-circle { width: 48px; height: 48px; border-radius: 50%; background-color: #232d36; display: flex; align-items: center; justify-content: center; transition: background-color 0.2s ease; }
+    .dev-action-btn:active .icon-circle { background-color: #33404a; }
+    .icon-circle svg { width: 20px; height: 20px; stroke: #ffffff; fill: none; }
+    .icon-circle svg.filled { fill: #ffffff; stroke: none; }
+    .dev-action-btn span { font-size: clamp(9px, 2.8vw, 12px); white-space: nowrap; color: #8696a0; }
     .close-dev-btn-bottom {
-      margin-top: 30px;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.15);
-      border: 2px solid #ff4444;
-      box-shadow: 0 0 15px rgba(255, 68, 68, 0.3);
-      color: #ffffff;
-      font-size: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.2s;
-      -webkit-tap-highlight-color: transparent;
+      margin-top: 30px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, 0.15);
+      border: 2px solid #ff4444; box-shadow: 0 0 15px rgba(255, 68, 68, 0.3); color: #ffffff; font-size: 24px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; -webkit-tap-highlight-color: transparent;
     }
+    .close-dev-btn-bottom:active { background: rgba(255, 255, 255, 0.3); }
 
-    .close-dev-btn-bottom:active {
-      background: rgba(255, 255, 255, 0.3);
-    }
-
-    /* Animated CSS Heart for Footer (balanced for single-line mobile text) */
-    .heart-wrapper {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 13px;
-      height: 13px;
-      animation: softPop 1.5s infinite ease-in-out;
-      flex-shrink: 0;
-    }
-
-    .css-heart {
-      position: relative;
-      width: 7px;
-      height: 7px;
-      background-color: #007bff;
-      transform: rotate(-45deg);
-      margin-top: 2px;
-    }
-
-    .css-heart::before,
-    .css-heart::after {
-      content: "";
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      background-color: #007bff;
-      border-radius: 50%;
-    }
-
-    .css-heart::before {
-      top: -3.5px;
-      left: 0;
-    }
-
-    .css-heart::after {
-      top: 0;
-      left: 3.5px;
-    }
-
-    @keyframes softPop {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.22); }
-    }
+    .heart-wrapper { display: inline-flex; align-items: center; justify-content: center; width: 13px; height: 13px; animation: softPop 1.5s infinite ease-in-out; flex-shrink: 0; }
+    .css-heart { position: relative; width: 7px; height: 7px; background-color: #007bff; transform: rotate(-45deg); margin-top: 2px; }
+    .css-heart::before, .css-heart::after { content: ""; position: absolute; width: 7px; height: 7px; background-color: #007bff; border-radius: 50%; }
+    .css-heart::before { top: -3.5px; left: 0; }
+    .css-heart::after { top: 0; left: 3.5px; }
+    @keyframes softPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
   </style>
 </head>
 <body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
 
-  <!-- Main Hub Card (Mobile-first 9:16 friendly container) -->
+  <!-- Main Hub Card -->
   <main class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl border-2 border-white/80 p-4 sm:p-6 flex flex-col gap-4">
 
-    <!-- Header: Brand Logo, Name, Author Credit & Position-Locked Hindi/Odia Toggle -->
+    <!-- Header -->
     <header class="flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-3 min-w-0">
-        <!-- Brand Logo loaded from ./assets/logo.png?v=2 with SVG fallback -->
         <div class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm border-2 border-white overflow-hidden flex-none flex items-center justify-center">
-          <img
-            id="brand-logo"
-            src="./assets/logo.png?v=2"
-            alt="E4A Study Class logo"
-            class="w-full h-full object-cover"
-          />
+          <img id="brand-logo" src="./assets/logo.png?v=2" alt="E4A Study Class logo" class="w-full h-full object-cover" />
         </div>
         <div class="flex flex-col min-w-0">
-          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight text-navy truncate">
-            E4A Study Class
-          </h1>
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight text-navy truncate">E4A Study Class</h1>
           <p class="text-[12px] sm:text-[14px] leading-snug">
             <span class="block font-bold text-navy/85">Education for All</span>
             <span class="block font-normal text-slateBlue">Prepared by Maheshwar Besra</span>
@@ -301,37 +151,12 @@
         </div>
       </div>
 
-      <!-- Right Action Stack: Matches exact X/Y position & width of topic pages -->
       <div class="flex flex-col items-stretch gap-1 shrink-0">
-        <!-- Hindi / Odia Language Toggle -->
-        <div
-          role="group"
-          aria-label="Language switcher"
-          class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs"
-        >
-          <button
-            id="btn-lang-hi"
-            type="button"
-            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunYellow shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
-            aria-pressed="true"
-          >
-            हिन्दी
-          </button>
-          <button
-            id="btn-lang-or"
-            type="button"
-            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
-            aria-pressed="false"
-          >
-            ଓଡ଼ିଆ
-          </button>
+        <div role="group" aria-label="Language switcher" class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs">
+          <button id="btn-lang-hi" type="button" class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunYellow shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy" aria-pressed="true">हिन्दी</button>
+          <button id="btn-lang-or" type="button" class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy" aria-pressed="false">ଓଡ଼ିଆ</button>
         </div>
-
-        <!-- Invisible spacer matching the topic Home button so the toggle never shifts -->
-        <div
-          aria-hidden="true"
-          class="invisible pointer-events-none select-none inline-flex items-center justify-center gap-1 border-[1.5px] border-transparent rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold whitespace-nowrap"
-        >
+        <div aria-hidden="true" class="invisible pointer-events-none select-none inline-flex items-center justify-center gap-1 border-[1.5px] border-transparent rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold whitespace-nowrap">
           <span class="w-3 h-3 shrink-0"></span>
           <span>Home · होम</span>
         </div>
@@ -351,7 +176,7 @@
       </p>
     </section>
 
-    <!-- Section Title -->
+    <!-- Section Title & 3-Level Selector -->
     <section class="flex flex-col gap-2.5">
       <div class="flex items-center justify-between px-1">
         <h3 id="topics-heading" class="text-[18px] sm:text-[20px] font-extrabold text-navy">
@@ -359,30 +184,18 @@
         </h3>
       </div>
 
-      <!-- 3-Level Selector Tabs with Distinct Non-Blue Colors -->
-      <div
-        id="level-tabs"
-        role="tablist"
-        aria-label="Select Grammar Level"
-        class="grid grid-cols-3 gap-2"
-      >
-        <!-- Populated dynamically by renderLevelTabs() -->
-      </div>
+      <div id="level-tabs" role="tablist" aria-label="Select Grammar Level" class="grid grid-cols-3 gap-2"></div>
 
-      <!-- Active Level Info Strip -->
-      <div
-        id="level-banner"
-        class="rounded-2xl px-3.5 py-2.5 border text-[13px] sm:text-[14px] font-semibold flex items-center justify-between gap-2 transition-colors duration-200"
-      >
+      <div id="level-banner" class="rounded-2xl px-3.5 py-2.5 border text-[13px] sm:text-[14px] font-semibold flex items-center justify-between gap-2 transition-colors duration-200">
         <span id="level-banner-text"></span>
         <span id="level-banner-tag" class="flex-none text-[11px] sm:text-[12px] font-extrabold px-2.5 py-0.5 rounded-full"></span>
       </div>
     </section>
 
-    <!-- Topics List -->
+    <!-- Topics List (01 to 17) -->
     <section id="topics-list" class="flex flex-col gap-2.5" aria-live="polite"></section>
 
-    <!-- Professional Footer (Entire Card Opens About the Developer Overlay) -->
+    <!-- Footer -->
     <footer class="mt-2 pt-3 pb-1">
       <button
         id="open-dev-link"
@@ -399,9 +212,7 @@
         <div class="w-14 h-[2px] rounded-full bg-gradient-to-r from-transparent via-royalBlue/50 to-transparent my-0.5"></div>
         <div class="flex whitespace-nowrap items-center justify-center gap-x-1.5 text-[11px] sm:text-[13px] font-medium text-slateBlue leading-snug">
           <span class="footer-text">Designed with</span>
-          <div class="heart-wrapper" aria-hidden="true">
-            <div class="css-heart"></div>
-          </div>
+          <div class="heart-wrapper" aria-hidden="true"><div class="css-heart"></div></div>
           <span class="footer-text">🔸 Crafted with Care by <span class="font-extrabold text-navy">Maheshwar Besra</span></span>
         </div>
       </button>
@@ -413,185 +224,79 @@
   <div id="dev-overlay" class="dev-overlay dev-hidden" role="dialog" aria-modal="true" aria-labelledby="dev-modal-title">
     <div class="dev-box">
       <div id="dev-modal-title" class="dev-box-title">About the Developer</div>
-
       <div class="dev-profile-pic">MB</div>
       <h2 class="dev-name">Maheshwar Besra</h2>
       <div class="dev-description">
         Tech Enthusiast | Web App Developer<br>
         Diploma Engr. in Computer Science &amp; Engineering
       </div>
-
       <div class="dev-actions">
         <span onclick="window.location.href='tel:+918210660831'" class="dev-action-btn">
-          <div class="icon-circle">
-            <svg class="filled" viewBox="0 0 24 24">
-              <path d="M6.54 5c.06.89.21 1.76.45 2.59l-1.2 1.2c-.41-1.2-.67-2.47-.76-3.79h1.51m9.86 12.02c.85.24 1.72.39 2.6.45v1.49c-1.32-.09-2.59-.35-3.8-.75l1.2-1.19M7.5 3H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.49c0-.55-.45-1-1-1-1.24 0-2.45-.2-3.57-.57-.1-.04-.21-.05-.31-.05-.26 0-.51.1-.71.29l-2.2 2.2c-2.83-1.45-5.15-3.76-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H7.5z"/>
-            </svg>
-          </div>
+          <div class="icon-circle"><svg class="filled" viewBox="0 0 24 24"><path d="M6.54 5c.06.89.21 1.76.45 2.59l-1.2 1.2c-.41-1.2-.67-2.47-.76-3.79h1.51m9.86 12.02c.85.24 1.72.39 2.6.45v1.49c-1.32-.09-2.59-.35-3.8-.75l1.2-1.19M7.5 3H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.49c0-.55-.45-1-1-1-1.24 0-2.45-.2-3.57-.57-.1-.04-.21-.05-.31-.05-.26 0-.51.1-.71.29l-2.2 2.2c-2.83-1.45-5.15-3.76-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H7.5z"/></svg></div>
           <span>Call</span>
         </span>
-
         <span onclick="window.location.href='mailto:besra.m9@gmail.com'" class="dev-action-btn">
-          <div class="icon-circle">
-            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-              <polyline points="22,6 12,13 2,6"/>
-            </svg>
-          </div>
+          <div class="icon-circle"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
           <span>Email</span>
         </span>
-
         <span onclick="window.open('https://wa.me/8210660831','_blank')" class="dev-action-btn">
-          <div class="icon-circle">
-            <svg class="filled" viewBox="0 0 24 24">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-            </svg>
-          </div>
+          <div class="icon-circle"><svg class="filled" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></div>
           <span>WhatsApp</span>
         </span>
-
         <span onclick="window.location.href='upi://pay?pa=8210660831@apl&tn=Buy%20Me%20a%20Coffee'" class="dev-action-btn">
-          <div class="icon-circle">
-            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 3h12" />
-              <path d="M6 8h12" />
-              <path d="M6 13l8.5 8" />
-              <path d="M6 13h3" />
-              <path d="M9 13c6.667 0 6.667-10 0-10" />
-            </svg>
-          </div>
+          <div class="icon-circle"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12" /><path d="M6 8h12" /><path d="M6 13l8.5 8" /><path d="M6 13h3" /><path d="M9 13c6.667 0 6.667-10 0-10" /></svg></div>
           <span>Pay</span>
         </span>
       </div>
     </div>
-
     <button id="close-dev" type="button" class="close-dev-btn-bottom" aria-label="Close About the Developer">&times;</button>
   </div>
 
-  <!-- Toast Notification for Coming Soon Topics -->
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-navy text-white text-[13px] sm:text-[14px] font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-200 z-50 whitespace-nowrap"
-  ></div>
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-navy text-white text-[13px] sm:text-[14px] font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-200 z-50 whitespace-nowrap"></div>
 
   <script>
-    /**
-     * Logo Loader: Uses version ?v=2 so browsers load the freshly uploaded logo.png
-     * and keep it cached across page transitions without flickering.
-     */
     (function loadBrandLogo() {
       const img = document.getElementById("brand-logo");
       if (!img) return;
       const version = "v=2";
-      const candidates = [
-        "./assets/logo.png?" + version,
-        "./assets/Logo.png?" + version,
-        "./Assets/logo.png?" + version,
-        "./assets/logo.jpg?" + version,
-      ];
+      const candidates = ["./assets/logo.png?" + version, "./assets/Logo.png?" + version, "./Assets/logo.png?" + version, "./assets/logo.jpg?" + version];
       let idx = 1;
-
-      const fallbackSvg =
-        "data:image/svg+xml;charset=UTF-8," +
-        encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="58" fill="#1B2A4E"/>
-            <circle cx="60" cy="60" r="50" fill="#FFFFFF"/>
-            <circle cx="60" cy="60" r="44" fill="#E8F3FF"/>
-            <text x="60" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="32" fill="#1B2A4E">E4A</text>
-            <text x="60" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#2F6BFF">STUDY CLASS</text>
-          </svg>`
-        );
-
+      const fallbackSvg = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#1B2A4E"/><circle cx="60" cy="60" r="50" fill="#FFFFFF"/><circle cx="60" cy="60" r="44" fill="#E8F3FF"/><text x="60" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="32" fill="#1B2A4E">E4A</text><text x="60" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#2F6BFF">STUDY CLASS</text></svg>`
+      );
       function tryNext() {
-        if (idx < candidates.length) {
-          img.src = candidates[idx++];
-        } else {
-          img.onerror = null;
-          img.src = fallbackSvg;
-        }
+        if (idx < candidates.length) img.src = candidates[idx++];
+        else { img.onerror = null; img.src = fallbackSvg; }
       }
-
       img.onerror = tryNext;
-      if (img.complete && img.naturalWidth === 0) {
-        tryNext();
-      }
+      if (img.complete && img.naturalWidth === 0) tryNext();
     })();
 
-    /**
-     * Distinct Theme Config for the 3 Levels
-     */
     const LEVELS = [
       {
-        id: 1,
-        code: "L1",
-        enTitle: "Level 1",
-        enSub: "Basic",
-        hiSub: "बुनियादी",
-        orSub: "ମୌଳିକ",
-        hiBanner: "स्तर 1 · बुनियादी व्याकरण (शुरुआती अभ्यास)",
-        orBanner: "ସ୍ତର 1 · ମୌଳିକ ବ୍ୟାକରଣ (ଆରମ୍ଭ ଅଭ୍ୟାସ)",
-        activeBg: "#0E9F8A",
-        activeBorder: "#0B7A6A",
-        activeText: "#FFFFFF",
-        inactiveBg: "#E6FAF5",
-        inactiveBorder: "#99E5D5",
-        inactiveText: "#0B6B5D",
-        stripBg: "#E6FAF5",
-        stripBorder: "#99E5D5",
-        stripText: "#0B6B5D",
-        badgeBg: "#0E9F8A",
-        badgeText: "#FFFFFF",
+        id: 1, code: "L1", enTitle: "Level 1", enSub: "Basic", hiSub: "बुनियादी", orSub: "ମୌଳିକ",
+        hiBanner: "स्तर 1 · बुनियादी व्याकरण (शुरुआती अभ्यास)", orBanner: "ସ୍ତର 1 · ମୌଳିକ ବ୍ୟାକରଣ (ଆରମ୍ଭ ଅଭ୍ୟାସ)",
+        activeBg: "#0E9F8A", activeBorder: "#0B7A6A", activeText: "#FFFFFF",
+        inactiveBg: "#E6FAF5", inactiveBorder: "#99E5D5", inactiveText: "#0B6B5D",
+        stripBg: "#E6FAF5", stripBorder: "#99E5D5", stripText: "#0B6B5D", badgeBg: "#0E9F8A", badgeText: "#FFFFFF",
       },
       {
-        id: 2,
-        code: "L2",
-        enTitle: "Level 2",
-        enSub: "Intermediate",
-        hiSub: "मध्यम",
-        orSub: "ମଧ୍ୟମ",
-        hiBanner: "स्तर 2 · मध्यम व्याकरण (नियम और प्रकार)",
-        orBanner: "ସ୍ତର 2 · ମଧ୍ୟମ ବ୍ୟାକରଣ (ନିୟମ ଓ ପ୍ରକାର)",
-        activeBg: "#E07A16",
-        activeBorder: "#B45C08",
-        activeText: "#FFFFFF",
-        inactiveBg: "#FFF3E0",
-        inactiveBorder: "#F7C58B",
-        inactiveText: "#9A4D06",
-        stripBg: "#FFF3E0",
-        stripBorder: "#F7C58B",
-        stripText: "#9A4D06",
-        badgeBg: "#E07A16",
-        badgeText: "#FFFFFF",
+        id: 2, code: "L2", enTitle: "Level 2", enSub: "Intermediate", hiSub: "मध्यम", orSub: "ମଧ୍ୟମ",
+        hiBanner: "स्तर 2 · मध्यम व्याकरण (नियम और प्रकार)", orBanner: "ସ୍ତର 2 · ମଧ୍ୟମ ବ୍ୟାକରଣ (ନିୟମ ଓ ପ୍ରକାର)",
+        activeBg: "#E07A16", activeBorder: "#B45C08", activeText: "#FFFFFF",
+        inactiveBg: "#FFF3E0", inactiveBorder: "#F7C58B", inactiveText: "#9A4D06",
+        stripBg: "#FFF3E0", stripBorder: "#F7C58B", stripText: "#9A4D06", badgeBg: "#E07A16", badgeText: "#FFFFFF",
       },
       {
-        id: 3,
-        code: "L3",
-        enTitle: "Level 3",
-        enSub: "Advanced",
-        hiSub: "उच्च",
-        orSub: "ଉଚ୍ଚ",
-        hiBanner: "स्तर 3 · उच्च व्याकरण (गहराई से अभ्यास)",
-        orBanner: "ସ୍ତର 3 · ଉଚ୍ଚ ବ୍ୟାକରଣ (ଗଭୀର ଅଭ୍ୟାସ)",
-        activeBg: "#7C3AED",
-        activeBorder: "#5B21B6",
-        activeText: "#FFFFFF",
-        inactiveBg: "#F3ECFF",
-        inactiveBorder: "#CBB4FA",
-        inactiveText: "#5B21B6",
-        stripBg: "#F3ECFF",
-        stripBorder: "#CBB4FA",
-        stripText: "#5B21B6",
-        badgeBg: "#7C3AED",
-        badgeText: "#FFFFFF",
+        id: 3, code: "L3", enTitle: "Level 3", enSub: "Advanced", hiSub: "उच्च", orSub: "ଉଚ୍ଚ",
+        hiBanner: "स्तर 3 · उच्च व्याकरण (गहराई से अभ्यास)", orBanner: "ସ୍ତର 3 · ଉଚ୍ଚ ବ୍ୟାକରଣ (ଗଭୀର ଅଭ୍ୟାସ)",
+        activeBg: "#7C3AED", activeBorder: "#5B21B6", activeText: "#FFFFFF",
+        inactiveBg: "#F3ECFF", inactiveBorder: "#CBB4FA", inactiveText: "#5B21B6",
+        stripBg: "#F3ECFF", stripBorder: "#CBB4FA", stripText: "#5B21B6", badgeBg: "#7C3AED", badgeText: "#FFFFFF",
       },
     ];
 
-    /**
-     * Localized UI Strings (Hindi default + Odia)
-     */
     const UI_TEXT = {
       hi: {
         heroKicker: "Interactive Grammar Hub · अंग्रेज़ी व्याकरण",
@@ -612,11 +317,37 @@
     };
 
     /**
-     * All 16 Ordered Grammar & Communication Topics across Levels 1, 2, and 3 (48 Lessons)
+     * All 17 Ordered Grammar & Communication Topics across Levels 1, 2, and 3 (51 Lessons)
      */
     const TOPICS = [
       {
         num: "01",
+        en: "English Basics",
+        hi: "अक्षर, शब्द, वाक्यांश व उपवाक्य",
+        or: "ଅକ୍ଷର, ଶବ୍ଦ, ବାକ୍ୟାଂଶ ଓ ଉପବାକ୍ୟ",
+        desc: {
+          1: {
+            hi: "Letters: A–Z वर्णमाला, बड़े/छोटे अक्षर, 5 Vowels और 21 Consonants",
+            or: "Letters: A–Z ବର୍ଣ୍ଣମାଳା, ବଡ଼/ଛୋଟ ଅକ୍ଷର, 5 Vowels ଓ 21 Consonants",
+          },
+          2: {
+            hi: "Words: शब्द क्या है, रोज़मर्रा के शब्द (अर्थ सहित) और 75 इंटरैक्टिव क्विज़",
+            or: "Words: ଶବ୍ଦ କ'ଣ, ଦୈନନ୍ଦିନ ଶବ୍ଦ (ଅର୍ଥ ସହ) ଓ 75ଟି ଇଣ୍ଟରାକ୍ଟିଭ୍ କୁଇଜ୍",
+          },
+          3: {
+            hi: "Phrase & Clause परिचय: Letter → Word → Phrase → Clause → Sentence",
+            or: "Phrase ଓ Clause ପରିଚୟ: Letter → Word → Phrase → Clause → Sentence",
+          },
+        },
+        numBg: "#FFE8CC",
+        links: {
+          1: "./l1/basics_L1.html",
+          2: "./l2/basics_L2.html",
+          3: "./l3/basics_L3.html",
+        },
+      },
+      {
+        num: "02",
         en: "The Sentence",
         hi: "वाक्य",
         or: "ବାକ୍ୟ",
@@ -642,23 +373,14 @@
         },
       },
       {
-        num: "02",
+        num: "03",
         en: "Noun",
         hi: "संज्ञा (नाम वाले शब्द)",
         or: "ବିଶେଷ୍ୟ (ନାମବାଚକ ଶବ୍ଦ)",
         desc: {
-          1: {
-            hi: "Naming words: Person, Place, Animal और Thing",
-            or: "ନାମବାଚକ ଶବ୍ଦ: Person, Place, Animal ଓ Thing",
-          },
-          2: {
-            hi: "Common, Proper और Collective Nouns",
-            or: "Common, Proper ଓ Collective Nouns",
-          },
-          3: {
-            hi: "Abstract, Material और Countable / Uncountable Nouns",
-            or: "Abstract, Material ଓ Countable / Uncountable Nouns",
-          },
+          1: { hi: "Naming words: Person, Place, Animal और Thing", or: "ନାମବାଚକ ଶବ୍ଦ: Person, Place, Animal ଓ Thing" },
+          2: { hi: "Common, Proper और Collective Nouns", or: "Common, Proper ଓ Collective Nouns" },
+          3: { hi: "Abstract, Material और Countable / Uncountable Nouns", or: "Abstract, Material ଓ Countable / Uncountable Nouns" },
         },
         numBg: "#DDF7F1",
         links: {
@@ -668,7 +390,7 @@
         },
       },
       {
-        num: "03",
+        num: "04",
         en: "One and Many",
         hi: "एकवचन और बहुवचन",
         or: "ଏକବଚନ ଓ ବହୁବଚନ",
@@ -685,7 +407,7 @@
         },
       },
       {
-        num: "04",
+        num: "05",
         en: "Gender (He / She)",
         hi: "लिंग (पुल्लिंग और स्त्रीलिंग)",
         or: "ଲିଙ୍ଗ (ପୁଂଲିଙ୍ଗ ଓ ସ୍ତ୍ରୀଲିଙ୍ଗ)",
@@ -702,7 +424,7 @@
         },
       },
       {
-        num: "05",
+        num: "06",
         en: "Pronoun",
         hi: "सर्वनाम (नाम की जगह आने वाले शब्द)",
         or: "ସର୍ବନାମ (ନାମ ବଦଳରେ ବ୍ୟବହୃତ ଶବ୍ଦ)",
@@ -719,7 +441,7 @@
         },
       },
       {
-        num: "06",
+        num: "07",
         en: "Articles (A, An, The)",
         hi: "आर्टिकल (A, An, The का प्रयोग)",
         or: "ଆର୍ଟିକିଲ୍ (A, An, The ର ବ୍ୟବହାର)",
@@ -736,7 +458,7 @@
         },
       },
       {
-        num: "07",
+        num: "08",
         en: "Adjective",
         hi: "विशेषण (गुण बताने वाले शब्द)",
         or: "ବିଶେଷଣ (ଗୁଣ ବୁଝାଉଥିବା ଶବ୍ଦ)",
@@ -753,7 +475,7 @@
         },
       },
       {
-        num: "08",
+        num: "09",
         en: "Verb",
         hi: "क्रिया (काम बताने वाले शब्द)",
         or: "କ୍ରିୟା (କାର୍ଯ୍ୟ ବୁଝାଉଥିବା ଶବ୍ଦ)",
@@ -770,7 +492,7 @@
         },
       },
       {
-        num: "09",
+        num: "10",
         en: "Helping Verbs",
         hi: "सहायक क्रियाएँ (Is, Am, Are, Was, Were...)",
         or: "ସହାୟକ କ୍ରିୟା (Is, Am, Are, Was, Were...)",
@@ -787,13 +509,13 @@
         },
       },
       {
-        num: "10",
+        num: "11",
         en: "Tenses",
         hi: "काल (वर्तमान, भूत और भविष्य)",
         or: "କାଳ (ବର୍ତ୍ତମାନ, ଅତୀତ ଓ ଭବିଷ୍ୟତ)",
         desc: {
           1: { hi: "Simple Tenses: Present, Past और Future (V1, V2, will + V1)", or: "Simple Tenses: Present, Past ଓ Future (V1, V2, will + V1)" },
-          2: { hi: "Continuous Tenses: Present, Past और Future (-ing नियम)", or: "Continuous Tenses: Present, Past ଓ Future (-ing ନିୟମ)" },
+          2: { hi: "Continuous Tenses: Present, Past और Future (V1-ing नियम)", or: "Continuous Tenses: Present, Past ଓ Future (V1-ing ନିୟମ)" },
           3: { hi: "Perfect & Perfect Continuous (has/have/had + V3, since/for)", or: "Perfect ଓ Perfect Continuous (has/have/had + V3, since/for)" },
         },
         numBg: "#FFE8CC",
@@ -804,7 +526,7 @@
         },
       },
       {
-        num: "11",
+        num: "12",
         en: "Adverb",
         hi: "क्रिया विशेषण",
         or: "କ୍ରିୟା ବିଶେଷଣ",
@@ -821,7 +543,7 @@
         },
       },
       {
-        num: "12",
+        num: "13",
         en: "Preposition",
         hi: "संबंधसूचक अव्यय",
         or: "ସମ୍ବନ୍ଧସୂଚକ ଅବ୍ୟୟ",
@@ -838,7 +560,7 @@
         },
       },
       {
-        num: "13",
+        num: "14",
         en: "Conjunction",
         hi: "समुच्चयबोधक (जोड़ने वाले शब्द)",
         or: "ସଂଯୋଜକ (ଯୋଡ଼ିବା ଶବ୍ଦ)",
@@ -855,7 +577,7 @@
         },
       },
       {
-        num: "14",
+        num: "15",
         en: "Interjection",
         hi: "विस्मयादिबोधक (अचानक भाव)",
         or: "ବିସ୍ମୟସୂଚକ (ହଠାତ୍ ଭାବନା)",
@@ -872,7 +594,7 @@
         },
       },
       {
-        num: "15",
+        num: "16",
         en: "Opposite Words",
         hi: "विलोम शब्द (Antonyms)",
         or: "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
@@ -889,7 +611,7 @@
         },
       },
       {
-        num: "16",
+        num: "17",
         en: "Communication",
         hi: "दैनिक संवाद (बोलचाल की अंग्रेज़ी)",
         or: "ଦୈନନ୍ଦିନ ବାର୍ତ୍ତାଳାପ (କଥିତ ଇଂରାଜୀ)",
@@ -929,10 +651,7 @@
       return 1;
     }
 
-    const state = {
-      lang: getInitialLang(),
-      level: getInitialLevel(),
-    };
+    const state = { lang: getInitialLang(), level: getInitialLevel() };
 
     function persistState() {
       try {
@@ -965,15 +684,10 @@
       const btnHi = document.getElementById("btn-lang-hi");
       const btnOr = document.getElementById("btn-lang-or");
       const isHi = state.lang === "hi";
-
       btnHi.setAttribute("aria-pressed", String(isHi));
       btnOr.setAttribute("aria-pressed", String(!isHi));
-
-      const activeClass =
-        "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunYellow shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
-      const inactiveClass =
-        "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
-
+      const activeClass = "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunYellow shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+      const inactiveClass = "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
       btnHi.className = isHi ? activeClass : inactiveClass;
       btnOr.className = !isHi ? activeClass : inactiveClass;
     }
@@ -983,41 +697,28 @@
       const banner = document.getElementById("level-banner");
       const bannerText = document.getElementById("level-banner-text");
       const bannerTag = document.getElementById("level-banner-tag");
-
       container.innerHTML = "";
 
       LEVELS.forEach((lvl) => {
         const isActive = state.level === lvl.id;
         const localSub = state.lang === "hi" ? lvl.hiSub : lvl.orSub;
-
         const btn = document.createElement("button");
         btn.type = "button";
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", String(isActive));
-        btn.className =
-          "rounded-2xl py-2.5 px-2 border-2 flex flex-col items-center justify-center text-center transition-all duration-150 active:scale-[0.98] focus:outline-none";
-
+        btn.className = "rounded-2xl py-2.5 px-2 border-2 flex flex-col items-center justify-center text-center transition-all duration-150 active:scale-[0.98] focus:outline-none";
         btn.style.backgroundColor = isActive ? lvl.activeBg : lvl.inactiveBg;
         btn.style.borderColor = isActive ? lvl.activeBorder : lvl.inactiveBorder;
         btn.style.color = isActive ? lvl.activeText : lvl.inactiveText;
-        btn.style.boxShadow = isActive
-          ? "0 6px 14px -4px rgba(27, 42, 78, 0.25)"
-          : "none";
-
+        btn.style.boxShadow = isActive ? "0 6px 14px -4px rgba(27, 42, 78, 0.25)" : "none";
         btn.innerHTML = `
           <span class="text-[14px] sm:text-[15px] font-extrabold leading-tight">${lvl.enTitle}</span>
           <span class="text-[11px] sm:text-[12px] font-bold leading-tight mt-0.5 ${isActive ? "opacity-95" : "opacity-90"}">${lvl.enSub}</span>
           <span class="text-[11px] font-semibold leading-tight mt-0.5 ${isActive ? "opacity-90" : "opacity-80"}">${localSub}</span>
         `;
-
         btn.addEventListener("click", () => {
-          if (state.level !== lvl.id) {
-            state.level = lvl.id;
-            persistState();
-            render();
-          }
+          if (state.level !== lvl.id) { state.level = lvl.id; persistState(); render(); }
         });
-
         container.appendChild(btn);
       });
 
@@ -1025,8 +726,7 @@
       banner.style.backgroundColor = activeLvl.stripBg;
       banner.style.borderColor = activeLvl.stripBorder;
       banner.style.color = activeLvl.stripText;
-      bannerText.textContent =
-        state.lang === "hi" ? activeLvl.hiBanner : activeLvl.orBanner;
+      bannerText.textContent = state.lang === "hi" ? activeLvl.hiBanner : activeLvl.orBanner;
       bannerTag.textContent = activeLvl.code;
       bannerTag.style.backgroundColor = activeLvl.badgeBg;
       bannerTag.style.color = activeLvl.badgeText;
@@ -1036,26 +736,21 @@
       const list = document.getElementById("topics-list");
       const ui = UI_TEXT[state.lang];
       const activeLvl = LEVELS.find((l) => l.id === state.level) || LEVELS[0];
-
       list.innerHTML = "";
 
       TOPICS.forEach((topic) => {
         const href = topic.links[state.level];
         const isReady = Boolean(href);
         const localTitle = state.lang === "hi" ? topic.hi : topic.or;
-        const localDesc =
-          (topic.desc[state.level] && topic.desc[state.level][state.lang]) || "";
+        const localDesc = (topic.desc[state.level] && topic.desc[state.level][state.lang]) || "";
 
         const card = document.createElement(isReady ? "a" : "button");
-
         if (isReady) {
           card.href = `${href}?lang=${state.lang}&level=${state.level}`;
-          card.className =
-            "w-full text-left bg-white rounded-[20px] p-3.5 sm:p-4 border-2 border-navy shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center gap-3 group";
+          card.className = "w-full text-left bg-white rounded-[20px] p-3.5 sm:p-4 border-2 border-navy shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center gap-3 group";
         } else {
           card.type = "button";
-          card.className =
-            "w-full text-left bg-white/75 rounded-[20px] p-3.5 sm:p-4 border border-navy/15 opacity-85 hover:opacity-100 transition-all duration-150 flex items-center gap-3";
+          card.className = "w-full text-left bg-white/75 rounded-[20px] p-3.5 sm:p-4 border border-navy/15 opacity-85 hover:opacity-100 transition-all duration-150 flex items-center gap-3";
           card.addEventListener("click", () => showToast(ui.toastSoon));
         }
 
@@ -1064,37 +759,19 @@
           : `background-color: #F4F7FC; color: #5B6B8C; border-color: #D8E2F2;`;
 
         card.innerHTML = `
-          <!-- Serial Number Box -->
-          <div
-            class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex-none flex items-center justify-center font-extrabold text-[16px] sm:text-[18px] text-navy ${
-              isReady ? "border-2 border-navy" : "border border-navy/20"
-            }"
-            style="background-color: ${topic.numBg};"
-          >
-            ${topic.num}
-          </div>
-
-          <!-- Topic Name & Level-Specific Summary -->
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex-none flex items-center justify-center font-extrabold text-[16px] sm:text-[18px] text-navy ${isReady ? "border-2 border-navy" : "border border-navy/20"}" style="background-color: ${topic.numBg};">${topic.num}</div>
           <div class="flex-1 min-w-0">
             <div class="flex flex-wrap items-baseline gap-x-1.5">
               <span class="text-[16px] sm:text-[18px] font-extrabold text-navy leading-tight">${topic.en}</span>
               <span class="text-[12px] sm:text-[13px] font-bold text-slateBlue leading-tight">· ${localTitle}</span>
             </div>
-            <p class="text-[12px] sm:text-[13px] font-medium text-slateBlue/90 leading-snug mt-0.5 line-clamp-2">
-              ${localDesc}
-            </p>
+            <p class="text-[12px] sm:text-[13px] font-medium text-slateBlue/90 leading-snug mt-0.5 line-clamp-2">${localDesc}</p>
           </div>
-
-          <!-- Action Pill -->
-          <div
-            class="flex-none px-3 py-1.5 rounded-full border text-[11px] sm:text-[12px] font-extrabold whitespace-nowrap flex items-center gap-1"
-            style="${badgeStyle}"
-          >
+          <div class="flex-none px-3 py-1.5 rounded-full border text-[11px] sm:text-[12px] font-extrabold whitespace-nowrap flex items-center gap-1" style="${badgeStyle}">
             <span>${isReady ? ui.openBtn : ui.soonBtn}</span>
             ${isReady ? '<span class="transition-transform group-hover:translate-x-0.5">›</span>' : ""}
           </div>
         `;
-
         list.appendChild(card);
       });
     }
@@ -1104,26 +781,16 @@
       document.getElementById("hero-kicker").textContent = ui.heroKicker;
       document.getElementById("hero-desc").textContent = ui.heroDesc;
       document.getElementById("topics-heading").textContent = ui.topicsHeading;
-
       renderLangToggle();
       renderLevelTabs();
       renderTopics();
     }
 
     document.getElementById("btn-lang-hi").addEventListener("click", () => {
-      if (state.lang !== "hi") {
-        state.lang = "hi";
-        persistState();
-        render();
-      }
+      if (state.lang !== "hi") { state.lang = "hi"; persistState(); render(); }
     });
-
     document.getElementById("btn-lang-or").addEventListener("click", () => {
-      if (state.lang !== "or") {
-        state.lang = "or";
-        persistState();
-        render();
-      }
+      if (state.lang !== "or") { state.lang = "or"; persistState(); render(); }
     });
 
     persistState();
@@ -1131,39 +798,19 @@
     requestAnimationFrame(() => document.body.classList.add("e4a-ready"));
     setTimeout(() => document.body.classList.add("e4a-ready"), 500);
 
-    // Register Service Worker for fast cached navigation across index, l1/, l2/, and l3/
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+      window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
     }
 
-    // About the Developer Overlay Controls
     (function setupDevOverlay() {
       const openBtn = document.getElementById("open-dev-link");
       const overlay = document.getElementById("dev-overlay");
       const closeBtn = document.getElementById("close-dev");
       if (!openBtn || !overlay || !closeBtn) return;
-
-      function openOverlay(e) {
-        if (e) e.preventDefault();
-        overlay.classList.remove("dev-hidden");
-      }
-
-      function closeOverlay() {
-        overlay.classList.add("dev-hidden");
-      }
-
-      openBtn.addEventListener("click", openOverlay);
-      closeBtn.addEventListener("click", closeOverlay);
-      overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) closeOverlay();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !overlay.classList.contains("dev-hidden")) {
-          closeOverlay();
-        }
-      });
+      openBtn.addEventListener("click", (e) => { if (e) e.preventDefault(); overlay.classList.remove("dev-hidden"); });
+      closeBtn.addEventListener("click", () => overlay.classList.add("dev-hidden"));
+      overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.classList.add("dev-hidden"); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !overlay.classList.contains("dev-hidden")) overlay.classList.add("dev-hidden"); });
     })();
   </script>
 </body>
