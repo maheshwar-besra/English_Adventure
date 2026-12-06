@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <style id="e4a-critical-bg">
+    html, body { background-color: #DCEBFF !important; margin: 0; }
+    @view-transition { navigation: auto; }
+  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Words (Level 2 · Intermediate) – E4A Study Class</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Baloo 2"', '"Noto Sans Devanagari"', '"Noto Sans Oriya"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            skyBg: '#E8F3FF',
+            navy: '#1B2A4E',
+            slateBlue: '#3A4A72',
+            brandBlue: '#2F6BFF',
+            brandYellow: '#FFD23F',
+            mintBg: '#DDF7F1',
+            mintText: '#0B6B5D',
+            softBlueBg: '#E6F0FF',
+            softBlueText: '#1E4DB7',
+            amberBg: '#FFF4DB',
+            amberText: '#9A5B00',
+            highlightOrange: '#D9480F',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #DCEBFF;
+      font-family: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Sans Oriya', system-ui, sans-serif;
+    }
+    body { margin: 0; opacity: 1; transition: none; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #1B2A4E; outline-offset: 2px; }
+    .chip-btn, .quiz-btn { transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease; }
+    .chip-btn:active, .quiz-btn:active { transform: scale(0.97); }
+    @keyframes popIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-pop { animation: popIn 0.18s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
+
+  <main class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl border-2 border-white/80 p-4 sm:p-6 flex flex-col gap-3.5 overflow-hidden">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-white" aria-label="E4A Study Class logo">
+          <img id="brand-logo" src="../assets/logo.png?v=2" alt="E4A Study Class logo" class="w-full h-full object-cover" />
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight truncate text-navy">E4A Study Class</h1>
+          <p class="text-[12px] sm:text-[14px] leading-snug">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <div class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs" role="group" aria-label="Language switch">
+          <button id="lang-hi" type="button" class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-brandYellow" aria-pressed="true">हिन्दी</button>
+          <button id="lang-or" type="button" class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50" aria-pressed="false">ଓଡ଼ିଆ</button>
+        </div>
+        <a id="home-link" href="../index.html?lang=hi&level=2" class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-transform active:scale-95 whitespace-nowrap">
+          <span>&larr;</span>
+          <span id="home-label">Home · होम</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Title Card -->
+    <section class="bg-brandBlue rounded-[26px] px-5 sm:px-6 py-4 text-white flex flex-col gap-1 shadow-md">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-kicker" class="text-[14px] sm:text-[16px] font-bold text-brandYellow leading-tight">
+          Level 2 · Intermediate · मध्यम स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <a id="jump-l1" href="../l1/basics_L1.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L1</a>
+          <span class="bg-brandYellow text-navy px-2 py-0.5 rounded-full">L2</span>
+          <a id="jump-l3" href="../l3/basics_L3.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L3</a>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 flex-wrap mt-0.5">
+        <span class="text-[36px] sm:text-[46px] font-extrabold leading-none">Words</span>
+        <span id="lesson-title-local" class="text-[24px] sm:text-[30px] font-extrabold leading-tight">शब्द (Meaning &amp; Practice)</span>
+      </div>
+    </section>
+
+    <!-- What is a Word? Overview Card -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm">
+      <p class="text-[16.5px] sm:text-[18.5px] font-bold leading-snug text-navy">
+        A <span class="text-brandBlue">Word</span> is a group of letters in the <span class="text-highlightOrange">right order</span> that gives a <span class="text-mintText">clear meaning</span>.
+      </p>
+      <p id="def-local" class="text-[14.5px] sm:text-[16px] font-medium text-slateBlue leading-snug"></p>
+
+      <div class="grid grid-cols-2 gap-2.5 mt-1">
+        <div class="bg-[#FFE9E9] border border-rose-200 rounded-[16px] p-2.5 text-[13.5px] sm:text-[14.5px] leading-snug">
+          <div id="box1-label" class="text-[11px] font-extrabold text-[#B42318] uppercase tracking-wide mb-0.5">WRONG · गलत</div>
+          <div class="font-bold text-slateBlue">tca · BooK · kobo</div>
+          <div id="box1-note" class="text-[11.5px] font-semibold text-[#B42318] mt-0.5">अर्थ या लिखावट गलत ✗</div>
+        </div>
+        <div class="bg-mintBg border border-teal-200 rounded-[16px] p-2.5 text-[13.5px] sm:text-[14.5px] leading-snug">
+          <div id="box2-label" class="text-[11px] font-extrabold text-mintText uppercase tracking-wide mb-0.5">RIGHT WORD · सही शब्द</div>
+          <div class="font-extrabold text-navy">Cat · Book · Pen</div>
+          <div id="box2-note" class="text-[11.5px] font-semibold text-mintText mt-0.5">बिल्ली · किताब · कलम ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Daily-Life Word Explorer Tabs -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-[15px] sm:text-[17px] font-bold text-navy"></div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="group" aria-label="Word groups"></div>
+    </section>
+
+    <!-- Dynamic Word Showcase Card (Every English Word Has Hindi / Odia Meaning) -->
+    <section id="example-card" class="rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 border-2 border-navy shadow-sm transition-colors duration-200" aria-live="polite">
+      <div id="ex-kicker" class="text-[12px] sm:text-[13px] font-extrabold tracking-wide uppercase text-navy"></div>
+      <div id="ex-sentence" class="text-[18.5px] sm:text-[21px] font-extrabold leading-snug text-navy"></div>
+      <div id="ex-local" class="text-[14px] sm:text-[15.5px] font-medium leading-snug text-slateBlue"></div>
+
+      <!-- Daily-Life Bilingual Word Cards Grid -->
+      <div id="word-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1"></div>
+    </section>
+
+    <!-- 75 Interactive Word Quizzes (5 Types × 15 Questions Each) -->
+    <section class="bg-white rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-3 shadow-sm">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div>
+          <div id="quiz-kicker" class="text-[12px] font-extrabold text-brandBlue tracking-widest uppercase">
+            75 INTERACTIVE QUIZZES · अभ्यास
+          </div>
+          <div id="quiz-counter" class="text-xs font-bold text-slateBlue">Question 1 / 75</div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="quiz-score" class="bg-[#FFF4DB] text-[#9A5B00] border border-amber-300 text-xs font-extrabold px-2.5 py-0.5 rounded-full">⭐ 0/75</span>
+        </div>
+      </div>
+
+      <!-- Quiz Category Filter Pills -->
+      <div id="quiz-filters" class="flex flex-wrap gap-1.5"></div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-blue-100 rounded-full overflow-hidden">
+        <div id="quiz-bar" class="h-full bg-brandBlue transition-all duration-300 rounded-full" style="width: 3%;"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="quiz-visual" class="hidden rounded-2xl bg-[#F4F8FF] border border-blue-200 p-3 flex flex-col items-center justify-center text-center gap-1"></div>
+      <div id="quiz-en" class="text-[16px] sm:text-[18px] font-extrabold leading-snug text-navy"></div>
+      <div id="quiz-local" class="text-[14px] sm:text-[15px] font-medium text-slateBlue -mt-1.5"></div>
+
+      <!-- Options -->
+      <div id="quiz-options" class="grid grid-cols-1 gap-2"></div>
+
+      <!-- Feedback -->
+      <div id="quiz-feedback" class="hidden text-[14px] sm:text-[15px] font-bold leading-snug animate-pop rounded-[12px] px-3 py-2" aria-live="polite"></div>
+
+      <!-- Prev / Next Navigation -->
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="quiz-prev" type="button" class="px-3.5 py-1.5 rounded-xl border-[1.5px] border-navy text-[12.5px] font-extrabold">← Prev</button>
+        <span id="quiz-type-badge" class="text-[11px] font-extrabold text-brandBlue bg-softBlueBg px-2.5 py-1 rounded-full"></span>
+        <button id="quiz-next" type="button" class="px-3.5 py-1.5 rounded-xl border-[1.5px] border-navy text-[12.5px] font-extrabold">Next →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const FALLBACK_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#FFFFFF"/><circle cx="60" cy="60" r="52" fill="#E8F3FF" stroke="#2F6BFF" stroke-width="5"/><text x="60" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="28" fill="#1B2A4E">E4A</text><text x="60" y="80" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#2F6BFF">STUDY CLASS</text></svg>'
+    );
+
+    function loadBrandLogo() {
+      const img = document.getElementById("brand-logo");
+      if (!img) return;
+      const candidates = ["../assets/logo.png?v=2", "../assets/Logo.png?v=2", "../Assets/logo.png?v=2", "../assets/logo.jpg?v=2"];
+      let idx = 0;
+      img.onerror = function () {
+        idx += 1;
+        if (idx < candidates.length) img.src = candidates[idx];
+        else { img.onerror = null; img.src = FALLBACK_LOGO; }
+      };
+      if (img.complete && img.naturalWidth === 0) img.onerror();
+    }
+
+    const UI_TEXT = {
+      hi: {
+        homeLabel: "Home · होम",
+        lessonKicker: "Level 2 · Intermediate · मध्यम स्तर",
+        lessonTitleLocal: "शब्द (Words)",
+        defLocalHtml: '<span class="text-brandBlue font-bold">शब्द (Word)</span> अक्षरों का ऐसा समूह है जो <span class="text-highlightOrange font-bold">सही क्रम</span> में हो और जिसका <span class="text-mintText font-bold">साफ़ अर्थ</span> निकले।',
+        box1Label: "WRONG · गलत",
+        box1Note: "क्रम या लिखावट गलत ✗",
+        box2Label: "RIGHT WORD · सही शब्द",
+        box2Note: "बिल्ली · किताब · कलम ✓",
+        tapPrompt: "Tap a daily word group! · रोज़मर्रा के शब्द चुनें!",
+        quizKicker: "75 INTERACTIVE QUIZZES · शब्द अभ्यास",
+        prevBtn: "← पिछला",
+        nextBtn: "अगला →",
+        filters: { all: "All (75)", img: "🖼️ चित्र (15)", pattern: "✍️ लिखावट (15)", complete: "🔤 पूरा करें (15)", unscramble: "🔀 क्रम सही (15)", meaning: "📖 अर्थ मिलान (15)" },
+        typeNames: { img: "🖼️ चित्र पहचानें", pattern: "✍️ सही लिखावट", complete: "🔤 शब्द पूरा करें", unscramble: "🔀 अक्षर सजाएँ", meaning: "📖 अर्थ मिलान" }
+      },
+      or: {
+        homeLabel: "Home · ହୋମ୍",
+        lessonKicker: "Level 2 · Intermediate · ମଧ୍ୟମ ସ୍ତର",
+        lessonTitleLocal: "ଶବ୍ଦ (Words)",
+        defLocalHtml: '<span class="text-brandBlue font-bold">ଶବ୍ଦ (Word)</span> ହେଉଛି ଅକ୍ଷରଗୁଡ଼ିକର ଏକ ସମୂହ ଯାହା <span class="text-highlightOrange font-bold">ସଠିକ୍ କ୍ରମରେ</span> ଥାଏ ଏବଂ <span class="text-mintText font-bold">ସ୍ପଷ୍ଟ ଅର୍ଥ</span> ଦିଏ।',
+        box1Label: "WRONG · ଭୁଲ୍",
+        box1Note: "କ୍ରମ ବା ଲେଖା ଭୁଲ୍ ✗",
+        box2Label: "RIGHT WORD · ସଠିକ୍ ଶବ୍ଦ",
+        box2Note: "ବିଲେଇ · ବହି · କଲମ ✓",
+        tapPrompt: "Tap a daily word group! · ଦୈନନ୍ଦିନ ଶବ୍ଦ ବାଛନ୍ତୁ!",
+        quizKicker: "75 INTERACTIVE QUIZZES · ଶବ୍ଦ ଅଭ୍ୟାସ",
+        prevBtn: "← ପୂର୍ବ",
+        nextBtn: "ପରବର୍ତ୍ତୀ →",
+        filters: { all: "All (75)", img: "🖼️ ଚିତ୍ର (15)", pattern: "✍️ ଲେଖା ଶୈଳୀ (15)", complete: "🔤 ପୂରଣ (15)", unscramble: "🔀 କ୍ରମ ସଜାନ୍ତୁ (15)", meaning: "📖 ଅର୍ଥ ମିଳାନ (15)" },
+        typeNames: { img: "🖼️ ଚିତ୍ର ଚିହ୍ନନ୍ତୁ", pattern: "✍️ ସଠିକ୍ ଲେଖା", complete: "🔤 ଶବ୍ଦ ପୂରଣ", unscramble: "🔀 ଅକ୍ଷର ସଜାନ୍ତୁ", meaning: "📖 ଅର୍ଥ ମିଳାନ" }
+      }
+    };
+
+    // 4 Daily-Life Word Explorer Tabs (Strict separation: ZERO Hindi in Odia mode & ZERO Odia in Hindi mode)
+    const WORD_GROUPS = [
+      {
+        en: "Home", hi: "घर के शब्द", or: "ଘର ଶବ୍ଦ", bg: "#CFE4FF",
+        kickerEn: "DAILY HOME WORDS · WITH MEANING", kickerHi: "घर के आसान अंग्रेज़ी शब्द", kickerOr: "ଘରର ସହଜ ଇଂରାଜୀ ଶବ୍ଦ",
+        titleHi: "Home (घर) & Everyday Things", titleOr: "Home (ଘର) & Everyday Things",
+        hiNote: "हर अंग्रेज़ी शब्द का सही अर्थ और सही लिखावट (पहला अक्षर बड़ा या सब छोटे) याद रखें।",
+        orNote: "ପ୍ରତ୍ୟେକ ଇଂରାଜୀ ଶବ୍ଦର ସଠିକ୍ ଅର୍ଥ ଏବଂ ଲେଖା ଶୈଳୀ ମନେରଖନ୍ତୁ।",
+        words: [
+          { icon: "🏠", en: "Home", hi: "घर", or: "ଘର" },
+          { icon: "💧", en: "Water", hi: "पानी", or: "ପାଣି" },
+          { icon: "🥛", en: "Milk", hi: "दूध", or: "କ୍ଷୀର" },
+          { icon: "☕", en: "Tea", hi: "चाय", or: "ଚା" },
+          { icon: "🪑", en: "Chair", hi: "कुर्सी", or: "ଚୌକି" },
+          { icon: "🚪", en: "Door", hi: "दरवाज़ा", or: "କବାଟ" }
+        ]
+      },
+      {
+        en: "School", hi: "स्कूल शब्द", or: "ବିଦ୍ୟାଳୟ", bg: "#DDF7F1",
+        kickerEn: "DAILY SCHOOL WORDS · WITH MEANING", kickerHi: "स्कूल में रोज़ काम आने वाले शब्द", kickerOr: "ବିଦ୍ୟାଳୟରେ ପ୍ରତିଦିନ ବ୍ୟବହୃତ ଶବ୍ଦ",
+        titleHi: "School (स्कूल) & Study Words", titleOr: "School (ବିଦ୍ୟାଳୟ) & Study Words",
+        hiNote: "लिखते समय बीच में अनावश्यक बड़े अक्षर (जैसे BooK) कभी न लिखें — सही है Book या book।",
+        orNote: "ଲେଖିବା ବେଳେ ମଝିରେ ବଡ଼ ଅକ୍ଷର (BooK) ଲେଖନ୍ତୁ ନାହିଁ — ସଠିକ୍ ହେଉଛି Book ବା book।",
+        words: [
+          { icon: "📚", en: "Book", hi: "किताब", or: "ବହି" },
+          { icon: "🖊️", en: "Pen", hi: "कलम", or: "କଲମ" },
+          { icon: "🎒", en: "Bag", hi: "बस्ता", or: "ବ୍ୟାଗ୍" },
+          { icon: "🏫", en: "School", hi: "स्कूल", or: "ବିଦ୍ୟାଳୟ" },
+          { icon: "🚌", en: "Bus", hi: "बस", or: "ବସ୍" },
+          { icon: "👩‍🏫", en: "Teacher", hi: "शिक्षक", or: "ଶିକ୍ଷକ" }
+        ]
+      },
+      {
+        en: "Nature", hi: "प्रकृति", or: "ପ୍ରକୃତି", bg: "#FFF1B8",
+        kickerEn: "ANIMALS, FRUITS & NATURE WORDS", kickerHi: "जानवर, फल और प्रकृति के आसान शब्द", kickerOr: "ପଶୁ, ଫଳ ଓ ପ୍ରକୃତିର ସହଜ ଶବ୍ଦ",
+        titleHi: "Nature (प्रकृति) Around Us", titleOr: "Nature (ପ୍ରକୃତି) Around Us",
+        hiNote: "ये छोटे शब्द हर दिन बोलने और वाक्य बनाने में बहुत काम आते हैं।",
+        orNote: "ଏହି ଛୋଟ ଶବ୍ଦଗୁଡ଼ିକ ପ୍ରତିଦିନ କହିବା ଓ ବାକ୍ୟ ଗଠନରେ କାମରେ ଆସେ।",
+        words: [
+          { icon: "☀️", en: "Sun", hi: "सूरज", or: "ସୂର୍ଯ୍ୟ" },
+          { icon: "🌙", en: "Moon", hi: "चाँद", or: "ଚନ୍ଦ୍ର" },
+          { icon: "🌳", en: "Tree", hi: "पेड़", or: "ଗଛ" },
+          { icon: "🍎", en: "Apple", hi: "सेब", or: "ସେଓ" },
+          { icon: "🐱", en: "Cat", hi: "बिल्ली", or: "ବିଲେଇ" },
+          { icon: "🐶", en: "Dog", hi: "कुत्ता", or: "କୁକୁର" }
+        ]
+      },
+      {
+        en: "Pattern", hi: "सही लिखावट", or: "ଲେଖା ଶୈଳୀ", bg: "#E2DBFF",
+        kickerEn: "WRITING PATTERN RULE (Book vs BooK)", kickerHi: "शब्द लिखने का सही तरीका (Pattern)", kickerOr: "ଶବ୍ଦ ଲେଖିବାର ସଠିକ୍ ଶୈଳୀ (Pattern)",
+        titleHi: "✓ Book / book  |  ✗ BooK / bOok", titleOr: "✓ Book / book  |  ✗ BooK / bOok",
+        hiNote: "अंग्रेज़ी शब्द या तो केवल पहले अक्षर बड़े (Book) या सभी छोटे (book) लिखे जाते हैं। बीच में बड़ा अक्षर गलत है!",
+        orNote: "ଇଂରାଜୀ ଶବ୍ଦରେ ପ୍ରଥମ ଅକ୍ଷର ବଡ଼ (Book) ବା ସବୁ ଛୋଟ (book) ରହେ। ମଝିରେ ବଡ଼ ଅକ୍ଷର ଲେଖିବା ଭୁଲ୍!",
+        words: [
+          { icon: "✅", en: "Book (✗ BooK)", hi: "किताब", or: "ବହି" },
+          { icon: "✅", en: "Apple (✗ aPPle)", hi: "सेब", or: "ସେଓ" },
+          { icon: "✅", en: "Milk (✗ miLK)", hi: "दूध", or: "କ୍ଷୀର" },
+          { icon: "✅", en: "Water (✗ WaTer)", hi: "पानी", or: "ପାଣି" },
+          { icon: "✅", en: "School (✗ sCHool)", hi: "स्कूल", or: "ବିଦ୍ୟାଳୟ" },
+          { icon: "✅", en: "Mango (✗ ManGo)", hi: "आम", or: "ଆମ୍ବ" }
+        ]
+      }
+    ];
+
+    /**
+     * Builds 75 interactive Word quizzes (15 per type across 5 types):
+     * 1. Identify with Image (15)  2. Writing Pattern (15)  3. Complete the Word (15)
+     * 4. Unscramble the Letters (15)  5. Match Meaning (15)
+     * Strict language isolation: en = English only, hi = Hindi only, or = Odia only.
+     */
+    function buildWordQuizzes() {
+      const list = [];
+      let id = 1;
+
+      // 1. Identify the Word with Image (15 Qs)
+      [
+        ["🍎", "Apple", ["Apple", "Ball", "Chair"], "सेब", "ସେଓ"],
+        ["📚", "Book", ["Pen", "Book", "Bag"], "किताब", "ବହି"],
+        ["☀️", "Sun", ["Moon", "Star", "Sun"], "सूरज", "ସୂର୍ଯ୍ୟ"],
+        ["🐱", "Cat", ["Dog", "Cat", "Cow"], "बिल्ली", "ବିଲେଇ"],
+        ["🚌", "Bus", ["Bus", "Boat", "Bike"], "बस", "ବସ୍"],
+        ["🌳", "Tree", ["Flower", "Tree", "Grass"], "पेड़", "ଗଛ"],
+        ["🐟", "Fish", ["Bird", "Fish", "Frog"], "मछली", "ମାଛ"],
+        ["🏠", "Home", ["Home", "Shop", "Park"], "घर", "ଘର"],
+        ["🐶", "Dog", ["Cat", "Dog", "Horse"], "कुत्ता", "କୁକୁର"],
+        ["🥛", "Milk", ["Tea", "Milk", "Juice"], "दूध", "କ୍ଷୀର"],
+        ["🖊️", "Pen", ["Pen", "Book", "Desk"], "कलम", "କଲମ"],
+        ["🪑", "Chair", ["Table", "Door", "Chair"], "कुर्सी", "ଚୌକି"],
+        ["🌙", "Moon", ["Sun", "Moon", "Cloud"], "चाँद", "ଚନ୍ଦ୍ର"],
+        ["🥭", "Mango", ["Apple", "Banana", "Mango"], "आम", "ଆମ୍ବ"],
+        ["⚽", "Ball", ["Ball", "Bat", "Kite"], "गेंद", "ବଲ୍"]
+      ].forEach(([icon, ok, opts, hiW, orW]) => {
+        list.push({
+          id: id++, type: "img", icon,
+          en: "Look at the picture and choose the right word:",
+          hi: `चित्र देखकर सही अंग्रेज़ी शब्द चुनें (${hiW}):`,
+          or: `ଚିତ୍ର ଦେଖି ସଠିକ୍ ଇଂରାଜୀ ଶବ୍ଦ ବାଛନ୍ତୁ (${orW}):`,
+          opts, ok,
+          rightHi: `शाबाश! ${ok} = ${hiW}।`,
+          wrongHi: `चित्र में ${hiW} है — सही शब्द '${ok}' है।`,
+          rightOr: `ଶାବାସ୍! ${ok} = ${orW}।`,
+          wrongOr: `ଚିତ୍ରରେ ${orW} ଅଛି — ସଠିକ୍ ଶବ୍ଦ '${ok}'।`
+        });
+      });
+
+      // 2. Writing Pattern: BooK vs Book (15 Qs)
+      [
+        ["Book", ["BooK", "Book", "bOOk"], "किताब", "ବହି"],
+        ["Apple", ["aPPle", "ApPlE", "Apple"], "सेब", "ସେଓ"],
+        ["School", ["sCHool", "School", "SchooL"], "स्कूल", "ବିଦ୍ୟାଳୟ"],
+        ["Water", ["WaTer", "waTER", "Water"], "पानी", "ପାଣି"],
+        ["Milk", ["miLK", "Milk", "mIlK"], "दूध", "କ୍ଷୀର"],
+        ["Mango", ["ManGo", "mANGO", "Mango"], "आम", "ଆମ୍ବ"],
+        ["Friend", ["Friend", "fRIend", "FrieND"], "दोस्त", "ସାଙ୍ଗ"],
+        ["Chair", ["ChaiR", "cHAir", "Chair"], "कुर्सी", "ଚୌକି"],
+        ["Home", ["HoMe", "Home", "hOMe"], "घर", "ଘର"],
+        ["Tiger", ["tiGER", "TiGer", "Tiger"], "बाघ", "ବାଘ"],
+        ["River", ["River", "RiVeR", "rIVer"], "नदी", "ନଦୀ"],
+        ["Table", ["TaBle", "Table", "tabLE"], "मेज़", "ଟେବୁଲ୍"],
+        ["Flower", ["FloWer", "flOWER", "Flower"], "फूल", "ଫୁଲ"],
+        ["Pencil", ["Pencil", "PeNcil", "penCIL"], "पेंसिल", "ପେନସିଲ୍"],
+        ["Garden", ["GarDen", "Garden", "gaRDen"], "बगीचा", "ବଗିଚା"]
+      ].forEach(([ok, opts, hiW, orW]) => {
+        list.push({
+          id: id++, type: "pattern",
+          en: `Choose the CORRECT writing pattern for '${ok}':`,
+          hi: `'${ok}' (${hiW}) लिखने का सही तरीका चुनें:`,
+          or: `'${ok}' (${orW}) ଲେଖିବାର ସଠିକ୍ ଶୈଳୀ ବାଛନ୍ତୁ:`,
+          opts, ok,
+          rightHi: `शाबाश! '${ok}' (${hiW}) में केवल पहला अक्षर बड़ा है, बाकी छोटे।`,
+          wrongHi: `ध्यान दें! बीच या अंत में बड़ा अक्षर लिखना गलत है — सही है '${ok}' (${hiW})।`,
+          rightOr: `ଶାବାସ୍! '${ok}' (${orW}) ସଠିକ୍ ଲେଖା ଶୈଳୀ।`,
+          wrongOr: `ଧ୍ୟାନ ଦିଅନ୍ତୁ! ମଝି ବା ଶେଷରେ ବଡ଼ ଅକ୍ଷର ଲେଖିବା ଭୁଲ୍ — '${ok}' (${orW}) ଠିକ୍।`
+        });
+      });
+
+      // 3. Complete the Word (15 Qs)
+      [
+        ["B _ O K", "O  →  BOOK", ["O  →  BOOK", "A  →  BAOK", "E  →  BEOK"], "Book", "किताब", "ବହି"],
+        ["M I _ K", "L  →  MILK", ["R  →  MIRK", "L  →  MILK", "N  →  MINK"], "Milk", "दूध", "କ୍ଷୀର"],
+        ["W A _ E R", "T  →  WATER", ["T  →  WATER", "P  →  WAPER", "D  →  WADER"], "Water", "पानी", "ପାଣି"],
+        ["A P P _ E", "L  →  APPLE", ["M  →  APPME", "L  →  APPLE", "R  →  APPRE"], "Apple", "सेब", "ସେଓ"],
+        ["H _ M E", "O  →  HOME", ["A  →  HAME", "I  →  HIME", "O  →  HOME"], "Home", "घर", "ଘର"],
+        ["T R _ E", "E  →  TREE", ["E  →  TREE", "A  →  TRAE", "O  →  TROE"], "Tree", "पेड़", "ଗଛ"],
+        ["S C H _ O L", "O  →  SCHOOL", ["U  →  SCHUOL", "O  →  SCHOOL", "A  →  SCHAOL"], "School", "स्कूल", "ବିଦ୍ୟାଳୟ"],
+        ["P _ N", "E  →  PEN", ["A  →  PAN", "E  →  PEN", "O  →  PON"], "Pen", "कलम", "କଲମ"],
+        ["S _ N", "U  →  SUN", ["U  →  SUN", "A  →  SAN", "I  →  SIN"], "Sun", "सूरज", "ସୂର୍ଯ୍ୟ"],
+        ["C _ T", "A  →  CAT", ["O  →  COT", "A  →  CAT", "U  →  CUT"], "Cat", "बिल्ली", "ବିଲେଇ"],
+        ["D _ G", "O  →  DOG", ["I  →  DIG", "O  →  DOG", "A  →  DAG"], "Dog", "कुत्ता", "କୁକୁର"],
+        ["F I _ H", "S  →  FISH", ["S  →  FISH", "T  →  FITH", "R  →  FIRH"], "Fish", "मछली", "ମାଛ"],
+        ["B A _ L", "L  →  BALL", ["M  →  BAML", "L  →  BALL", "N  →  BANL"], "Ball", "गेंद", "ବଲ୍"],
+        ["C H A _ R", "I  →  CHAIR", ["E  →  CHAER", "O  →  CHAOR", "I  →  CHAIR"], "Chair", "कुर्सी", "ଚୌକି"],
+        ["M A N _ O", "G  →  MANGO", ["G  →  MANGO", "K  →  MANKO", "T  →  MANTO"], "Mango", "आम", "ଆମ୍ବ"]
+      ].forEach(([vis, ok, opts, word, hiW, orW]) => {
+        list.push({
+          id: id++, type: "complete", visualText: vis,
+          en: "Complete the missing letter in this word:",
+          hi: `'${hiW}' के लिए खाली अक्षर चुनें (${vis}):`,
+          or: `'${orW}' ପାଇଁ ଖାଲି ଅକ୍ଷର ବାଛନ୍ତୁ (${vis}):`,
+          opts, ok,
+          rightHi: `बहुत बढ़िया! ${word} = ${hiW}।`,
+          wrongHi: `सही वर्तनी है ${word} (${hiW})।`,
+          rightOr: `ବହୁତ ଭଲ! ${word} = ${orW}।`,
+          wrongOr: `ସଠିକ୍ ବନାନ ହେଉଛି ${word} (${orW})।`
+        });
+      });
+
+      // 4. Unscramble the Letters (15 Qs)
+      [
+        ["T · A · C", "CAT", ["CAT", "ACT", "TCA"], "बिल्ली", "ବିଲେଇ"],
+        ["N · E · P", "PEN", ["ENP", "PEN", "PNE"], "कलम", "କଲମ"],
+        ["N · U · S", "SUN", ["NUS", "USN", "SUN"], "सूरज", "ସୂର୍ଯ୍ୟ"],
+        ["G · O · D", "DOG", ["DOG", "GDO", "ODG"], "कुत्ता", "କୁକୁର"],
+        ["L · A · B · L", "BALL", ["BLAL", "BALL", "LLAB"], "गेंद", "ବଲ୍"],
+        ["R · I · B · D", "BIRD", ["DRIB", "BRID", "BIRD"], "पक्षी", "ପକ୍ଷୀ"],
+        ["O · M · N · O", "MOON", ["MOON", "MONO", "NOOM"], "चाँद", "ଚନ୍ଦ୍ର"],
+        ["K · O · B · O", "BOOK", ["KOBO", "BOOK", "BOKO"], "किताब", "ବହି"],
+        ["K · L · I · M", "MILK", ["MILK", "MLIK", "KLIM"], "दूध", "କ୍ଷୀର"],
+        ["E · R · T · E", "TREE", ["ERTE", "TEER", "TREE"], "पेड़", "ଗଛ"],
+        ["E · M · O · H", "HOME", ["HOME", "HEMO", "MEOH"], "घर", "ଘର"],
+        ["H · S · I · F", "FISH", ["FSHI", "FISH", "HIFS"], "मछली", "ମାଛ"],
+        ["R · A · T · S", "STAR", ["SRAT", "TARS", "STAR"], "तारा", "ତାରା"],
+        ["E · K · A · C", "CAKE", ["CAKE", "KACE", "AKEC"], "केक", "କେକ୍"],
+        ["D · N · A · H", "HAND", ["HDNA", "HAND", "NAHD"], "हाथ", "ହାତ"]
+      ].forEach(([vis, ok, opts, hiW, orW]) => {
+        list.push({
+          id: id++, type: "unscramble", visualText: vis,
+          en: "Unscramble the letters to make a meaningful word:",
+          hi: `अक्षरों को सही क्रम में रखकर '${hiW}' का अंग्रेज़ी शब्द बनाएँ:`,
+          or: `ଅକ୍ଷରକୁ ସଠିକ୍ କ୍ରମରେ ସଜାଇ '${orW}' ର ଇଂରାଜୀ ଶବ୍ଦ କରନ୍ତୁ:`,
+          opts, ok,
+          rightHi: `शाबाश! सही शब्द है ${ok} (${hiW})।`,
+          wrongHi: `ध्यान दें! सही क्रम से शब्द बनता है ${ok} (${hiW})।`,
+          rightOr: `ଶାବାସ୍! ସଠିକ୍ ଶବ୍ଦ ହେଉଛି ${ok} (${orW})।`,
+          wrongOr: `ଧ୍ୟାନ ଦିଅନ୍ତୁ! ସଠିକ୍ କ୍ରମ ହେଉଛି ${ok} (${orW})।`
+        });
+      });
+
+      // 5. Bonus Interactive Type: Match Meaning (15 Qs — Everyday Hindi/Odia → English)
+      [
+        ["Water", ["Water", "Milk", "Tea"], "पानी", "ପାଣି"],
+        ["Teacher", ["Student", "Teacher", "Friend"], "शिक्षक", "ଶିକ୍ଷକ"],
+        ["Morning", ["Night", "Morning", "Evening"], "सुबह", "ସକାଳ"],
+        ["Friend", ["Friend", "Father", "Brother"], "दोस्त", "ସାଙ୍ଗ"],
+        ["Flower", ["Tree", "Leaf", "Flower"], "फूल", "ଫୁଲ"],
+        ["School", ["Market", "School", "Home"], "स्कूल", "ବିଦ୍ୟାଳୟ"],
+        ["Door", ["Window", "Chair", "Door"], "दरवाज़ा", "କବାଟ"],
+        ["River", ["River", "Road", "Sky"], "नदी", "ନଦୀ"],
+        ["Rain", ["Sun", "Rain", "Wind"], "बारिश", "ବର୍ଷା"],
+        ["Food", ["Food", "Water", "Cup"], "खाना", "ଖାଦ୍ୟ"],
+        ["Mother", ["Sister", "Mother", "Aunt"], "माँ", "ମାଆ"],
+        ["Father", ["Uncle", "Brother", "Father"], "पिता", "ବାପା"],
+        ["Village", ["Village", "City", "Shop"], "गाँव", "ଗାଁ"],
+        ["Bag", ["Pen", "Book", "Bag"], "बस्ता", "ବ୍ୟାଗ୍"],
+        ["Happy", ["Sad", "Happy", "Tired"], "खुश", "ଖୁସି"]
+      ].forEach(([ok, opts, hiW, orW]) => {
+        list.push({
+          id: id++, type: "meaning",
+          en: "Choose the correct English word for this meaning:",
+          hi: `'${hiW}' को अंग्रेज़ी में क्या कहते हैं?`,
+          or: `'${orW}' କୁ ଇଂରାଜୀରେ କ'ଣ କହନ୍ତି?`,
+          opts, ok,
+          rightHi: `शानदार! '${hiW}' को अंग्रेज़ी में '${ok}' कहते हैं।`,
+          wrongHi: `याद रखें! '${hiW}' का सही अंग्रेज़ी शब्द '${ok}' है।`,
+          rightOr: `ବହୁତ ସୁନ୍ଦର! '${orW}' କୁ ଇଂରାଜୀରେ '${ok}' କହନ୍ତି।`,
+          wrongOr: `ମନେରଖନ୍ତୁ! '${orW}' ର ସଠିକ୍ ଇଂରାଜୀ ଶବ୍ଦ '${ok}'।`
+        });
+      });
+
+      return list;
+    }
+
+    const QUIZZES = buildWordQuizzes();
+
+    function getInitialLang() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem("e4a_lang", urlLang); } catch (e) {}
+          return urlLang;
+        }
+      } catch (e) {}
+      try {
+        const saved = localStorage.getItem("e4a_lang");
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (e) {}
+      return "hi";
+    }
+
+    const state = { lang: getInitialLang(), selectedGroup: 0, quizFilter: "all", quizIndex: 0, answers: {} };
+
+    const langHiBtn = document.getElementById("lang-hi");
+    const langOrBtn = document.getElementById("lang-or");
+    const homeLinkEl = document.getElementById("home-link");
+    const homeLabelEl = document.getElementById("home-label");
+    const jumpL1 = document.getElementById("jump-l1");
+    const jumpL3 = document.getElementById("jump-l3");
+    const lessonKickerEl = document.getElementById("lesson-kicker");
+    const lessonTitleLocalEl = document.getElementById("lesson-title-local");
+    const defLocalEl = document.getElementById("def-local");
+    const box1LabelEl = document.getElementById("box1-label");
+    const box1NoteEl = document.getElementById("box1-note");
+    const box2LabelEl = document.getElementById("box2-label");
+    const box2NoteEl = document.getElementById("box2-note");
+    const tapPromptEl = document.getElementById("tap-prompt");
+    const chipsContainer = document.getElementById("chips-container");
+    const exampleCardEl = document.getElementById("example-card");
+    const exKickerEl = document.getElementById("ex-kicker");
+    const exSentenceEl = document.getElementById("ex-sentence");
+    const exLocalEl = document.getElementById("ex-local");
+    const wordGridEl = document.getElementById("word-grid");
+
+    const quizKickerEl = document.getElementById("quiz-kicker");
+    const quizCounterEl = document.getElementById("quiz-counter");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizFiltersEl = document.getElementById("quiz-filters");
+    const quizBarEl = document.getElementById("quiz-bar");
+    const quizVisualEl = document.getElementById("quiz-visual");
+    const quizEnEl = document.getElementById("quiz-en");
+    const quizLocalEl = document.getElementById("quiz-local");
+    const quizOptionsEl = document.getElementById("quiz-options");
+    const quizFeedbackEl = document.getElementById("quiz-feedback");
+    const quizPrevBtn = document.getElementById("quiz-prev");
+    const quizNextBtn = document.getElementById("quiz-next");
+    const quizTypeBadgeEl = document.getElementById("quiz-type-badge");
+
+    function getFilteredQuizzes() {
+      if (state.quizFilter === "all") return QUIZZES;
+      return QUIZZES.filter((q) => q.type === state.quizFilter);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      try { localStorage.setItem("e4a_lang", lang); } catch (e) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (e) {}
+      render();
+    }
+
+    langHiBtn.addEventListener("click", () => setLanguage("hi"));
+    langOrBtn.addEventListener("click", () => setLanguage("or"));
+    quizPrevBtn.addEventListener("click", () => { if (state.quizIndex > 0) { state.quizIndex -= 1; render(); } });
+    quizNextBtn.addEventListener("click", () => {
+      const list = getFilteredQuizzes();
+      if (state.quizIndex < list.length - 1) { state.quizIndex += 1; render(); }
+    });
+
+    function render() {
+      const ui = UI_TEXT[state.lang];
+      const isHi = state.lang === "hi";
+      const curGroup = WORD_GROUPS[state.selectedGroup];
+
+      langHiBtn.className = `px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors ${isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+      langOrBtn.className = `px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors ${!isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+      langHiBtn.setAttribute("aria-pressed", String(isHi));
+      langOrBtn.setAttribute("aria-pressed", String(!isHi));
+
+      homeLinkEl.href = `../index.html?lang=${state.lang}&level=2`;
+      jumpL1.href = `../l1/basics_L1.html?lang=${state.lang}`;
+      jumpL3.href = `../l3/basics_L3.html?lang=${state.lang}`;
+      homeLabelEl.textContent = ui.homeLabel;
+      lessonKickerEl.textContent = ui.lessonKicker;
+      lessonTitleLocalEl.textContent = ui.lessonTitleLocal;
+      defLocalEl.innerHTML = ui.defLocalHtml;
+      box1LabelEl.textContent = ui.box1Label;
+      box1NoteEl.textContent = ui.box1Note;
+      box2LabelEl.textContent = ui.box2Label;
+      box2NoteEl.textContent = ui.box2Note;
+      tapPromptEl.textContent = ui.tapPrompt;
+      quizKickerEl.textContent = ui.quizKicker;
+
+      // Render 4 Word Group Tabs
+      chipsContainer.innerHTML = "";
+      WORD_GROUPS.forEach((item, idx) => {
+        const active = idx === state.selectedGroup;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = `chip-btn min-h-[54px] px-1 py-1.5 rounded-[16px] border-2 border-navy font-extrabold leading-tight flex flex-col items-center justify-center cursor-pointer ${active ? "shadow-md scale-[1.03]" : "bg-white text-navy hover:bg-blue-50"}`;
+        btn.style.backgroundColor = active ? item.bg : "#FFFFFF";
+        btn.innerHTML = `<span class="text-[12px] sm:text-[14px] text-navy">${item.en}</span><span class="text-[9.5px] sm:text-[10.5px] font-bold text-slateBlue">${isHi ? item.hi : item.or}</span>`;
+        btn.addEventListener("click", () => { state.selectedGroup = idx; render(); });
+        chipsContainer.appendChild(btn);
+      });
+
+      // Render Word Showcase Grid (English + Hindi/Odia meaning on every word!)
+      exampleCardEl.style.backgroundColor = curGroup.bg;
+      exKickerEl.textContent = `${curGroup.kickerEn} · ${isHi ? curGroup.kickerHi : curGroup.kickerOr}`;
+      exSentenceEl.textContent = isHi ? curGroup.titleHi : curGroup.titleOr;
+      exLocalEl.textContent = isHi ? curGroup.hiNote : curGroup.orNote;
+
+      wordGridEl.innerHTML = "";
+      curGroup.words.forEach((w) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl px-3 py-2 border border-navy/15 shadow-xs flex items-center gap-2";
+        card.innerHTML = `
+          <span class="text-2xl leading-none shrink-0">${w.icon}</span>
+          <div class="min-w-0">
+            <div class="text-[14px] sm:text-[15px] font-extrabold text-navy leading-tight truncate">${w.en}</div>
+            <div class="text-[12px] font-bold text-slateBlue leading-tight">${isHi ? w.hi : w.or}</div>
+          </div>
+        `;
+        wordGridEl.appendChild(card);
+      });
+
+      // Render Quiz Filter Pills
+      quizFiltersEl.innerHTML = "";
+      ["all", "img", "pattern", "complete", "unscramble", "meaning"].forEach((fId) => {
+        const isAct = state.quizFilter === fId;
+        const fBtn = document.createElement("button");
+        fBtn.type = "button";
+        fBtn.textContent = ui.filters[fId];
+        fBtn.className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold border-[1.5px] border-navy transition-colors cursor-pointer ${isAct ? "bg-navy text-brandYellow" : "bg-white text-navy hover:bg-blue-50"}`;
+        fBtn.addEventListener("click", () => {
+          state.quizFilter = fId;
+          state.quizIndex = 0;
+          render();
+        });
+        quizFiltersEl.appendChild(fBtn);
+      });
+
+      // Render Current Quiz Question
+      const list = getFilteredQuizzes();
+      if (state.quizIndex >= list.length) state.quizIndex = 0;
+      const q = list[state.quizIndex];
+      const chosen = state.answers[q.id] || "";
+
+      const totalScore = QUIZZES.reduce((acc, item) => acc + (state.answers[item.id] === item.ok ? 1 : 0), 0);
+      quizCounterEl.textContent = `Question ${state.quizIndex + 1} / ${list.length}`;
+      quizScoreEl.textContent = `⭐ ${totalScore} / ${QUIZZES.length}`;
+      quizBarEl.style.width = `${Math.round(((state.quizIndex + 1) / list.length) * 100)}%`;
+      quizTypeBadgeEl.textContent = ui.typeNames[q.type];
+
+      if (q.icon) {
+        quizVisualEl.className = "rounded-2xl bg-[#F4F8FF] border border-blue-200 p-3 flex flex-col items-center justify-center text-center";
+        quizVisualEl.innerHTML = `<div class="text-6xl leading-none select-none">${q.icon}</div>`;
+      } else if (q.visualText) {
+        quizVisualEl.className = "rounded-2xl bg-[#FFF8DB] border border-amber-300 px-4 py-3 flex flex-col items-center justify-center text-center";
+        quizVisualEl.innerHTML = `<div class="text-2xl sm:text-3xl font-extrabold tracking-widest text-navy">${q.visualText}</div>`;
+      } else {
+        quizVisualEl.className = "hidden";
+        quizVisualEl.innerHTML = "";
+      }
+
+      quizEnEl.textContent = q.en;
+      quizLocalEl.textContent = isHi ? q.hi : q.or;
+
+      quizOptionsEl.innerHTML = "";
+      q.opts.forEach((opt) => {
+        const isSelected = chosen === opt;
+        const isCorrect = isSelected && opt === q.ok;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt;
+        btn.className = `quiz-btn w-full min-h-[46px] px-3.5 py-2 rounded-[14px] border-2 border-navy text-[15px] sm:text-[16px] font-extrabold text-left cursor-pointer ${
+          isSelected ? (isCorrect ? "bg-[#2EC4B6] text-navy shadow-inner" : "bg-brandYellow text-navy shadow-inner") : "bg-[#F2F6FF] text-navy hover:bg-[#E1ECFF]"
+        }`;
+        btn.addEventListener("click", () => { state.answers[q.id] = opt; render(); });
+        quizOptionsEl.appendChild(btn);
+      });
+
+      if (chosen === "") {
+        quizFeedbackEl.className = "hidden";
+        quizFeedbackEl.textContent = "";
+      } else if (chosen === q.ok) {
+        quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-mintText bg-mintBg leading-snug animate-pop rounded-[12px] px-3 py-2";
+        quizFeedbackEl.textContent = isHi ? q.rightHi : q.rightOr;
+      } else {
+        quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-amberText bg-amberBg leading-snug animate-pop rounded-[12px] px-3 py-2";
+        quizFeedbackEl.textContent = isHi ? q.wrongHi : q.wrongOr;
+      }
+
+      quizPrevBtn.textContent = ui.prevBtn;
+      quizNextBtn.textContent = ui.nextBtn;
+      quizPrevBtn.disabled = state.quizIndex === 0;
+      quizNextBtn.disabled = state.quizIndex === list.length - 1;
+      quizPrevBtn.className = `px-3.5 py-1.5 rounded-xl border-[1.5px] text-[12.5px] font-extrabold ${quizPrevBtn.disabled ? "border-slate-300 bg-slate-100 text-slate-400 cursor-not-allowed" : "border-navy bg-white text-navy hover:bg-blue-50 cursor-pointer"}`;
+      quizNextBtn.className = `px-3.5 py-1.5 rounded-xl border-[1.5px] text-[12.5px] font-extrabold ${quizNextBtn.disabled ? "border-slate-300 bg-slate-100 text-slate-400 cursor-not-allowed" : "border-navy bg-navy text-brandYellow cursor-pointer"}`;
+    }
+
+    loadBrandLogo();
+    render();
+  </script>
+</body>
+</html>
