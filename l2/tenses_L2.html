@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Continuous Tenses (Level 2 · Intermediate) – E4A Study Class</title>
+
+  <!-- Load Tailwind CSS for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Baloo 2, Noto Sans Devanagari (Hindi), and Noto Sans Oriya (Odia) fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["'Baloo 2'", "'Noto Sans Devanagari'", "'Noto Sans Oriya'", "system-ui", "sans-serif"],
+          },
+          colors: {
+            navy: "#1B2A4E",
+            slateBlue: "#3A4A72",
+            skyBg: "#E8F3FF",
+            brandBlue: "#2F6BFF",
+            sunny: "#FFD23F",
+            warmOrange: "#D9531E",
+            mintOk: "#2EC4B6",
+            softAmber: "#FDE68A",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Unified E4A layout: instant paint on #DCEBFF with zero blank-screen flicker */
+    html, body {
+      background-color: #DCEBFF;
+    }
+    body {
+      opacity: 1;
+      transition: none;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.18s ease-out;
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .acc-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
+
+  <!-- Main 9:16 Continuous Tenses Level 2 Container -->
+  <main
+    class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl border-2 border-white/80 p-4 sm:p-6 flex flex-col gap-3.5 overflow-hidden"
+    aria-label="Continuous Tenses Level 2 Interactive Lesson"
+  >
+    <!-- Header Section: Brand Logo & Author on Left, Toggle + Home Stacked on Right -->
+    <header class="flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-white"
+          aria-label="E4A Study Class logo"
+        >
+          <img
+            id="brand-logo"
+            src="../assets/logo.png?v=2"
+            alt="E4A Study Class logo"
+            class="w-full h-full object-cover"
+          />
+          <svg
+            id="logo-fallback"
+            viewBox="0 0 80 80"
+            class="hidden w-14 h-14 sm:w-16 sm:h-16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="40" cy="40" r="36" fill="#E8F3FF" />
+            <path d="M18 32L40 20L62 32L40 44L18 32Z" fill="#2F6BFF" />
+            <path d="M26 38V50C26 53 32 57 40 57C48 57 54 53 54 50V38" stroke="#1B2A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="62" cy="44" r="3.5" fill="#FFD23F" />
+            <path d="M62 32V42" stroke="#1B2A4E" stroke-width="2.5" stroke-linecap="round" />
+            <text x="40" y="71" text-anchor="middle" fill="#1B2A4E" font-size="13" font-weight="800" font-family="Baloo 2, sans-serif">E4A</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-col min-w-0">
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight text-navy truncate">
+            E4A Study Class
+          </h1>
+          <p class="text-[12px] sm:text-[14px] leading-snug">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Action Stack: Hindi/Odia Toggle on Top, Home Button Below -->
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <div
+          class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            id="btn-lang-hi"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="true"
+          >
+            हिन्दी
+          </button>
+          <button
+            id="btn-lang-or"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="false"
+          >
+            ଓଡ଼ିଆ
+          </button>
+        </div>
+
+        <a
+          id="btn-home-link"
+          href="../index.html?lang=hi&level=2"
+          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy whitespace-nowrap"
+          aria-label="Back to Home"
+        >
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+          </svg>
+          <span id="btn-home-label">Home · होम</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Lesson Title Banner -->
+    <section class="bg-brandBlue rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col gap-1 shadow-sm">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-eyebrow" class="text-[14px] sm:text-[16px] font-bold text-sunny leading-tight">
+          Level 2 · Intermediate · मध्यम स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <a id="jump-l1" href="../l1/tenses_L1.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L1</a>
+          <span class="bg-sunny text-navy px-2 py-0.5 rounded-full">L2</span>
+          <a id="jump-l3" href="../l3/tenses_L3.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L3</a>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 sm:gap-4 flex-wrap">
+        <span class="text-3xl sm:text-[42px] font-extrabold leading-none">Continuous Tenses</span>
+        <span id="lesson-local-title" class="text-2xl sm:text-[26px] font-extrabold leading-tight">अपूर्ण काल</span>
+      </div>
+    </section>
+
+    <!-- Overview, 3-Time Strip, Key Rule & Memory Trick -->
+    <section class="bg-white rounded-[24px] p-4 sm:px-5 sm:py-4 flex flex-col gap-2.5 shadow-sm">
+      <div class="flex flex-col gap-1">
+        <p id="def-en" class="text-[15.5px] sm:text-[17.5px] font-bold leading-snug text-navy"></p>
+        <p id="def-local" class="text-[14px] sm:text-[15.5px] font-medium leading-snug text-slateBlue"></p>
+      </div>
+
+      <!-- 3-Column Visual Timeline (Explicit V1-ing formulas) -->
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="bg-[#FFF4DB] border border-amber-200 rounded-2xl px-1.5 py-2 text-xs sm:text-[13px] leading-snug">
+          <div id="tl-past" class="text-[10px] sm:text-[10.5px] font-extrabold text-[#9A5B00] uppercase">PAST · हो रहा था</div>
+          <strong class="font-extrabold text-navy block mt-0.5">I was studying.</strong>
+          <span id="tl-past-sub" class="text-[10.5px] font-semibold text-slateBlue block">मैं पढ़ रहा था।</span>
+          <span class="text-[10px] sm:text-[10.5px] font-extrabold text-[#9A5B00] block mt-0.5">was/were + V1-ing</span>
+        </div>
+        <div class="bg-[#E6F0FF] border border-blue-200 rounded-2xl px-1.5 py-2 text-xs sm:text-[13px] leading-snug">
+          <div id="tl-pres" class="text-[10px] sm:text-[10.5px] font-extrabold text-[#1D4ED8] uppercase">PRESENT · हो रहा है</div>
+          <strong class="font-extrabold text-navy block mt-0.5">I am studying.</strong>
+          <span id="tl-pres-sub" class="text-[10.5px] font-semibold text-slateBlue block">मैं पढ़ रहा हूँ।</span>
+          <span class="text-[10px] sm:text-[10.5px] font-extrabold text-[#1D4ED8] block mt-0.5">is/am/are + V1-ing</span>
+        </div>
+        <div class="bg-[#DDF7F1] border border-teal-200 rounded-2xl px-1.5 py-2 text-xs sm:text-[13px] leading-snug">
+          <div id="tl-fut" class="text-[10px] sm:text-[10.5px] font-extrabold text-[#0B6B5D] uppercase">FUTURE · हो रहा होगा</div>
+          <strong class="font-extrabold text-navy block mt-0.5">I will be studying.</strong>
+          <span id="tl-fut-sub" class="text-[10.5px] font-semibold text-slateBlue block">मैं पढ़ रहा होऊँगा।</span>
+          <span class="text-[10px] sm:text-[10.5px] font-extrabold text-[#0B6B5D] block mt-0.5">will be + V1-ing</span>
+        </div>
+      </div>
+
+      <!-- Key Rule & Memory Trick Box -->
+      <div class="bg-[#FFF8DB] border border-amber-200 rounded-2xl px-3.5 py-2.5 flex flex-col gap-1.5">
+        <div class="flex flex-col gap-0.5">
+          <div id="key-rule-en" class="text-[13px] font-extrabold text-navy leading-snug"></div>
+          <div id="key-rule-local" class="text-[12.5px] font-semibold text-[#8A4B08] leading-snug"></div>
+        </div>
+        <div class="border-t border-amber-200/80 pt-1.5 flex flex-col gap-0.5">
+          <div id="memory-trick-en" class="text-[12.5px] font-extrabold text-navy leading-snug"></div>
+          <div id="memory-trick-local" class="text-[12.5px] font-semibold text-slateBlue leading-snug"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Top Navigation Pill Tabs: Pres. Cont. | Past Cont. | Fut. Cont. | Mix & -ing -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-[14.5px] sm:text-[16px] font-bold text-navy"></div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="tablist" aria-label="Continuous Tenses Navigation">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Main Dynamic Tab Body -->
+    <div id="tab-content" class="flex flex-col gap-3.5" aria-live="polite"></div>
+
+    <!-- Interactive Quick Quiz Card (10 per Tense · Full 30-Question Mixed Quiz in Tab 4) -->
+    <section
+      id="quiz-card"
+      class="bg-white rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-3 shadow-sm"
+      aria-label="Interactive Quick Quiz"
+    >
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div>
+          <div id="quiz-eyebrow" class="text-[12px] font-extrabold text-warmOrange tracking-widest uppercase">
+            QUICK QUIZ · अभ्यास प्रश्न
+          </div>
+          <div id="quiz-progress-text" class="text-xs font-bold text-slateBlue">Question 1 / 10</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="quiz-streak-pill" class="inline-flex items-center gap-1 bg-[#FFF4DB] text-[#9A5B00] border border-amber-300 text-xs font-extrabold px-2.5 py-1 rounded-full">
+            🔥 0
+          </span>
+          <span id="quiz-stars-pill" class="inline-flex items-center gap-0.5 bg-[#E6F0FF] text-navy border border-blue-200 text-xs font-extrabold px-2.5 py-1 rounded-full">
+            ⭐ 0/10
+          </span>
+        </div>
+      </div>
+
+      <!-- Visual Progress Bar -->
+      <div class="w-full h-2 bg-blue-100 rounded-full overflow-hidden">
+        <div id="quiz-progress-bar" class="h-full bg-brandBlue transition-all duration-300 rounded-full" style="width: 0%;"></div>
+      </div>
+
+      <!-- Dynamic Quiz Body -->
+      <div id="quiz-body" class="flex flex-col gap-2.5"></div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * E4A STUDY CLASS – L2 CONTINUOUS TENSES (अपूर्ण काल / ଅପୂର୍ଣ୍ଣ କାଳ)
+     * - Consistent Helping Verb + V1-ing notation across all cards & rules
+     * - Standard Hindi (अपूर्ण काल) & Odia (ଅପୂର୍ଣ୍ଣ କାଳ) terminology
+     * - Strict language separation: Hindi mode = English + Hindi only;
+     *   Odia mode = English + Odia only.
+     * - 30 Daily-Life Conversations (10 Present Cont. + 10 Past Cont. + 10 Future Cont.)
+     * - 30 Quick Interactive Practice Checkpoints (8 + 8 + 8 + 6)
+     * - 30 Quick Quiz Questions (10 per Tense, all 30 combined in Tab 4)
+     * =========================================================================
+     */
+    const UI = {
+      homeLabel: { hi: "Home · होम", or: "Home · ହୋମ୍" },
+      eyebrow: { hi: "Level 2 · Intermediate · मध्यम स्तर", or: "Level 2 · Intermediate · ମଧ୍ୟମ ସ୍ତର" },
+      localTitle: { hi: "अपूर्ण काल", or: "ଅପୂର୍ଣ୍ଣ କାଳ" },
+      def: {
+        en: "Continuous tense shows an action that is in progress, not finished yet.",
+        hi: "Continuous Tense (अपूर्ण काल) बताता है कि काम अभी हो रहा है, उस समय हो रहा था, या आगे किसी समय हो रहा होगा।",
+        or: "Continuous Tense (ଅପୂର୍ଣ୍ଣ କାଳ) କହେ ଯେ କାମଟି ଏବେ ଚାଲିଛି, ସେତେବେଳେ ଚାଲିଥିଲା, ବା ଆଗକୁ କୌଣସି ସମୟରେ ଚାଲିଥିବ।",
+      },
+      tlPast: { hi: "PAST · हो रहा था", or: "PAST · ଚାଲିଥିଲା" },
+      tlPastSub: { hi: "मैं पढ़ रहा था।", or: "ମୁଁ ପଢ଼ୁଥିଲି।" },
+      tlPres: { hi: "PRESENT · हो रहा है", or: "PRESENT · ଚାଲିଛି" },
+      tlPresSub: { hi: "मैं पढ़ रहा हूँ।", or: "ମୁଁ ପଢ଼ୁଛି।" },
+      tlFut: { hi: "FUTURE · हो रहा होगा", or: "FUTURE · ଚାଲିଥିବ" },
+      tlFutSub: { hi: "मैं पढ़ रहा होऊँगा।", or: "ମୁଁ ପଢ଼ୁଥିବି।" },
+      keyRule: {
+        en: "Key Rule: Always use Helping Verb + V1-ing. Never use V1-ing alone.",
+        hi: "हमेशा याद रखें: helping verb + V1-ing (क्रिया का -ing रूप)। अकेला V1-ing कभी नहीं।",
+        or: "ମନେ ରଖନ୍ତୁ: helping verb + V1-ing (କ୍ରିୟାର -ing ରୂପ)। ଏକୁଟିଆ V1-ing କେବେ ନୁହେଁ।",
+      },
+      memoryTrick: {
+        en: 'Memory Trick: "Continuous = not finished yet" — the action is in progress, so we use V1-ing.',
+        hi: 'याद रखने का तरीका: "अपूर्ण = अभी पूरा नहीं हुआ" — काम हो रहा है, इसलिए V1-ing लगता है।',
+        or: 'ମନେରଖିବା ଉପାୟ: "ଅପୂର୍ଣ୍ଣ = ଏପର୍ଯ୍ୟନ୍ତ ଶେଷ ହୋଇନାହିଁ" — କାମଟି ଚାଲିଛି, ତେଣୁ V1-ing ଲାଗେ।',
+      },
+      tapPrompt: {
+        en: "Step-by-step learning — pick a tab:",
+        hi: "कदम-दर-कदम सीखने के लिए एक टैब चुनें:",
+        or: "ଧୀରେ ଧୀରେ ଶିଖିବା ପାଇଁ ଗୋଟିଏ ଟ୍ୟାବ୍ ବାଛନ୍ତୁ:",
+      },
+      sections: {
+        concept: { en: "A. Understand the Concept", hi: "A. अवधारणा समझें", or: "A. ଧାରଣା ବୁଝନ୍ତୁ" },
+        uses: { en: "B. When & Why We Use It", hi: "B. इसका उपयोग कब और क्यों करें", or: "B. ଏହା କେବେ ଓ କାହିଁକି ବ୍ୟବହାର କରିବା" },
+        structures: { en: "C. 4 Sentence Forms & Rules", hi: "C. वाक्य के 4 रूप और नियम", or: "C. ବାକ୍ୟର 4ଟି ରୂପ ଓ ନିୟମ" },
+        extraRules: { en: "Helpers, V1-ing Rules & Important Notes", hi: "सहायक क्रिया, V1-ing नियम और ज़रूरी बातें", or: "ସହାୟକ କ୍ରିୟା, V1-ing ନିୟମ ଓ ଜରୁରୀ କଥା" },
+        dialogues: { en: "D. Daily-Life Conversations (10)", hi: "D. रोज़मर्रा की बातचीत (10)", or: "D. ଦୈନନ୍ଦିନ କଥାବାର୍ତ୍ତା (10)" },
+        clues: { en: "E. Time Expressions & Clue Words", hi: "E. समय बताने वाले शब्द (Clue Words)", or: "E. ସମୟ ସୂଚକ ଶବ୍ଦ (Clue Words)" },
+        inlinePractice: { en: "F. Quick Interactive Practice", hi: "F. तुरंत अभ्यास करें", or: "F. ତୁରନ୍ତ ଅଭ୍ୟାସ କରନ୍ତୁ" },
+        verbTable: { en: "20 Everyday V1-ing Spelling Forms", hi: "20 रोज़मर्रा की V1-ing वर्तनी क्रियाएँ", or: "20 ଦୈନନ୍ଦିନ V1-ing ବନାନ କ୍ରିୟା" },
+        mistakesClinic: { en: "Stative Verbs & Common Mistakes Clinic", hi: "Stative Verbs और आम गलतियाँ", or: "Stative Verbs ଓ ସାଧାରଣ ଭୁଲ୍" },
+        mixedPractice: { en: "Mixed Continuous Interactive Practice", hi: "मिश्रित अपूर्ण काल अभ्यास", or: "ମିଶ୍ରିତ ଅପୂର୍ଣ୍ଣ କାଳ ଅଭ୍ୟାସ" },
+      },
+      forms: [
+        { id: "pos", en: "Positive (+)", hi: "हाँ (+)", or: "ହଁ (+)" },
+        { id: "neg", en: "Negative (-)", hi: "नहीं (-)", or: "ନା (-)" },
+        { id: "yn", en: "Yes/No (?)", hi: "क्या...?", or: "କି...?" },
+        { id: "wh", en: "WH-Ask (?)", hi: "WH सवाल", or: "WH ପ୍ରଶ୍ନ" },
+      ],
+      dlgFilters: [
+        { id: "all", en: "All", hi: "सभी", or: "ସବୁ" },
+        { id: "pos", en: "Positive", hi: "हाँ", or: "ହଁ" },
+        { id: "neg", en: "Negative", hi: "नहीं", or: "ନା" },
+        { id: "yn", en: "Yes/No", hi: "क्या..?", or: "କି..?" },
+        { id: "wh", en: "WH-?", hi: "WH-?", or: "WH-?" },
+      ],
+      quiz: {
+        eyebrowTense: { hi: "QUICK QUIZ (10) · पाठ का अभ्यास", or: "QUICK QUIZ (10) · ପାଠର ଅଭ୍ୟାସ" },
+        eyebrowMixed: { hi: "MEGA MIXED QUIZ (30) · सभी अपूर्ण काल मिलाकर", or: "MEGA MIXED QUIZ (30) · ସମସ୍ତ ଅପୂର୍ଣ୍ଣ କାଳ ମିଶ୍ରିତ" },
+        typeLabels: {
+          mcq: { en: "Multiple Choice", hi: "सही विकल्प चुनें", or: "ସଠିକ୍ ଉତ୍ତର ବାଛନ୍ତୁ" },
+          fill: { en: "Fill in the Blank", hi: "खाली जगह भरें", or: "ଖାଲି ସ୍ଥାନ ପୂରଣ କରନ୍ତୁ" },
+          tf: { en: "Correct or Incorrect?", hi: "सही या गलत?", or: "ଠିକ୍ ନା ଭୁଲ୍?" },
+          structure: { en: "Choose Correct Structure", hi: "सही वाक्य संरचना चुनें", or: "ସଠିକ୍ ବାକ୍ୟ ଗଠନ ବାଛନ୍ତୁ" },
+          mistake: { en: "Identify & Fix Mistake", hi: "गलती पहचानें और सुधारें", or: "ଭୁଲ୍ ଚିହ୍ନନ୍ତୁ ଓ ସୁଧାରନ୍ତୁ" },
+          translate: { en: "Translate to English", hi: "अंग्रेज़ी में बदलें", or: "ଇଂରାଜୀରେ ଅନୁବାଦ କରନ୍ତୁ" },
+          question: { en: "Select Question Form", hi: "सही सवाल चुनें", or: "ସଠିକ୍ ପ୍ରଶ୍ନ ବାଛନ୍ତୁ" },
+          dialogue: { en: "Complete Conversation", hi: "बातचीत पूरी करें", or: "କଥାବାର୍ତ୍ତା ପୂରଣ କରନ୍ତୁ" },
+          arrange: { en: "Arrange the Words", hi: "शब्द सही क्रम में रखें", or: "ଶବ୍ଦ ସଠିକ୍ କ୍ରମରେ ସଜାନ୍ତୁ" },
+        },
+        checkBtn: { en: "Check", hi: "जाँचें", or: "ଯାଞ୍ଚ କରନ୍ତୁ" },
+        clearBtn: { en: "Clear", hi: "साफ़", or: "ସଫା" },
+        nextBtn: { en: "Next Question →", hi: "अगला सवाल →", or: "ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ →" },
+        finishBtn: { en: "See My Score", hi: "मेरा स्कोर देखें", or: "ମୋ ସ୍କୋର ଦେଖନ୍ତୁ" },
+        retryWrong: { en: "Retry Wrong Ones", hi: "गलत सवाल फिर से करें", or: "ଭୁଲ୍ ପ୍ରଶ୍ନ ପୁଣି କରନ୍ତୁ" },
+        playAgain: { en: "Practice Again", hi: "फिर से अभ्यास करें", or: "ପୁଣି ଅଭ୍ୟାସ କରନ୍ତୁ" },
+        correctOpt: { en: "Correct ✓", hi: "सही ✓", or: "ଠିକ୍ ✓" },
+        incorrectOpt: { en: "Incorrect ✗", hi: "गलत ✗", or: "ଭୁଲ୍ ✗" },
+        tapWordsHint: { en: "Tap words below in order:", hi: "नीचे के शब्दों पर सही क्रम में टैप करें:", or: "ତଳେ ଥିବା ଶବ୍ଦଗୁଡ଼ିକୁ ସଠିକ୍ କ୍ରମରେ ଟ୍ୟାପ୍ କରନ୍ତୁ:" },
+        perfectMsg: {
+          en: "Wonderful! You mastered every question in this Continuous Tense quiz!",
+          hi: "शाबाश! आपने इस अपूर्ण काल क्विज़ के सभी सवाल बिल्कुल सही किए!",
+          or: "ଶାବାସ୍! ଆପଣ ଏହି ଅପୂର୍ଣ୍ଣ କାଳ କୁଇଜ୍‌ର ସବୁ ପ୍ରଶ୍ନ ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍ କଲେ!",
+        },
+        goodMsg: {
+          en: "Good effort! Retry the missed questions to make your grammar even stronger.",
+          hi: "बहुत अच्छा प्रयास! छूटे हुए सवाल फिर से हल करके नियम पक्का करें।",
+          or: "ଭଲ ଚେଷ୍ଟା! ଭୁଲ୍ ହୋଇଥିବା ପ୍ରଶ୍ନଗୁଡ଼ିକୁ ପୁଣି କରି ନିୟମ ପକ୍କା କରନ୍ତୁ।",
+        },
+      },
+    };
+
+    /* =========================================================================
+       3 CONTINUOUS TENSE TABS (PRESENT CONT., PAST CONT., FUTURE CONT.)
+       ========================================================================= */
+    const TENSE_TABS = [
+      /* -----------------------------------------------------------------------
+         TAB 0: PRESENT CONTINUOUS TENSE
+         ----------------------------------------------------------------------- */
+      {
+        id: "pres_cont",
+        label: { en: "Pres. Cont.", hi: "अपूर्ण वर्तमान", or: "ଅପୂର୍ଣ୍ଣ ବର୍ତ୍ତମାନ" },
+        cardBg: "#CFE4FF",
+        title: { en: "Present Continuous Tense", hi: "अपूर्ण वर्तमान काल", or: "ଅପୂର୍ଣ୍ଣ ବର୍ତ୍ତମାନ କାଳ" },
+        quickFormula: "Sub + is/am/are + V1-ing",
+        concept: {
+          what: {
+            en: "Present Continuous talks about an action that is happening right now (not finished yet) or temporarily around this time.",
+            hi: "Present Continuous (अपूर्ण वर्तमान काल) उन कामों को बताता है जो ठीक अभी (बोलते समय) हो रहे हैं, या इन दिनों अस्थायी रूप से हो रहे हैं।",
+            or: "Present Continuous (ଅପୂର୍ଣ୍ଣ ବର୍ତ୍ତମାନ କାଳ) ସେହି କାମକୁ ବୁଝାଏ ଯାହା ଠିକ୍ ଏବେ ଚାଲିଛି କିମ୍ବା ଆଜିକାଲି ଅସ୍ଥାୟୀ ଭାବେ ଚାଲିଛି।",
+          },
+          situation: {
+            en: "Real-life scene: Look outside! It is raining, mother is making hot tea, and Ravi is reading a storybook right now.",
+            hi: "असली उदाहरण: बाहर देखो! अभी बारिश हो रही है, माँ गरम चाय बना रही हैं और रवि कहानी की किताब पढ़ रहा है। ये काम अभी हो रहे हैं!",
+            or: "ବାସ୍ତବ ଉଦାହରଣ: ବାହାରକୁ ଦେଖ! ଏବେ ବର୍ଷା ହେଉଛି, ମାଆ ଗରମ ଚା ତିଆରି କରୁଛନ୍ତି ଏବଂ ରବି ବହି ପଢ଼ୁଛି। ଏହି କାମ ଏବେ ଚାଲିଛି!",
+          },
+        },
+        uses: [
+          {
+            tag: { en: "1. Happening Right Now", hi: "1. ठीक अभी हो रहा काम", or: "1. ଠିକ୍ ଏବେ ଚାଲିଥିବା କାମ" },
+            desc: { en: "Actions taking place at this very moment.", hi: "जो काम बोलते समय आपकी आँखों के सामने हो रहा है।", or: "ଯେଉଁ କାମ କହିବା ସମୟରେ ଠିକ୍ ଏବେ ହେଉଛି।" },
+            en: "Look! The birds are building a nest.",
+            hi: "देखो! पक्षी एक घोंसला बना रहे हैं।",
+            or: "ଦେଖ! ପକ୍ଷୀମାନେ ବସା ତିଆରି କରୁଛନ୍ତି।",
+          },
+          {
+            tag: { en: "2. Temporary Situations Around Now", hi: "2. इन दिनों का अस्थायी काम", or: "2. ଆଜିକାଲିର ଅସ୍ଥାୟୀ କାମ" },
+            desc: { en: "Actions happening these days, even if not at this exact second.", hi: "जो काम आजकल हो रहा है, भले ही ठीक इस सेकंड न हो रहा हो।", or: "ଯେଉଁ କାମ ଆଜିକାଲି ଚାଲିଛି, ଯଦିଓ ଠିକ୍ ଏହି ସେକେଣ୍ଡରେ ନୁହେଁ।" },
+            en: "I am learning spoken English this month.",
+            hi: "मैं इस महीने अंग्रेज़ी बोलना सीख रहा हूँ।",
+            or: "ମୁଁ ଏହି ମାସରେ ଇଂରାଜୀ କହିବା ଶିଖୁଛି।",
+          },
+          {
+            tag: { en: "3. Changing & Growing Trends", hi: "3. धीरे-धीरे बदलती स्थिति", or: "3. ବଦଳୁଥିବା ଅବସ୍ଥା" },
+            desc: { en: "Things that are slowly changing or improving.", hi: "जो चीज़ें धीरे-धीरे बदल रही हैं या बेहतर हो रही हैं।", or: "ଯାହା ଧୀରେ ଧୀରେ ବଦଳୁଛି ବା ଉନ୍ନତି କରୁଛି।" },
+            en: "Your English is getting better every week.",
+            hi: "तुम्हारी अंग्रेज़ी हर हफ्ते बेहतर हो रही है।",
+            or: "ତୁମର ଇଂରାଜୀ ପ୍ରତି ସପ୍ତାହରେ ଆହୁରି ଭଲ ହେଉଛି।",
+          },
+          {
+            tag: { en: "4. Fixed Near-Future Plans", hi: "4. तय निकट भविष्य की योजना", or: "4. ନିକଟ ଭବିଷ୍ୟତର ସ୍ଥିର ଯୋଜନା" },
+            desc: { en: "Personal plans already arranged for tonight or tomorrow.", hi: "जब आज शाम या कल का कार्यक्रम पहले से पक्का हो।", or: "ଯେତେବେଳେ ଆଜି ସନ୍ଧ୍ୟା ବା ଆସନ୍ତାକାଲିର ଯୋଜନା ଆଗରୁ ସ୍ଥିର ହୋଇଥାଏ।" },
+            en: "We are visiting our uncle tomorrow evening.",
+            hi: "हम कल शाम अपने चाचा के घर जा रहे हैं।",
+            or: "ଆମେ ଆସନ୍ତାକାଲି ସନ୍ଧ୍ୟାରେ ଦାଦାଙ୍କ ଘରକୁ ଯାଉଛୁ।",
+          },
+        ],
+        forms: {
+          pos: {
+            formula: "Subject + is / am / are + V1-ing",
+            breakdown: {
+              en: "Use 'am' with I · 'is' with He/She/It/1 name · 'are' with You/We/They/plural — then add V1-ing.",
+              hi: "I के साथ am · He, She, It, 1 नाम के साथ is · You, We, They के साथ are लगाएँ — और मुख्य क्रिया में V1-ing जोड़ें।",
+              or: "I ସହ am · He, She, It, 1 ନାମ ସହ is · You, We, They ସହ are ବସାନ୍ତୁ — ଏବଂ ମୁଖ୍ୟ କ୍ରିୟାରେ V1-ing ଯୋଡ଼ନ୍ତୁ।",
+            },
+            examples: [
+              { en: "I am writing a neat essay right now.", hi: "मैं अभी एक साफ़ निबंध लिख रहा हूँ।", or: "ମୁଁ ଏବେ ଗୋଟିଏ ସୁନ୍ଦର ରଚନା ଲେଖୁଛି।" },
+              { en: "The children are playing in the courtyard.", hi: "बच्चे आँगन में खेल रहे हैं।", or: "ପିଲାମାନେ ଅଗଣାରେ ଖେଳୁଛନ୍ତି।" },
+            ],
+            mistake: {
+              wrong: "She cooking rice in the kitchen.",
+              right: "She is cooking rice in the kitchen.",
+              why: {
+                en: "Never drop the helping verb (is/am/are)! Without 'is', V1-ing alone is incomplete.",
+                hi: "सहायक क्रिया (is/am/are) कभी न छोड़ें! 'is' के बिना अकेला V1-ing गलत है।",
+                or: "ସହାୟକ କ୍ରିୟା (is/am/are) କେବେ ଛାଡ଼ନ୍ତୁ ନାହିଁ! 'is' ବିନା ଏକୁଟିଆ V1-ing ଭୁଲ୍।",
+              },
+            },
+          },
+          neg: {
+            formula: "Subject + is / am / are + not + V1-ing",
+            breakdown: {
+              en: "Simply put 'not' right after is / am / are, then V1-ing. Short forms: isn't, aren't, I'm not.",
+              hi: "बस is / am / are के ठीक बाद 'not' और V1-ing लगा दें। छोटे रूप: isn't, aren't, I'm not।",
+              or: "କେବଳ is / am / are ପରେ 'not' ଓ V1-ing ବସାନ୍ତୁ। ଛୋଟ ରୂପ: isn't, aren't, I'm not।",
+            },
+            examples: [
+              { en: "He is not watching TV; he is studying.", hi: "वह टीवी नहीं देख रहा है; वह पढ़ रहा है।", or: "ସେ ଟିଭି ଦେଖୁନାହିଁ; ସେ ପଢ଼ୁଛି।" },
+              { en: "We are not making any noise.", hi: "हम कोई शोर नहीं कर रहे हैं।", or: "ଆମେ କୌଣସି ପାଟି କରୁନାହୁଁ।" },
+            ],
+            mistake: {
+              wrong: "He doesn't playing cricket now.",
+              right: "He is not playing cricket now.",
+              why: {
+                en: "Continuous Tenses NEVER use do/does/did! Always use is/am/are + not + V1-ing.",
+                hi: "अपूर्ण काल में कभी do/does/did नहीं आता! हमेशा is/am/are + not + V1-ing लगाएँ।",
+                or: "ଅପୂର୍ଣ୍ଣ କାଳରେ କେବେ do/does/did ବସେ ନାହିଁ! ସବୁବେଳେ is/am/are + not + V1-ing ବସେ।",
+              },
+            },
+          },
+          yn: {
+            formula: "Is / Am / Are + Subject + V1-ing + ...?",
+            breakdown: {
+              en: "Bring is / am / are to the front before the Subject, followed by V1-ing.",
+              hi: "is / am / are को Subject से पहले सबसे आगे रखें, फिर V1-ing लगाएँ।",
+              or: "is / am / are କୁ Subject ପୂର୍ବରୁ ଆଗରେ ରଖନ୍ତୁ, ତା'ପରେ V1-ing ବସାନ୍ତୁ।",
+            },
+            examples: [
+              { en: "Are you listening to the teacher?", hi: "क्या तुम शिक्षक की बात सुन रहे हो?", or: "ତୁମେ ଶିକ୍ଷକଙ୍କ କଥା ଶୁଣୁଛ କି?" },
+              { en: "Is it raining outside?", hi: "क्या बाहर बारिश हो रही है?", or: "ବାହାରେ ବର୍ଷା ହେଉଛି କି?" },
+            ],
+            mistake: {
+              wrong: "You are going to the market?",
+              right: "Are you going to the market?",
+              why: {
+                en: "In a proper question, put the helper 'Are' BEFORE the subject ('you').",
+                hi: "सही सवाल में सहायक क्रिया 'Are' को Subject ('you') से आगे रखते हैं।",
+                or: "ସଠିକ୍ ପ୍ରଶ୍ନରେ ସହାୟକ କ୍ରିୟା 'Are' କୁ Subject ('you') ଆଗରେ ରଖନ୍ତି।",
+              },
+            },
+          },
+          wh: {
+            formula: "WH-word + is / am / are + Subject + V1-ing + ...?",
+            breakdown: {
+              en: "Start with WH-word (What, Where, Why, Who, How) + is/am/are + Subject + V1-ing.",
+              hi: "सबसे पहले WH-शब्द रखें, फिर is/am/are + Subject + V1-ing।",
+              or: "ପ୍ରଥମେ WH-ଶବ୍ଦ ରଖନ୍ତୁ, ତା'ପରେ is/am/are + Subject + V1-ing।",
+            },
+            examples: [
+              { en: "What are you cooking for lunch?", hi: "तुम दोपहर के खाने के लिए क्या पका रही हो?", or: "ତୁମେ ମଧ୍ୟାହ୍ନ ଭୋଜନ ପାଇଁ କ'ଣ ରାନ୍ଧୁଛ?" },
+              { en: "Where is Ravi going right now?", hi: "रवि अभी कहाँ जा रहा है?", or: "ରବି ଏବେ କେଉଁଠିକୁ ଯାଉଛି?" },
+            ],
+            mistake: {
+              wrong: "What you are doing?",
+              right: "What are you doing?",
+              why: {
+                en: "Always place 'are' right after 'What' and BEFORE 'you'.",
+                hi: "हमेशा 'What' के तुरंत बाद और 'you' से पहले 'are' लगाएँ।",
+                or: "ସବୁବେଳେ 'What' ପରେ ଏବଂ 'you' ପୂର୍ବରୁ 'are' ବସାନ୍ତୁ।",
+              },
+            },
+          },
+        },
+        extraRules: [
+          {
+            title: { en: "Simple Present vs Present Continuous", hi: "Simple Present बनाम Present Continuous", or: "Simple Present ବନାମ Present Continuous" },
+            en: "• Simple Present = daily habit: 'Riya drinks tea every morning.'\n• Present Continuous = happening right now: 'Riya is drinking tea right now.'",
+            hi: "• Simple Present = रोज़ की आदत: 'Riya drinks tea every morning.' (रिया रोज़ चाय पीती है।)\n• Present Continuous = ठीक अभी: 'Riya is drinking tea right now.' (रिया अभी चाय पी रही है।)",
+            or: "• Simple Present = ଦୈନନ୍ଦିନ ଅଭ୍ୟାସ: 'Riya drinks tea every morning.'\n• Present Continuous = ଠିକ୍ ଏବେ: 'Riya is drinking tea right now.'",
+          },
+          {
+            title: { en: "Stative Verbs Warning (No V1-ing!)", hi: "Stative Verbs चेतावनी (V1-ing न लगाएँ!)", or: "Stative Verbs ସତର୍କତା (V1-ing ଲଗାନ୍ତୁ ନାହିଁ!)" },
+            en: "Feeling & thinking verbs like know, love, like, want, believe, understand do NOT normally take V1-ing: ✓ I know the answer. ✗ I am knowing the answer.",
+            hi: "जानना, पसंद करना या महसूस करने वाली क्रियाओं (know, love, like, want, understand) में सामान्यतः -ing नहीं लगता: ✓ I know him. ✗ I am knowing him.",
+            or: "ଜାଣିବା, ଭଲ ପାଇବା ବା ଅନୁଭବ କରିବା କ୍ରିୟା (know, love, like, want) ରେ -ing ଲାଗେ ନାହିଁ: ✓ I know him. ✗ I am knowing him.",
+          },
+        ],
+        /* 10 Daily-Life Present Continuous Conversations */
+        dialogues: [
+          {
+            form: "wh",
+            topic: { en: "At Home Now", hi: "अभी घर पर", or: "ଏବେ ଘରେ" },
+            aEn: "A: What are you doing right now?",
+            bEn: "B: I am revising my English grammar lesson.",
+            aLocal: { hi: "A: तुम अभी क्या कर रहे हो?", or: "A: ତୁମେ ଏବେ କ'ଣ କରୁଛ?" },
+            bLocal: { hi: "B: मैं अपना अंग्रेज़ी व्याकरण का पाठ दोहरा रहा हूँ।", or: "B: ମୁଁ ମୋ ଇଂରାଜୀ ବ୍ୟାକରଣ ପାଠ ଅଭ୍ୟାସ କରୁଛି।" },
+          },
+          {
+            form: "yn",
+            topic: { en: "Rain Outside", hi: "बाहर बारिश", or: "ବାହାରେ ବର୍ଷା" },
+            aEn: "A: Is it raining outside?",
+            bEn: "B: Yes, it is. Take an umbrella before going out.",
+            aLocal: { hi: "A: क्या बाहर बारिश हो रही है?", or: "A: ବାହାରେ ବର୍ଷା ହେଉଛି କି?" },
+            bLocal: { hi: "B: हाँ, हो रही है। बाहर जाने से पहले छाता ले लो।", or: "B: ହଁ, ହେଉଛି। ବାହାରକୁ ଯିବା ପୂର୍ବରୁ ଛତା ନେଇଯାଅ।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Studying for Test", hi: "परीक्षा की तैयारी", or: "ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି" },
+            aEn: "A: Is Aman playing video games?",
+            bEn: "B: No, he isn't playing games. He is preparing for his math test.",
+            aLocal: { hi: "A: क्या अमन वीडियो गेम खेल रहा है?", or: "A: ଅମନ ଭିଡିଓ ଗେମ୍ ଖେଳୁଛି କି?" },
+            bLocal: { hi: "B: नहीं, वह गेम नहीं खेल रहा। वह गणित की परीक्षा की तैयारी कर रहा है।", or: "B: ନା, ସେ ଗେମ୍ ଖେଳୁନାହିଁ। ସେ ଗଣିତ ପରୀକ୍ଷା ପାଇଁ ପ୍ରସ୍ତୁତ ହେଉଛି।" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Kitchen Scene", hi: "रसोई का दृश्य", or: "ରୋଷେଇ ଘର" },
+            aEn: "A: Something smells delicious!",
+            bEn: "B: Mother is making hot parathas and mango chutney.",
+            aLocal: { hi: "A: बहुत स्वादिष्ट खुशबू आ रही है!", or: "A: ବହୁତ ସୁଆଦିଆ ବାସ୍ନା ଆସୁଛି!" },
+            bLocal: { hi: "B: माँ गरम पराठे और आम की चटनी बना रही हैं।", or: "B: ମାଆ ଗରମ ପରଟା ଓ ଆମ୍ବ ଚଟଣୀ ତିଆରି କରୁଛନ୍ତି।" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Waiting for Bus", hi: "बस का इंतज़ार", or: "ବସ୍ ଅପେକ୍ଷା" },
+            aEn: "A: Why are they standing near the main gate?",
+            bEn: "B: They are waiting for the school bus.",
+            aLocal: { hi: "A: वे मुख्य गेट के पास क्यों खड़े हैं?", or: "A: ସେମାନେ ମୁଖ୍ୟ ଗେଟ୍ ପାଖରେ କାହିଁକି ଠିଆ ହୋଇଛନ୍ତି?" },
+            bLocal: { hi: "B: वे स्कूल बस का इंतज़ार कर रहे हैं।", or: "B: ସେମାନେ ସ୍କୁଲ୍ ବସ୍‌କୁ ଅପେକ୍ଷା କରୁଛନ୍ତି।" },
+          },
+          {
+            form: "yn",
+            topic: { en: "Phone Call", hi: "फ़ोन पर बात", or: "ଫୋନ୍ କଥାବାର୍ତ୍ତା" },
+            aEn: "A: Are you coming to the park this evening?",
+            bEn: "B: Yes, I am! I am getting ready right now.",
+            aLocal: { hi: "A: क्या तुम आज शाम पार्क आ रहे हो?", or: "A: ତୁମେ ଆଜି ସନ୍ଧ୍ୟାରେ ପାର୍କକୁ ଆସୁଛ କି?" },
+            bLocal: { hi: "B: हाँ, मैं आ रहा हूँ! मैं अभी तैयार हो रहा हूँ।", or: "B: ହଁ, ମୁଁ ଆସୁଛି! ମୁଁ ଏବେ ପ୍ରସ୍ତୁତ ହେଉଛି।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Classroom Focus", hi: "कक्षा में ध्यान", or: "ଶ୍ରେଣୀରେ ଧ୍ୟାନ" },
+            aEn: "A: Are the students talking loudly?",
+            bEn: "B: No, they are not talking. They are writing a class test.",
+            aLocal: { hi: "A: क्या छात्र ज़ोर से बातें कर रहे हैं?", or: "A: ଛାତ୍ରମାନେ ଜୋରରେ କଥା ହେଉଛନ୍ତି କି?" },
+            bLocal: { hi: "B: नहीं, वे बातें नहीं कर रहे। वे कक्षा की परीक्षा लिख रहे हैं।", or: "B: ନା, ସେମାନେ କଥା ହେଉନାହାନ୍ତି। ସେମାନେ କ୍ଲାସ୍ ଟେଷ୍ଟ ଲେଖୁଛନ୍ତି।" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Learning a Skill", hi: "नया कौशल सीखना", or: "ନୂଆ କୌଶଳ ଶିଖିବା" },
+            aEn: "A: Riya is learning how to ride a bicycle these days.",
+            bEn: "B: That is great! Her elder brother is teaching her.",
+            aLocal: { hi: "A: रिया इन दिनों साइकिल चलाना सीख रही है।", or: "A: ରିୟା ଆଜିକାଲି ସାଇକେଲ୍ ଚଳାଇବା ଶିଖୁଛି।" },
+            bLocal: { hi: "B: यह बहुत अच्छा है! उसका बड़ा भाई उसे सिखा रहा है।", or: "B: ଏହା ବହୁତ ଭଲ! ତା' ବଡ଼ ଭାଇ ତାକୁ ଶିଖାଉଛି।" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Market Errand", hi: "बाज़ार जाना", or: "ବଜାର ଯିବା" },
+            aEn: "A: Where is your father going with that big bag?",
+            bEn: "B: He is going to the vegetable market.",
+            aLocal: { hi: "A: तुम्हारे पिताजी उस बड़े बैग के साथ कहाँ जा रहे हैं?", or: "A: ତୁମ ବାପା ସେଇ ବଡ଼ ବ୍ୟାଗ୍ ଧରି କେଉଁଠିକୁ ଯାଉଛନ୍ତି?" },
+            bLocal: { hi: "B: वे सब्ज़ी बाज़ार जा रहे हैं।", or: "B: ସେ ପନିପରିବା ବଜାରକୁ ଯାଉଛନ୍ତି।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Quiet Baby", hi: "सोता हुआ बच्चा", or: "ଶୋଇଥିବା ଶିଶୁ" },
+            aEn: "A: Please lower the volume! We are not watching that movie.",
+            bEn: "B: Sorry! The baby is sleeping in the next room.",
+            aLocal: { hi: "A: कृपया आवाज़ कम करो! हम वह फ़िल्म नहीं देख रहे हैं।", or: "A: ଦୟାକରି ଶବ୍ଦ କମ୍ କର! ଆମେ ସେଇ ସିନେମା ଦେଖୁନାହୁଁ।" },
+            bLocal: { hi: "B: माफ़ करना! बच्चा बगल वाले कमरे में सो रहा है।", or: "B: କ୍ଷମା କର! ଶିଶୁଟି ପାଖ ରୁମ୍‌ରେ ଶୋଇଛି।" },
+          },
+        ],
+        clues: {
+          words: ["now", "right now", "at this moment", "currently", "these days", "Look!", "Listen!"],
+          note: {
+            en: "Remember: Don't use Present Continuous for stative verbs (know, like, love, want) even if 'now' is in the sentence! Say 'I want water now', NOT 'I am wanting water now'.",
+            hi: "याद रखें: अगर वाक्य में 'now' भी हो, तब भी know, like, love, want के साथ V1-ing न लगाएँ! कहें 'I want water now', न कि 'I am wanting'!",
+            or: "ମନେରଖନ୍ତୁ: ବାକ୍ୟରେ 'now' ଥିଲେ ବି know, like, love, want ସହ V1-ing ଲଗାନ୍ତୁ ନାହିଁ! କୁହନ୍ତୁ 'I want water now'!",
+          },
+        },
+        /* 8 Inline Practice Items for Present Continuous */
+        inlineChecks: [
+          {
+            id: "prc_p1",
+            badge: { en: "Positive → Negative", hi: "हाँ → नहीं", or: "ହଁ → ନା" },
+            prompt: { en: "Change to Negative: \"She is watching TV right now.\"", hi: "नकारात्मक में बदलें: \"She is watching TV right now.\"", or: "Negative ରେ ବଦଳାନ୍ତୁ: \"She is watching TV right now.\"" },
+            opts: ["She does not watching TV right now.", "She is not watching TV right now.", "She is not watch TV right now."],
+            ok: "She is not watching TV right now.",
+            right: { en: "Great! Put 'not' after 'is' and keep the V1-ing verb ('watching').", hi: "शाबाश! 'is' के बाद 'not' लगाएँ और क्रिया में V1-ing ('watching') रखें।", or: "ଶାବାସ୍! 'is' ପରେ 'not' ଲଗାନ୍ତୁ ଏବଂ କ୍ରିୟାରେ V1-ing ('watching') ରଖନ୍ତୁ।" },
+            wrong: { en: "Present Continuous Negative: Subject + is/am/are + not + V1-ing.", hi: "Present Continuous Negative का नियम: Subject + is/am/are + not + V1-ing।", or: "Present Continuous Negative ନିୟମ: Subject + is/am/are + not + V1-ing।" },
+          },
+          {
+            id: "prc_p2",
+            badge: { en: "Statement → Question", hi: "वाक्य → सवाल", or: "ବାକ୍ୟ → ପ୍ରଶ୍ନ" },
+            prompt: { en: "Make a Question: \"They are waiting for the train.\"", hi: "सवाल बनाएँ: \"They are waiting for the train.\"", or: "ପ୍ରଶ୍ନ କରନ୍ତୁ: \"They are waiting for the train.\"" },
+            opts: ["Do they waiting for the train?", "Are they waiting for the train?", "Is they waiting for the train?"],
+            ok: "Are they waiting for the train?",
+            right: { en: "Spot on! Move 'Are' to the front before 'they' + 'waiting'.", hi: "बिल्कुल सही! 'Are' को 'they' से आगे लाएँ + 'waiting'।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! 'Are' କୁ 'they' ଆଗକୁ ଆଣନ୍ତୁ + 'waiting'।" },
+            wrong: { en: "Simply move the helping verb 'Are' before 'they': 'Are they waiting...?'", hi: "केवल सहायक क्रिया 'Are' को 'they' से आगे रखें: 'Are they waiting...?'", or: "କେବଳ ସହାୟକ କ୍ରିୟା 'Are' କୁ 'they' ଆଗରେ ରଖନ୍ତୁ: 'Are they waiting...?'" },
+          },
+          {
+            id: "prc_p3",
+            badge: { en: "Spelling Check (V1-ing)", hi: "वर्तनी जाँच (V1-ing)", or: "ବନାନ ଯାଞ୍ଚ (V1-ing)" },
+            prompt: { en: "Meera is ____ a letter to her grandmother.", hi: "मीरा अपनी दादी को पत्र लिख रही है (write)।", or: "ମୀରା ଜେଜେମାଆଙ୍କୁ ଚିଠି ଲେଖୁଛି (write)।" },
+            opts: ["writeing", "writing", "writting"],
+            ok: "writing",
+            right: { en: "Correct! Drop the silent 'e' in 'write' before adding '-ing' → 'writing'.", hi: "सही! 'write' से अंतिम 'e' हटाकर '-ing' जोड़ने पर 'writing' बनता है।", or: "ଠିକ୍! 'write' ରୁ ଶେଷ 'e' ହଟାଇ '-ing' ଯୋଡ଼ିଲେ 'writing' ହୁଏ।" },
+            wrong: { en: "Spelling rule: Verbs ending in silent 'e' drop 'e' → write → writing.", hi: "वर्तनी नियम: अंत का 'e' हटाकर '-ing' जोड़ें → write → writing।", or: "ବନାନ ନିୟମ: ଶେଷ 'e' ହଟାଇ '-ing' ଯୋଡ଼ନ୍ତୁ → write → writing।" },
+          },
+          {
+            id: "prc_p4",
+            badge: { en: "Stative Verb Trap", hi: "Stative Verb जाँच", or: "Stative Verb ଯାଞ୍ଚ" },
+            prompt: { en: "Choose the natural, correct English sentence:", hi: "स्वाभाविक और सही अंग्रेज़ी वाक्य चुनें:", or: "ସ୍ୱାଭାବିକ ଓ ସଠିକ୍ ଇଂରାଜୀ ବାକ୍ୟ ବାଛନ୍ତୁ:" },
+            opts: ["I am knowing your brother.", "I know your brother.", "I am know your brother."],
+            ok: "I know your brother.",
+            right: { en: "Smart! 'know' is a stative verb — we use Simple Present ('I know'), not 'am knowing'.", hi: "शाबाश! 'know' एक stative verb है — इसलिए 'I know' सही है, 'am knowing' नहीं।", or: "ଶାବାସ୍! 'know' ଏକ stative verb — ତେଣୁ 'I know' ଠିକ୍, 'am knowing' ନୁହେଁ।" },
+            wrong: { en: "Never add -ing to 'know'! Say 'I know your brother.'", hi: "'know' में -ing न लगाएँ! सही वाक्य है: 'I know your brother.'", or: "'know' ରେ -ing ଲଗାନ୍ତୁ ନାହିଁ! ସଠିକ୍ ବାକ୍ୟ: 'I know your brother.'" },
+          },
+          {
+            id: "prc_p5",
+            badge: { en: "WH-Question Builder", hi: "WH-सवाल बनाएँ", or: "WH-ପ୍ରଶ୍ନ ଗଠନ" },
+            prompt: { en: "Ask: \"Where ____ Ravi going right now?\"", hi: "पूछें: \"रवि अभी कहाँ जा रहा है?\"", or: "ପଚାରନ୍ତୁ: \"ରବି ଏବେ କେଉଁଠିକୁ ଯାଉଛି?\"" },
+            opts: ["does", "is", "are"],
+            ok: "is",
+            right: { en: "Yes! 'Ravi' is singular + 'going' (V1-ing) → 'is'.", hi: "सही! 'Ravi' एकवचन है और आगे 'going' (V1-ing) है → 'is'।", or: "ଠିକ୍! 'Ravi' ଏକବଚନ ଏବଂ ଆଗରେ 'going' (V1-ing) ଅଛି → 'is'।" },
+            wrong: { en: "With a singular subject ('Ravi') + V1-ing verb, use 'is'.", hi: "एकवचन कर्ता ('Ravi') और V1-ing क्रिया के साथ 'is' आता है।", or: "ଏକବଚନ କର୍ତ୍ତା ('Ravi') ଓ V1-ing କ୍ରିୟା ସହ 'is' ବସେ।" },
+          },
+          {
+            id: "prc_p6",
+            badge: { en: "Double-Letter V1-ing", hi: "Double अक्षर V1-ing", or: "Double ଅକ୍ଷର V1-ing" },
+            prompt: { en: "Look! The puppy is ____ across the garden.", hi: "देखो! पिल्ला बगीचे में दौड़ रहा है (run)।", or: "ଦେଖ! କୁକୁର ଛୁଆଟି ବଗିଚାରେ ଦୌଡ଼ୁଛି (run)।" },
+            opts: ["runing", "running", "runs"],
+            ok: "running",
+            right: { en: "Exact! Short vowel + single consonant ('run') doubles the 'n' → 'running'.", hi: "बिल्कुल सही! 'run' में अंतिम अक्षर 'n' दो बार होकर 'running' बनता है।", or: "ଠିକ୍! 'run' ରେ ଶେଷ 'n' ଦୁଇଥର ହୋଇ 'running' ହୁଏ।" },
+            wrong: { en: "Spelling rule: run → running (double 'n'), sit → sitting.", hi: "वर्तनी नियम: run → running (दो 'n'), sit → sitting।", or: "ବନାନ ନିୟମ: run → running (ଦୁଇଟି 'n'), sit → sitting।" },
+          },
+          {
+            id: "prc_p7",
+            badge: { en: "Find & Fix Error", hi: "गलती सुधारें", or: "ଭୁଲ୍ ସୁଧାରନ୍ତୁ" },
+            prompt: { en: "Fix this sentence: \"I am study English right now.\"", hi: "इस वाक्य को सुधारें: \"I am study English right now.\"", or: "ଏହି ବାକ୍ୟକୁ ସୁଧାରନ୍ତୁ: \"I am study English right now.\"" },
+            opts: ["I am studying English right now.", "I studying English right now.", "I am studies English right now."],
+            ok: "I am studying English right now.",
+            right: { en: "Well done! After 'am', the action verb needs V1-ing ('studying').", hi: "शाबाश! 'am' के बाद काम हो रहा दिखाने के लिए V1-ing ('studying') ज़रूरी है।", or: "ଶାବାସ୍! 'am' ପରେ କାମ ଚାଲିଥିବା ଦେଖାଇବାକୁ V1-ing ('studying') ଦରକାର।" },
+            wrong: { en: "Use BOTH helper 'am' AND V1-ing verb: 'I am studying'.", hi: "सहायक क्रिया 'am' और V1-ing क्रिया दोनों साथ चाहिए: 'I am studying'।", or: "ସହାୟକ କ୍ରିୟା 'am' ଓ V1-ing କ୍ରିୟା ଉଭୟ ଦରକାର: 'I am studying'।" },
+          },
+          {
+            id: "prc_p8",
+            badge: { en: "Conversation Reply", hi: "बातचीत का उत्तर", or: "କଥାବାର୍ତ୍ତା ଉତ୍ତର" },
+            prompt: { en: "A: Are you feeling tired?  |  B: ____", hi: "उत्तर चुनें — A: क्या तुम्हें थकान लग रही है?", or: "ଉତ୍ତର ବାଛନ୍ତୁ — A: ତୁମେ ଥକିଯାଇଛ କି?" },
+            opts: ["No, I don't.", "No, I'm not.", "No, I isn't."],
+            ok: "No, I'm not.",
+            right: { en: "Correct! 'Are you...?' → Short negative reply with 'I': 'No, I'm not.'", hi: "सही! 'Are you...?' का 'I' के साथ सही छोटा उत्तर 'No, I'm not.' है।", or: "ଠିକ୍! 'Are you...?' ର 'I' ସହ ସଠିକ୍ ଉତ୍ତର 'No, I'm not.'।" },
+            wrong: { en: "With 'I', 'be' verb takes 'am' → 'No, I'm not.'", hi: "'I' के साथ 'am' लगता है → 'No, I'm not.'", or: "'I' ସହ 'am' ବସେ → 'No, I'm not.'" },
+          },
+        ],
+        /* 10 Present Continuous Quiz Questions */
+        quiz: [
+          {
+            difficulty: 1,
+            type: "fill",
+            prompt: { en: "Listen! The baby ____ in the next room.", hi: "सुनो! बच्चा बगल वाले कमरे में रो रहा है (cry)।", or: "ଶୁଣ! ଶିଶୁଟି ପାଖ ରୁମ୍‌ରେ କାନ୍ଦୁଛି (cry)।" },
+            opts: ["cries", "is crying", "are crying"],
+            ok: "is crying",
+            explain: { en: "'Listen!' shows an action happening right now; 'The baby' is singular → 'is crying'.", hi: "'Listen!' अभी हो रहा काम बताता है; 'The baby' एकवचन है → 'is crying'।", or: "'Listen!' ଏବେ ଚାଲିଥିବା କାମ ବୁଝାଏ; 'The baby' ଏକବଚନ → 'is crying'।" },
+          },
+          {
+            difficulty: 1,
+            type: "tf",
+            prompt: { en: "Check this sentence: \"We are sitting on the front bench now.\"", hi: "इस वाक्य को जाँचें: \"We are sitting on the front bench now.\"", or: "ଏହି ବାକ୍ୟଟି ଯାଞ୍ଚ କରନ୍ତୁ: \"We are sitting on the front bench now.\"" },
+            ok: true,
+            explain: { en: "Correct! 'We' + 'are' + 'sitting' (double 't') is 100% accurate.", hi: "बिल्कुल सही! 'We' + 'are' + 'sitting' (दो 't') व्याकरण के अनुसार एकदम ठीक है।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! 'We' + 'are' + 'sitting' (ଦୁଇଟି 't') ବ୍ୟାକରଣ ଅନୁସାରେ ଠିକ୍।" },
+          },
+          {
+            difficulty: 1,
+            type: "dialogue",
+            prompt: { en: "A: Is Ravi coming with us?  |  B: ____", hi: "बातचीत पूरी करें — A: क्या रवि हमारे साथ आ रहा है?", or: "କଥାବାର୍ତ୍ତା ପୂରଣ କରନ୍ତୁ — A: ରବି ଆମ ସହ ଆସୁଛି କି?" },
+            opts: ["Yes, he does.", "Yes, he is.", "Yes, he are."],
+            ok: "Yes, he is.",
+            explain: { en: "Question starts with 'Is Ravi...?' → Short answer: 'Yes, he is.'", hi: "सवाल 'Is Ravi...?' से है, इसलिए छोटा उत्तर 'Yes, he is.' होगा।", or: "ପ୍ରଶ୍ନ 'Is Ravi...?' ରୁ ଅଛି, ତେଣୁ ଉତ୍ତର 'Yes, he is.' ହେବ।" },
+          },
+          {
+            difficulty: 1,
+            type: "mcq",
+            prompt: { en: "My parents ____ tea in the balcony right now.", hi: "मेरे माता-पिता अभी बालकनी में चाय पी रहे हैं।", or: "ମୋ ବାପାମାଆ ଏବେ ବାଲକୋନୀରେ ଚା ପିଉଛନ୍ତି।" },
+            opts: ["is drinking", "are drinking", "am drinking"],
+            ok: "are drinking",
+            explain: { en: "'My parents' is plural (They), so use 'are drinking'.", hi: "'My parents' बहुवचन हैं, इसलिए 'are drinking' सही है।", or: "'My parents' ବହୁବଚନ, ତେଣୁ 'are drinking' ଠିକ୍।" },
+          },
+          {
+            difficulty: 2,
+            type: "mistake",
+            prompt: { en: "Choose the sentence with NO grammar mistake:", hi: "बिना किसी गलती वाला सही वाक्य चुनें:", or: "ବିନା ଭୁଲ୍ ଥିବା ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ:" },
+            opts: ["She is makeing tea now.", "She is making tea now.", "She making tea now."],
+            ok: "She is making tea now.",
+            explain: { en: "Use helper 'is' AND drop the silent 'e' in 'make' → 'making'.", hi: "सहायक क्रिया 'is' लगाएँ और 'make' से 'e' हटाकर 'making' लिखें।", or: "ସହାୟକ କ୍ରିୟା 'is' ବସାନ୍ତୁ ଏବଂ 'make' ରୁ 'e' ହଟାଇ 'making' ଲେଖନ୍ତୁ।" },
+          },
+          {
+            difficulty: 2,
+            type: "translate",
+            prompt: { en: "Translate into natural English:", hi: "अंग्रेज़ी में बदलें: \"हम अभी टीवी नहीं देख रहे हैं।\"", or: "ଇଂରାଜୀରେ ଅନୁବାଦ କରନ୍ତୁ: \"ଆମେ ଏବେ ଟିଭି ଦେଖୁନାହୁଁ।\"" },
+            opts: ["We do not watching TV now.", "We are not watching TV now.", "We is not watching TV now."],
+            ok: "We are not watching TV now.",
+            explain: { en: "Present Continuous Negative with 'We': We + are not + watching.", hi: "'We' के साथ Present Continuous Negative: We + are not + watching।", or: "'We' ସହ Present Continuous Negative: We + are not + watching।" },
+          },
+          {
+            difficulty: 2,
+            type: "mcq",
+            prompt: { en: "Which sentence is CORRECT? (Stative verb check)", hi: "कौन सा वाक्य सही है? (Stative verb जाँच)", or: "କେଉଁ ବାକ୍ୟଟି ସଠିକ୍? (Stative verb ଯାଞ୍ଚ)" },
+            opts: ["I am liking mangoes very much.", "I like mangoes very much.", "I am like mangoes very much."],
+            ok: "I like mangoes very much.",
+            explain: { en: "'like' is a stative verb (feeling), so use Simple Present 'I like', not 'am liking'.", hi: "'like' एक stative verb है, इसलिए 'I like' सही है, 'am liking' गलत।", or: "'like' ଏକ stative verb, ତେଣୁ 'I like' ଠିକ୍, 'am liking' ଭୁଲ୍।" },
+          },
+          {
+            difficulty: 2,
+            type: "structure",
+            prompt: { en: "Choose the correct WH-question in Present Continuous:", hi: "Present Continuous का सही WH-सवाल चुनें:", or: "Present Continuous ର ସଠିକ୍ WH-ପ୍ରଶ୍ନ ବାଛନ୍ତୁ:" },
+            opts: ["Why she is crying?", "Why is she crying?", "Why does she crying?"],
+            ok: "Why is she crying?",
+            explain: { en: "Order: WH-word (Why) + is + Subject (she) + V1-ing (crying?).", hi: "सही क्रम: WH-शब्द (Why) + is + Subject (she) + V1-ing (crying?)।", or: "ସଠିକ୍ କ୍ରମ: WH-ଶବ୍ଦ (Why) + is + Subject (she) + V1-ing (crying?)।" },
+          },
+          {
+            difficulty: 3,
+            type: "question",
+            prompt: { en: "Select the correct sentence for a fixed plan tomorrow:", hi: "कल की तय योजना बताने वाला सही वाक्य चुनें:", or: "ଆସନ୍ତାକାଲିର ସ୍ଥିର ଯୋଜନା ବୁଝାଉଥିବା ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ:" },
+            opts: ["We are going to Puri tomorrow morning.", "We going to Puri tomorrow morning.", "We is going to Puri tomorrow morning."],
+            ok: "We are going to Puri tomorrow morning.",
+            explain: { en: "Present Continuous ('are going') is commonly used for arranged near-future plans.", hi: "पहले से तय निकट भविष्य की योजना के लिए 'We are going...' बिल्कुल सही है।", or: "ଆଗରୁ ସ୍ଥିର ହୋଇଥିବା ଯୋଜନା ପାଇଁ 'We are going...' ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍।" },
+          },
+          {
+            difficulty: 3,
+            type: "arrange",
+            prompt: { en: "Arrange the words to make a Present Continuous question:", hi: "सही सवाल बनाएँ: \"तुम अभी क्या पढ़ रहे हो?\"", or: "ସଠିକ୍ ପ୍ରଶ୍ନ ଗଠନ କରନ୍ତୁ: \"ତୁମେ ଏବେ କ'ଣ ପଢ଼ୁଛ?\"" },
+            words: ["you", "What", "reading", "are", "now?"],
+            ok: "What are you reading now?",
+            explain: { en: "WH-formula: What + are + you + reading + now?", hi: "सही क्रम: What + are + you + reading + now?", or: "ସଠିକ୍ କ୍ରମ: What + are + you + reading + now?" },
+          },
+        ],
+      },
+
+      /* -----------------------------------------------------------------------
+         TAB 1: PAST CONTINUOUS TENSE
+         ----------------------------------------------------------------------- */
+      {
+        id: "past_cont",
+        label: { en: "Past Cont.", hi: "अपूर्ण भूत", or: "ଅପୂର୍ଣ୍ଣ ଅତୀତ" },
+        cardBg: "#FFF1B8",
+        title: { en: "Past Continuous Tense", hi: "अपूर्ण भूतकाल", or: "ଅପୂର୍ଣ୍ଣ ଅତୀତ କାଳ" },
+        quickFormula: "Sub + was/were + V1-ing",
+        concept: {
+          what: {
+            en: "Past Continuous talks about an action that was in progress at a specific moment in the past — often when another shorter action happened.",
+            hi: "Past Continuous (अपूर्ण भूतकाल) बताता है कि बीते हुए समय के किसी खास पल में कोई काम हो रहा था — अक्सर तब जब बीच में कोई दूसरा छोटा काम हुआ।",
+            or: "Past Continuous (ଅପୂର୍ଣ୍ଣ ଅତୀତ କାଳ) ବୁଝାଏ ଯେ ଅତୀତର କୌଣସି ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟରେ ଗୋଟିଏ କାମ ଚାଲିଥିଲା — ପ୍ରାୟତଃ ଯେତେବେଳେ ଅନ୍ୟ ଗୋଟିଏ ଘଟଣା ଘଟିଲା।",
+          },
+          situation: {
+            en: "Real-life scene: At 8 pm last night, I was studying when the power went out. Studying was the longer ongoing action ('was studying'), and the power cut interrupted it!",
+            hi: "असली उदाहरण: कल रात 8 बजे जब बिजली गई, तब मैं पढ़ रहा था। पढ़ना उस समय हो रहा काम ('was studying') था, और बिजली जाना बीच में हुई घटना!",
+            or: "ବାସ୍ତବ ଉଦାହରଣ: ଗତ ରାତି 8ଟାରେ ଯେତେବେଳେ ବିଜୁଳି ଗଲା, ମୁଁ ପଢ଼ୁଥିଲି। ପଢ଼ିବା ଚାଲିଥିବା କାମ ('was studying') ଥିଲା, ଏବଂ ବିଜୁଳି ଯିବା ମଝିରେ ଘଟିଥିବା ଘଟଣା!",
+          },
+        },
+        uses: [
+          {
+            tag: { en: "1. Action in Progress at a Past Time", hi: "1. बीते समय के खास पल में हो रहा काम", or: "1. ଅତୀତର ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟରେ ଚାଲିଥିବା କାମ" },
+            desc: { en: "What someone was doing at a particular clock time yesterday.", hi: "कल किसी तय समय पर कोई क्या कर रहा था।", or: "ଗତକାଲି କୌଣସି ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟରେ କିଏ କ'ଣ କରୁଥିଲା।" },
+            en: "At 7 am yesterday, I was drinking hot tea.",
+            hi: "कल सुबह 7 बजे मैं गरम चाय पी रहा था।",
+            or: "ଗତକାଲି ସକାଳ 7ଟାରେ ମୁଁ ଗରମ ଚା ପିଉଥିଲି।",
+          },
+          {
+            tag: { en: "2. Interrupted Past Action (when)", hi: "2. होते काम के बीच दूसरी घटना (when)", or: "2. ଚାଲିଥିବା କାମ ମଝିରେ ଅନ୍ୟ ଘଟଣା (when)" },
+            desc: { en: "Longer action (was/were + V1-ing) interrupted by a short action (V2).", hi: "लंबा हो रहा काम (was/were + V1-ing) और बीच में हुई घटना (V2)।", or: "ଚାଲିଥିବା କାମ (was/were + V1-ing) ମଝିରେ ହଠାତ୍ ଘଟଣା (V2)।" },
+            en: "We were playing cricket when it started to rain.",
+            hi: "जब बारिश शुरू हुई तब हम क्रिकेट खेल रहे थे।",
+            or: "ଯେତେବେଳେ ବର୍ଷା ଆରମ୍ଭ ହେଲା, ଆମେ କ୍ରିକେଟ୍ ଖେଳୁଥିଲୁ।",
+          },
+          {
+            tag: { en: "3. Two Parallel Actions (while)", hi: "3. एक साथ हो रहे दो काम (while)", or: "3. ଏକାସାଙ୍ଗରେ ଚାଲିଥିବା ଦୁଇଟି କାମ (while)" },
+            desc: { en: "Two ongoing actions happening at the same time in the past.", hi: "जब बीते समय में दो काम एक साथ हो रहे थे।", or: "ଯେତେବେଳେ ଅତୀତରେ ଦୁଇଟି କାମ ଏକାସାଙ୍ଗରେ ଚାଲିଥିଲା।" },
+            en: "Mother was cooking dinner while I was doing homework.",
+            hi: "जब मैं होमवर्क कर रहा था तब माँ रात का खाना बना रही थीं।",
+            or: "ମୁଁ ହୋମୱାର୍କ କରୁଥିବା ବେଳେ ମାଆ ରାତ୍ରୀ ଭୋଜନ ରାନ୍ଧୁଥିଲେ।",
+          },
+          {
+            tag: { en: "4. Story Background Scene", hi: "4. कहानी का दृश्य बनाना", or: "4. ଗପର ପୃଷ୍ଠଭୂମି ବର୍ଣ୍ଣନା" },
+            desc: { en: "Describing the setting or atmosphere at the start of a story.", hi: "किसी घटना या कहानी का माहौल बताने के लिए।", or: "କୌଣସି ଘଟଣା ବା ଗପର ପରିବେଶ ବର୍ଣ୍ଣନା କରିବା ପାଇଁ।" },
+            en: "The sun was shining and birds were singing.",
+            hi: "सूरज चमक रहा था और पक्षी गा रहे थे।",
+            or: "ସୂର୍ଯ୍ୟ ଚମକୁଥିଲା ଏବଂ ପକ୍ଷୀମାନେ ଗୀତ ଗାଉଥିଲେ।",
+          },
+        ],
+        forms: {
+          pos: {
+            formula: "Subject + was / were + V1-ing",
+            breakdown: {
+              en: "Use 'was' with I / He / She / It / 1 name · Use 'were' with You / We / They / plural — then add V1-ing.",
+              hi: "I, He, She, It, 1 नाम के साथ 'was' और You, We, They, बहुवचन के साथ 'were' लगाएँ — फिर V1-ing जोड़ें।",
+              or: "I, He, She, It, 1 ନାମ ସହ 'was' ଏବଂ You, We, They, ବହୁବଚନ ସହ 'were' ବସାନ୍ତୁ — ତା'ପରେ V1-ing।",
+            },
+            examples: [
+              { en: "I was reading a book at 9 pm last night.", hi: "कल रात 9 बजे मैं एक किताब पढ़ रहा था।", or: "ଗତ ରାତି 9ଟାରେ ମୁଁ ଗୋଟିଏ ବହି ପଢ଼ୁଥିଲି।" },
+              { en: "They were walking to the station.", hi: "वे स्टेशन की ओर पैदल चल रहे थे।", or: "ସେମାନେ ଷ୍ଟେସନ୍ ଆଡ଼କୁ ଚାଲିଚାଲି ଯାଉଥିଲେ।" },
+            ],
+            mistake: {
+              wrong: "We was watching the match.",
+              right: "We were watching the match.",
+              why: {
+                en: "'We' is plural, so it always takes 'were', never 'was'.",
+                hi: "'We' बहुवचन है, इसलिए इसके साथ हमेशा 'were' लगता है, 'was' नहीं।",
+                or: "'We' ବହୁବଚନ, ତେଣୁ ଏହା ସହ ସବୁବେଳେ 'were' ବସେ, 'was' ନୁହେଁ।",
+              },
+            },
+          },
+          neg: {
+            formula: "Subject + was / were + not + V1-ing",
+            breakdown: {
+              en: "Place 'not' right after 'was' or 'were', then V1-ing. Short forms: wasn't, weren't.",
+              hi: "'was' या 'were' के ठीक बाद 'not' और V1-ing लगाएँ। छोटे रूप: wasn't, weren't।",
+              or: "'was' ବା 'were' ପରେ 'not' ଓ V1-ing ଲଗାନ୍ତୁ। ଛୋଟ ରୂପ: wasn't, weren't।",
+            },
+            examples: [
+              { en: "He was not sleeping when I called.", hi: "जब मैंने फ़ोन किया तब वह सो नहीं रहा था।", or: "ମୁଁ ଫୋନ୍ କରିବା ବେଳେ ସେ ଶୋଇନଥିଲା।" },
+              { en: "You were not listening carefully.", hi: "तुम ध्यान से नहीं सुन रहे थे।", or: "ତୁମେ ଧ୍ୟାନ ଦେଇ ଶୁଣୁନଥିଲ।" },
+            ],
+            mistake: {
+              wrong: "She did not sleeping at 10 pm.",
+              right: "She was not sleeping at 10 pm.",
+              why: {
+                en: "Never use 'did' with V1-ing! Use 'was not / were not' + V1-ing.",
+                hi: "V1-ing के साथ कभी 'did' नहीं लगाते! हमेशा 'was not / were not' + V1-ing लगाएँ।",
+                or: "V1-ing ସହ କେବେ 'did' ବସେ ନାହିଁ! ସବୁବେଳେ 'was not / were not' + V1-ing ବସେ।",
+              },
+            },
+          },
+          yn: {
+            formula: "Was / Were + Subject + V1-ing + ...?",
+            breakdown: {
+              en: "Move 'Was' or 'Were' to the very start before the Subject, then add V1-ing.",
+              hi: "'Was' या 'Were' को Subject से पहले आगे ले आएँ, फिर V1-ing लगाएँ।",
+              or: "'Was' ବା 'Were' କୁ Subject ପୂର୍ବରୁ ଆଗରେ ରଖନ୍ତୁ, ତା'ପରେ V1-ing।",
+            },
+            examples: [
+              { en: "Were you studying at 8 pm yesterday?", hi: "क्या तुम कल रात 8 बजे पढ़ रहे थे?", or: "ତୁମେ ଗତକାଲି ରାତି 8ଟାରେ ପଢ଼ୁଥିଲ କି?" },
+              { en: "Was it raining when you left school?", hi: "जब तुम स्कूल से निकले तो क्या बारिश हो रही थी?", or: "ତୁମେ ସ୍କୁଲ୍‌ରୁ ବାହାରିବା ବେଳେ ବର୍ଷା ହେଉଥିଲା କି?" },
+            ],
+            mistake: {
+              wrong: "Was they playing football?",
+              right: "Were they playing football?",
+              why: {
+                en: "'they' is plural, so the question must start with 'Were'.",
+                hi: "'they' बहुवचन है, इसलिए सवाल 'Were' से शुरू होना चाहिए।",
+                or: "'they' ବହୁବଚନ, ତେଣୁ ପ୍ରଶ୍ନ 'Were' ରୁ ଆରମ୍ଭ ହେବା ଉଚିତ।",
+              },
+            },
+          },
+          wh: {
+            formula: "WH-word + was / were + Subject + V1-ing + ...?",
+            breakdown: {
+              en: "Put WH-word first (What, Where, Why, Who), then 'was / were' + Subject + V1-ing.",
+              hi: "सबसे पहले WH-शब्द रखें, फिर 'was / were' + Subject + V1-ing।",
+              or: "ପ୍ରଥମେ WH-ଶବ୍ଦ, ତା'ପରେ 'was / were' + Subject + V1-ing।",
+            },
+            examples: [
+              { en: "What were you doing when I knocked?", hi: "जब मैंने दरवाज़ा खटखटाया तब तुम क्या कर रहे थे?", or: "ମୁଁ କବାଟ ବାଡ଼େଇବା ବେଳେ ତୁମେ କ'ଣ କରୁଥିଲ?" },
+              { en: "Where was Meera going yesterday evening?", hi: "कल शाम मीरा कहाँ जा रही थी?", or: "ଗତକାଲି ସନ୍ଧ୍ୟାରେ ମୀରା କେଉଁଠିକୁ ଯାଉଥିଲା?" },
+            ],
+            mistake: {
+              wrong: "Where you were going?",
+              right: "Where were you going?",
+              why: {
+                en: "Always put 'were' BEFORE the subject ('you') in a WH-question.",
+                hi: "WH-सवाल में हमेशा 'were' को Subject ('you') से पहले रखते हैं।",
+                or: "WH-ପ୍ରଶ୍ନରେ ସବୁବେଳେ 'were' କୁ Subject ('you') ପୂର୍ବରୁ ରଖନ୍ତି।",
+              },
+            },
+          },
+        },
+        extraRules: [
+          {
+            title: { en: "'When' vs 'While' — Golden Rule", hi: "'When' बनाम 'While' — सुनहरा नियम", or: "'When' ବନାମ 'While' — ସରଳ ନିୟମ" },
+            en: "• Use 'while' before the LONGER ongoing action (was/were + V1-ing): 'While I was walking, I met Ravi.'\n• Use 'when' before the SHORTER interrupting action (Simple Past V2): 'I was walking when I met Ravi.'",
+            hi: "• लंबे हो रहे काम (was/were + V1-ing) से पहले अक्सर 'while' आता है।\n• बीच में अचानक हुए छोटे काम (V2) से पहले अक्सर 'when' आता है: 'I was walking when I met Ravi.'",
+            or: "• ଚାଲିଥିବା ଲମ୍ବା କାମ (was/were + V1-ing) ପୂର୍ବରୁ ପ୍ରାୟତଃ 'while' ବସେ।\n• ମଝିରେ ଘଟିଥିବା ଛୋଟ ଘଟଣା (V2) ପୂର୍ବରୁ 'when' ବସେ: 'I was walking when I met Ravi.'",
+          },
+          {
+            title: { en: "Simple Past vs Past Continuous", hi: "Simple Past बनाम Past Continuous", or: "Simple Past ବନାମ Past Continuous" },
+            en: "• Simple Past = completed action: 'I ate dinner at 8 pm.' (Started and finished)\n• Past Continuous = in progress at 8 pm: 'I was eating dinner at 8 pm.' (Still in the middle of eating)",
+            hi: "• Simple Past = पूरा हो गया काम: 'I ate dinner.' (खाना खा लिया।)\n• Past Continuous = उस समय हो रहा था: 'I was eating dinner at 8 pm.' (8 बजे खा रहा था।)",
+            or: "• Simple Past = ସରିଯାଇଥିବା କାମ: 'I ate dinner.'\n• Past Continuous = ସେହି ସମୟରେ ଚାଲିଥିଲା: 'I was eating dinner at 8 pm.'",
+          },
+        ],
+        /* 10 Daily-Life Past Continuous Conversations */
+        dialogues: [
+          {
+            form: "wh",
+            topic: { en: "Missed Phone Call", hi: "फ़ोन न उठा पाना", or: "ଫୋନ୍ ନ ଉଠାଇବା" },
+            aEn: "A: What were you doing at 7 pm yesterday? You didn't pick up.",
+            bEn: "B: Sorry! I was taking a bath when you called.",
+            aLocal: { hi: "A: तुम कल शाम 7 बजे क्या कर रहे थे? तुमने फ़ोन नहीं उठाया।", or: "A: ତୁମେ ଗତକାଲି ସନ୍ଧ୍ୟା 7ଟାରେ କ'ଣ କରୁଥିଲ? ଫୋନ୍ ଉଠାଇଲ ନାହିଁ।" },
+            bLocal: { hi: "B: माफ़ करना! जब तुमने फ़ोन किया तब मैं नहा रहा था।", or: "B: କ୍ଷମା କର! ତୁମେ ଫୋନ୍ କରିବା ବେଳେ ମୁଁ ଗାଧୋଉଥିଲି।" },
+          },
+          {
+            form: "yn",
+            topic: { en: "Power Cut", hi: "बिजली जाना", or: "ବିଜୁଳି ଯିବା" },
+            aEn: "A: Were you studying when the lights went out?",
+            bEn: "B: Yes, I was! I was writing my science notes.",
+            aLocal: { hi: "A: जब बिजली गई तब क्या तुम पढ़ रहे थे?", or: "A: ବିଜୁଳି ଯିବା ବେଳେ ତୁମେ ପଢ଼ୁଥିଲ କି?" },
+            bLocal: { hi: "B: हाँ, मैं पढ़ रहा था! मैं विज्ञान के नोट्स लिख रहा था।", or: "B: ହଁ, ମୁଁ ପଢ଼ୁଥିଲି! ମୁଁ ବିଜ୍ଞାନ ନୋଟ୍ସ ଲେଖୁଥିଲି।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Late Night Check", hi: "देर रात की बात", or: "ରାତିର କଥା" },
+            aEn: "A: Was Ravi watching a match at 11 pm last night?",
+            bEn: "B: No, he wasn't watching TV. He was sleeping peacefully.",
+            aLocal: { hi: "A: क्या रवि कल रात 11 बजे मैच देख रहा था?", or: "A: ରବି ଗତ ରାତି 11ଟାରେ ମ୍ୟାଚ୍ ଦେଖୁଥିଲା କି?" },
+            bLocal: { hi: "B: नहीं, वह टीवी नहीं देख रहा था। वह चैन से सो रहा था।", or: "B: ନା, ସେ ଟିଭି ଦେଖୁନଥିଲା। ସେ ଶାନ୍ତିରେ ଶୋଇଥିଲା।" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Parallel Actions", hi: "साथ-साथ दो काम", or: "ଏକାସାଙ୍ଗରେ ଦୁଇ କାମ" },
+            aEn: "A: Yesterday evening, mother was cooking while father was reading.",
+            bEn: "B: And I was helping my younger sister with her drawing.",
+            aLocal: { hi: "A: कल शाम माँ खाना बना रही थीं जबकि पिताजी पढ़ रहे थे।", or: "A: ଗତକାଲି ସନ୍ଧ୍ୟାରେ ମାଆ ରାନ୍ଧୁଥିଲେ ଓ ବାପା ପଢ଼ୁଥିଲେ।" },
+            bLocal: { hi: "B: और मैं अपनी छोटी बहन की चित्रकारी में मदद कर रहा था।", or: "B: ଏବଂ ମୁଁ ମୋ ସାନ ଭଉଣୀକୁ ଚିତ୍ର ଆଙ୍କିବାରେ ସାହାଯ୍ୟ କରୁଥିଲି।" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Meeting in Market", hi: "बाज़ार में मुलाक़ात", or: "ବଜାରରେ ଭେଟ" },
+            aEn: "A: Where were you going when I saw you near the bridge?",
+            bEn: "B: I was going to the bookshop to buy a dictionary.",
+            aLocal: { hi: "A: जब मैंने तुम्हें पुल के पास देखा तब तुम कहाँ जा रहे थे?", or: "A: ପୋଲ ପାଖରେ ତୁମକୁ ଦେଖିବା ବେଳେ ତୁମେ କେଉଁଠିକୁ ଯାଉଥିଲ?" },
+            bLocal: { hi: "B: मैं शब्दकोश खरीदने किताबों की दुकान जा रहा था।", or: "B: ମୁଁ ଅଭିଧାନ କିଣିବାକୁ ବହି ଦୋକାନକୁ ଯାଉଥିଲି।" },
+          },
+          {
+            form: "yn",
+            topic: { en: "Rain During Match", hi: "मैच में बारिश", or: "ମ୍ୟାଚ୍ ବେଳେ ବର୍ଷା" },
+            aEn: "A: Were the boys still playing when it started raining?",
+            bEn: "B: Yes, they were! Then they ran under a big tree.",
+            aLocal: { hi: "A: जब बारिश शुरू हुई तब क्या लड़के अब भी खेल रहे थे?", or: "A: ବର୍ଷା ଆରମ୍ଭ ହେବା ବେଳେ ପିଲାମାନେ ଖେଳୁଥିଲେ କି?" },
+            bLocal: { hi: "B: हाँ, वे खेल रहे थे! फिर वे एक बड़े पेड़ के नीचे भाग गए।", or: "B: ହଁ, ସେମାନେ ଖେଳୁଥିଲେ! ତା'ପରେ ସେମାନେ ବଡ଼ ଗଛ ତଳକୁ ଦୌଡ଼ିଗଲେ।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Classroom Moment", hi: "कक्षा की घटना", or: "ଶ୍ରେଣୀ ଘଟଣା" },
+            aEn: "A: Why didn't Aman answer the teacher's question?",
+            bEn: "B: He was not paying attention; he was looking out the window.",
+            aLocal: { hi: "A: अमन ने शिक्षक के सवाल का जवाब क्यों नहीं दिया?", or: "A: ଅମନ ଶିକ୍ଷକଙ୍କ ପ୍ରଶ୍ନର ଉତ୍ତର କାହିଁକି ଦେଲା ନାହିଁ?" },
+            bLocal: { hi: "B: वह ध्यान नहीं दे रहा था; वह खिड़की से बाहर देख रहा था।", or: "B: ସେ ଧ୍ୟାନ ଦେଉନଥିଲା; ସେ ଝରକା ବାହାରକୁ ଦେଖୁଥିଲା।" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Morning Weather", hi: "सुबह का मौसम", or: "ସକାଳ ପାଣିପାଗ" },
+            aEn: "A: It was drizzling when we left for school today.",
+            bEn: "B: Yes, a cool breeze was blowing across the road.",
+            aLocal: { hi: "A: आज जब हम स्कूल के लिए निकले तब बूंदाबांदी हो रही थी।", or: "A: ଆଜି ଆମେ ସ୍କୁଲ୍‌କୁ ବାହାରିବା ବେଳେ ଝିପିଝିପି ବର୍ଷା ହେଉଥିଲା।" },
+            bLocal: { hi: "B: हाँ, सड़क पर ठंडी हवा चल रही थी।", or: "B: ହଁ, ରାସ୍ତାରେ ଥଣ୍ଡା ପବନ ବହୁଥିଲା।" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Train Platform", hi: "रेलवे स्टेशन पर", or: "ରେଳ ଷ୍ଟେସନ୍‌ରେ" },
+            aEn: "A: Who were you talking to on the platform yesterday?",
+            bEn: "B: I was talking to my old school friend from Cuttack.",
+            aLocal: { hi: "A: कल प्लेटफ़ॉर्म पर तुम किससे बात कर रहे थे?", or: "A: ଗତକାଲି ପ୍ଲାଟଫର୍ମରେ ତୁମେ କାହା ସହ କଥା ହେଉଥିଲ?" },
+            bLocal: { hi: "B: मैं कटक के अपने पुराने स्कूल के दोस्त से बात कर रहा था।", or: "B: ମୁଁ କଟକର ମୋ ପୁରୁଣା ସ୍କୁଲ୍ ସାଙ୍ଗ ସହ କଥା ହେଉଥିଲି।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Bus Delay", hi: "बस की देरी", or: "ବସ୍ ବିଳମ୍ବ" },
+            aEn: "A: Were you waiting long at the bus stop?",
+            bEn: "B: No, we weren't waiting long. The bus arrived in five minutes.",
+            aLocal: { hi: "A: क्या तुम बस स्टॉप पर देर तक इंतज़ार कर रहे थे?", or: "A: ତୁମେ ବସ୍ ଷ୍ଟପ୍‌ରେ ବହୁତ ସମୟ ଅପେକ୍ଷା କରୁଥିଲ କି?" },
+            bLocal: { hi: "B: नहीं, हम ज़्यादा देर इंतज़ार नहीं कर रहे थे। बस पाँच मिनट में आ गई।", or: "B: ନା, ଆମେ ବେଶୀ ସମୟ ଅପେକ୍ଷା କରୁନଥିଲୁ। ବସ୍ ପାଞ୍ଚ ମିନିଟ୍‌ରେ ଆସିଗଲା।" },
+          },
+        ],
+        clues: {
+          words: ["at 8 pm yesterday", "at that time", "while", "when + V2", "all morning yesterday"],
+          note: {
+            en: "Remember: If a sentence has 'yesterday' with NO specific moment or ongoing scene, Simple Past ('I played yesterday') is usually better than Past Continuous.",
+            hi: "याद रखें: अगर केवल 'yesterday' लिखा है और किसी खास पल में काम हो रहा नहीं दिखाया गया, तो Simple Past ('I played yesterday') बेहतर होता है।",
+            or: "ମନେରଖନ୍ତୁ: ଯଦି କେବଳ 'yesterday' ଅଛି ଏବଂ କୌଣସି ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟରେ କାମ ଚାଲିଥିବା କୁହାଯାଇନାହିଁ, ତେବେ Simple Past ('I played yesterday') ଭଲ।",
+          },
+        },
+        /* 8 Inline Practice Items for Past Continuous */
+        inlineChecks: [
+          {
+            id: "pac_p1",
+            badge: { en: "Positive → Negative", hi: "हाँ → नहीं", or: "ହଁ → ନା" },
+            prompt: { en: "Change to Negative: \"They were playing chess at 5 pm.\"", hi: "नकारात्मक में बदलें: \"They were playing chess at 5 pm.\"", or: "Negative ରେ ବଦଳାନ୍ତୁ: \"They were playing chess at 5 pm.\"" },
+            opts: ["They did not playing chess at 5 pm.", "They were not playing chess at 5 pm.", "They was not playing chess at 5 pm."],
+            ok: "They were not playing chess at 5 pm.",
+            right: { en: "Great! With 'They', use 'were not' + V1-ing ('playing').", hi: "शाबाश! 'They' के साथ 'were not' + V1-ing ('playing') आता है।", or: "ଶାବାସ୍! 'They' ସହ 'were not' + V1-ing ('playing') ବସେ।" },
+            wrong: { en: "Past Continuous Negative for plural 'They': were not + V1-ing.", hi: "'They' के लिए Past Continuous Negative: were not + V1-ing।", or: "'They' ପାଇଁ Past Continuous Negative: were not + V1-ing।" },
+          },
+          {
+            id: "pac_p2",
+            badge: { en: "Statement → Question", hi: "वाक्य → सवाल", or: "ବାକ୍ୟ → ପ୍ରଶ୍ନ" },
+            prompt: { en: "Make a Question: \"She was cooking dinner at 8 pm.\"", hi: "सवाल बनाएँ: \"She was cooking dinner at 8 pm.\"", or: "ପ୍ରଶ୍ନ କରନ୍ତୁ: \"She was cooking dinner at 8 pm.\"" },
+            opts: ["Did she cooking dinner at 8 pm?", "Was she cooking dinner at 8 pm?", "Were she cooking dinner at 8 pm?"],
+            ok: "Was she cooking dinner at 8 pm?",
+            right: { en: "Spot on! Move 'Was' before 'she' + 'cooking'.", hi: "बिल्कुल सही! 'Was' को 'she' से आगे लाएँ + 'cooking'।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! 'Was' କୁ 'she' ଆଗକୁ ଆଣନ୍ତୁ + 'cooking'।" },
+            wrong: { en: "Singular 'she' takes 'Was' at the start: 'Was she cooking...?'", hi: "एकवचन 'she' के साथ सवाल 'Was' से शुरू होता है: 'Was she cooking...?'", or: "ଏକବଚନ 'she' ସହ ପ୍ରଶ୍ନ 'Was' ରୁ ଆରମ୍ଭ ହୁଏ: 'Was she cooking...?'" },
+          },
+          {
+            id: "pac_p3",
+            badge: { en: "Was vs Were", hi: "Was बनाम Were", or: "Was ବନାମ Were" },
+            prompt: { en: "My friends ____ waiting for me near the park gate.", hi: "मेरे दोस्त पार्क गेट के पास मेरा इंतज़ार कर रहे थे।", or: "ମୋ ସାଙ୍ଗମାନେ ପାର୍କ ଗେଟ୍ ପାଖରେ ମୋତେ ଅପେକ୍ଷା କରୁଥିଲେ।" },
+            opts: ["was", "were", "are"],
+            ok: "were",
+            right: { en: "Correct! 'My friends' is plural (They) → 'were waiting'.", hi: "सही! 'My friends' बहुवचन हैं → 'were waiting'।", or: "ଠିକ୍! 'My friends' ବହୁବଚନ → 'were waiting'।" },
+            wrong: { en: "Plural subjects ('My friends') take 'were' in Past Continuous.", hi: "बहुवचन कर्ता ('My friends') के साथ Past Continuous में 'were' लगता है।", or: "ବହୁବଚନ କର୍ତ୍ତା ('My friends') ସହ Past Continuous ରେ 'were' ବସେ।" },
+          },
+          {
+            id: "pac_p4",
+            badge: { en: "Interrupted Action", hi: "बीच में हुई घटना", or: "ମଝିରେ ଘଟଣା" },
+            prompt: { en: "I ____ when the telephone rang.", hi: "जब टेलीफ़ोन बजा तब मैं सो रहा था (sleep)।", or: "ଟେଲିଫୋନ୍ ବାଜିବା ବେଳେ ମୁଁ ଶୋଇଥିଲି (sleep)।" },
+            opts: ["am sleeping", "was sleeping", "were sleeping"],
+            ok: "was sleeping",
+            right: { en: "Well done! 'rang' is Past, and 'I' takes 'was sleeping'.", hi: "शाबाश! 'rang' भूतकाल है, और 'I' के साथ 'was sleeping' आता है।", or: "ଶାବାସ୍! 'rang' ଅତୀତ କାଳ, ଏବଂ 'I' ସହ 'was sleeping' ବସେ।" },
+            wrong: { en: "'rang' tells us it is Past, and 'I' uses 'was' → 'was sleeping'.", hi: "'rang' भूतकाल बताता है, और 'I' के साथ 'was' आता है → 'was sleeping'।", or: "'rang' ଅତୀତ ବୁଝାଏ, ଏବଂ 'I' ସହ 'was' ବସେ → 'was sleeping'।" },
+          },
+          {
+            id: "pac_p5",
+            badge: { en: "When vs While", hi: "When बनाम While", or: "When ବନାମ While" },
+            prompt: { en: "Mother was making tea ____ I was reading the news.", hi: "जब मैं समाचार पढ़ रहा था तब माँ चाय बना रही थीं।", or: "ମୁଁ ଖବର ପଢ଼ୁଥିବା ବେଳେ ମାଆ ଚା ତିଆରି କରୁଥିଲେ।" },
+            opts: ["while", "did", "was"],
+            ok: "while",
+            right: { en: "Yes! Two parallel ongoing actions connect naturally with 'while'.", hi: "सही! एक साथ हो रहे दो कामों को जोड़ने के लिए 'while' सबसे अच्छा है।", or: "ଠିକ୍! ଏକାସାଙ୍ଗରେ ଚାଲିଥିବା ଦୁଇଟି କାମକୁ 'while' ଯୋଡ଼େ।" },
+            wrong: { en: "Use 'while' to connect two continuous actions happening at the same time.", hi: "एक ही समय पर हो रहे दो कामों को 'while' से जोड़ते हैं।", or: "ଏକା ସମୟରେ ଚାଲିଥିବା ଦୁଇ କାମକୁ 'while' ଦ୍ୱାରା ଯୋଡ଼ାଯାଏ।" },
+          },
+          {
+            id: "pac_p6",
+            badge: { en: "Find & Fix Error", hi: "गलती सुधारें", or: "ଭୁଲ୍ ସୁଧାରନ୍ତୁ" },
+            prompt: { en: "Fix this sentence: \"Why you were laughing in class?\"", hi: "इस सवाल को सुधारें: \"Why you were laughing in class?\"", or: "ଏହି ପ୍ରଶ୍ନକୁ ସୁଧାରନ୍ତୁ: \"Why you were laughing in class?\"" },
+            opts: ["Why were you laughing in class?", "Why was you laughing in class?", "Why did you laughing in class?"],
+            ok: "Why were you laughing in class?",
+            right: { en: "Exact! Put 'were' BEFORE 'you' in a WH-question.", hi: "बिल्कुल सही! WH-सवाल में 'were' को 'you' से पहले रखते हैं।", or: "ଠିକ୍! WH-ପ୍ରଶ୍ନରେ 'were' କୁ 'you' ପୂର୍ବରୁ ରଖନ୍ତି।" },
+            wrong: { en: "Formula: WH-word + were + you + V1-ing ('Why were you laughing?').", hi: "सूत्र: WH-शब्द + were + you + V1-ing ('Why were you laughing?')।", or: "ସୂତ୍ର: WH-ଶବ୍ଦ + were + you + V1-ing ('Why were you laughing?')।" },
+          },
+          {
+            id: "pac_p7",
+            badge: { en: "Choose Correct Sentence", hi: "सही वाक्य चुनें", or: "ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ" },
+            prompt: { en: "Which sentence is 100% correct?", hi: "इनमें से कौन सा वाक्य 100% सही है?", or: "ଏଥିରୁ କେଉଁ ବାକ୍ୟଟି 100% ସଠିକ୍?" },
+            opts: ["He was runing very fast.", "He was running very fast.", "He were running very fast."],
+            ok: "He was running very fast.",
+            right: { en: "Nice! 'He' + 'was' + 'running' (double 'n') is completely right.", hi: "बढ़िया! 'He' + 'was' + 'running' (दो 'n') बिल्कुल सही है।", or: "ଭଲ! 'He' + 'was' + 'running' (ଦୁଇଟି 'n') ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍।" },
+            wrong: { en: "Remember: 'He' takes 'was', and 'run' doubles the 'n' → 'running'.", hi: "याद रखें: 'He' के साथ 'was' और 'run' से 'running' बनता है।", or: "ମନେରଖନ୍ତୁ: 'He' ସହ 'was' ଏବଂ 'run' ରୁ 'running' ହୁଏ।" },
+          },
+          {
+            id: "pac_p8",
+            badge: { en: "Conversation Reply", hi: "बातचीत का उत्तर", or: "କଥାବାର୍ତ୍ତା ଉତ୍ତର" },
+            prompt: { en: "A: Were they working late last night?  |  B: ____", hi: "उत्तर चुनें — A: क्या वे कल रात देर तक काम कर रहे थे?", or: "ଉତ୍ତର ବାଛନ୍ତୁ — A: ସେମାନେ ଗତ ରାତିରେ ଡେରି ପର୍ଯ୍ୟନ୍ତ କାମ କରୁଥିଲେ କି?" },
+            opts: ["Yes, they were.", "Yes, they was.", "Yes, they did."],
+            ok: "Yes, they were.",
+            right: { en: "Correct! 'Were they...?' → Short reply: 'Yes, they were.'", hi: "सही! 'Were they...?' का सही छोटा उत्तर 'Yes, they were.' है।", or: "ଠିକ୍! 'Were they...?' ର ସଠିକ୍ ଉତ୍ତର 'Yes, they were.'।" },
+            wrong: { en: "Match the auxiliary in the question: 'Were they...?' → 'Yes, they were.'", hi: "सवाल की सहायक क्रिया से उत्तर मिलाएँ: 'Were they...?' → 'Yes, they were.'", or: "ପ୍ରଶ୍ନର ସହାୟକ କ୍ରିୟା ସହ ଉତ୍ତର ମିଳାନ୍ତୁ: 'Were they...?' → 'Yes, they were.'" },
+          },
+        ],
+        /* 10 Past Continuous Quiz Questions */
+        quiz: [
+          {
+            difficulty: 1,
+            type: "fill",
+            prompt: { en: "At 8 pm yesterday, we ____ dinner together.", hi: "कल रात 8 बजे हम साथ में खाना खा रहे थे (eat)।", or: "ଗତକାଲି ରାତି 8ଟାରେ ଆମେ ଏକାଠି ଖାଉଥିଲୁ (eat)।" },
+            opts: ["was eating", "were eating", "are eating"],
+            ok: "were eating",
+            explain: { en: "'we' is plural + past specific time ('at 8 pm yesterday') → 'were eating'.", hi: "'we' बहुवचन है और कल 8 बजे काम हो रहा था → 'were eating' सही है।", or: "'we' ବହୁବଚନ ଏବଂ ଗତକାଲି 8ଟାରେ କାମ ଚାଲିଥିଲା → 'were eating' ଠିକ୍।" },
+          },
+          {
+            difficulty: 1,
+            type: "tf",
+            prompt: { en: "Check this sentence: \"I were reading a comic book at 6 pm.\"", hi: "इस वाक्य को जाँचें: \"I were reading a comic book at 6 pm.\"", or: "ଏହି ବାକ୍ୟଟି ଯାଞ୍ଚ କରନ୍ତୁ: \"I were reading a comic book at 6 pm.\"" },
+            ok: false,
+            explain: { en: "Incorrect! In Past Continuous, 'I' takes 'was': 'I was reading a comic book.'", hi: "गलत! Past Continuous में 'I' के साथ 'was' आता है: 'I was reading...'", or: "ଭୁଲ୍! Past Continuous ରେ 'I' ସହ 'was' ବସେ: 'I was reading...'" },
+          },
+          {
+            difficulty: 1,
+            type: "dialogue",
+            prompt: { en: "A: Was Riya sleeping when you arrived?  |  B: ____", hi: "बातचीत पूरी करें — A: जब तुम पहुँचे तो क्या रिया सो रही थी?", or: "କଥାବାର୍ତ୍ତା ପୂରଣ କରନ୍ତୁ — A: ତୁମେ ପହଞ୍ଚିବା ବେଳେ ରିୟା ଶୋଇଥିଲା କି?" },
+            opts: ["No, she wasn't.", "No, she didn't.", "No, she weren't."],
+            ok: "No, she wasn't.",
+            explain: { en: "Question starts with 'Was Riya...?' → Short negative answer: 'No, she wasn't.'", hi: "सवाल 'Was Riya...?' से है, इसलिए छोटा उत्तर 'No, she wasn't.' होगा।", or: "ପ୍ରଶ୍ନ 'Was Riya...?' ରୁ ଅଛି, ତେଣୁ ଉତ୍ତର 'No, she wasn't.' ହେବ।" },
+          },
+          {
+            difficulty: 1,
+            type: "mcq",
+            prompt: { en: "The dog ____ loudly when the postman arrived.", hi: "जब डाकिया आया तब कुत्ता ज़ोर से भौंक रहा था।", or: "ଡାକବାଲା ଆସିବା ବେଳେ କୁକୁରଟି ଜୋରରେ ଭୁକୁଥିଲା।" },
+            opts: ["was barking", "were barking", "is barking"],
+            ok: "was barking",
+            explain: { en: "'The dog' is singular + past interrupting event ('arrived') → 'was barking'.", hi: "'The dog' एकवचन है और 'arrived' भूतकाल है → 'was barking'।", or: "'The dog' ଏକବଚନ ଏବଂ 'arrived' ଅତୀତ କାଳ → 'was barking'।" },
+          },
+          {
+            difficulty: 2,
+            type: "mistake",
+            prompt: { en: "Choose the sentence with NO grammar mistake:", hi: "बिना किसी गलती वाला सही वाक्य चुनें:", or: "ବିନା ଭୁଲ୍ ଥିବା ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ:" },
+            opts: ["They did not studying yesterday evening.", "They were not studying yesterday evening.", "They was not studying yesterday evening."],
+            ok: "They were not studying yesterday evening.",
+            explain: { en: "Past Continuous Negative for 'They': were not + V1-ing ('studying').", hi: "'They' के लिए सही Past Continuous Negative: were not + studying।", or: "'They' ପାଇଁ ସଠିକ୍ Past Continuous Negative: were not + studying।" },
+          },
+          {
+            difficulty: 2,
+            type: "translate",
+            prompt: { en: "Translate into natural English:", hi: "अंग्रेज़ी में बदलें: \"जब बारिश शुरू हुई तब हम घर जा रहे थे।\"", or: "ଇଂରାଜୀରେ ଅନୁବାଦ କରନ୍ତୁ: \"ବର୍ଷା ଆରମ୍ଭ ହେବା ବେଳେ ଆମେ ଘରକୁ ଯାଉଥିଲୁ।\"" },
+            opts: ["We were going home when it started raining.", "We was going home when it started raining.", "We are going home when it started raining."],
+            ok: "We were going home when it started raining.",
+            explain: { en: "Ongoing past action ('We were going') + 'when' + Simple Past ('started').", hi: "अपूर्ण अतीत काम ('We were going') + 'when' + Simple Past ('started')।", or: "ଅପୂର୍ଣ୍ଣ ଅତୀତ କାମ ('We were going') + 'when' + Simple Past ('started')।" },
+          },
+          {
+            difficulty: 2,
+            type: "fill",
+            prompt: { en: "Aman was painting ____ his sister was singing.", hi: "जब अमन पेंटिंग कर रहा था तब उसकी बहन गा रही थी।", or: "ଅମନ ଚିତ୍ର ଆଙ୍କୁଥିବା ବେଳେ ତା' ଭଉଣୀ ଗୀତ ଗାଉଥିଲା।" },
+            opts: ["while", "did", "will"],
+            ok: "while",
+            explain: { en: "'while' links two parallel continuous actions happening together in the past.", hi: "एक साथ हो रहे दो अतीत कामों को 'while' जोड़ता है।", or: "ଏକାସାଙ୍ଗରେ ଚାଲିଥିବା ଦୁଇଟି ଅତୀତ କାମକୁ 'while' ଯୋଡ଼େ।" },
+          },
+          {
+            difficulty: 2,
+            type: "structure",
+            prompt: { en: "Choose the correct WH-question in Past Continuous:", hi: "Past Continuous का सही WH-सवाल चुनें:", or: "Past Continuous ର ସଠିକ୍ WH-ପ୍ରଶ୍ନ ବାଛନ୍ତୁ:" },
+            opts: ["What was you doing at 9 pm?", "What were you doing at 9 pm?", "What you were doing at 9 pm?"],
+            ok: "What were you doing at 9 pm?",
+            explain: { en: "'you' always takes 'were', placed right after 'What': 'What were you doing...?'", hi: "'you' के साथ हमेशा 'were' लगता है और वह 'What' के ठीक बाद आता है।", or: "'you' ସହ ସବୁବେଳେ 'were' ବସେ ଏବଂ ତାହା 'What' ପରେ ଆସେ।" },
+          },
+          {
+            difficulty: 3,
+            type: "question",
+            prompt: { en: "Select the correct sentence:", hi: "सही वाक्य चुनें:", or: "ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ:" },
+            opts: ["I was walking to school when I saw my teacher.", "I walked to school when I was seeing my teacher.", "I was walk to school when I saw my teacher."],
+            ok: "I was walking to school when I saw my teacher.",
+            explain: { en: "Longer action = Past Continuous ('was walking'); sudden short action = Simple Past ('saw').", hi: "लंबा हो रहा काम = Past Continuous ('was walking'); अचानक घटना = Simple Past ('saw')।", or: "ଚାଲିଥିବା କାମ = Past Continuous ('was walking'); ହଠାତ୍ ଘଟଣା = Simple Past ('saw')।" },
+          },
+          {
+            difficulty: 3,
+            type: "arrange",
+            prompt: { en: "Arrange the words to ask a Past Continuous question:", hi: "सही सवाल बनाएँ: \"कल शाम मीरा कहाँ जा रही थी?\"", or: "ସଠିକ୍ ପ୍ରଶ୍ନ ଗଠନ କରନ୍ତୁ: \"ଗତକାଲି ସନ୍ଧ୍ୟାରେ ମୀରା କେଉଁଠିକୁ ଯାଉଥିଲା?\"" },
+            words: ["Meera", "Where", "going", "was", "yesterday?"],
+            ok: "Where was Meera going yesterday?",
+            explain: { en: "WH-formula: Where + was + Meera + going + yesterday?", hi: "सही क्रम: Where + was + Meera + going + yesterday?", or: "ସଠିକ୍ କ୍ରମ: Where + was + Meera + going + yesterday?" },
+          },
+        ],
+      },
+
+      /* -----------------------------------------------------------------------
+         TAB 2: FUTURE CONTINUOUS TENSE
+         ----------------------------------------------------------------------- */
+      {
+        id: "fut_cont",
+        label: { en: "Fut. Cont.", hi: "अपूर्ण भविष्य", or: "ଅପୂର୍ଣ୍ଣ ଭବିଷ୍ୟତ" },
+        cardBg: "#DDF7F1",
+        title: { en: "Future Continuous Tense", hi: "अपूर्ण भविष्य काल", or: "ଅପୂର୍ଣ୍ଣ ଭବିଷ୍ୟତ କାଳ" },
+        quickFormula: "Sub + will be + V1-ing",
+        concept: {
+          what: {
+            en: "Future Continuous talks about an action that will be in progress at a specific moment in the future.",
+            hi: "Future Continuous (अपूर्ण भविष्य काल) बताता है कि आने वाले समय के किसी तय पल में कोई काम हो रहा होगा।",
+            or: "Future Continuous (ଅପୂର୍ଣ୍ଣ ଭବିଷ୍ୟତ କାଳ) ବୁଝାଏ ଯେ ଆଗାମୀ ସମୟର କୌଣସି ନିର୍ଦ୍ଦିଷ୍ଟ ମୁହୂର୍ତ୍ତରେ ଗୋଟିଏ କାମ ଚାଲିଥିବ।",
+          },
+          situation: {
+            en: "Real-life scene: Tomorrow at 10 am, our train will be crossing the bridge and we will be looking out the window. That action will be in progress at 10 am tomorrow!",
+            hi: "असली उदाहरण: कल सुबह 10 बजे हमारी ट्रेन पुल पार कर रही होगी और हम खिड़की से बाहर देख रहे होंगे। वह काम कल 10 बजे हो रहा होगा!",
+            or: "ବାସ୍ତବ ଉଦାହରଣ: ଆସନ୍ତାକାଲି ସକାଳ 10ଟାରେ ଆମ ଟ୍ରେନ୍ ପୋଲ ପାର ହେଉଥିବ ଏବଂ ଆମେ ଝରକା ବାହାରକୁ ଦେଖୁଥିବୁ। ସେହି କାମ କାଲି 10ଟାରେ ଚାଲିଥିବ!",
+          },
+        },
+        uses: [
+          {
+            tag: { en: "1. In Progress at a Specific Future Time", hi: "1. भविष्य के तय समय पर हो रहा काम", or: "1. ଭବିଷ୍ୟତର ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟରେ ଚାଲିଥିବା କାମ" },
+            desc: { en: "What will be happening at a particular time tomorrow or next week.", hi: "कल या अगले हफ्ते किसी खास समय पर क्या हो रहा होगा।", or: "ଆସନ୍ତାକାଲି ବା ଆସନ୍ତା ସପ୍ତାହର କୌଣସି ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟରେ କ'ଣ ହେଉଥିବ।" },
+            en: "At 9 am tomorrow, we will be writing our exam.",
+            hi: "कल सुबह 9 बजे हम अपनी परीक्षा लिख रहे होंगे।",
+            or: "ଆସନ୍ତାକାଲି ସକାଳ 9ଟାରେ ଆମେ ଆମ ପରୀକ୍ଷା ଲେଖୁଥିବୁ।",
+          },
+          {
+            tag: { en: "2. Expected Future Events", hi: "2. स्वाभाविक रूप से होने वाले भविष्य के काम", or: "2. ସ୍ୱାଭାବିକ ଭବିଷ୍ୟତ କାର୍ଯ୍ୟ" },
+            desc: { en: "Things that will happen as part of a normal plan or journey.", hi: "जो काम किसी यात्रा या योजना के हिस्से के रूप में हो रहे होंगे।", or: "ଯେଉଁ କାମ ଯାତ୍ରା ବା ଯୋଜନାର ଅଂଶ ଭାବେ ଚାଲିଥିବ।" },
+            en: "This time next week, she will be staying in Puri.",
+            hi: "अगले हफ्ते इस समय वह पुरी में ठहर रही होगी।",
+            or: "ଆସନ୍ତା ସପ୍ତାହ ଏହି ସମୟରେ ସେ ପୁରୀରେ ରହୁଥିବ।",
+          },
+          {
+            tag: { en: "3. Polite Questions About Plans", hi: "3. किसी की योजना विनम्रता से पूछना", or: "3. ବିନମ୍ରତାର ସହ ଯୋଜନା ପଚାରିବା" },
+            desc: { en: "Asking politely if someone will be using or doing something.", hi: "विनम्रता से पूछना कि क्या कोई बाद में किसी चीज़ का उपयोग कर रहा होगा।", or: "ବିନମ୍ରତାର ସହ ପଚାରିବା ଯେ କେହି ପରେ କିଛି ବ୍ୟବହାର କରୁଥିବେ କି।" },
+            en: "Will you be using your bicycle this afternoon?",
+            hi: "क्या तुम आज दोपहर अपनी साइकिल चला रहे होगे?",
+            or: "ତୁମେ ଆଜି ଅପରାହ୍ନରେ ତୁମ ସାଇକେଲ୍ ବ୍ୟବହାର କରୁଥିବ କି?",
+          },
+          {
+            tag: { en: "4. Guessing What Someone Is Doing Later", hi: "4. भविष्य की स्थिति का अनुमान", or: "4. ଭବିଷ୍ୟତ ଅବସ୍ଥାର ଅନୁମାନ" },
+            desc: { en: "Imagining what will be happening when we arrive.", hi: "अनुमान लगाना कि हमारे पहुँचने पर क्या हो रहा होगा।", or: "ଆମେ ପହଞ୍ଚିବା ବେଳକୁ କ'ଣ ହେଉଥିବ ବୋଲି ଅନୁମାନ କରିବା।" },
+            en: "When we reach home, mother will be waiting for us.",
+            hi: "जब हम घर पहुँचेंगे, माँ हमारा इंतज़ार कर रही होंगी।",
+            or: "ଆମେ ଘରେ ପହଞ୍ଚିବା ବେଳକୁ ମାଆ ଆମକୁ ଅପେକ୍ଷା କରୁଥିବେ।",
+          },
+        ],
+        forms: {
+          pos: {
+            formula: "Subject + will be + V1-ing",
+            breakdown: {
+              en: "Easy rule! EVERY subject (I, You, He, She, It, We, They) uses the exact same 'will be' + V1-ing!",
+              hi: "सबसे आसान नियम! सभी Subjects (I, You, He, She, It, We, They) के साथ एक ही 'will be' + V1-ing लगता है!",
+              or: "ସବୁଠାରୁ ସହଜ ନିୟମ! ସମସ୍ତ Subject (I, You, He, She, It, We, They) ସହିତ ଏକା 'will be' + V1-ing ବସେ!",
+            },
+            examples: [
+              { en: "I will be studying at 8 pm tonight.", hi: "मैं आज रात 8 बजे पढ़ रहा होऊँगा।", or: "ମୁଁ ଆଜି ରାତି 8ଟାରେ ପଢ଼ୁଥିବି।" },
+              { en: "They will be travelling to Ranchi tomorrow.", hi: "वे कल राँची की यात्रा कर रहे होंगे।", or: "ସେମାନେ ଆସନ୍ତାକାଲି ରାଞ୍ଚି ଯାତ୍ରା କରୁଥିବେ।" },
+            ],
+            mistake: {
+              wrong: "She will studying at 7 pm.",
+              right: "She will be studying at 7 pm.",
+              why: {
+                en: "Never forget 'be' between 'will' and V1-ing! Always say 'will be + V1-ing'.",
+                hi: "'will' और V1-ing के बीच 'be' कभी न भूलें! हमेशा 'will be + V1-ing' लगाएँ।",
+                or: "'will' ଓ V1-ing ମଝିରେ 'be' କେବେ ଭୁଲନ୍ତୁ ନାହିଁ! ସବୁବେଳେ 'will be + V1-ing' ବସେ।",
+              },
+            },
+          },
+          neg: {
+            formula: "Subject + will not (won't) + be + V1-ing",
+            breakdown: {
+              en: "Put 'not' right after 'will' (BEFORE 'be') → will not be / won't be + V1-ing.",
+              hi: "'not' हमेशा 'will' और 'be' के बीच में आता है → will not be (won't be) + V1-ing।",
+              or: "'not' ସବୁବେଳେ 'will' ଓ 'be' ମଝିରେ ବସେ → will not be (won't be) + V1-ing।",
+            },
+            examples: [
+              { en: "I will not be sleeping at 7 am tomorrow.", hi: "मैं कल सुबह 7 बजे सो नहीं रहा होऊँगा।", or: "ମୁଁ ଆସନ୍ତାକାଲି ସକାଳ 7ଟାରେ ଶୋଇନଥିବି।" },
+              { en: "He won't be working this Sunday.", hi: "वह इस रविवार काम नहीं कर रहा होगा।", or: "ସେ ଏହି ରବିବାର କାମ କରୁନଥିବ।" },
+            ],
+            mistake: {
+              wrong: "They will be not coming tonight.",
+              right: "They will not be coming tonight.",
+              why: {
+                en: "Always put 'not' BEFORE 'be': 'will not be coming', NOT 'will be not coming'.",
+                hi: "हमेशा 'not' को 'be' से पहले रखें: 'will not be coming', 'will be not' गलत है।",
+                or: "ସବୁବେଳେ 'not' କୁ 'be' ପୂର୍ବରୁ ରଖନ୍ତୁ: 'will not be coming' ଠିକ୍।",
+              },
+            },
+          },
+          yn: {
+            formula: "Will + Subject + be + V1-ing + ...?",
+            breakdown: {
+              en: "Move ONLY 'Will' to the front! Keep 'be + V1-ing' right after the Subject.",
+              hi: "केवल 'Will' को आगे लाएँ! 'be + V1-ing' Subject के बाद ही रहेगा।",
+              or: "କେବଳ 'Will' କୁ ଆଗକୁ ଆଣନ୍ତୁ! 'be + V1-ing' Subject ପରେ ରହିବ।",
+            },
+            examples: [
+              { en: "Will you be waiting at the station?", hi: "क्या तुम स्टेशन पर इंतज़ार कर रहे होगे?", or: "ତୁମେ ଷ୍ଟେସନ୍‌ରେ ଅପେକ୍ଷା କରୁଥିବ କି?" },
+              { en: "Will she be joining the class tonight?", hi: "क्या वह आज रात कक्षा में जुड़ रही होगी?", or: "ସେ ଆଜି ରାତି କ୍ଲାସ୍‌ରେ ଯୋଗ ଦେଉଥିବ କି?" },
+            ],
+            mistake: {
+              wrong: "Will be you studying tonight?",
+              right: "Will you be studying tonight?",
+              why: {
+                en: "The subject ('you') goes BETWEEN 'Will' and 'be': 'Will you be studying?'",
+                hi: "Subject ('you') हमेशा 'Will' और 'be' के बीच में आता है: 'Will you be studying?'",
+                or: "Subject ('you') ସବୁବେଳେ 'Will' ଓ 'be' ମଝିରେ ବସେ: 'Will you be studying?'",
+              },
+            },
+          },
+          wh: {
+            formula: "WH-word + will + Subject + be + V1-ing + ...?",
+            breakdown: {
+              en: "Start with WH-word + will + Subject + be + V1-ing.",
+              hi: "सबसे पहले WH-शब्द + will + Subject + be + V1-ing।",
+              or: "ପ୍ରଥମେ WH-ଶବ୍ଦ + will + Subject + be + V1-ing।",
+            },
+            examples: [
+              { en: "What will you be doing at 5 pm tomorrow?", hi: "तुम कल शाम 5 बजे क्या कर रहे होगे?", or: "ତୁମେ ଆସନ୍ତାକାଲି ସନ୍ଧ୍ୟା 5ଟାରେ କ'ଣ କରୁଥିବ?" },
+              { en: "Where will they be staying next week?", hi: "अगले हफ्ते वे कहाँ ठहर रहे होंगे?", or: "ଆସନ୍ତା ସପ୍ତାହରେ ସେମାନେ କେଉଁଠି ରହୁଥିବେ?" },
+            ],
+            mistake: {
+              wrong: "What will you doing tomorrow at 6 pm?",
+              right: "What will you be doing tomorrow at 6 pm?",
+              why: {
+                en: "Don't drop 'be' in Future Continuous questions: 'What will you be doing?'",
+                hi: "Future Continuous सवाल में 'be' न छोड़ें: 'What will you be doing?'",
+                or: "Future Continuous ପ୍ରଶ୍ନରେ 'be' ଛାଡ଼ନ୍ତୁ ନାହିଁ: 'What will you be doing?'",
+              },
+            },
+          },
+        },
+        extraRules: [
+          {
+            title: { en: "Simple Future vs Future Continuous", hi: "Simple Future बनाम Future Continuous", or: "Simple Future ବନାମ Future Continuous" },
+            en: "• Simple Future = decision/action as a whole: 'I will study tomorrow.'\n• Future Continuous = in the middle of the action at a specific time: 'At 8 pm tomorrow, I will be studying.'",
+            hi: "• Simple Future = सामान्य फ़ैसला/काम: 'I will study tomorrow.' (मैं कल पढूँगा।)\n• Future Continuous = तय समय पर हो रहा काम: 'At 8 pm tomorrow, I will be studying.' (कल 8 बजे मैं पढ़ रहा होऊँगा।)",
+            or: "• Simple Future = ସାଧାରଣ ଯୋଜନା: 'I will study tomorrow.'\n• Future Continuous = ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟରେ ଚାଲିଥିବ: 'At 8 pm tomorrow, I will be studying.'",
+          },
+          {
+            title: { en: "Never Use 'will is / will are'!", hi: "कभी 'will is / will are' न लिखें!", or: "କେବେ 'will is / will are' ଲେଖନ୍ତୁ ନାହିଁ!" },
+            en: "After 'will', always use the base verb 'be' + V1-ing — never 'is', 'am', or 'are'. ✓ He will be playing. ✗ He will is playing.",
+            hi: "'will' के बाद हमेशा मूल रूप 'be' + V1-ing आता है — कभी 'is, am, are' नहीं। ✓ He will be playing. ✗ He will is playing.",
+            or: "'will' ପରେ ସବୁବେଳେ ମୂଳ ରୂପ 'be' + V1-ing ବସେ — କେବେ 'is, am, are' ନୁହେଁ। ✓ He will be playing.",
+          },
+        ],
+        /* 10 Daily-Life Future Continuous Conversations */
+        dialogues: [
+          {
+            form: "wh",
+            topic: { en: "Tomorrow at 5 PM", hi: "कल शाम 5 बजे", or: "ଆସନ୍ତାକାଲି 5ଟାରେ" },
+            aEn: "A: What will you be doing at 5 pm tomorrow?",
+            bEn: "B: I will be playing cricket with my friends in the park.",
+            aLocal: { hi: "A: तुम कल शाम 5 बजे क्या कर रहे होगे?", or: "A: ତୁମେ ଆସନ୍ତାକାଲି ସନ୍ଧ୍ୟା 5ଟାରେ କ'ଣ କରୁଥିବ?" },
+            bLocal: { hi: "B: मैं पार्क में अपने दोस्तों के साथ क्रिकेट खेल रहा होऊँगा।", or: "B: ମୁଁ ପାର୍କରେ ସାଙ୍ଗମାନଙ୍କ ସହ କ୍ରିକେଟ୍ ଖେଳୁଥିବି।" },
+          },
+          {
+            form: "yn",
+            topic: { en: "Borrowing Bicycle", hi: "साइकिल माँगना", or: "ସାଇକେଲ୍ ମାଗିବା" },
+            aEn: "A: Will you be using your bicycle this afternoon?",
+            bEn: "B: No, I won't be using it. You can take it!",
+            aLocal: { hi: "A: क्या तुम आज दोपहर अपनी साइकिल इस्तेमाल कर रहे होगे?", or: "A: ତୁମେ ଆଜି ଅପରାହ୍ନରେ ସାଇକେଲ୍ ଚଳାଉଥିବ କି?" },
+            bLocal: { hi: "B: नहीं, मैं इसका उपयोग नहीं कर रहा होऊँगा। तुम ले सकते हो!", or: "B: ନା, ମୁଁ ବ୍ୟବହାର କରୁନଥିବି। ତୁମେ ନେଇପାର!" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Train Journey", hi: "ट्रेन का सफ़र", or: "ଟ୍ରେନ୍ ଯାତ୍ରା" },
+            aEn: "A: At this time tomorrow, we will be sitting on the train to Puri.",
+            bEn: "B: How exciting! You will be enjoying the sea breeze by evening.",
+            aLocal: { hi: "A: कल इस समय हम पुरी जाने वाली ट्रेन में बैठे होंगे।", or: "A: ଆସନ୍ତାକାଲି ଏହି ସମୟରେ ଆମେ ପୁରୀ ଟ୍ରେନ୍‌ରେ ବସିଥିବୁ।" },
+            bLocal: { hi: "B: कितना मज़ेदार! शाम तक तुम समुद्री हवा का आनंद ले रहे होगे।", or: "B: କେତେ ମଜା! ସନ୍ଧ୍ୟା ସୁଦ୍ଧା ତୁମେ ସମୁଦ୍ର ପବନର ମଜା ନେଉଥିବ।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Sunday Morning", hi: "रविवार की सुबह", or: "ରବିବାର ସକାଳ" },
+            aEn: "A: Don't call me at 7 am on Sunday — I will be sleeping!",
+            bEn: "B: Okay! I won't be calling before 9 am.",
+            aLocal: { hi: "A: रविवार को सुबह 7 बजे फ़ोन मत करना — मैं सो रहा होऊँगा!", or: "A: ରବିବାର ସକାଳ 7ଟାରେ ଫୋନ୍ କର ନାହିଁ — ମୁଁ ଶୋଇଥିବି!" },
+            bLocal: { hi: "B: ठीक है! मैं सुबह 9 बजे से पहले फ़ोन नहीं कर रहा होऊँगा।", or: "B: ଠିକ୍ ଅଛି! ମୁଁ ସକାଳ 9ଟା ପୂର୍ବରୁ ଫୋନ୍ କରିବି ନାହିଁ।" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Exam Hall", hi: "परीक्षा कक्ष", or: "ପରୀକ୍ଷା ହଲ୍" },
+            aEn: "A: Where will Riya be sitting during tomorrow's test?",
+            bEn: "B: She will be sitting in Room 4, writing her English paper.",
+            aLocal: { hi: "A: कल की परीक्षा में रिया कहाँ बैठी होगी?", or: "A: ଆସନ୍ତାକାଲି ପରୀକ୍ଷାରେ ରିୟା କେଉଁଠି ବସିଥିବ?" },
+            bLocal: { hi: "B: वह कमरा नंबर 4 में बैठकर अंग्रेज़ी का पेपर लिख रही होगी।", or: "B: ସେ ରୁମ୍ 4 ରେ ବସି ଇଂରାଜୀ ପରୀକ୍ଷା ଲେଖୁଥିବ।" },
+          },
+          {
+            form: "yn",
+            topic: { en: "Station Pickup", hi: "स्टेशन पर इंतज़ार", or: "ଷ୍ଟେସନ୍‌ରେ ଅପେକ୍ଷା" },
+            aEn: "A: Will your uncle be waiting for us at the station?",
+            bEn: "B: Yes, he will be waiting near Gate 2 with his car.",
+            aLocal: { hi: "A: क्या तुम्हारे चाचा स्टेशन पर हमारा इंतज़ार कर रहे होंगे?", or: "A: ତୁମ ଦାଦା ଷ୍ଟେସନ୍‌ରେ ଆମକୁ ଅପେକ୍ଷା କରୁଥିବେ କି?" },
+            bLocal: { hi: "B: हाँ, वे अपनी कार के साथ गेट 2 के पास इंतज़ार कर रहे होंगे।", or: "B: ହଁ, ସେ କାର୍ ସହ ଗେଟ୍ 2 ପାଖରେ ଅପେକ୍ଷା କରୁଥିବେ।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Evening Study", hi: "शाम की पढ़ाई", or: "ସନ୍ଧ୍ୟା ପଢ଼ା" },
+            aEn: "A: Will they be watching TV at 8 pm tonight?",
+            bEn: "B: No, they will not be watching TV. They will be studying.",
+            aLocal: { hi: "A: क्या वे आज रात 8 बजे टीवी देख रहे होंगे?", or: "A: ସେମାନେ ଆଜି ରାତି 8ଟାରେ ଟିଭି ଦେଖୁଥିବେ କି?" },
+            bLocal: { hi: "B: नहीं, वे टीवी नहीं देख रहे होंगे। वे पढ़ाई कर रहे होंगे।", or: "B: ନା, ସେମାନେ ଟିଭି ଦେଖୁନଥିବେ। ସେମାନେ ପଢ଼ୁଥିବେ।" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Festival Prep", hi: "त्योहार की तैयारी", or: "ପର୍ବ ପ୍ରସ୍ତୁତି" },
+            aEn: "A: Tomorrow morning, mother will be making sweets for the festival.",
+            bEn: "B: And we will be decorating the front door with flowers.",
+            aLocal: { hi: "A: कल सुबह माँ त्योहार के लिए मिठाई बना रही होंगी।", or: "A: ଆସନ୍ତାକାଲି ସକାଳେ ମାଆ ପର୍ବ ପାଇଁ ମିଠା ତିଆରି କରୁଥିବେ।" },
+            bLocal: { hi: "B: और हम सामने के दरवाज़े को फूलों से सजा रहे होंगे।", or: "B: ଏବଂ ଆମେ ସାମ୍ନା କବାଟକୁ ଫୁଲରେ ସଜାଉଥିବୁ।" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Next Month Plan", hi: "अगले महीने", or: "ଆସନ୍ତା ମାସରେ" },
+            aEn: "A: What will Aman be learning next month?",
+            bEn: "B: He will be learning basic computer coding at E4A.",
+            aLocal: { hi: "A: अगले महीने अमन क्या सीख रहा होगा?", or: "A: ଆସନ୍ତା ମାସରେ ଅମନ କ'ଣ ଶିଖୁଥିବ?" },
+            bLocal: { hi: "B: वह E4A में बेसिक कंप्यूटर कोडिंग सीख रहा होगा।", or: "B: ସେ E4A ରେ ବେସିକ୍ କମ୍ପ୍ୟୁଟର୍ କୋଡିଂ ଶିଖୁଥିବ।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "No Office Work", hi: "छुट्टी का दिन", or: "ଛୁଟି ଦିନ" },
+            aEn: "A: Will your father be working this Saturday?",
+            bEn: "B: No, he won't be working. He will be resting at home.",
+            aLocal: { hi: "A: क्या तुम्हारे पिताजी इस शनिवार को काम कर रहे होंगे?", or: "A: ତୁମ ବାପା ଏହି ଶନିବାର କାମ କରୁଥିବେ କି?" },
+            bLocal: { hi: "B: नहीं, वे काम नहीं कर रहे होंगे। वे घर पर आराम कर रहे होंगे।", or: "B: ନା, ସେ କାମ କରୁନଥିବେ। ସେ ଘରେ ବିଶ୍ରାମ ନେଉଥିବେ।" },
+          },
+        ],
+        clues: {
+          words: ["at this time tomorrow", "at 8 pm tonight", "next Sunday at noon", "when you arrive", "all day tomorrow"],
+          note: {
+            en: "Remember: Always check if a specific future moment is in focus ('at 8 pm tomorrow') — that's when Future Continuous ('will be + V1-ing') shines!",
+            hi: "याद रखें: जब भविष्य के किसी खास समय ('at 8 pm tomorrow') पर काम हो रहा दिखाना हो, तब Future Continuous ('will be + V1-ing') का प्रयोग करें!",
+            or: "ମନେରଖନ୍ତୁ: ଭବିଷ୍ୟତର କୌଣସି ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟରେ ('at 8 pm tomorrow') କାମ ଚାଲିଥିବା ଦେଖାଇବାକୁ Future Continuous ('will be + V1-ing') ବସେ!",
+          },
+        },
+        /* 8 Inline Practice Items for Future Continuous */
+        inlineChecks: [
+          {
+            id: "fuc_p1",
+            badge: { en: "Positive → Negative", hi: "हाँ → नहीं", or: "ହଁ → ନା" },
+            prompt: { en: "Change to Negative: \"I will be working at 9 pm tonight.\"", hi: "नकारात्मक में बदलें: \"I will be working at 9 pm tonight.\"", or: "Negative ରେ ବଦଳାନ୍ତୁ: \"I will be working at 9 pm tonight.\"" },
+            opts: ["I will be not working at 9 pm tonight.", "I will not be working at 9 pm tonight.", "I am not be working at 9 pm tonight."],
+            ok: "I will not be working at 9 pm tonight.",
+            right: { en: "Great! Put 'not' right between 'will' and 'be' → 'will not be working'.", hi: "शाबाश! 'not' हमेशा 'will' और 'be' के बीच में आता है → 'will not be working'।", or: "ଶାବାସ୍! 'not' ସବୁବେଳେ 'will' ଓ 'be' ମଝିରେ ବସେ → 'will not be working'।" },
+            wrong: { en: "Future Continuous Negative order: Subject + will not (won't) + be + V1-ing.", hi: "सही क्रम: Subject + will not (won't) + be + V1-ing।", or: "ସଠିକ୍ କ୍ରମ: Subject + will not (won't) + be + V1-ing।" },
+          },
+          {
+            id: "fuc_p2",
+            badge: { en: "Statement → Question", hi: "वाक्य → सवाल", or: "ବାକ୍ୟ → ପ୍ରଶ୍ନ" },
+            prompt: { en: "Make a Question: \"She will be waiting at the gate.\"", hi: "सवाल बनाएँ: \"She will be waiting at the gate.\"", or: "ପ୍ରଶ୍ନ କରନ୍ତୁ: \"She will be waiting at the gate.\"" },
+            opts: ["Will be she waiting at the gate?", "Will she be waiting at the gate?", "Does she will be waiting at the gate?"],
+            ok: "Will she be waiting at the gate?",
+            right: { en: "Spot on! Move only 'Will' before 'she', and keep 'be waiting' after it.", hi: "बिल्कुल सही! केवल 'Will' को 'she' से आगे लाएँ, 'be waiting' बाद में रहे।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! କେବଳ 'Will' କୁ 'she' ଆଗକୁ ଆଣନ୍ତୁ, 'be waiting' ପରେ ରହୁ।" },
+            wrong: { en: "Order: Will + Subject ('she') + be + V1-ing ('waiting').", hi: "सही क्रम: Will + Subject ('she') + be + V1-ing ('waiting')।", or: "ସଠିକ୍ କ୍ରମ: Will + Subject ('she') + be + V1-ing ('waiting')।" },
+          },
+          {
+            id: "fuc_p3",
+            badge: { en: "Don't Drop 'be'", hi: "'be' न भूलें", or: "'be' ଭୁଲନ୍ତୁ ନାହିଁ" },
+            prompt: { en: "At 10 am tomorrow, we ____ our English exam.", hi: "कल सुबह 10 बजे हम अपनी अंग्रेज़ी परीक्षा लिख रहे होंगे (write)।", or: "ଆସନ୍ତାକାଲି ସକାଳ 10ଟାରେ ଆମେ ଇଂରାଜୀ ପରୀକ୍ଷା ଲେଖୁଥିବୁ (write)।" },
+            opts: ["will writing", "will be writing", "will are writing"],
+            ok: "will be writing",
+            right: { en: "Correct! Always use 'will be + V1-ing' ('will be writing').", hi: "सही! हमेशा 'will be + V1-ing' ('will be writing') का प्रयोग करें।", or: "ଠିକ୍! ସବୁବେଳେ 'will be + V1-ing' ('will be writing') ବ୍ୟବହାର କରନ୍ତୁ।" },
+            wrong: { en: "We need 'be' after 'will' (never 'are' or nothing): 'will be writing'.", hi: "'will' के बाद हमेशा 'be' लगता है: 'will be writing'।", or: "'will' ପରେ ସବୁବେଳେ 'be' ବସେ: 'will be writing'।" },
+          },
+          {
+            id: "fuc_p4",
+            badge: { en: "Polite Inquiry", hi: "विनम्र सवाल", or: "ବିନମ୍ର ପ୍ରଶ୍ନ" },
+            prompt: { en: "____ you be going to the market later?", hi: "क्या तुम बाद में बाज़ार जा रहे होगे?", or: "ତୁମେ ପରେ ବଜାରକୁ ଯାଉଥିବ କି?" },
+            opts: ["Will", "Are", "Did"],
+            ok: "Will",
+            right: { en: "Yes! 'Will you be going...?' is a polite Future Continuous question.", hi: "सही! 'Will you be going...?' एक विनम्र Future Continuous सवाल है।", or: "ଠିକ୍! 'Will you be going...?' ଏକ ବିନମ୍ର Future Continuous ପ୍ରଶ୍ନ।" },
+            wrong: { en: "Notice 'be going' — only 'Will' pairs with 'be going' here.", hi: "'be going' को देखें — इसके साथ आगे 'Will' लगता है।", or: "'be going' ଦେଖନ୍ତୁ — ଏହା ସହ ଆଗରେ 'Will' ବସେ।" },
+          },
+          {
+            id: "fuc_p5",
+            badge: { en: "Find & Fix Error", hi: "गलती सुधारें", or: "ଭୁଲ୍ ସୁଧାରନ୍ତୁ" },
+            prompt: { en: "Fix this sentence: \"He will is travelling to Delhi tomorrow.\"", hi: "इस वाक्य को सुधारें: \"He will is travelling to Delhi tomorrow.\"", or: "ଏହି ବାକ୍ୟକୁ ସୁଧାରନ୍ତୁ: \"He will is travelling to Delhi tomorrow.\"" },
+            opts: ["He will be travelling to Delhi tomorrow.", "He will travelling to Delhi tomorrow.", "He will are travelling to Delhi tomorrow."],
+            ok: "He will be travelling to Delhi tomorrow.",
+            right: { en: "Exact! After 'will', always use base 'be' + V1-ing, never 'is' or 'are'.", hi: "बिल्कुल सही! 'will' के बाद हमेशा 'be' + V1-ing आता है, 'is' या 'are' नहीं।", or: "ଠିକ୍! 'will' ପରେ ସବୁବେଳେ 'be' + V1-ing ବସେ, 'is' ବା 'are' ନୁହେଁ।" },
+            wrong: { en: "Replace 'is' with 'be': 'He will be travelling...'", hi: "'is' को बदलकर 'be' करें: 'He will be travelling...'", or: "'is' ବଦଳରେ 'be' କରନ୍ତୁ: 'He will be travelling...'" },
+          },
+          {
+            id: "fuc_p6",
+            badge: { en: "WH-Question Order", hi: "WH-सवाल क्रम", or: "WH-ପ୍ରଶ୍ନ କ୍ରମ" },
+            prompt: { en: "Choose the correct Future Continuous WH-question:", hi: "सही Future Continuous WH-सवाल चुनें:", or: "ସଠିକ୍ Future Continuous WH-ପ୍ରଶ୍ନ ବାଛନ୍ତୁ:" },
+            opts: ["What they will be doing at noon?", "What will they be doing at noon?", "What will be they doing at noon?"],
+            ok: "What will they be doing at noon?",
+            right: { en: "Well done! WH-word + will + Subject ('they') + be + V1-ing ('doing').", hi: "शाबाश! WH-शब्द + will + Subject ('they') + be + V1-ing ('doing')।", or: "ଶାବାସ୍! WH-ଶବ୍ଦ + will + Subject ('they') + be + V1-ing ('doing')।" },
+            wrong: { en: "Keep 'they' between 'will' and 'be': 'What will they be doing?'", hi: "'they' को 'will' और 'be' के बीच रखें: 'What will they be doing?'", or: "'they' କୁ 'will' ଓ 'be' ମଝିରେ ରଖନ୍ତୁ: 'What will they be doing?'" },
+          },
+          {
+            id: "fuc_p7",
+            badge: { en: "Short Form Check", hi: "छोटा रूप जाँचें", or: "ଛୋଟ ରୂପ ଯାଞ୍ଚ" },
+            prompt: { en: "Don't worry, we ____ making any noise during your exam.", hi: "चिंता मत करो, तुम्हारी परीक्षा के समय हम शोर नहीं कर रहे होंगे।", or: "ଚିନ୍ତା କର ନାହିଁ, ତୁମ ପରୀକ୍ଷା ବେଳେ ଆମେ ପାଟି କରୁନଥିବୁ।" },
+            opts: ["won't be", "willn't be", "don't be"],
+            ok: "won't be",
+            right: { en: "Spot on! 'will not be' shortens to 'won't be'.", hi: "बिल्कुल सही! 'will not be' का छोटा रूप 'won't be' होता है।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! 'will not be' ର ଛୋଟ ରୂପ 'won't be'।" },
+            wrong: { en: "The correct contraction of 'will not be' is 'won't be'.", hi: "'will not be' का सही छोटा रूप 'won't be' है।", or: "'will not be' ର ସଠିକ୍ ଛୋଟ ରୂପ 'won't be'।" },
+          },
+          {
+            id: "fuc_p8",
+            badge: { en: "Conversation Reply", hi: "बातचीत का उत्तर", or: "କଥାବାର୍ତ୍ତା ଉତ୍ତର" },
+            prompt: { en: "A: Will Aman be coming to dinner tonight?  |  B: ____", hi: "उत्तर चुनें — A: क्या अमन आज रात खाने पर आ रहा होगा?", or: "ଉତ୍ତର ବାଛନ୍ତୁ — A: ଅମନ ଆଜି ରାତି ଖାଇବାକୁ ଆସୁଥିବ କି?" },
+            opts: ["Yes, he will.", "Yes, he is be.", "Yes, he does."],
+            ok: "Yes, he will.",
+            right: { en: "Correct! Short answers to 'Will ... be V1-ing?' use 'Yes, he will.' or 'No, he won't.'", hi: "सही! 'Will ... be V1-ing?' का छोटा उत्तर 'Yes, he will.' होता है।", or: "ଠିକ୍! 'Will ... be V1-ing?' ର ଛୋଟ ଉତ୍ତର 'Yes, he will.' ହୁଏ।" },
+            wrong: { en: "Match the first helper verb 'Will': 'Yes, he will.'", hi: "पहली सहायक क्रिया 'Will' से उत्तर मिलाएँ: 'Yes, he will.'", or: "ପ୍ରଥମ ସହାୟକ କ୍ରିୟା 'Will' ସହ ଉତ୍ତର ମିଳାନ୍ତୁ: 'Yes, he will.'" },
+          },
+        ],
+        /* 10 Future Continuous Quiz Questions */
+        quiz: [
+          {
+            difficulty: 1,
+            type: "fill",
+            prompt: { en: "At this time tomorrow, I ____ on the train to Kolkata.", hi: "कल इस समय मैं कोलकाता जाने वाली ट्रेन में बैठा होऊँगा (sit)।", or: "ଆସନ୍ତାକାଲି ଏହି ସମୟରେ ମୁଁ କୋଲକାତା ଟ୍ରେନ୍‌ରେ ବସିଥିବି (sit)।" },
+            opts: ["will sitting", "will be sitting", "am sitting"],
+            ok: "will be sitting",
+            explain: { en: "'At this time tomorrow' + ongoing action → Future Continuous ('will be sitting').", hi: "'At this time tomorrow' के साथ Future Continuous ('will be sitting') लगता है।", or: "'At this time tomorrow' ସହ Future Continuous ('will be sitting') ବସେ।" },
+          },
+          {
+            difficulty: 1,
+            type: "tf",
+            prompt: { en: "Check this sentence: \"She will be cooking dinner when we arrive.\"", hi: "इस वाक्य को जाँचें: \"She will be cooking dinner when we arrive.\"", or: "ଏହି ବାକ୍ୟଟି ଯାଞ୍ଚ କରନ୍ତୁ: \"She will be cooking dinner when we arrive.\"" },
+            ok: true,
+            explain: { en: "Correct! 'She' + 'will be' + 'cooking' is 100% grammatically accurate.", hi: "बिल्कुल सही! 'She' + 'will be' + 'cooking' व्याकरण के अनुसार एकदम ठीक है।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! 'She' + 'will be' + 'cooking' ବ୍ୟାକରଣ ଅନୁସାରେ ଠିକ୍।" },
+          },
+          {
+            difficulty: 1,
+            type: "dialogue",
+            prompt: { en: "A: Will you be using your laptop at 7 pm?  |  B: ____", hi: "बातचीत पूरी करें — A: क्या तुम शाम 7 बजे लैपटॉप चला रहे होगे?", or: "କଥାବାର୍ତ୍ତା ପୂରଣ କରନ୍ତୁ — A: ତୁମେ ସନ୍ଧ୍ୟା 7ଟାରେ ଲାପଟପ୍ ବ୍ୟବହାର କରୁଥିବ କି?" },
+            opts: ["No, I won't.", "No, I don't.", "No, I am not be."],
+            ok: "No, I won't.",
+            explain: { en: "Question starts with 'Will you...?' → Natural short negative reply: 'No, I won't.'", hi: "सवाल 'Will you...?' से है, इसलिए सही छोटा उत्तर 'No, I won't.' होगा।", or: "ପ୍ରଶ୍ନ 'Will you...?' ରୁ ଅଛି, ତେଣୁ ଉତ୍ତର 'No, I won't.' ହେବ।" },
+          },
+          {
+            difficulty: 1,
+            type: "mcq",
+            prompt: { en: "Tomorrow morning at 8 am, the students ____ for the assembly.", hi: "कल सुबह 8 बजे छात्र प्रार्थना सभा के लिए इकट्ठा हो रहे होंगे।", or: "ଆସନ୍ତାକାଲି ସକାଳ 8ଟାରେ ଛାତ୍ରମାନେ ପ୍ରାର୍ଥନା ସଭା ପାଇଁ ଏକାଠି ହେଉଥିବେ।" },
+            opts: ["will gather", "will be gathering", "were gathering"],
+            ok: "will be gathering",
+            explain: { en: "Specific future clock time ('Tomorrow morning at 8 am') → 'will be gathering'.", hi: "कल के तय समय ('8 am') पर हो रहे काम के लिए 'will be gathering' सही है।", or: "ଆସନ୍ତାକାଲିର ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟ ('8 am') ପାଇଁ 'will be gathering' ଠିକ୍।" },
+          },
+          {
+            difficulty: 2,
+            type: "mistake",
+            prompt: { en: "Choose the sentence with NO grammar mistake:", hi: "बिना किसी गलती वाला सही वाक्य चुनें:", or: "ବିନା ଭୁଲ୍ ଥିବା ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ:" },
+            opts: ["He will be not sleeping at 6 am.", "He will not be sleeping at 6 am.", "He will not sleeping at 6 am."],
+            ok: "He will not be sleeping at 6 am.",
+            explain: { en: "Future Continuous Negative: Subject + will not + be + V1-ing.", hi: "सही क्रम: Subject + will not + be + V1-ing ('will not be sleeping')।", or: "ସଠିକ୍ କ୍ରମ: Subject + will not + be + V1-ing ('will not be sleeping')।" },
+          },
+          {
+            difficulty: 2,
+            type: "translate",
+            prompt: { en: "Translate into natural English:", hi: "अंग्रेज़ी में बदलें: \"हम कल शाम 6 बजे पार्क में टहल रहे होंगे।\"", or: "ଇଂରାଜୀରେ ଅନୁବାଦ କରନ୍ତୁ: \"ଆମେ ଆସନ୍ତାକାଲି ସନ୍ଧ୍ୟା 6ଟାରେ ପାର୍କରେ ବୁଲୁଥିବୁ।\"" },
+            opts: ["We will be walking in the park at 6 pm tomorrow.", "We will walking in the park at 6 pm tomorrow.", "We are be walking in the park at 6 pm tomorrow."],
+            ok: "We will be walking in the park at 6 pm tomorrow.",
+            explain: { en: "Use 'We + will be + walking' for an ongoing action at 6 pm tomorrow.", hi: "कल शाम 6 बजे हो रहे काम के लिए 'We will be walking...' बिल्कुल सही है।", or: "ଆସନ୍ତାକାଲି 6ଟାରେ ଚାଲିଥିବା କାମ ପାଇଁ 'We will be walking...' ଠିକ୍।" },
+          },
+          {
+            difficulty: 2,
+            type: "structure",
+            prompt: { en: "Choose the correct Future Continuous Yes/No question:", hi: "Future Continuous का सही Yes/No सवाल चुनें:", or: "Future Continuous ର ସଠିକ୍ Yes/No ପ୍ରଶ୍ନ ବାଛନ୍ତୁ:" },
+            opts: ["Will be they playing at 5 pm?", "Will they be playing at 5 pm?", "Will they playing at 5 pm?"],
+            ok: "Will they be playing at 5 pm?",
+            explain: { en: "Put the subject ('they') BETWEEN 'Will' and 'be': 'Will they be playing...?'", hi: "Subject ('they') को 'Will' और 'be' के बीच रखें: 'Will they be playing...?'", or: "Subject ('they') କୁ 'Will' ଓ 'be' ମଝିରେ ରଖନ୍ତୁ: 'Will they be playing...?'" },
+          },
+          {
+            difficulty: 2,
+            type: "fill",
+            prompt: { en: "Don't disturb Meera at 4 pm; she ____ for her exam.", hi: "शाम 4 बजे मीरा को परेशान मत करना; वह अपनी परीक्षा के लिए पढ़ रही होगी (study)।", or: "ଅପରାହ୍ନ 4ଟାରେ ମୀରାକୁ ହଇରାଣ କର ନାହିଁ; ସେ ପରୀକ୍ଷା ପାଇଁ ପଢ଼ୁଥିବ (study)।" },
+            opts: ["will be studying", "will is studying", "was studying"],
+            ok: "will be studying",
+            explain: { en: "After 'will', always use 'be' + V1-ing ('will be studying').", hi: "'will' के बाद हमेशा 'be' + V1-ing ('will be studying') लगता है।", or: "'will' ପରେ ସବୁବେଳେ 'be' + V1-ing ('will be studying') ବସେ।" },
+          },
+          {
+            difficulty: 3,
+            type: "question",
+            prompt: { en: "Select the correct Future Continuous WH-question:", hi: "सही Future Continuous WH-सवाल चुनें:", or: "ସଠିକ୍ Future Continuous WH-ପ୍ରଶ୍ନ ବାଛନ୍ତୁ:" },
+            opts: ["Where will you be staying next week?", "Where you will be staying next week?", "Where will be you staying next week?"],
+            ok: "Where will you be staying next week?",
+            explain: { en: "WH-formula: Where + will + you + be + staying + next week?", hi: "सही क्रम: Where + will + you + be + staying + next week?", or: "ସଠିକ୍ କ୍ରମ: Where + will + you + be + staying + next week?" },
+          },
+          {
+            difficulty: 3,
+            type: "arrange",
+            prompt: { en: "Arrange the words to make a Future Continuous sentence:", hi: "शब्द सही क्रम में रखें: \"कल शाम 5 बजे हम मैच देख रहे होंगे।\"", or: "ଶବ୍ଦ ସଠିକ୍ କ୍ରମରେ ସଜାନ୍ତୁ: \"ଆସନ୍ତାକାଲି ସନ୍ଧ୍ୟା 5ଟାରେ ଆମେ ମ୍ୟାଚ୍ ଦେଖୁଥିବୁ।\"" },
+            words: ["watching", "We", "the match", "will be", "tomorrow."],
+            ok: "We will be watching the match tomorrow.",
+            explain: { en: "Order: Subject (We) + will be + V1-ing (watching) + Object + time.", hi: "सही क्रम: Subject (We) + will be + V1-ing (watching) + Object + समय।", or: "ସଠିକ୍ କ୍ରମ: Subject (We) + will be + V1-ing (watching) + Object + ସମୟ।" },
+          },
+        ],
+      },
+    ];
+
+    /* =========================================================================
+       TAB 3: MIX & V1-ING SPELLING (20-VERB TABLE, STATIVE/MISTAKES CLINIC, 6 MIXED PRACTICE)
+       ========================================================================= */
+    const ING_VERB_TABLE = [
+      { v1: "play", ing: "playing", rule: "add", hi: "खेलना", or: "ଖେଳିବା" },
+      { v1: "study", ing: "studying", rule: "add", hi: "पढ़ाई करना", or: "ପଢ଼ିବା" },
+      { v1: "cook", ing: "cooking", rule: "add", hi: "पकाना", or: "ରାନ୍ଧିବା" },
+      { v1: "read", ing: "reading", rule: "add", hi: "पढ़ना", or: "ପଢ଼ିବା" },
+      { v1: "wait", ing: "waiting", rule: "add", hi: "इंतज़ार करना", or: "ଅପେକ୍ଷା କରିବା" },
+      { v1: "eat", ing: "eating", rule: "add", hi: "खाना", or: "ଖାଇବା" },
+      { v1: "write", ing: "writing", rule: "drop_e", hi: "लिखना", or: "ଲେଖିବା" },
+      { v1: "make", ing: "making", rule: "drop_e", hi: "बनाना", or: "ତିଆରି କରିବା" },
+      { v1: "come", ing: "coming", rule: "drop_e", hi: "आना", or: "ଆସିବା" },
+      { v1: "take", ing: "taking", rule: "drop_e", hi: "लेना", or: "ନେବା" },
+      { v1: "give", ing: "giving", rule: "drop_e", hi: "देना", or: "ଦେବା" },
+      { v1: "dance", ing: "dancing", rule: "drop_e", hi: "नाचना", or: "ନାଚିବା" },
+      { v1: "run", ing: "running", rule: "double", hi: "दौड़ना", or: "ଦୌଡ଼ିବା" },
+      { v1: "sit", ing: "sitting", rule: "double", hi: "बैठना", or: "ବସିବା" },
+      { v1: "swim", ing: "swimming", rule: "double", hi: "तैरना", or: "ପହଁରିବା" },
+      { v1: "stop", ing: "stopping", rule: "double", hi: "रुकना", or: "ଅଟକିବା" },
+      { v1: "get", ing: "getting", rule: "double", hi: "पाना / होना", or: "ପାଇବା / ହେବା" },
+      { v1: "travel", ing: "travelling", rule: "double", hi: "यात्रा करना", or: "ଯାତ୍ରା କରିବା" },
+      { v1: "lie", ing: "lying", rule: "ie_y", hi: "लेटना / झूठ", or: "ଶୋଇବା / ମିଛ" },
+      { v1: "tie", ing: "tying", rule: "ie_y", hi: "बाँधना", or: "ବାନ୍ଧିବା" },
+    ];
+
+    const COMMON_MISTAKES = [
+      {
+        wrong: "I am knowing the answer.",
+        right: "I know the answer.",
+        whyEn: "Stative verbs (know, like, love, want, believe, understand) describe states, not physical actions — so they stay in Simple Tense, not V1-ing.",
+        whyHi: "Stative verbs (know, like, love, want, believe) अवस्था या भावना बताते हैं, कोई शारीरिक काम नहीं — इसलिए इनमें V1-ing नहीं लगता।",
+        whyOr: "Stative verbs (know, like, love, want, believe) ଅବସ୍ଥା ବା ଭାବନା ବୁଝାଏ — ତେଣୁ ଏଥିରେ V1-ing ଲାଗେ ନାହିଁ।",
+      },
+      {
+        wrong: "She cooking dinner right now.",
+        right: "She is cooking dinner right now.",
+        whyEn: "A V1-ing verb cannot stand alone as the main tense! Always include the helper: is/am/are (Present), was/were (Past), or will be (Future).",
+        whyHi: "अकेला V1-ing कभी पूरा काल नहीं बनाता! इसके पहले हमेशा helping verb (is/am/are, was/were, will be) लगाना ज़रूरी है।",
+        whyOr: "ଏକୁଟିଆ V1-ing କେବେ କାଳ ଗଠନ କରେ ନାହିଁ! ଏହା ପୂର୍ବରୁ ସବୁବେଳେ helping verb (is/am/are, was/were, will be) ବସେ।",
+      },
+      {
+        wrong: "He didn't playing cricket yesterday.",
+        right: "He was not playing cricket yesterday.",
+        whyEn: "Never mix 'do/does/did' with 'V1-ing'! For Continuous negatives & questions, use is/am/are, was/were, or will be.",
+        whyHi: "'do/does/did' के साथ कभी 'V1-ing' न मिलाएँ! अपूर्ण काल में हमेशा is/am/are, was/were या will be का प्रयोग करें।",
+        whyOr: "'do/does/did' ସହ କେବେ 'V1-ing' ମିଶାନ୍ତୁ ନାହିଁ! ଅପୂର୍ଣ୍ଣ କାଳରେ ସବୁବେଳେ is/am/are, was/were ବା will be ବସେ।",
+      },
+      {
+        wrong: "They will studying at 8 pm tomorrow.",
+        right: "They will be studying at 8 pm tomorrow.",
+        whyEn: "In Future Continuous, 'be' is mandatory between 'will' and V1-ing: Subject + will be + V1-ing.",
+        whyHi: "Future Continuous में 'will' और V1-ing के बीच 'be' लगाना ज़रूरी है: Subject + will be + V1-ing।",
+        whyOr: "Future Continuous ରେ 'will' ଓ V1-ing ମଝିରେ 'be' ଲଗାଇବା ବାଧ୍ୟତାମୂଳକ: Subject + will be + V1-ing।",
+      },
+      {
+        wrong: "Meera is writeing and runing.",
+        right: "Meera is writing and running.",
+        whyEn: "Drop silent 'e' before -ing (write → writing) and double the final consonant after a short vowel (run → running).",
+        whyHi: "अंत का silent 'e' हटाएँ (write → writing) और छोटे स्वर + व्यंजन वाले शब्द का अंतिम अक्षर double करें (run → running)।",
+        whyOr: "ଶେଷ silent 'e' ହଟାନ୍ତୁ (write → writing) ଏବଂ ଛୋଟ ସ୍ୱର + ବ୍ୟଞ୍ଜନ ଥିଲେ ଶେଷ ଅକ୍ଷର double କରନ୍ତୁ (run → running)।",
+      },
+    ];
+
+    /* 6 Mixed Interactive Practice Items (8 + 8 + 8 + 6 = 30 Interactive Practice Total!) */
+    const MIXED_INLINE_CHECKS = [
+      {
+        id: "mix2_p1",
+        badge: { en: "Identify the Tense", hi: "काल पहचानें", or: "କାଳ ଚିହ୍ନନ୍ତୁ" },
+        prompt: { en: "Which tense is: \"They were waiting at the gate when the rain started.\"?", hi: "यह कौन सा Tense है? \"They were waiting at the gate when the rain started.\"", or: "ଏହା କେଉଁ Tense? \"They were waiting at the gate when the rain started.\"" },
+        opts: ["Present Continuous", "Past Continuous", "Future Continuous"],
+        ok: "Past Continuous",
+        right: { en: "Spot on! 'were waiting' (were + V1-ing) is Past Continuous.", hi: "बिल्कुल सही! 'were waiting' (were + V1-ing) Past Continuous है।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! 'were waiting' (were + V1-ing) Past Continuous ଅଟେ।" },
+        wrong: { en: "Look at the helper 'were' + 'waiting' — 'was/were + V1-ing' is Past Continuous.", hi: "सहायक क्रिया 'were' + 'waiting' को देखें — 'was/were + V1-ing' Past Continuous है।", or: "ସହାୟକ କ୍ରିୟା 'were' + 'waiting' ଦେଖନ୍ତୁ — 'was/were + V1-ing' Past Continuous।" },
+      },
+      {
+        id: "mix2_p2",
+        badge: { en: "Tense Switch", hi: "काल बदलें", or: "କାଳ ବଦଳାନ୍ତୁ" },
+        prompt: { en: "Change to Future Continuous: \"I am reading a novel.\"", hi: "Future Continuous में बदलें: \"I am reading a novel.\"", or: "Future Continuous ରେ ବଦଳାନ୍ତୁ: \"I am reading a novel.\"" },
+        opts: ["I will reading a novel.", "I will be reading a novel.", "I was reading a novel."],
+        ok: "I will be reading a novel.",
+        right: { en: "Well done! Replace 'am' with 'will be' → 'I will be reading a novel.'", hi: "शाबाश! 'am' की जगह 'will be' लगाने से Future Continuous बनता है।", or: "ଶାବାସ୍! 'am' ବଦଳରେ 'will be' ବସାଇଲେ Future Continuous ହୁଏ।" },
+        wrong: { en: "Future Continuous needs BOTH 'will' and 'be': 'I will be reading...'", hi: "Future Continuous में 'will' और 'be' दोनों ज़रूरी हैं: 'I will be reading...'", or: "Future Continuous ରେ 'will' ଓ 'be' ଉଭୟ ଦରକାର: 'I will be reading...'" },
+      },
+      {
+        id: "mix2_p3",
+        badge: { en: "Spot the Error", hi: "सही वाक्य चुनें", or: "ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ" },
+        prompt: { en: "Spot the ONE completely correct sentence:", hi: "वह एक वाक्य चुनें जिसमें कोई गलती नहीं है:", or: "ସେହି ଗୋଟିଏ ବାକ୍ୟ ବାଛନ୍ତୁ ଯେଉଁଥିରେ କୌଣସି ଭୁଲ୍ ନାହିଁ:" },
+        opts: ["She is wanting a new pen.", "We was studying at 8 pm.", "Will you be coming tomorrow?"],
+        ok: "Will you be coming tomorrow?",
+        right: { en: "Excellent! 'Will you be coming tomorrow?' is 100% accurate.", hi: "शानदार! 'Will you be coming tomorrow?' बिल्कुल सही वाक्य है।", or: "ଚମତ୍କାର! 'Will you be coming tomorrow?' ସମ୍ପୂର୍ଣ୍ଣ ସଠିକ୍।" },
+        wrong: { en: "'wanting' breaks the stative-verb rule, and 'We was' should be 'We were'.", hi: "'wanting' stative verb गलती है और 'We' के साथ 'were' आता है।", or: "'wanting' stative verb ଭୁଲ୍ ଏବଂ 'We' ସହ 'were' ବସେ।" },
+      },
+      {
+        id: "mix2_p4",
+        badge: { en: "V1-ing Spelling Rule", hi: "V1-ing वर्तनी नियम", or: "V1-ing ବନାନ ନିୟମ" },
+        prompt: { en: "What is the correct V1-ing form of 'lie'?", hi: "'lie' (लेटना / झूठ बोलना) का सही V1-ing रूप क्या है?", or: "'lie' ର ସଠିକ୍ V1-ing ରୂପ କ'ଣ?" },
+        opts: ["lieing", "lying", "liing"],
+        ok: "lying",
+        right: { en: "Yes! Verbs ending in '-ie' change 'ie' to 'y' + 'ing': lie → lying, tie → tying.", hi: "सही! '-ie' पर खत्म होने वाली क्रियाओं में 'ie' को 'y' में बदलते हैं → lying।", or: "ଠିକ୍! '-ie' ରେ ଶେଷ କ୍ରିୟାରେ 'ie' ବଦଳି 'y' ହୁଏ → lying।" },
+        wrong: { en: "Spelling rule: ie → y + ing (lie → lying, tie → tying).", hi: "वर्तनी नियम: ie → y + ing (lie → lying, tie → tying)।", or: "ବନାନ ନିୟମ: ie → y + ing (lie → lying, tie → tying)।" },
+      },
+      {
+        id: "mix2_p5",
+        badge: { en: "Choose Helper Verb", hi: "सहायक क्रिया चुनें", or: "ସହାୟକ କ୍ରିୟା ବାଛନ୍ତୁ" },
+        prompt: { en: "Look! The school bus ____ arriving right now.", hi: "देखो! स्कूल बस अभी आ रही है।", or: "ଦେଖ! ସ୍କୁଲ୍ ବସ୍ ଏବେ ଆସୁଛି।" },
+        opts: ["is", "was", "will be"],
+        ok: "is",
+        right: { en: "Correct! 'Look!' and 'right now' show Present Continuous → 'is arriving'.", hi: "सही! 'Look!' और 'right now' अपूर्ण वर्तमान काल बताते हैं → 'is arriving'।", or: "ଠିକ୍! 'Look!' ଓ 'right now' ଅପୂର୍ଣ୍ଣ ବର୍ତ୍ତମାନ କାଳ ବୁଝାଏ → 'is arriving'।" },
+        wrong: { en: "'Look!' + 'right now' means happening at this moment → 'is'.", hi: "'Look!' + 'right now' अभी हो रहा काम बताता है → 'is'।", or: "'Look!' + 'right now' ଏବେ ହେଉଥିବା କାମ ବୁଝାଏ → 'is'।" },
+      },
+      {
+        id: "mix2_p6",
+        badge: { en: "Tense Switch", hi: "काल बदलें", or: "କାଳ ବଦଳାନ୍ତୁ" },
+        prompt: { en: "Change to Past Continuous: \"Rohan is swimming in the pond.\"", hi: "Past Continuous में बदलें: \"Rohan is swimming in the pond.\"", or: "Past Continuous ରେ ବଦଳାନ୍ତୁ: \"Rohan is swimming in the pond.\"" },
+        opts: ["Rohan were swimming in the pond.", "Rohan was swimming in the pond.", "Rohan swam in the pond."],
+        ok: "Rohan was swimming in the pond.",
+        right: { en: "Right! Singular 'Rohan' changes 'is' → 'was' ('was swimming').", hi: "सही! एकवचन 'Rohan' में 'is' बदलकर 'was' हो जाता है ('was swimming')।", or: "ଠିକ୍! ଏକବଚନ 'Rohan' ରେ 'is' ବଦଳି 'was' ହୁଏ ('was swimming')।" },
+        wrong: { en: "For Past Continuous with singular 'Rohan', use 'was + V1-ing'.", hi: "एकवचन 'Rohan' के साथ Past Continuous में 'was + V1-ing' लगता है।", or: "ଏକବଚନ 'Rohan' ସହ Past Continuous ରେ 'was + V1-ing' ବସେ।" },
+      },
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT
+       ========================================================================= */
+    const LANG_STORAGE_KEY = "e4a_lang";
+
+    function getInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem(LANG_STORAGE_KEY, urlLang); } catch (_) {}
+          return urlLang;
+        }
+      } catch (_) {}
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (_) {}
+      return "hi";
+    }
+
+    function persistLanguage(lang) {
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuizQueue(questions) {
+      const d1 = shuffleArray(questions.filter((q) => q.difficulty === 1));
+      const d2 = shuffleArray(questions.filter((q) => q.difficulty === 2));
+      const d3 = shuffleArray(questions.filter((q) => q.difficulty >= 3));
+      return [...d1, ...d2, ...d3].map((q) => ({
+        ...q,
+        shuffledWords: q.type === "arrange" ? shuffleArray(q.words) : null,
+      }));
+    }
+
+    const ALL_TABS_META = [
+      { id: "pres_cont", label: { en: "Pres. Cont.", hi: "अपूर्ण वर्तमान", or: "ଅପୂର୍ଣ୍ଣ ବର୍ତ୍ତମାନ" }, bg: "#CFE4FF" },
+      { id: "past_cont", label: { en: "Past Cont.", hi: "अपूर्ण भूत", or: "ଅପୂର୍ଣ୍ଣ ଅତୀତ" }, bg: "#FFF1B8" },
+      { id: "fut_cont", label: { en: "Fut. Cont.", hi: "अपूर्ण भविष्य", or: "ଅପୂର୍ଣ୍ଣ ଭବିଷ୍ୟତ" }, bg: "#DDF7F1" },
+      { id: "mix", label: { en: "Mix / -ing", hi: "अभ्यास", or: "ଅଭ୍ୟାସ" }, bg: "#E2DBFF" },
+    ];
+
+    const state = {
+      lang: getInitialLanguage(),
+      selectedTab: 0, // 0=PresCont, 1=PastCont, 2=FutCont, 3=Mix/-ing
+      selectedForm: "pos",
+      dialogueFilter: "all",
+      dialoguePage: 0,
+      verbFilter: "all",
+      practiceIndex: { 0: 0, 1: 0, 2: 0, 3: 0 },
+      revealedDialogues: {},
+      inlineAnswers: {},
+      completedTabs: {},
+      quiz: {
+        queue: [],
+        index: 0,
+        answered: false,
+        isCorrect: false,
+        selectedOption: null,
+        arrangedIndices: [],
+        stars: 0,
+        streak: 0,
+        wrongQuestions: [],
+        finished: false,
+      },
+    };
+
+    function getQuizSourceForTab(tabIdx) {
+      if (tabIdx < 3) return TENSE_TABS[tabIdx].quiz;
+      // Tab 4 Mega Mixed Quiz: All 30 Continuous Tense questions combined!
+      return [...TENSE_TABS[0].quiz, ...TENSE_TABS[1].quiz, ...TENSE_TABS[2].quiz];
+    }
+
+    function resetQuiz(customQuestions = null) {
+      const source = customQuestions || getQuizSourceForTab(state.selectedTab);
+      state.quiz = {
+        queue: buildQuizQueue(source),
+        index: 0,
+        answered: false,
+        isCorrect: false,
+        selectedOption: null,
+        arrangedIndices: [],
+        stars: 0,
+        streak: 0,
+        wrongQuestions: [],
+        finished: false,
+      };
+    }
+
+    /* =========================================================================
+       DOM REFERENCES
+       ========================================================================= */
+    const btnHomeLink = document.getElementById("btn-home-link");
+    const btnHomeLabel = document.getElementById("btn-home-label");
+    const btnLangHi = document.getElementById("btn-lang-hi");
+    const btnLangOr = document.getElementById("btn-lang-or");
+    const jumpL1 = document.getElementById("jump-l1");
+    const jumpL3 = document.getElementById("jump-l3");
+    const lessonEyebrow = document.getElementById("lesson-eyebrow");
+    const lessonLocalTitle = document.getElementById("lesson-local-title");
+    const defEn = document.getElementById("def-en");
+    const defLocal = document.getElementById("def-local");
+    const tlPast = document.getElementById("tl-past");
+    const tlPastSub = document.getElementById("tl-past-sub");
+    const tlPres = document.getElementById("tl-pres");
+    const tlPresSub = document.getElementById("tl-pres-sub");
+    const tlFut = document.getElementById("tl-fut");
+    const tlFutSub = document.getElementById("tl-fut-sub");
+    const keyRuleEn = document.getElementById("key-rule-en");
+    const keyRuleLocal = document.getElementById("key-rule-local");
+    const memoryTrickEn = document.getElementById("memory-trick-en");
+    const memoryTrickLocal = document.getElementById("memory-trick-local");
+    const tapPrompt = document.getElementById("tap-prompt");
+    const chipsContainer = document.getElementById("chips-container");
+    const tabContent = document.getElementById("tab-content");
+
+    const quizEyebrow = document.getElementById("quiz-eyebrow");
+    const quizProgressText = document.getElementById("quiz-progress-text");
+    const quizStreakPill = document.getElementById("quiz-streak-pill");
+    const quizStarsPill = document.getElementById("quiz-stars-pill");
+    const quizProgressBar = document.getElementById("quiz-progress-bar");
+    const quizBody = document.getElementById("quiz-body");
+
+    function setLanguage(newLang) {
+      if (state.lang === newLang) return;
+      state.lang = newLang;
+      persistLanguage(newLang);
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getFormBadgeLabel(formId, lang) {
+      const f = UI.forms.find((x) => x.id === formId);
+      if (!f) return "";
+      return `${f.en} · ${f[lang]}`;
+    }
+
+    /* =========================================================================
+       MASTER RENDER
+       ========================================================================= */
+    function render() {
+      try {
+        const lang = state.lang;
+        const isHi = lang === "hi";
+
+        btnLangHi.setAttribute("aria-pressed", String(isHi));
+        btnLangOr.setAttribute("aria-pressed", String(!isHi));
+        const activeToggle = "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+        const idleToggle = "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+        btnLangHi.className = isHi ? activeToggle : idleToggle;
+        btnLangOr.className = !isHi ? activeToggle : idleToggle;
+
+        btnHomeLink.href = `../index.html?lang=${lang}&level=2`;
+        jumpL1.href = `../l1/tenses_L1.html?lang=${lang}`;
+        jumpL3.href = `../l3/tenses_L3.html?lang=${lang}`;
+
+        btnHomeLabel.textContent = UI.homeLabel[lang];
+        lessonEyebrow.textContent = UI.eyebrow[lang];
+        lessonLocalTitle.textContent = UI.localTitle[lang];
+        defEn.textContent = UI.def.en;
+        defLocal.textContent = UI.def[lang];
+        tlPast.textContent = UI.tlPast[lang];
+        tlPastSub.textContent = UI.tlPastSub[lang];
+        tlPres.textContent = UI.tlPres[lang];
+        tlPresSub.textContent = UI.tlPresSub[lang];
+        tlFut.textContent = UI.tlFut[lang];
+        tlFutSub.textContent = UI.tlFutSub[lang];
+        keyRuleEn.textContent = `📌 ${UI.keyRule.en}`;
+        keyRuleLocal.textContent = UI.keyRule[lang];
+        memoryTrickEn.textContent = `💡 ${UI.memoryTrick.en}`;
+        memoryTrickLocal.textContent = UI.memoryTrick[lang];
+        tapPrompt.innerHTML = `${UI.tapPrompt.en} <span class="font-semibold text-slateBlue text-[13.5px] block sm:inline">· ${UI.tapPrompt[lang]}</span>`;
+
+        chipsContainer.innerHTML = "";
+        ALL_TABS_META.forEach((item, index) => {
+          const isSelected = index === state.selectedTab;
+          const isDone = Boolean(state.completedTabs[index]);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", String(isSelected));
+          btn.style.backgroundColor = isSelected ? item.bg : "#FFFFFF";
+          btn.className = [
+            "min-h-[54px] px-1 py-1.5 rounded-2xl border-2 border-navy text-navy font-extrabold leading-tight relative",
+            "flex flex-col items-center justify-center transition-all active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy",
+            isSelected ? "shadow-md -translate-y-0.5" : "hover:bg-blue-50",
+          ].join(" ");
+          btn.innerHTML = `
+            <span class="text-[11.5px] sm:text-[13.5px]">${item.label.en}${isDone ? " ✓" : ""}</span>
+            <span class="text-[9.5px] sm:text-[10.5px] font-bold text-slateBlue">${item.label[lang]}</span>
+          `;
+          btn.addEventListener("click", () => {
+            if (state.selectedTab !== index) {
+              state.selectedTab = index;
+              state.selectedForm = "pos";
+              state.dialogueFilter = "all";
+              state.dialoguePage = 0;
+              resetQuiz();
+              render();
+            }
+          });
+          chipsContainer.appendChild(btn);
+        });
+
+        if (state.selectedTab < 3) {
+          renderTenseTab(TENSE_TABS[state.selectedTab], state.selectedTab, lang);
+        } else {
+          renderMixAndIngTab(lang);
+        }
+
+        renderQuiz();
+      } catch (err) {
+        console.error("L2 Render error:", err);
+      }
+    }
+
+    /* =========================================================================
+       RENDER TENSE TAB (PRES. CONT. / PAST CONT. / FUT. CONT.)
+       ========================================================================= */
+    function renderTenseTab(tab, tabIdx, lang) {
+      const s = UI.sections;
+      const isHi = lang === "hi";
+      const activeForm = tab.forms[state.selectedForm] || tab.forms.pos;
+
+      const usesHtml = tab.uses
+        .map(
+          (u) => `
+          <div class="bg-[#F6FAFF] border border-blue-100 rounded-2xl px-3.5 py-2.5 flex flex-col gap-0.5">
+            <div class="text-[12px] font-extrabold text-brandBlue">${u.tag.en} · ${u.tag[lang]}</div>
+            <div class="text-[12.5px] font-semibold text-slateBlue">${u.desc.en} <span class="text-navy/75">(${u.desc[lang]})</span></div>
+            <div class="text-[14.5px] sm:text-[15.5px] font-extrabold text-navy mt-0.5">“${u.en}”</div>
+            <div class="text-[13px] sm:text-[14px] font-medium text-slateBlue">${u[lang]}</div>
+          </div>`
+        )
+        .join("");
+
+      const formTabsHtml = UI.forms
+        .map((f) => {
+          const isAct = f.id === state.selectedForm;
+          return `
+            <button
+              type="button"
+              data-form-id="${f.id}"
+              class="form-subtab py-1.5 px-1 rounded-xl border-[1.5px] border-navy text-center font-extrabold leading-tight transition-all active:scale-95 ${
+                isAct ? "bg-navy text-sunny shadow-xs" : "bg-white text-navy hover:bg-blue-50"
+              }"
+            >
+              <span class="block text-[11px] sm:text-[12px]">${f.en}</span>
+              <span class="block text-[9.5px] sm:text-[10.5px] ${isAct ? "text-sunny/90" : "text-slateBlue"}">${f[lang]}</span>
+            </button>`;
+        })
+        .join("");
+
+      const formExamplesHtml = activeForm.examples
+        .map(
+          (ex) => `
+          <div class="bg-white rounded-xl px-3 py-2 border border-blue-100 flex flex-col gap-0.5">
+            <div class="text-[14.5px] sm:text-[15.5px] font-extrabold text-navy">• ${ex.en}</div>
+            <div class="text-[13px] sm:text-[14px] font-medium text-slateBlue">${ex[lang]}</div>
+          </div>`
+        )
+        .join("");
+
+      const extraRulesHtml = tab.extraRules
+        .map(
+          (r) => `
+          <div class="bg-[#F6FAFF] border border-blue-100 rounded-2xl px-3.5 py-2.5 flex flex-col gap-1">
+            <div class="text-[13px] font-extrabold text-navy">${r.title.en} <span class="text-slateBlue font-bold">· ${r.title[lang]}</span></div>
+            <div class="text-[13px] sm:text-[14px] font-bold text-navy/90 whitespace-pre-line leading-snug">${r.en}</div>
+            <div class="text-[12.5px] sm:text-[13.5px] font-medium text-slateBlue whitespace-pre-line leading-snug">${r[lang]}</div>
+          </div>`
+        )
+        .join("");
+
+      // Filterable & Paginated 10 Daily-Life Conversations
+      const filteredDlgs = tab.dialogues.filter(
+        (d) => state.dialogueFilter === "all" || d.form === state.dialogueFilter
+      );
+      const perPage = 5;
+      const totalPages = Math.max(1, Math.ceil(filteredDlgs.length / perPage));
+      if (state.dialoguePage >= totalPages) state.dialoguePage = 0;
+      const startIdx = state.dialoguePage * perPage;
+      const visibleDlgs = filteredDlgs.slice(startIdx, startIdx + perPage);
+
+      const dlgFilterHtml = UI.dlgFilters
+        .map((f) => {
+          const isAct = state.dialogueFilter === f.id;
+          return `
+            <button
+              type="button"
+              data-dlg-filter="${f.id}"
+              class="dlg-filter-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold border-[1.5px] border-navy transition-colors ${
+                isAct ? "bg-navy text-sunny" : "bg-white text-navy hover:bg-blue-50"
+              }"
+            >${f.en}</button>`;
+        })
+        .join("");
+
+      const dialoguesHtml = visibleDlgs
+        .map((d, localIdx) => {
+          const globalNum = startIdx + localIdx + 1;
+          const dKey = `${tab.id}_dlg_${d.topic.en}`;
+          const isRevealed = Boolean(state.revealedDialogues[dKey]);
+          return `
+            <div class="bg-white rounded-2xl px-3.5 py-3 border border-navy/15 shadow-xs flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="bg-[#E6F0FF] text-[#1D4ED8] text-[10.5px] font-extrabold px-2 py-0.5 rounded-full">
+                    #${globalNum} ${d.topic.en} · ${d.topic[lang]}
+                  </span>
+                  <span class="bg-[#FFF4DB] text-[#9A5B00] text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                    ${getFormBadgeLabel(d.form, lang)}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  data-dlg-key="${escapeHtml(dKey)}"
+                  class="dlg-toggle-btn text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-navy text-navy bg-sunny/80 hover:bg-sunny active:scale-95 transition-transform"
+                >
+                  ${isRevealed ? (isHi ? "अर्थ छिपाएँ" : "ଅର୍ଥ ଲୁଚାନ୍ତୁ") : (isHi ? "अर्थ देखें 👁" : "ଅର୍ଥ ଦେଖନ୍ତୁ 👁")}
+                </button>
+              </div>
+              <div class="text-[14.5px] sm:text-[15.5px] font-extrabold text-navy leading-snug">${d.aEn}</div>
+              <div class="text-[14.5px] sm:text-[15.5px] font-extrabold text-[#0B6B5D] leading-snug">${d.bEn}</div>
+              ${
+                isRevealed
+                  ? `<div class="animate-pop bg-[#F4F8FF] border border-blue-100 rounded-xl px-3 py-2 text-[13px] font-medium text-slateBlue flex flex-col gap-0.5 mt-0.5">
+                      <div>${d.aLocal[lang]}</div>
+                      <div>${d.bLocal[lang]}</div>
+                    </div>`
+                  : ""
+              }
+            </div>`;
+        })
+        .join("");
+
+      const dlgPaginationHtml =
+        totalPages > 1
+          ? `<div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" id="dlg-prev" ${state.dialoguePage === 0 ? "disabled" : ""} class="px-3 py-1 rounded-xl border border-navy text-xs font-extrabold ${
+                state.dialoguePage === 0 ? "bg-slate-100 text-slate-400 border-slate-300" : "bg-white text-navy hover:bg-blue-50"
+              }">← ${isHi ? "पिछले 5" : "ପୂର୍ବ 5"}</button>
+              <span class="text-xs font-bold text-slateBlue">${startIdx + 1}–${Math.min(startIdx + perPage, filteredDlgs.length)} / ${filteredDlgs.length}</span>
+              <button type="button" id="dlg-next" ${state.dialoguePage >= totalPages - 1 ? "disabled" : ""} class="px-3 py-1 rounded-xl border border-navy text-xs font-extrabold ${
+                state.dialoguePage >= totalPages - 1 ? "bg-slate-100 text-slate-400 border-slate-300" : "bg-white text-navy hover:bg-blue-50"
+              }">${isHi ? "अगले 5" : "ପରବର୍ତ୍ତୀ 5"} →</button>
+            </div>`
+          : "";
+
+      const clueChipsHtml = tab.clues.words
+        .map((w) => `<span class="bg-navy text-sunny text-xs sm:text-[13px] font-extrabold px-3 py-1 rounded-full">${w}</span>`)
+        .join("");
+
+      const practiceDeckHtml = buildPracticeDeckHtml(tab.inlineChecks, tabIdx, lang);
+
+      tabContent.innerHTML = `
+        <!-- A. UNDERSTAND THE CONCEPT -->
+        <section class="rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-2.5 shadow-sm" style="background-color: ${tab.cardBg};">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-navy/80">${s.concept.en} · ${s.concept[lang]}</div>
+              <h2 class="text-[18px] sm:text-[20px] font-extrabold text-navy leading-tight">${tab.title.en}</h2>
+              <div class="text-[13px] sm:text-[14px] font-bold text-slateBlue">${tab.title[lang]}</div>
+            </div>
+            <span class="bg-navy text-sunny text-[12px] sm:text-[13px] font-extrabold px-3 py-1 rounded-full shadow-xs">
+              ${tab.quickFormula}
+            </span>
+          </div>
+
+          <div class="bg-white/90 rounded-2xl px-3.5 py-3 border border-navy/10 flex flex-col gap-1.5">
+            <p class="text-[14.5px] sm:text-[15.5px] font-extrabold text-navy leading-snug">${tab.concept.what.en}</p>
+            <p class="text-[13.5px] sm:text-[14.5px] font-medium text-slateBlue leading-snug">${tab.concept.what[lang]}</p>
+            <div class="bg-[#FFF8DB] border border-amber-200 rounded-xl px-3 py-2 mt-0.5 flex flex-col gap-0.5">
+              <p class="text-[13px] font-bold text-navy leading-snug">🌟 ${tab.concept.situation.en}</p>
+              <p class="text-[12.5px] font-medium text-[#8A4B08] leading-snug">${tab.concept.situation[lang]}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. TYPES OF USAGE -->
+        <details open class="bg-white rounded-[24px] px-4 sm:px-5 py-3.5 shadow-sm border border-blue-100">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span class="text-[13px] sm:text-[14px] font-extrabold uppercase tracking-wide text-brandBlue">
+              ${s.uses.en} · ${s.uses[lang]}
+            </span>
+            <span class="acc-chevron text-navy font-extrabold transition-transform duration-200">▾</span>
+          </summary>
+          <div class="flex flex-col gap-2 mt-3">${usesHtml}</div>
+        </details>
+
+        <!-- C. 4 SENTENCE STRUCTURES & RULES -->
+        <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-3 shadow-sm border-2 border-navy/15">
+          <div class="text-[13px] sm:text-[14px] font-extrabold uppercase tracking-wide text-navy">
+            ${s.structures.en} · ${s.structures[lang]}
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">${formTabsHtml}</div>
+
+          <div class="bg-[#F4F8FF] border border-blue-200 rounded-2xl p-3.5 flex flex-col gap-2.5 animate-pop">
+            <div class="flex flex-col gap-1">
+              <span class="self-start bg-navy text-sunny text-[12px] sm:text-[13px] font-extrabold px-3 py-1 rounded-full">
+                ${activeForm.formula}
+              </span>
+              <p class="text-[13.5px] font-bold text-navy leading-snug mt-1">${activeForm.breakdown.en}</p>
+              <p class="text-[13px] font-medium text-slateBlue leading-snug">${activeForm.breakdown[lang]}</p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">${formExamplesHtml}</div>
+
+            <div class="bg-[#FFF5F5] border border-rose-200 rounded-xl px-3 py-2 flex flex-col gap-0.5">
+              <div class="text-[13px] font-bold text-[#BE123C] line-through">✗ ${activeForm.mistake.wrong}</div>
+              <div class="text-[13.5px] font-extrabold text-[#0B6B5D]">✓ ${activeForm.mistake.right}</div>
+              <div class="text-[12.5px] font-bold text-navy">${activeForm.mistake.why.en}</div>
+              <div class="text-[12.5px] font-medium text-slateBlue">${activeForm.mistake.why[lang]}</div>
+            </div>
+          </div>
+
+          <details class="bg-[#F8FBFF] rounded-2xl px-3.5 py-2.5 border border-blue-100">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
+              <span class="text-[12.5px] font-extrabold text-brandBlue">
+                📘 ${s.extraRules.en} · ${s.extraRules[lang]}
+              </span>
+              <span class="acc-chevron text-navy font-extrabold transition-transform duration-200">▾</span>
+            </summary>
+            <div class="flex flex-col gap-2 mt-2.5">${extraRulesHtml}</div>
+          </details>
+        </section>
+
+        <!-- D. DAILY-LIFE CONVERSATIONS (10 per Tense = 30 Total) -->
+        <details open class="bg-[#F4F8FF] rounded-[24px] px-4 sm:px-5 py-3.5 border border-blue-200 shadow-xs">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span class="text-[13px] sm:text-[14px] font-extrabold uppercase tracking-wide text-navy">
+              💬 ${s.dialogues.en} · ${s.dialogues[lang]}
+            </span>
+            <span class="acc-chevron text-navy font-extrabold transition-transform duration-200">▾</span>
+          </summary>
+          <div class="flex flex-wrap gap-1.5 mt-3">${dlgFilterHtml}</div>
+          <div class="flex flex-col gap-2.5 mt-2.5">${dialoguesHtml}</div>
+          ${dlgPaginationHtml}
+        </details>
+
+        <!-- E. TIME EXPRESSIONS & CLUE WORDS -->
+        <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm border border-blue-100">
+          <div class="text-[12.5px] font-extrabold uppercase tracking-wider text-warmOrange">
+            ⏰ ${s.clues.en} · ${s.clues[lang]}
+          </div>
+          <div class="flex flex-wrap gap-1.5">${clueChipsHtml}</div>
+          <div class="bg-[#FFF8DB] border border-amber-200 rounded-xl px-3 py-2 mt-1 flex flex-col gap-0.5">
+            <p class="text-[12.5px] font-bold text-navy leading-snug">⚠️ ${tab.clues.note.en}</p>
+            <p class="text-[12.5px] font-medium text-[#8A4B08] leading-snug">${tab.clues.note[lang]}</p>
+          </div>
+        </section>
+
+        <!-- F. INTERACTIVE PRACTICE DECK (8 per Tense) -->
+        <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-3 shadow-sm border border-blue-200">
+          <div class="text-[13px] font-extrabold uppercase tracking-wider text-brandBlue">
+            ✍️ ${s.inlinePractice.en} · ${s.inlinePractice[lang]}
+          </div>
+          ${practiceDeckHtml}
+        </section>
+      `;
+
+      attachTabBodyListeners();
+    }
+
+    /* =========================================================================
+       RENDER TAB 4: MIX & V1-ING SPELLING TABLE + STATIVE CLINIC + 6 MIXED PRACTICE
+       ========================================================================= */
+    function renderMixAndIngTab(lang) {
+      const s = UI.sections;
+      const isHi = lang === "hi";
+
+      const ruleBadgeMap = {
+        add: { label: "+ing", cls: "bg-[#E6F0FF] text-[#1D4ED8]" },
+        drop_e: { label: "drop e", cls: "bg-[#DDF7F1] text-[#0B6B5D]" },
+        double: { label: "double", cls: "bg-[#FFF4DB] text-[#9A5B00]" },
+        ie_y: { label: "ie → y", cls: "bg-[#F3ECFF] text-[#5B21B6]" },
+      };
+
+      const filteredVerbs = ING_VERB_TABLE.filter((v) => state.verbFilter === "all" || v.rule === state.verbFilter);
+      const verbRowsHtml = filteredVerbs
+        .map((v) => {
+          const b = ruleBadgeMap[v.rule];
+          return `
+            <tr class="border-t border-blue-100">
+              <td class="p-2 font-extrabold text-navy">${v.v1}</td>
+              <td class="p-2 font-extrabold text-brandBlue">${v.ing}</td>
+              <td class="p-2 font-bold text-navy">${v[lang]}</td>
+              <td class="p-2">
+                <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full ${b.cls}">${b.label}</span>
+              </td>
+            </tr>`;
+        })
+        .join("");
+
+      const mistakesHtml = COMMON_MISTAKES.map(
+        (m) => `
+        <div class="bg-white rounded-2xl px-3.5 py-3 border border-rose-200 flex flex-col gap-1">
+          <div class="text-[14px] font-bold text-[#BE123C] line-through">✗ ${m.wrong}</div>
+          <div class="text-[14.5px] font-extrabold text-[#0B6B5D]">✓ ${m.right}</div>
+          <p class="text-[13px] font-bold text-navy leading-snug mt-0.5">${m.whyEn}</p>
+          <p class="text-[12.5px] font-medium text-slateBlue leading-snug">${isHi ? m.whyHi : m.whyOr}</p>
+        </div>`
+      ).join("");
+
+      const mixedDeckHtml = buildPracticeDeckHtml(MIXED_INLINE_CHECKS, 3, lang);
+
+      const filterBtns = [
+        { id: "all", label: "All (20)" },
+        { id: "add", label: "+ing" },
+        { id: "drop_e", label: "Drop -e" },
+        { id: "double", label: "Double" },
+        { id: "ie_y", label: "ie → y" },
+      ]
+        .map(
+          (f) => `
+          <button
+            type="button"
+            data-verb-filter="${f.id}"
+            class="verb-filter-btn px-2.5 py-1 rounded-full text-xs font-extrabold border-[1.5px] border-navy transition-colors ${
+              state.verbFilter === f.id ? "bg-navy text-sunny" : "bg-white text-navy hover:bg-blue-50"
+            }"
+          >${f.label}</button>`
+        )
+        .join("");
+
+      tabContent.innerHTML = `
+        <!-- 1. 20-VERB V1-ING SPELLING TABLE -->
+        <section class="bg-white rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-2.5 shadow-sm">
+          <div>
+            <div class="text-[12.5px] font-extrabold uppercase tracking-wider text-brandBlue">
+              📖 ${s.verbTable.en} · ${s.verbTable[lang]}
+            </div>
+            <p class="text-[13px] font-bold text-navy mt-1">
+              Filter by spelling rule to master every common V1-ing form used in Continuous Tenses!
+            </p>
+            <p class="text-[12.5px] font-medium text-slateBlue">
+              ${
+                isHi
+                  ? "वर्तनी नियम के अनुसार फ़िल्टर करें और अपूर्ण काल में काम आने वाली सभी V1-ing क्रियाएँ पक्की करें।"
+                  : "ବନାନ ନିୟମ ଅନୁସାରେ ଫିଲ୍ଟର୍ କରନ୍ତୁ ଏବଂ ଅପୂର୍ଣ୍ଣ କାଳରେ ବ୍ୟବହୃତ V1-ing କ୍ରିୟାଗୁଡ଼ିକ ଶିଖନ୍ତୁ।"
+              }
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">${filterBtns}</div>
+
+          <div class="overflow-x-auto rounded-2xl border border-blue-100">
+            <table class="w-full text-left border-collapse text-[12px] sm:text-[13px] min-w-[340px]">
+              <thead class="bg-[#E6F0FF] text-navy font-extrabold">
+                <tr>
+                  <th class="p-2">V1 (Base)</th>
+                  <th class="p-2">V1-ing</th>
+                  <th class="p-2">${isHi ? "हिन्दी अर्थ" : "ଓଡ଼ିଆ ଅର୍ଥ"}</th>
+                  <th class="p-2">Rule</th>
+                </tr>
+              </thead>
+              <tbody>${verbRowsHtml}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. STATIVE VERBS & COMMON MISTAKES CLINIC -->
+        <details open class="bg-[#FFF5F5] rounded-[24px] px-4 sm:px-5 py-3.5 border border-rose-200 shadow-xs">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span class="text-[13px] sm:text-[14px] font-extrabold uppercase tracking-wide text-[#BE123C]">
+              🛠️ ${s.mistakesClinic.en} · ${s.mistakesClinic[lang]}
+            </span>
+            <span class="acc-chevron text-[#BE123C] font-extrabold transition-transform duration-200">▾</span>
+          </summary>
+          <div class="flex flex-col gap-2.5 mt-3">${mistakesHtml}</div>
+        </details>
+
+        <!-- 3. MIXED INTERACTIVE PRACTICE DECK (6 Items -> 30 Total Across L2) -->
+        <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-3 shadow-sm border border-blue-200">
+          <div class="text-[13px] font-extrabold uppercase tracking-wider text-brandBlue">
+            🎯 ${s.mixedPractice.en} · ${s.mixedPractice[lang]}
+          </div>
+          ${mixedDeckHtml}
+        </section>
+      `;
+
+      attachTabBodyListeners();
+    }
+
+    /**
+     * Compact Stepper Practice Deck (keeps mobile screen clean while delivering all 30 practice items).
+     */
+    function buildPracticeDeckHtml(items, tabIdx, lang) {
+      const isHi = lang === "hi";
+      const curIdx = state.practiceIndex[tabIdx] || 0;
+      const chk = items[curIdx] || items[0];
+      const chosen = state.inlineAnswers[chk.id] || null;
+      const isRight = chosen === chk.ok;
+      const solvedCount = items.filter((it) => state.inlineAnswers[it.id] === it.ok).length;
+
+      const dotsHtml = items
+        .map((it, idx) => {
+          const ans = state.inlineAnswers[it.id];
+          let dotCls = "bg-blue-100 text-navy border-blue-200";
+          if (ans === it.ok) dotCls = "bg-[#2EC4B6] text-navy border-navy";
+          else if (ans) dotCls = "bg-[#FDA4AF] text-navy border-navy";
+          if (idx === curIdx) dotCls += " ring-2 ring-brandBlue scale-105";
+          return `<button type="button" data-prac-jump="${idx}" class="prac-jump-btn w-7 h-7 rounded-full border text-xs font-extrabold transition-transform ${dotCls}">${idx + 1}</button>`;
+        })
+        .join("");
+
+      const optsHtml = chk.opts
+        .map((opt) => {
+          let cls = "bg-[#F2F6FF] hover:bg-blue-100 text-navy";
+          if (chosen) {
+            if (opt === chk.ok) cls = "bg-[#2EC4B6] text-navy";
+            else if (opt === chosen) cls = "bg-[#FDA4AF] text-navy";
+            else cls = "bg-slate-100 text-slate-500 opacity-75";
+          }
+          return `
+            <button
+              type="button"
+              data-inline-id="${chk.id}"
+              data-inline-opt="${escapeHtml(opt)}"
+              class="inline-opt-btn w-full text-left px-3 py-2 rounded-xl border-[1.5px] border-navy text-[13.5px] sm:text-[14.5px] font-extrabold transition-transform active:scale-98 ${cls}"
+            >${escapeHtml(opt)}</button>`;
+        })
+        .join("");
+
+      const feedbackHtml = chosen
+        ? `<div class="animate-pop rounded-xl px-3 py-2 text-[13px] flex flex-col gap-0.5 ${
+            isRight
+              ? "bg-[#DDF7F1] border border-teal-300 text-[#0B6B5D]"
+              : "bg-[#FFE4E6] border border-rose-300 text-[#BE123C]"
+          }">
+            <div class="font-extrabold">${isRight ? "✓ Correct!" : `✗ Correct answer: "${escapeHtml(chk.ok)}"`}</div>
+            <div class="font-bold text-navy">${isRight ? chk.right.en : chk.wrong.en}</div>
+            <div class="font-semibold">${isRight ? chk.right[lang] : chk.wrong[lang]}</div>
+          </div>`
+        : "";
+
+      return `
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex flex-wrap gap-1.5">${dotsHtml}</div>
+          <span class="text-xs font-extrabold text-[#0B6B5D]">✓ ${solvedCount}/${items.length}</span>
+        </div>
+
+        <div class="bg-[#F8FBFF] border border-blue-100 rounded-2xl p-3 flex flex-col gap-2 animate-pop">
+          <div class="flex items-center justify-between gap-2">
+            <span class="bg-[#E6F0FF] text-[#1D4ED8] text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full">
+              #${curIdx + 1} · ${chk.badge.en} · ${chk.badge[lang]}
+            </span>
+            ${
+              chosen
+                ? `<button type="button" data-inline-reset="${chk.id}" class="inline-reset-btn text-[11px] font-extrabold text-brandBlue underline">
+                    ${isHi ? "फिर से करें" : "ପୁଣି କରନ୍ତୁ"}
+                  </button>`
+                : ""
+            }
+          </div>
+          <div class="text-[14.5px] font-extrabold text-navy leading-snug">${chk.prompt.en}</div>
+          <div class="text-[13px] font-medium text-slateBlue leading-snug -mt-1">${chk.prompt[lang]}</div>
+          <div class="flex flex-col gap-1.5">${optsHtml}</div>
+          ${feedbackHtml}
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" id="prac-prev" ${curIdx === 0 ? "disabled" : ""} class="px-3 py-1.5 rounded-xl border border-navy text-xs font-extrabold ${
+              curIdx === 0 ? "bg-slate-100 text-slate-400 border-slate-300" : "bg-white text-navy hover:bg-blue-50"
+            }">← ${isHi ? "पिछला" : "ପୂର୍ବ"}</button>
+            <span class="text-xs font-bold text-slateBlue">${curIdx + 1} / ${items.length}</span>
+            <button type="button" id="prac-next" ${curIdx >= items.length - 1 ? "disabled" : ""} class="px-3 py-1.5 rounded-xl border border-navy text-xs font-extrabold ${
+              curIdx >= items.length - 1 ? "bg-slate-100 text-slate-400 border-slate-300" : "bg-navy text-sunny"
+            }">${isHi ? "अगला" : "ପରବର୍ତ୍ତୀ"} →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function attachTabBodyListeners() {
+      tabContent.querySelectorAll(".form-subtab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedForm = btn.getAttribute("data-form-id");
+          render();
+        });
+      });
+
+      tabContent.querySelectorAll(".dlg-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.dialogueFilter = btn.getAttribute("data-dlg-filter");
+          state.dialoguePage = 0;
+          render();
+        });
+      });
+
+      const dlgPrev = document.getElementById("dlg-prev");
+      const dlgNext = document.getElementById("dlg-next");
+      if (dlgPrev) {
+        dlgPrev.addEventListener("click", () => {
+          if (state.dialoguePage > 0) {
+            state.dialoguePage -= 1;
+            render();
+          }
+        });
+      }
+      if (dlgNext) {
+        dlgNext.addEventListener("click", () => {
+          state.dialoguePage += 1;
+          render();
+        });
+      }
+
+      tabContent.querySelectorAll(".dlg-toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-dlg-key");
+          state.revealedDialogues[key] = !state.revealedDialogues[key];
+          render();
+        });
+      });
+
+      tabContent.querySelectorAll(".verb-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.verbFilter = btn.getAttribute("data-verb-filter");
+          render();
+        });
+      });
+
+      tabContent.querySelectorAll(".prac-jump-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.practiceIndex[state.selectedTab] = parseInt(btn.getAttribute("data-prac-jump"), 10);
+          render();
+        });
+      });
+
+      const pracPrev = document.getElementById("prac-prev");
+      const pracNext = document.getElementById("prac-next");
+      if (pracPrev) {
+        pracPrev.addEventListener("click", () => {
+          const cur = state.practiceIndex[state.selectedTab] || 0;
+          if (cur > 0) {
+            state.practiceIndex[state.selectedTab] = cur - 1;
+            render();
+          }
+        });
+      }
+      if (pracNext) {
+        pracNext.addEventListener("click", () => {
+          const cur = state.practiceIndex[state.selectedTab] || 0;
+          const maxLen = state.selectedTab < 3 ? TENSE_TABS[state.selectedTab].inlineChecks.length : MIXED_INLINE_CHECKS.length;
+          if (cur < maxLen - 1) {
+            state.practiceIndex[state.selectedTab] = cur + 1;
+            render();
+          }
+        });
+      }
+
+      tabContent.querySelectorAll(".inline-opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-inline-id");
+          if (state.inlineAnswers[id]) return;
+          state.inlineAnswers[id] = btn.getAttribute("data-inline-opt");
+          render();
+        });
+      });
+
+      tabContent.querySelectorAll(".inline-reset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-inline-reset");
+          delete state.inlineAnswers[id];
+          render();
+        });
+      });
+    }
+
+    /* =========================================================================
+       QUIZ ENGINE (10 Questions per Tense · Full 30-Question Mixed Quiz in Tab 4)
+       ========================================================================= */
+    function handleAnswerSubmit(isRight, chosenVal) {
+      if (state.quiz.answered) return;
+      const currentQ = state.quiz.queue[state.quiz.index];
+      state.quiz.answered = true;
+      state.quiz.isCorrect = isRight;
+      state.quiz.selectedOption = chosenVal;
+
+      if (isRight) {
+        state.quiz.stars += 1;
+        state.quiz.streak += 1;
+      } else {
+        state.quiz.streak = 0;
+        state.quiz.wrongQuestions.push(currentQ);
+      }
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const lang = state.lang;
+      const qui = UI.quiz;
+      const qState = state.quiz;
+      const total = qState.queue.length;
+
+      quizEyebrow.textContent =
+        state.selectedTab < 3 ? qui.eyebrowTense[lang] : qui.eyebrowMixed[lang];
+      quizStreakPill.textContent = `🔥 ${qState.streak}`;
+      quizStarsPill.textContent = `⭐ ${qState.stars}/${total}`;
+
+      const pct = qState.finished ? 100 : Math.round(((qState.index + (qState.answered ? 1 : 0)) / total) * 100);
+      quizProgressBar.style.width = `${pct}%`;
+
+      if (qState.finished) {
+        state.completedTabs[state.selectedTab] = qState.stars;
+        quizProgressText.textContent = `Completed · ${total}/${total}`;
+        const allCorrect = qState.wrongQuestions.length === 0;
+        const msg = allCorrect ? qui.perfectMsg : qui.goodMsg;
+        const pctScore = Math.round((qState.stars / total) * 100);
+
+        quizBody.innerHTML = `
+          <div class="bg-[#F4F8FF] border border-blue-200 rounded-2xl p-4 text-center flex flex-col items-center gap-2 animate-pop">
+            <div class="text-3xl font-extrabold text-brandBlue">${pctScore}%</div>
+            <div class="text-xl font-extrabold text-navy">⭐ Score: ${qState.stars} / ${total}</div>
+            <div class="text-[14.5px] font-extrabold text-navy">${msg.en}</div>
+            <div class="text-[13.5px] font-semibold text-slateBlue">${msg[lang]}</div>
+            <div class="flex flex-wrap justify-center gap-2 mt-2 w-full">
+              ${
+                !allCorrect
+                  ? `<button id="btn-retry-wrong" type="button" class="px-4 py-2.5 rounded-2xl border-2 border-navy bg-sunny text-navy text-sm font-extrabold active:scale-95 transition-transform">
+                      ${qui.retryWrong.en} · ${qui.retryWrong[lang]} (${qState.wrongQuestions.length})
+                    </button>`
+                  : ""
+              }
+              <button id="btn-play-again" type="button" class="px-4 py-2.5 rounded-2xl border-2 border-navy bg-brandBlue text-white text-sm font-extrabold active:scale-95 transition-transform">
+                ${qui.playAgain.en} · ${qui.playAgain[lang]}
+              </button>
+            </div>
+          </div>
+        `;
+
+        const retryBtn = document.getElementById("btn-retry-wrong");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => {
+            const wrongs = qState.wrongQuestions.slice();
+            resetQuiz(wrongs);
+            renderQuiz();
+          });
+        }
+        document.getElementById("btn-play-again").addEventListener("click", () => {
+          resetQuiz();
+          renderQuiz();
+        });
+        return;
+      }
+
+      const q = qState.queue[qState.index];
+      const typeLabel = qui.typeLabels[q.type] || qui.typeLabels.mcq;
+      const diffBadge = q.difficulty === 1 ? "Easy" : q.difficulty === 2 ? "Medium" : "Challenge";
+      quizProgressText.textContent = `Question ${qState.index + 1} / ${total} · ${diffBadge}`;
+
+      quizBody.innerHTML = "";
+
+      const headerDiv = document.createElement("div");
+      headerDiv.className = "flex flex-col gap-1";
+      headerDiv.innerHTML = `
+        <span class="self-start bg-[#E6F0FF] text-[#1D4ED8] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+          ${typeLabel.en} · ${typeLabel[lang]}
+        </span>
+        <div class="text-[15.5px] sm:text-[17px] font-extrabold text-navy leading-snug mt-0.5">${escapeHtml(q.prompt.en)}</div>
+        <div class="text-[13.5px] sm:text-[14.5px] font-medium text-slateBlue leading-snug">${escapeHtml(q.prompt[lang])}</div>
+      `;
+      quizBody.appendChild(headerDiv);
+
+      if (q.type === "tf") {
+        const tfWrap = document.createElement("div");
+        tfWrap.className = "grid grid-cols-2 gap-2.5 mt-1";
+
+        [
+          { val: true, label: `${qui.correctOpt.en} · ${qui.correctOpt[lang]}` },
+          { val: false, label: `${qui.incorrectOpt.en} · ${qui.incorrectOpt[lang]}` },
+        ].forEach((choice) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = qState.answered;
+          btn.textContent = choice.label;
+
+          let styleClass = "bg-[#F2F6FF] hover:bg-blue-100 text-navy";
+          if (qState.answered) {
+            if (choice.val === q.ok) styleClass = "bg-[#2EC4B6] text-navy";
+            else if (choice.val === qState.selectedOption) styleClass = "bg-[#FDA4AF] text-navy";
+            else styleClass = "bg-slate-100 text-slate-500 opacity-75";
+          }
+
+          btn.className = `w-full min-h-[48px] px-3 py-2 rounded-2xl border-2 border-navy text-[14px] sm:text-[15px] font-extrabold transition-transform active:scale-95 ${styleClass}`;
+          btn.addEventListener("click", () => handleAnswerSubmit(choice.val === q.ok, choice.val));
+          tfWrap.appendChild(btn);
+        });
+        quizBody.appendChild(tfWrap);
+      } else if (q.type === "arrange") {
+        const words = q.shuffledWords || q.words;
+        const builtSentence = qState.arrangedIndices.map((idx) => words[idx]).join(" ");
+
+        const dropBox = document.createElement("div");
+        dropBox.className =
+          "min-h-[50px] rounded-2xl border-2 border-dashed border-navy/40 bg-[#F8FBFF] px-3 py-2 flex flex-wrap items-center gap-1.5";
+        if (qState.arrangedIndices.length === 0) {
+          dropBox.innerHTML = `<span class="text-xs sm:text-[13px] font-semibold text-slateBlue/80">${qui.tapWordsHint.en} ${qui.tapWordsHint[lang]}</span>`;
+        } else {
+          qState.arrangedIndices.forEach((wordIdx, pos) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.disabled = qState.answered;
+            chip.textContent = words[wordIdx];
+            chip.className = "px-3 py-1 rounded-xl bg-navy text-sunny text-sm font-extrabold active:scale-95 transition-transform";
+            chip.addEventListener("click", () => {
+              if (qState.answered) return;
+              qState.arrangedIndices.splice(pos, 1);
+              renderQuiz();
+            });
+            dropBox.appendChild(chip);
+          });
+        }
+        quizBody.appendChild(dropBox);
+
+        const bankDiv = document.createElement("div");
+        bankDiv.className = "flex flex-wrap gap-2 mt-0.5";
+        words.forEach((word, idx) => {
+          const isUsed = qState.arrangedIndices.includes(idx);
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.disabled = isUsed || qState.answered;
+          chip.textContent = word;
+          chip.className = isUsed
+            ? "px-3 py-1.5 rounded-xl border-2 border-navy/20 bg-slate-100 text-slate-400 text-sm font-extrabold"
+            : "px-3 py-1.5 rounded-xl border-2 border-navy bg-white hover:bg-blue-50 text-navy text-sm font-extrabold active:scale-95 transition-transform";
+          chip.addEventListener("click", () => {
+            if (qState.answered || isUsed) return;
+            qState.arrangedIndices.push(idx);
+            renderQuiz();
+          });
+          bankDiv.appendChild(chip);
+        });
+        quizBody.appendChild(bankDiv);
+
+        if (!qState.answered) {
+          const actions = document.createElement("div");
+          actions.className = "flex gap-2 mt-1";
+
+          const checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.disabled = qState.arrangedIndices.length !== words.length;
+          checkBtn.textContent = `${qui.checkBtn.en} · ${qui.checkBtn[lang]}`;
+          checkBtn.className =
+            qState.arrangedIndices.length === words.length
+              ? "flex-1 min-h-[44px] rounded-2xl border-2 border-navy bg-brandBlue text-white text-sm font-extrabold active:scale-95 transition-transform"
+              : "flex-1 min-h-[44px] rounded-2xl border-2 border-navy/25 bg-slate-200 text-slate-500 text-sm font-extrabold cursor-not-allowed";
+          checkBtn.addEventListener("click", () => handleAnswerSubmit(builtSentence === q.ok, builtSentence));
+
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.textContent = qui.clearBtn.en;
+          clearBtn.className = "px-4 min-h-[44px] rounded-2xl border-2 border-navy bg-white text-navy text-sm font-extrabold active:scale-95 transition-transform";
+          clearBtn.addEventListener("click", () => {
+            qState.arrangedIndices = [];
+            renderQuiz();
+          });
+
+          actions.appendChild(checkBtn);
+          actions.appendChild(clearBtn);
+          quizBody.appendChild(actions);
+        }
+      } else {
+        const isShortOpts = q.opts.every((o) => o.length <= 14);
+        const optsWrap = document.createElement("div");
+        optsWrap.className = isShortOpts ? "grid grid-cols-3 gap-2 mt-1" : "flex flex-col gap-2 mt-1";
+
+        q.opts.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = qState.answered;
+          btn.textContent = opt;
+
+          let styleClass = "bg-[#F2F6FF] hover:bg-blue-100 text-navy";
+          if (qState.answered) {
+            if (opt === q.ok) styleClass = "bg-[#2EC4B6] text-navy";
+            else if (opt === qState.selectedOption) styleClass = "bg-[#FDA4AF] text-navy";
+            else styleClass = "bg-slate-100 text-slate-500 opacity-75";
+          }
+
+          btn.className = `w-full min-h-[46px] px-3 py-2 rounded-2xl border-2 border-navy text-[14px] sm:text-[15px] font-extrabold transition-transform active:scale-95 ${
+            isShortOpts ? "text-center" : "text-left"
+          } ${styleClass}`;
+          btn.addEventListener("click", () => handleAnswerSubmit(opt === q.ok, opt));
+          optsWrap.appendChild(btn);
+        });
+        quizBody.appendChild(optsWrap);
+      }
+
+      if (qState.answered) {
+        const fb = document.createElement("div");
+        fb.className = qState.isCorrect
+          ? "animate-pop rounded-2xl px-3.5 py-2.5 bg-[#DDF7F1] border border-teal-300 text-[#0B6B5D] flex flex-col gap-0.5"
+          : "animate-pop rounded-2xl px-3.5 py-2.5 bg-[#FFE4E6] border border-rose-300 text-[#BE123C] flex flex-col gap-0.5";
+
+        const correctDisplay = q.ok === true ? "Correct" : q.ok === false ? "Incorrect" : q.ok;
+        const badgeLine = qState.isCorrect
+          ? "✓ Well done! (+1 ⭐)"
+          : `✗ Not quite! Correct answer: "${correctDisplay}"`;
+
+        fb.innerHTML = `
+          <div class="text-[14px] font-extrabold">${escapeHtml(badgeLine)}</div>
+          <div class="text-[13px] font-bold text-navy">${escapeHtml(q.explain.en)}</div>
+          <div class="text-[13px] font-semibold">${escapeHtml(q.explain[lang])}</div>
+        `;
+        quizBody.appendChild(fb);
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        const isLast = qState.index === total - 1;
+        nextBtn.textContent = isLast
+          ? `${qui.finishBtn.en} · ${qui.finishBtn[lang]}`
+          : `${qui.nextBtn.en} · ${qui.nextBtn[lang]}`;
+        nextBtn.className =
+          "w-full min-h-[46px] mt-0.5 rounded-2xl border-2 border-navy bg-navy text-sunny text-sm sm:text-[15px] font-extrabold active:scale-95 transition-transform";
+        nextBtn.addEventListener("click", () => {
+          if (isLast) {
+            qState.finished = true;
+            state.completedTabs[state.selectedTab] = qState.stars;
+            render();
+            return;
+          }
+          qState.index += 1;
+          qState.answered = false;
+          qState.isCorrect = false;
+          qState.selectedOption = null;
+          qState.arrangedIndices = [];
+          renderQuiz();
+        });
+        quizBody.appendChild(nextBtn);
+      }
+    }
+
+    function loadBrandLogo() {
+      const logoImg = document.getElementById("brand-logo");
+      const logoFallback = document.getElementById("logo-fallback");
+      if (!logoImg || !logoFallback) return;
+
+      const cacheBust = "?v=2";
+      const candidatePaths = [
+        `../assets/logo.png${cacheBust}`,
+        `../assets/Logo.png${cacheBust}`,
+        `../Assets/logo.png${cacheBust}`,
+        `../assets/logo.jpg${cacheBust}`,
+      ];
+      let attempt = 0;
+
+      const handleLogoError = () => {
+        attempt += 1;
+        if (attempt < candidatePaths.length) {
+          logoImg.src = candidatePaths[attempt];
+        } else {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+        }
+      };
+
+      logoImg.addEventListener("error", handleLogoError);
+      logoImg.addEventListener("load", () => {
+        logoImg.classList.remove("hidden");
+        logoFallback.classList.add("hidden");
+      });
+
+      if (logoImg.complete && logoImg.naturalWidth === 0) {
+        handleLogoError();
+      }
+    }
+
+    function init() {
+      loadBrandLogo();
+      btnLangHi.addEventListener("click", () => setLanguage("hi"));
+      btnLangOr.addEventListener("click", () => setLanguage("or"));
+      resetQuiz();
+      render();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
