@@ -143,11 +143,13 @@
     font-weight: 800 !important;
   }
   main > header a[id*="home"] {
+    min-height: 26px !important;
     padding: 2px 8px !important;
+    gap: 4px !important;
     border-radius: 12px !important;
     border: 1.5px solid #1B2A4E !important;
-    font-size: 10px !important;
-    line-height: 15px !important;
+    font-size: 11px !important;
+    line-height: 16px !important;
     font-weight: 800 !important;
   }
   /* Instant 0ms paint for Hero Banner & Rule Grid before Tailwind CDN compiles */
@@ -167,7 +169,7 @@
     border-radius: 24px;
     min-height: 148px;
   }
-  #quiz-options {
+  #quiz-options:not(.flex-col) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
@@ -195,7 +197,8 @@
       font-size: 12px !important;
     }
     main > header a[id*="home"] {
-      font-size: 11px !important;
+      min-height: 28px !important;
+      font-size: 12px !important;
     }
   }
 </style>
@@ -238,8 +241,8 @@
           href="../index.html?lang=hi&level=3"
           class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-2 border-navy rounded-full px-2.5 py-0.5 text-[11px] sm:text-[12px] font-extrabold shadow-sm transition-colors whitespace-nowrap"
         >
-          <span>&larr;</span>
-          <span id="home-label">Home · होम</span>
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9.293 2.293a1 1 0 011.414 0l7 7A1 1 0 0117 11h-1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-3a1 1 0 00-1-1H9a1 1 0 00-1 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-6H3a1 1 0 01-.707-1.707l7-7z" clip-rule="evenodd"/></svg>
+          <span id="home-label">Home</span>
         </a>
       </div>
     </header>
@@ -356,7 +359,7 @@
 
     const UI_TEXT = {
       hi: {
-        homeLabel: "Home · होम",
+        homeLabel: "Home",
         lessonKicker: "Level 3 · Advanced · उच्च स्तर",
         lessonTitleLocal: "वाक्य रचना",
         defLocalHtml: 'उच्च स्तर के वाक्य <span class="text-brandBlue font-bold">स्वतंत्र</span> और <span class="text-mintText font-bold">आश्रित उपवाक्य</span> को जोड़कर बनते हैं।',
@@ -368,7 +371,7 @@
         quizKicker: "QUICK QUIZ · छोटा सवाल"
       },
       or: {
-        homeLabel: "Home · ହୋମ୍",
+        homeLabel: "Home",
         lessonKicker: "Level 3 · Advanced · ଉଚ୍ଚ ସ୍ତର",
         lessonTitleLocal: "ବାକ୍ୟ ଗଠନ",
         defLocalHtml: 'ଉଚ୍ଚସ୍ତରୀୟ ବାକ୍ୟ <span class="text-brandBlue font-bold">ସ୍ୱାଧୀନ</span> ଏବଂ <span class="text-mintText font-bold">ନିର୍ଭରଶୀଳ ଉପବାକ୍ୟ</span> ମିଶି ଗଠିତ ହୁଏ।',
