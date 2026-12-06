@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" translate="no" class="notranslate">
 <head>
+  <style id="e4a-critical-bg">
+    html, body { background-color: #DCEBFF !important; margin: 0; }
+    @view-transition { navigation: auto; }
+    #quiz-card.hidden { display: none !important; }
+  </style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
@@ -220,12 +225,12 @@
     </section>
 
     <!-- Main Dynamic Tab Body -->
-    <div id="tab-content" class="flex flex-col gap-3.5" aria-live="polite"></div>
+    <div id="tab-content" class="flex flex-col gap-3.5 min-h-[420px]" aria-live="polite"></div>
 
     <!-- Interactive Quick Quiz Card (10 per Tense · Full 30-Question Mixed Quiz in Tab 4) -->
     <section
       id="quiz-card"
-      class="bg-white rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-3 shadow-sm"
+      class="hidden bg-white rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-3 shadow-sm"
       aria-label="Interactive Quick Quiz"
     >
       <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -2784,13 +2789,12 @@
       btnLangOr.addEventListener("click", () => setLanguage("or"));
       resetQuiz();
       render();
+      const quizCardEl = document.getElementById("quiz-card");
+      if (quizCardEl) quizCardEl.classList.remove("hidden");
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", init);
-    } else {
-      init();
-    }
+    // Run synchronously — script is at end of <body> so DOM is already ready (no DOMContentLoaded delay)
+    init();
   </script>
 </body>
 </html>
