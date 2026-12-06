@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <style id="e4a-critical-bg">
+    html, body { background-color: #DCEBFF !important; margin: 0; }
+    @view-transition { navigation: auto; }
+  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Letters (Level 1 · Basic) – E4A Study Class</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Baloo 2"', '"Noto Sans Devanagari"', '"Noto Sans Oriya"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            skyBg: '#E8F3FF',
+            navy: '#1B2A4E',
+            slateBlue: '#3A4A72',
+            brandBlue: '#2F6BFF',
+            brandYellow: '#FFD23F',
+            mintBg: '#DDF7F1',
+            mintText: '#0B6B5D',
+            softBlueBg: '#E6F0FF',
+            softBlueText: '#1E4DB7',
+            amberBg: '#FFF4DB',
+            amberText: '#9A5B00',
+            highlightOrange: '#D9480F',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #DCEBFF;
+      font-family: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Sans Oriya', system-ui, sans-serif;
+    }
+    body { margin: 0; opacity: 1; transition: none; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #1B2A4E; outline-offset: 2px; }
+    .chip-btn, .quiz-btn { transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease; }
+    .chip-btn:active, .quiz-btn:active { transform: scale(0.97); }
+    @keyframes popIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-pop { animation: popIn 0.18s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
+
+  <main class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl border-2 border-white/80 p-4 sm:p-6 flex flex-col gap-3.5 overflow-hidden">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-white" aria-label="E4A Study Class logo">
+          <img id="brand-logo" src="../assets/logo.png?v=2" alt="E4A Study Class logo" class="w-full h-full object-cover" />
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight truncate text-navy">E4A Study Class</h1>
+          <p class="text-[12px] sm:text-[14px] leading-snug">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <div class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs" role="group" aria-label="Language switch">
+          <button id="lang-hi" type="button" class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-brandYellow" aria-pressed="true">हिन्दी</button>
+          <button id="lang-or" type="button" class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50" aria-pressed="false">ଓଡ଼ିଆ</button>
+        </div>
+        <a id="home-link" href="../index.html?lang=hi&level=1" class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-transform active:scale-95 whitespace-nowrap">
+          <span>&larr;</span>
+          <span id="home-label">Home · होम</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Title Card -->
+    <section class="bg-brandBlue rounded-[26px] px-5 sm:px-6 py-4 text-white flex flex-col gap-1 shadow-md">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-kicker" class="text-[14px] sm:text-[16px] font-bold text-brandYellow leading-tight">
+          Level 1 · Basic · बुनियादी स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <span class="bg-brandYellow text-navy px-2 py-0.5 rounded-full">L1</span>
+          <a id="jump-l2" href="../l2/basics_L2.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L2</a>
+          <a id="jump-l3" href="../l3/basics_L3.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L3</a>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 flex-wrap mt-0.5">
+        <span class="text-[36px] sm:text-[46px] font-extrabold leading-none">Letters</span>
+        <span id="lesson-title-local" class="text-[24px] sm:text-[30px] font-extrabold leading-tight">अक्षर (A–Z)</span>
+      </div>
+    </section>
+
+    <!-- Letters Overview Card -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm">
+      <p class="text-[16.5px] sm:text-[18.5px] font-bold leading-snug text-navy">
+        English has <span class="text-brandBlue">26 Letters</span> (A to Z). Letters are the <span class="text-highlightOrange">building blocks</span> of every English word.
+      </p>
+      <p id="def-local" class="text-[14.5px] sm:text-[16px] font-medium text-slateBlue leading-snug"></p>
+
+      <div class="grid grid-cols-3 gap-2 mt-1 text-center">
+        <div class="bg-softBlueBg border border-blue-200 rounded-[14px] p-2">
+          <div id="box1-lbl" class="text-[10.5px] font-extrabold text-softBlueText uppercase">TOTAL · कुल</div>
+          <div class="text-[16px] font-extrabold text-navy mt-0.5">26 Letters</div>
+          <div class="text-[11px] font-bold text-slateBlue">A–Z / a–z</div>
+        </div>
+        <div class="bg-amberBg border border-amber-200 rounded-[14px] p-2">
+          <div id="box2-lbl" class="text-[10.5px] font-extrabold text-amberText uppercase">VOWELS · स्वर</div>
+          <div class="text-[16px] font-extrabold text-navy mt-0.5">5 Letters</div>
+          <div class="text-[11px] font-bold text-slateBlue">A, E, I, O, U</div>
+        </div>
+        <div class="bg-mintBg border border-teal-200 rounded-[14px] p-2">
+          <div id="box3-lbl" class="text-[10.5px] font-extrabold text-mintText uppercase">CONSONANTS</div>
+          <div class="text-[16px] font-extrabold text-navy mt-0.5">21 Letters</div>
+          <div class="text-[11px] font-bold text-slateBlue">B, C, D ... Z</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Letter Concept Tabs -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-[15px] sm:text-[17px] font-bold text-navy"></div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="group" aria-label="English letter rules"></div>
+    </section>
+
+    <!-- Dynamic Rule & Example Card -->
+    <section id="example-card" class="rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 border-2 border-navy shadow-sm transition-colors duration-200" aria-live="polite">
+      <div id="ex-kicker" class="text-[12px] sm:text-[13px] font-extrabold tracking-wide uppercase text-navy"></div>
+      <div id="ex-sentence" class="text-[19px] sm:text-[22px] font-extrabold leading-snug text-navy"></div>
+      <div id="ex-local" class="text-[14.5px] sm:text-[16px] font-medium leading-snug text-slateBlue"></div>
+      <div id="ex-pills" class="flex flex-wrap gap-1.5 pt-1"></div>
+      <!-- Full 26-Pair Capital & Small Letter Grid (Shown in Cap / Small Tab) -->
+      <div id="az-pair-grid" class="hidden grid grid-cols-6 sm:grid-cols-7 gap-1.5 pt-1"></div>
+      <div class="bg-white/90 rounded-[16px] px-3 py-2.5 mt-1 border border-navy/10 flex flex-col gap-1">
+        <div id="ex-daily-title" class="text-[11.5px] font-extrabold uppercase tracking-wide text-brandBlue"></div>
+        <div id="ex-daily-list" class="flex flex-col gap-1"></div>
+      </div>
+    </section>
+
+    <!-- Interactive 8-Type Letter Quiz Bank (80 Questions Total) -->
+    <section class="bg-white rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-2.5 shadow-sm">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div>
+          <div id="quiz-kicker" class="text-[12px] font-extrabold text-brandBlue tracking-widest uppercase">QUICK QUIZ · अभ्यास</div>
+          <div id="quiz-counter" class="text-xs font-bold text-slateBlue">Question 1 / 80</div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="quiz-score" class="bg-[#FFF4DB] text-[#9A5B00] border border-amber-300 text-xs font-extrabold px-2.5 py-0.5 rounded-full">⭐ 0/80</span>
+        </div>
+      </div>
+
+      <!-- 8 Quiz Type Filter Pills -->
+      <div id="quiz-filters" class="flex flex-wrap gap-1.5"></div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-blue-100 rounded-full overflow-hidden">
+        <div id="quiz-bar" class="h-full bg-brandBlue transition-all duration-300 rounded-full" style="width: 2%;"></div>
+      </div>
+
+      <!-- Optional Visual Prompt (Emoji / Pattern Box) -->
+      <div id="quiz-visual" class="hidden rounded-2xl bg-[#F4F8FF] border border-blue-200 p-3 flex flex-col items-center justify-center text-center"></div>
+
+      <div id="quiz-en" class="text-[16px] sm:text-[18px] font-extrabold leading-snug text-navy"></div>
+      <div id="quiz-local" class="text-[14px] sm:text-[15px] font-medium text-slateBlue -mt-1"></div>
+      <div id="quiz-options" class="flex flex-col gap-2"></div>
+      <div id="quiz-feedback" class="hidden text-[14px] sm:text-[15px] font-bold leading-snug animate-pop rounded-[12px] px-3 py-2" aria-live="polite"></div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="quiz-prev" type="button" class="px-3.5 py-1.5 rounded-xl border-[1.5px] border-navy text-[12px] font-extrabold">← Prev</button>
+        <span id="quiz-type-badge" class="text-[11px] font-extrabold text-brandBlue bg-softBlueBg px-2.5 py-1 rounded-full"></span>
+        <button id="quiz-next" type="button" class="px-3.5 py-1.5 rounded-xl border-[1.5px] border-navy text-[12px] font-extrabold">Next →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const FALLBACK_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#FFFFFF"/><circle cx="60" cy="60" r="52" fill="#E8F3FF" stroke="#2F6BFF" stroke-width="5"/><text x="60" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="28" fill="#1B2A4E">E4A</text><text x="60" y="80" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#2F6BFF">STUDY CLASS</text></svg>'
+    );
+
+    function loadBrandLogo() {
+      const img = document.getElementById("brand-logo");
+      if (!img) return;
+      const candidates = ["../assets/logo.png?v=2", "../assets/Logo.png?v=2", "../Assets/logo.png?v=2", "../assets/logo.jpg?v=2"];
+      let idx = 0;
+      img.onerror = function () {
+        idx += 1;
+        if (idx < candidates.length) img.src = candidates[idx];
+        else { img.onerror = null; img.src = FALLBACK_LOGO; }
+      };
+      if (img.complete && img.naturalWidth === 0) img.onerror();
+    }
+
+    const UI_TEXT = {
+      hi: {
+        homeLabel: "Home · होम",
+        lessonKicker: "Level 1 · Basic · बुनियादी स्तर",
+        lessonTitleLocal: "अक्षर (A–Z)",
+        defLocalHtml: 'अंग्रेज़ी में कुल <span class="text-brandBlue font-bold">26 अक्षर (Letters)</span> होते हैं। हर अंग्रेज़ी शब्द इन्हीं अक्षरों से बनता है।',
+        box1: "कुल अक्षर",
+        box2: "स्वर (Vowels)",
+        box3: "व्यंजन",
+        tapPrompt: "Tap a letter rule! · अक्षरों का एक नियम चुनें!",
+        quizKicker: "80 INTERACTIVE QUIZZES · अक्षर अभ्यास",
+        prevBtn: "← पिछला",
+        nextBtn: "अगला →",
+        filters: {
+          all: "All (80)",
+          match: "1. बड़ा-छोटा (10)",
+          missing: "2. छूटा अक्षर (10)",
+          begin: "3. पहला अक्षर (10)",
+          order: "4. सही क्रम (10)",
+          pos: "5. स्थान (10)",
+          vc: "6. स्वर/व्यंजन (10)",
+          odd: "7. अलग चुनें (10)",
+          count: "8. गिनती (10)"
+        },
+        typeNames: {
+          match: "1. बड़ा-छोटा मिलान",
+          missing: "2. छूटा अक्षर ढूँढें",
+          begin: "3. पहला अक्षर चुनें",
+          order: "4. क्रम में सजाएँ",
+          pos: "5. अक्षर का स्थान",
+          vc: "6. स्वर या व्यंजन",
+          odd: "7. अलग अक्षर चुनें",
+          count: "8. अक्षर गिनती"
+        }
+      },
+      or: {
+        homeLabel: "Home · ହୋମ୍",
+        lessonKicker: "Level 1 · Basic · ମୌଳିକ ସ୍ତର",
+        lessonTitleLocal: "ଅକ୍ଷର (A–Z)",
+        defLocalHtml: 'ଇଂରାଜୀରେ ମୋଟ <span class="text-brandBlue font-bold">26ଟି ଅକ୍ଷର (Letters)</span> ଅଛି। ପ୍ରତ୍ୟେକ ଇଂରାଜୀ ଶବ୍ଦ ଏହି ଅକ୍ଷରଗୁଡ଼ିକରୁ ଗଠିତ ହୁଏ।',
+        box1: "ମୋଟ ଅକ୍ଷର",
+        box2: "ସ୍ୱର (Vowels)",
+        box3: "ବ୍ୟଞ୍ଜନ",
+        tapPrompt: "Tap a letter rule! · ଅକ୍ଷରର ଗୋଟିଏ ନିୟମ ବାଛନ୍ତୁ!",
+        quizKicker: "80 INTERACTIVE QUIZZES · ଅକ୍ଷର ଅଭ୍ୟାସ",
+        prevBtn: "← ପୂର୍ବ",
+        nextBtn: "ପରବର୍ତ୍ତୀ →",
+        filters: {
+          all: "All (80)",
+          match: "1. ବଡ଼-ଛୋଟ (10)",
+          missing: "2. ଛୁଟିଥିବା ଅକ୍ଷର (10)",
+          begin: "3. ପ୍ରଥମ ଅକ୍ଷର (10)",
+          order: "4. ସଠିକ୍ କ୍ରମ (10)",
+          pos: "5. ସ୍ଥାନ (10)",
+          vc: "6. ସ୍ୱର/ବ୍ୟଞ୍ଜନ (10)",
+          odd: "7. ଅଲଗା ବାଛନ୍ତୁ (10)",
+          count: "8. ଗଣନା (10)"
+        },
+        typeNames: {
+          match: "1. ବଡ଼-ଛୋଟ ମିଳାନ",
+          missing: "2. ଛୁଟିଥିବା ଅକ୍ଷର",
+          begin: "3. ପ୍ରଥମ ଅକ୍ଷର",
+          order: "4. କ୍ରମରେ ସଜାନ୍ତୁ",
+          pos: "5. ଅକ୍ଷରର ସ୍ଥାନ",
+          vc: "6. ସ୍ୱର ନା ବ୍ୟଞ୍ଜନ",
+          odd: "7. ଅଲଗା ଅକ୍ଷର",
+          count: "8. ଅକ୍ଷର ଗଣନା"
+        }
+      }
+    };
+
+    const DATA = [
+      {
+        en: "A–Z Order",
+        hi: "वर्णमाला",
+        or: "ବର୍ଣ୍ଣମାଳା",
+        bg: "#CFE4FF",
+        kickerEn: "THE ENGLISH ALPHABET (A TO Z)",
+        kickerHi: "अंग्रेज़ी वर्णमाला (A से Z तक 26 अक्षर)",
+        kickerOr: "ଇଂରାଜୀ ବର୍ଣ୍ଣମାଳା (A ରୁ Z 26ଟି ଅକ୍ଷର)",
+        pre: "A, B, C, D, E ... ",
+        highlight: "26 Letters",
+        post: " in fixed order!",
+        hiSentence: "अंग्रेज़ी के सभी 26 अक्षर एक तय क्रम (A से Z) में होते हैं। इसे Alphabet कहते हैं।",
+        orSentence: "ଇଂରାଜୀର ସମସ୍ତ 26ଟି ଅକ୍ଷର ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ କ୍ରମ (A ରୁ Z) ରେ ଥାଏ। ଏହାକୁ Alphabet କୁହନ୍ତି।",
+        pills: [
+          { en: "A B C D E F G H I J K L M", hi: "पहले 13 अक्षर", or: "ପ୍ରଥମ 13ଟି ଅକ୍ଷର" },
+          { en: "N O P Q R S T U V W X Y Z", hi: "अंतिम 13 अक्षर", or: "ଶେଷ 13ଟି ଅକ୍ଷର" }
+        ],
+        dailyTitle: { hi: "अक्षरों से शुरू होने वाले आसान अंग्रेज़ी शब्द:", or: "ଅକ୍ଷରରୁ ଆରମ୍ଭ ସହଜ ଇଂରାଜୀ ଶବ୍ଦ:" },
+        dailyExamples: [
+          { en: "A → Apple · B → Ball · C → Cat", hi: "सेब · गेंद · बिल्ली", or: "ସେଓ · ବଲ୍ · ବିଲେଇ" },
+          { en: "D → Dog · M → Milk · S → Sun", hi: "कुत्ता · दूध · सूरज", or: "କୁକୁର · କ୍ଷୀର · ସୂର୍ଯ୍ୟ" },
+          { en: "P → Pen · T → Tree · W → Water", hi: "कलम · पेड़ · पानी", or: "କଲମ · ଗଛ · ପାଣି" }
+        ]
+      },
+      {
+        en: "Cap / Small",
+        hi: "बड़ा / छोटा",
+        or: "ବଡ଼ / ଛୋଟ",
+        bg: "#DDF7F1",
+        showAZGrid: true,
+        kickerEn: "ALL 26 CAPITAL & SMALL LETTERS (Aa – Zz)",
+        kickerHi: "सभी 26 बड़े (Capital) और छोटे (Small) अक्षर",
+        kickerOr: "ସମସ୍ତ 26ଟି ବଡ଼ (Capital) ଓ ଛୋଟ (Small) ଅକ୍ଷର",
+        pre: "Capital ",
+        highlight: "A–Z",
+        post: ' & Small <span class="inline-block bg-white text-highlightOrange rounded-[10px] px-2.5 py-0.5 mx-0.5 shadow-sm">a–z</span>',
+        hiSentence: "हर अक्षर के दो रूप होते हैं — बड़ा अक्षर (Capital) और छोटा अक्षर (Small)। नीचे A से Z तक सभी 26 जोड़े देखें:",
+        orSentence: "ପ୍ରତ୍ୟେକ ଅକ୍ଷରର ଦୁଇଟି ରୂପ ଥାଏ — ବଡ଼ ଅକ୍ଷର (Capital) ଓ ଛୋଟ ଅକ୍ଷର (Small)। ତଳେ A ରୁ Z ପର୍ଯ୍ୟନ୍ତ 26ଟି ଯୋଡ଼ି ଦେଖନ୍ତୁ:",
+        pills: [
+          { en: "Yellow = 5 Vowels (Aa, Ee, Ii, Oo, Uu)", hi: "पीला बॉक्स = 5 स्वर", or: "ହଳଦିଆ ବାକ୍ସ = 5 ସ୍ୱର" }
+        ],
+        dailyTitle: { hi: "बड़े और छोटे अक्षरों के आसान उदाहरण:", or: "ବଡ଼ ଓ ଛୋଟ ଅକ୍ଷରର ସହଜ ଉଦାହରଣ:" },
+        dailyExamples: [
+          { en: "A – a (Apple) · C – c (Cat)", hi: "सेब · बिल्ली", or: "ସେଓ · ବିଲେଇ" },
+          { en: "M – m (Mango) · S – s (Sun)", hi: "आम · सूरज", or: "ଆମ୍ବ · ସୂର୍ଯ୍ୟ" },
+          { en: "Special Names: Riya, India, Monday", hi: "खास नाम हमेशा बड़े अक्षर से शुरू होते हैं", or: "ବିଶେଷ ନାମ ବଡ଼ ଅକ୍ଷରରୁ ଆରମ୍ଭ ହୁଏ" }
+        ]
+      },
+      {
+        en: "5 Vowels",
+        hi: "5 स्वर",
+        or: "5ଟି ସ୍ୱର",
+        bg: "#FFF1B8",
+        kickerEn: "THE 5 VOWELS (A, E, I, O, U)",
+        kickerHi: "5 स्वर अक्षर (A, E, I, O, U)",
+        kickerOr: "5ଟି ସ୍ୱର ଅକ୍ଷର (A, E, I, O, U)",
+        pre: "The 5 Vowels are ",
+        highlight: "A, E, I, O, U",
+        post: ".",
+        hiSentence: "अंग्रेज़ी में 5 स्वर (Vowels) होते हैं। लगभग हर अंग्रेज़ी शब्द में कम से कम एक स्वर ज़रूर आता है!",
+        orSentence: "ଇଂରାଜୀରେ 5ଟି ସ୍ୱର ବର୍ଣ୍ଣ (Vowels) ଅଛି। ପ୍ରାୟ ପ୍ରତି ଇଂରାଜୀ ଶବ୍ଦରେ ଅତି କମ୍‌ରେ ଗୋଟିଏ ସ୍ୱର ଥାଏ!",
+        pills: [
+          { en: "a · e · i · o · u", hi: "5 छोटे स्वर", or: "5ଟି ଛୋଟ ସ୍ୱର" },
+          { en: "Give sound to words", hi: "शब्दों को आवाज़ देते हैं", or: "ଶବ୍ଦକୁ ଧ୍ୱନି ଦିଅନ୍ତି" }
+        ],
+        dailyTitle: { hi: "हर स्वर (Vowel) से बनने वाले आसान शब्द:", or: "ପ୍ରତି ସ୍ୱରରୁ ଗଠିତ ସହଜ ଶବ୍ଦ:" },
+        dailyExamples: [
+          { en: "A → Apple · Ant", hi: "सेब · चींटी", or: "ସେଓ · ପିମ୍ପୁଡ଼ି" },
+          { en: "E → Egg · I → Ink", hi: "अंडा · स्याही", or: "ଅଣ୍ଡା · କାଳି" },
+          { en: "O → Owl · U → Umbrella", hi: "उल्लू · छाता", or: "ପେଚା · ଛତା" }
+        ]
+      },
+      {
+        en: "Consonants",
+        hi: "21 व्यंजन",
+        or: "21 ବ୍ୟଞ୍ଜନ",
+        bg: "#E2DBFF",
+        kickerEn: "THE 21 CONSONANTS (B TO Z)",
+        kickerHi: "21 व्यंजन अक्षर (A, E, I, O, U को छोड़कर)",
+        kickerOr: "21ଟି ବ୍ୟଞ୍ଜନ ଅକ୍ଷର (A, E, I, O, U ଛଡ଼ା)",
+        pre: "All letters except A, E, I, O, U are ",
+        highlight: "21 Consonants",
+        post: ".",
+        hiSentence: "5 स्वर (A, E, I, O, U) को छोड़कर बाकी बचे सभी 21 अक्षर व्यंजन (Consonants) कहलाते हैं।",
+        orSentence: "5ଟି ସ୍ୱର (A, E, I, O, U) ଛାଡ଼ି ବାକି 21ଟି ଅକ୍ଷରକୁ ବ୍ୟଞ୍ଜନ ବର୍ଣ୍ଣ (Consonants) କୁହନ୍ତି।",
+        pills: [
+          { en: "B C D F G H J K L M N", hi: "व्यंजन भाग 1", or: "ବ୍ୟଞ୍ଜନ ଭାଗ 1" },
+          { en: "P Q R S T V W X Y Z", hi: "व्यंजन भाग 2", or: "ବ୍ୟଞ୍ଜନ ଭାଗ 2" }
+        ],
+        dailyTitle: { hi: "व्यंजन + स्वर मिलकर शब्द बनाते हैं:", or: "ବ୍ୟଞ୍ଜନ + ସ୍ୱର ମିଶି ଶବ୍ଦ ହୁଏ:" },
+        dailyExamples: [
+          { en: "C + A + T = CAT", hi: "बिल्ली (व्यंजन + स्वर + व्यंजन)", or: "ବିଲେଇ (ବ୍ୟଞ୍ଜନ + ସ୍ୱର + ବ୍ୟଞ୍ଜନ)" },
+          { en: "B + A + T = BAT · S + U + N = SUN", hi: "बल्ला · सूरज", or: "ବ୍ୟାଟ୍ · ସୂର୍ଯ୍ୟ" },
+          { en: "Special 'Y': helps in sky, fly, my", hi: "'Y' व्यंजन है, पर कभी-कभी स्वर की मदद करता है", or: "'Y' ବେଳେବେଳେ ସ୍ୱର ଭଳି ସାହାଯ୍ୟ କରେ" }
+        ]
+      }
+    ];
+
+    /**
+     * Builds all 80 interactive letter quizzes across 8 types (10 questions per type).
+     * Types 1, 2, 3, 4, 5 are randomized (not serial), and Type 2 tests start, middle & end blanks.
+     * Strictly keeps Hindi and Odia separated with zero cross-language mixing.
+     */
+    function buildLetterQuizzes() {
+      const list = [];
+      let qid = 1;
+
+      // 1. Match capital and small letters (10 Qs — non-serial random order)
+      [
+        ["R", "r", ["r", "v", "n"]],
+        ["G", "g", ["y", "g", "j"]],
+        ["M", "m", ["n", "w", "m"]],
+        ["E", "e", ["e", "c", "a"]],
+        ["T", "t", ["f", "t", "l"]],
+        ["A", "a", ["o", "e", "a"]],
+        ["N", "n", ["u", "n", "m"]],
+        ["F", "f", ["t", "l", "f"]],
+        ["H", "h", ["h", "n", "k"]],
+        ["L", "l", ["i", "l", "t"]]
+      ].forEach(([cap, sm, opts]) => {
+        list.push({
+          id: qid++, type: "match", visualText: `${cap}  →  ?`,
+          en: `Match the small letter for Capital '${cap}':`,
+          hi: `बड़े अक्षर '${cap}' का सही छोटा अक्षर चुनें:`,
+          or: `ବଡ଼ ଅକ୍ଷର '${cap}' ର ସଠିକ୍ ଛୋଟ ଅକ୍ଷର ବାଛନ୍ତୁ:`,
+          opts, ok: sm,
+          rightHi: `शाबाश! बड़े अक्षर '${cap}' का छोटा रूप '${sm}' होता है।`,
+          wrongHi: `ध्यान दें! '${cap}' का सही छोटा अक्षर '${sm}' है।`,
+          rightOr: `ଶାବାସ୍! ବଡ଼ ଅକ୍ଷର '${cap}' ର ଛୋଟ ରୂପ '${sm}' ଅଟେ।`,
+          wrongOr: `ଧ୍ୟାନ ଦିଅନ୍ତୁ! '${cap}' ର ସଠିକ୍ ଛୋଟ ଅକ୍ଷର '${sm}'।`
+        });
+      });
+
+      // 2. Find the missing letter (10 Qs — start, middle & end blanks, non-serial)
+      [
+        ["_, B, C, D", "A", ["A", "E", "F"]],
+        ["K, _, M, N", "L", ["J", "L", "O"]],
+        ["W, X, Y, _", "Z", ["V", "U", "Z"]],
+        ["_, P, Q, R", "O", ["O", "N", "S"]],
+        ["E, F, _, H", "G", ["D", "G", "I"]],
+        ["C, D, E, _", "F", ["G", "F", "B"]],
+        ["_, H, I, J", "G", ["F", "G", "K"]],
+        ["R, _, T, U", "S", ["S", "Q", "V"]],
+        ["M, N, O, _", "P", ["Q", "L", "P"]],
+        ["_, U, V, W", "T", ["S", "T", "X"]]
+      ].forEach(([seq, ans, opts]) => {
+        list.push({
+          id: qid++, type: "missing", visualText: seq,
+          en: "Find the missing letter in the A–Z order:",
+          hi: "A–Z क्रम में छूटा हुआ अक्षर चुनें:",
+          or: "A–Z କ୍ରମରେ ଛୁଟିଥିବା ଅକ୍ଷର ବାଛନ୍ତୁ:",
+          opts, ok: ans,
+          rightHi: `बहुत बढ़िया! सही क्रम में यहाँ '${ans}' आएगा।`,
+          wrongHi: `फिर से पढ़ें! इस जगह सही अक्षर '${ans}' है।`,
+          rightOr: `ବହୁତ ଭଲ! ସଠିକ୍ କ୍ରମରେ ଏଠାରେ '${ans}' ବସିବ।`,
+          wrongOr: `ପୁଣି ଦେଖନ୍ତୁ! ଏଠାରେ ସଠିକ୍ ଅକ୍ଷର '${ans}'।`
+        });
+      });
+
+      // 3. Choose the beginning letter (10 Qs — random non-serial everyday words)
+      [
+        ["🥭", "_ango", "Mango", "M", ["N", "M", "W"], "आम", "ଆମ୍ବ"],
+        ["☀️", "_un", "Sun", "S", ["S", "C", "Z"], "सूरज", "ସୂର୍ଯ୍ୟ"],
+        ["🪁", "_ite", "Kite", "K", ["R", "K", "L"], "पतंग", "ଗୁଡ଼ି"],
+        ["🍎", "_pple", "Apple", "A", ["A", "E", "O"], "सेब", "ସେଓ"],
+        ["🐟", "_ish", "Fish", "F", ["V", "P", "F"], "मछली", "ମାଛ"],
+        ["🌳", "_ree", "Tree", "T", ["L", "T", "F"], "पेड़", "ଗଛ"],
+        ["☂️", "_mbrella", "Umbrella", "U", ["O", "U", "A"], "छाता", "ଛତା"],
+        ["⚽", "_all", "Ball", "B", ["B", "M", "T"], "गेंद", "ବଲ୍"],
+        ["🏠", "_ome", "Home", "H", ["N", "M", "H"], "घर", "ଘର"],
+        ["🐱", "_at", "Cat", "C", ["K", "C", "S"], "बिल्ली", "ବିଲେଇ"]
+      ].forEach(([icon, blank, full, ans, opts, hiW, orW]) => {
+        list.push({
+          id: qid++, type: "begin", icon, visualText: blank,
+          en: `Choose the beginning letter for '${full}':`,
+          hi: `'${hiW}' के लिए सही शुरुआती अक्षर चुनें:`,
+          or: `'${orW}' ପାଇଁ ସଠିକ୍ ପ୍ରଥମ ଅକ୍ଷର ବାଛନ୍ତୁ:`,
+          opts, ok: ans,
+          rightHi: `शाबाश! '${full}' (${hiW}) अक्षर '${ans}' से शुरू होता है।`,
+          wrongHi: `सही उत्तर '${ans}' है — ${full} (${hiW})।`,
+          rightOr: `ଶାବାସ୍! '${full}' (${orW}) ଅକ୍ଷର '${ans}' ରୁ ଆରମ୍ଭ ହୁଏ।`,
+          wrongOr: `ସଠିକ୍ ଉତ୍ତର '${ans}' — ${full} (${orW})।`
+        });
+      });
+
+      // 4. Arrange letters in order (10 Qs — random non-serial order)
+      [
+        ["M, N, O", ["N, M, O", "M, N, O", "O, N, M"]],
+        ["C, D, E", ["D, C, E", "E, D, C", "C, D, E"]],
+        ["S, T, U", ["S, T, U", "T, S, U", "U, T, S"]],
+        ["G, H, I", ["H, G, I", "G, H, I", "I, H, G"]],
+        ["X, Y, Z", ["Y, X, Z", "Z, Y, X", "X, Y, Z"]],
+        ["J, K, L", ["J, K, L", "K, J, L", "L, K, J"]],
+        ["P, Q, R", ["Q, P, R", "P, Q, R", "R, Q, P"]],
+        ["A, B, C", ["B, A, C", "C, B, A", "A, B, C"]],
+        ["V, W, X", ["V, W, X", "W, V, X", "X, W, V"]],
+        ["D, E, F", ["E, D, F", "D, E, F", "F, E, D"]]
+      ].forEach(([ok, opts]) => {
+        list.push({
+          id: qid++, type: "order",
+          en: "Which group of letters is in the correct A–Z order?",
+          hi: "इनमें से कौन सा समूह सही A–Z क्रम में है?",
+          or: "ଏଥିରୁ କେଉଁ ଦଳଟି ସଠିକ୍ A–Z କ୍ରମରେ ଅଛି?",
+          opts, ok,
+          rightHi: `शानदार! '${ok}' बिल्कुल सही वर्णमाला क्रम में है।`,
+          wrongHi: `ध्यान दें! सही A–Z क्रम '${ok}' है।`,
+          rightOr: `ବହୁତ ସୁନ୍ଦର! '${ok}' ସମ୍ପୂର୍ଣ୍ଣ ସଠିକ୍ କ୍ରମରେ ଅଛି।`,
+          wrongOr: `ଧ୍ୟାନ ଦିଅନ୍ତୁ! ସଠିକ୍ A–Z କ୍ରମ ହେଉଛି '${ok}'।`
+        });
+      });
+
+      // 5. Alphabet position challenge (10 Qs — random non-serial positions)
+      [
+        ["Which letter comes right AFTER 'G'?", "अक्षर 'G' के ठीक बाद कौन सा अक्षर आता है?", "ଅକ୍ଷର 'G' ପରେ କେଉଁ ଅକ୍ଷର ଆସେ?", ["F", "H", "I"], "H"],
+        ["What is the LAST (26th) letter of the alphabet?", "वर्णमाला का अंतिम (26वाँ) अक्षर कौन सा है?", "ବର୍ଣ୍ଣମାଳାର ଶେଷ (26ତମ) ଅକ୍ଷର କେଉଁଟି?", ["X", "Y", "Z"], "Z"],
+        ["Which letter comes BETWEEN 'N' and 'P'?", "अक्षर 'N' और 'P' के बीच कौन सा अक्षर आता है?", "ଅକ୍ଷର 'N' ଏବଂ 'P' ମଝିରେ କେଉଁ ଅକ୍ଷର ଆସେ?", ["M", "O", "Q"], "O"],
+        ["What is the 3rd letter of the alphabet?", "वर्णमाला का तीसरा (3rd) अक्षर कौन सा है?", "ବର୍ଣ୍ଣମାଳାର ତୃତୀୟ (3rd) ଅକ୍ଷର କେଉଁଟି?", ["B", "C", "D"], "C"],
+        ["Which letter comes right BEFORE 'M'?", "अक्षर 'M' से ठीक पहले कौन सा अक्षर आता है?", "ଅକ୍ଷର 'M' ପୂର୍ବରୁ କେଉଁ ଅକ୍ଷର ଆସେ?", ["L", "N", "K"], "L"],
+        ["What is the 5th letter of the alphabet?", "वर्णमाला का पाँचवाँ (5th) अक्षर कौन सा है?", "ବର୍ଣ୍ଣମାଳାର ପଞ୍ଚମ (5th) ଅକ୍ଷର କେଉଁଟି?", ["E", "F", "G"], "E"],
+        ["Which letter comes right AFTER 'R'?", "अक्षर 'R' के ठीक बाद कौन सा अक्षर आता है?", "ଅକ୍ଷର 'R' ପରେ କେଉଁ ଅକ୍ଷର ଆସେ?", ["Q", "S", "T"], "S"],
+        ["What is the 1st letter of the alphabet?", "वर्णमाला का पहला (1st) अक्षर कौन सा है?", "ବର୍ଣ୍ଣମାଳାର ପ୍ରଥମ (1st) ଅକ୍ଷର କେଉଁଟି?", ["A", "B", "C"], "A"],
+        ["Which letter comes right BEFORE 'Z'?", "अक्षर 'Z' से ठीक पहले कौन सा अक्षर आता है?", "ଅକ୍ଷର 'Z' ପୂର୍ବରୁ କେଉଁ ଅକ୍ଷର ଆସେ?", ["X", "Y", "W"], "Y"],
+        ["What is the 4th letter of the alphabet?", "वर्णमाला का चौथा (4th) अक्षर कौन सा है?", "ବର୍ଣ୍ଣମାଳାର ଚତୁର୍ଥ (4th) ଅକ୍ଷର କେଉଁଟି?", ["C", "D", "E"], "D"]
+      ].forEach(([en, hi, or, opts, ok]) => {
+        list.push({
+          id: qid++, type: "pos", en, hi, or, opts, ok,
+          rightHi: `शाबाश! सही उत्तर '${ok}' है।`,
+          wrongHi: `A से Z गिनें — सही उत्तर '${ok}' है।`,
+          rightOr: `ଶାବାସ୍! ସଠିକ୍ ଉତ୍ତର '${ok}'।`,
+          wrongOr: `A ରୁ Z ଗଣନ୍ତୁ — ସଠିକ୍ ଉତ୍ତର '${ok}'।`
+        });
+      });
+
+      // 6. Which one is Vowels or Consonants? (10 Qs)
+      [
+        ["Which letter is a VOWEL?", "इनमें से कौन सा अक्षर स्वर (Vowel) है?", "ଏଥିରୁ କେଉଁ ଅକ୍ଷରଟି ସ୍ୱର (Vowel)?", ["M", "A", "T"], "A", true],
+        ["Which letter is a VOWEL?", "इनमें से कौन सा अक्षर स्वर (Vowel) है?", "ଏଥିରୁ କେଉଁ ଅକ୍ଷରଟି ସ୍ୱର (Vowel)?", ["R", "S", "E"], "E", true],
+        ["Which letter is a VOWEL?", "इनमें से कौन सा अक्षर स्वर (Vowel) है?", "ଏଥିରୁ କେଉଁ ଅକ୍ଷରଟି ସ୍ୱର (Vowel)?", ["I", "K", "L"], "I", true],
+        ["Which letter is a VOWEL?", "इनमें से कौन सा अक्षर स्वर (Vowel) है?", "ଏଥିରୁ କେଉଁ ଅକ୍ଷରଟି ସ୍ୱର (Vowel)?", ["N", "O", "H"], "O", true],
+        ["Which letter is a VOWEL?", "इनमें से कौन सा अक्षर स्वर (Vowel) है?", "ଏଥିରୁ କେଉଁ ଅକ୍ଷରଟି ସ୍ୱର (Vowel)?", ["V", "W", "U"], "U", true],
+        ["Which letter is a CONSONANT?", "इनमें से कौन सा अक्षर व्यंजन (Consonant) है?", "ଏଥିରୁ କେଉଁ ଅକ୍ଷରଟି ବ୍ୟଞ୍ଜନ (Consonant)?", ["A", "E", "K"], "K", false],
+        ["Which letter is a CONSONANT?", "इनमें से कौन सा अक्षर व्यंजन (Consonant) है?", "ଏଥିରୁ କେଉଁ ଅକ୍ଷରଟି ବ୍ୟଞ୍ଜନ (Consonant)?", ["M", "I", "O"], "M", false],
+        ["Which letter is a CONSONANT?", "इनमें से कौन सा अक्षर व्यंजन (Consonant) है?", "ଏଥିରୁ କେଉଁ ଅକ୍ଷରଟି ବ୍ୟଞ୍ଜନ (Consonant)?", ["U", "T", "A"], "T", false],
+        ["Which letter is a CONSONANT?", "इनमें से कौन सा अक्षर व्यंजन (Consonant) है?", "ଏଥିରୁ କେଉଁ ଅକ୍ଷରଟି ବ୍ୟଞ୍ଜନ (Consonant)?", ["E", "O", "R"], "R", false],
+        ["Which letter is a CONSONANT?", "इनमें से कौन सा अक्षर व्यंजन (Consonant) है?", "ଏଥିରୁ କେଉଁ ଅକ୍ଷରଟି ବ୍ୟଞ୍ଜନ (Consonant)?", ["I", "U", "S"], "S", false]
+      ].forEach(([en, hi, or, opts, ok, isV]) => {
+        list.push({
+          id: qid++, type: "vc", en, hi, or, opts, ok,
+          rightHi: isV ? `बहुत बढ़िया! '${ok}' पाँच स्वरों (A, E, I, O, U) में से एक है।` : `शाबाश! '${ok}' एक व्यंजन (Consonant) है।`,
+          wrongHi: isV ? `याद रखें! केवल A, E, I, O, U स्वर हैं → सही उत्तर '${ok}'।` : `A, E, I, O, U स्वर हैं; व्यंजन '${ok}' है।`,
+          rightOr: isV ? `ବହୁତ ଭଲ! '${ok}' ପାଞ୍ଚୋଟି ସ୍ୱର (A, E, I, O, U) ମଧ୍ୟରୁ ଗୋଟିଏ।` : `ଶାବାସ୍! '${ok}' ଗୋଟିଏ ବ୍ୟଞ୍ଜନ (Consonant)।`,
+          wrongOr: isV ? `ମନେରଖନ୍ତୁ! କେବଳ A, E, I, O, U ସ୍ୱର → '${ok}' ଠିକ୍।` : `A, E, I, O, U ସ୍ୱର; ବ୍ୟଞ୍ଜନ ହେଉଛି '${ok}'।`
+        });
+      });
+
+      // 7. Find the odd one out (10 Qs)
+      [
+        ["A, E, M", "M", ["A", "E", "M"], "'M' व्यंजन है, जबकि A और E स्वर हैं।", "'M' ବ୍ୟଞ୍ଜନ, କିନ୍ତୁ A ଓ E ସ୍ୱର ଅଟନ୍ତି।"],
+        ["I, O, K", "K", ["I", "O", "K"], "'K' व्यंजन है, जबकि I और O स्वर हैं।", "'K' ବ୍ୟଞ୍ଜନ, କିନ୍ତୁ I ଓ O ସ୍ୱର ଅଟନ୍ତି।"],
+        ["B, C, A", "A", ["B", "C", "A"], "'A' स्वर है, जबकि B और C व्यंजन हैं।", "'A' ସ୍ୱର, କିନ୍ତୁ B ଓ C ବ୍ୟଞ୍ଜନ ଅଟନ୍ତି।"],
+        ["T, R, U", "U", ["T", "R", "U"], "'U' स्वर है, जबकि T और R व्यंजन हैं।", "'U' ସ୍ୱର, କିନ୍ତୁ T ଓ R ବ୍ୟଞ୍ଜନ ଅଟନ୍ତି।"],
+        ["G, H, e", "e", ["G", "H", "e"], "'e' छोटा अक्षर (small) है, जबकि G और H बड़े हैं।", "'e' ଛୋଟ ଅକ୍ଷର, କିନ୍ତୁ G ଓ H ବଡ଼ ଅଟନ୍ତି।"],
+        ["a, m, R", "R", ["a", "m", "R"], "'R' बड़ा अक्षर (Capital) है, जबकि a और m छोटे हैं।", "'R' ବଡ଼ ଅକ୍ଷର, କିନ୍ତୁ a ଓ m ଛୋଟ ଅଟନ୍ତି।"],
+        ["E, U, S", "S", ["E", "U", "S"], "'S' व्यंजन है, जबकि E और U स्वर हैं।", "'S' ବ୍ୟଞ୍ଜନ, କିନ୍ତୁ E ଓ U ସ୍ୱର ଅଟନ୍ତି।"],
+        ["L, N, O", "O", ["L", "N", "O"], "'O' स्वर है, जबकि L और N व्यंजन हैं।", "'O' ସ୍ୱର, କିନ୍ତୁ L ଓ N ବ୍ୟଞ୍ଜନ ଅଟନ୍ତି।"],
+        ["F, K, t", "t", ["F", "K", "t"], "'t' छोटा अक्षर है, जबकि F और K बड़े हैं।", "'t' ଛୋଟ ଅକ୍ଷର, କିନ୍ତୁ F ଓ K ବଡ଼ ଅଟନ୍ତି।"],
+        ["c, r, M", "M", ["c", "r", "M"], "'M' बड़ा अक्षर है, जबकि c और r छोटे हैं।", "'M' ବଡ଼ ଅକ୍ଷର, କିନ୍ତୁ c ଓ r ଛୋଟ ଅଟନ୍ତି।"]
+      ].forEach(([vis, ok, opts, rHi, rOr]) => {
+        list.push({
+          id: qid++, type: "odd", visualText: vis,
+          en: "Find the ODD letter out:",
+          hi: "इनमें से सबसे अलग अक्षर पहचानें:",
+          or: "ଏଥିରୁ ଅଲଗା ଅକ୍ଷରଟି ବାଛନ୍ତୁ:",
+          opts, ok,
+          rightHi: `शाबाश! ${rHi}`,
+          wrongHi: `ध्यान दें! ${rHi}`,
+          rightOr: `ଶାବାସ୍! ${rOr}`,
+          wrongOr: `ଧ୍ୟାନ ଦିଅନ୍ତୁ! ${rOr}`
+        });
+      });
+
+      // 8. No. of Vowels, Total Alphabet, Consonants (10 Qs)
+      [
+        ["How many TOTAL letters are in the English alphabet?", "अंग्रेज़ी वर्णमाला में कुल कितने अक्षर होते हैं?", "ଇଂରାଜୀ ବର୍ଣ୍ଣମାଳାରେ ମୋଟ କେତୋଟି ଅକ୍ଷର ଅଛି?", ["24", "26", "28"], "26", "A से Z तक कुल 26 अक्षर होते हैं।", "A ରୁ Z ପର୍ଯ୍ୟନ୍ତ ମୋଟ 26ଟି ଅକ୍ଷର ଅଛି।"],
+        ["How many VOWELS are in the English alphabet?", "अंग्रेज़ी वर्णमाला में कितने स्वर (Vowels) होते हैं?", "ଇଂରାଜୀ ବର୍ଣ୍ଣମାଳାରେ କେତୋଟି ସ୍ୱର (Vowels) ଅଛି?", ["4", "5", "6"], "5", "5 स्वर होते हैं: A, E, I, O, U।", "5ଟି ସ୍ୱର ଅଛି: A, E, I, O, U।"],
+        ["How many CONSONANTS are in the English alphabet?", "अंग्रेज़ी वर्णमाला में कितने व्यंजन (Consonants) होते हैं?", "ଇଂରାଜୀ ବର୍ଣ୍ଣମାଳାରେ କେତୋଟି ବ୍ୟଞ୍ଜନ (Consonants) ଅଛି?", ["20", "21", "22"], "21", "26 − 5 स्वर = 21 व्यंजन होते हैं।", "26 − 5 ସ୍ୱର = 21ଟି ବ୍ୟଞ୍ଜନ ଅଛି।"],
+        ["How many Vowels are in the word 'BOOK'?", "'BOOK' शब्द में कितने स्वर (Vowels) हैं?", "'BOOK' ଶବ୍ଦରେ କେତୋଟି ସ୍ୱର (Vowels) ଅଛି?", ["1", "2 (O, O)", "3"], "2 (O, O)", "'B-O-O-K' में दो स्वर (O, O) हैं।", "'B-O-O-K' ରେ ଦୁଇଟି ସ୍ୱର (O, O) ଅଛି।"],
+        ["How many Consonants are in the word 'CAT'?", "'CAT' शब्द में कितने व्यंजन (Consonants) हैं?", "'CAT' ଶବ୍ଦରେ କେତୋଟି ବ୍ୟଞ୍ଜନ (Consonants) ଅଛି?", ["1", "2 (C, T)", "3"], "2 (C, T)", "'C-A-T' में C और T दो व्यंजन हैं।", "'C-A-T' ରେ C ଏବଂ T ଦୁଇଟି ବ୍ୟଞ୍ଜନ ଅଛି।"],
+        ["How many Vowels are in the word 'APPLE'?", "'APPLE' शब्द में कितने स्वर (Vowels) हैं?", "'APPLE' ଶବ୍ଦରେ କେତୋଟି ସ୍ୱର (Vowels) ଅଛି?", ["1", "2 (A, E)", "3"], "2 (A, E)", "'A-P-P-L-E' में A और E दो स्वर हैं।", "'A-P-P-L-E' ରେ A ଏବଂ E ଦୁଇଟି ସ୍ୱର ଅଛି।"],
+        ["How many Consonants are in the word 'SUN'?", "'SUN' शब्द में कितने व्यंजन (Consonants) हैं?", "'SUN' ଶବ୍ଦରେ କେତୋଟି ବ୍ୟଞ୍ଜନ (Consonants) ଅଛି?", ["1", "2 (S, N)", "3"], "2 (S, N)", "'S-U-N' में S और N दो व्यंजन हैं।", "'S-U-N' ରେ S ଏବଂ N ଦୁଇଟି ବ୍ୟଞ୍ଜନ ଅଛି।"],
+        ["How many Vowels are in the word 'INDIA'?", "'INDIA' शब्द में कितने स्वर (Vowels) हैं?", "'INDIA' ଶବ୍ଦରେ କେତୋଟି ସ୍ୱର (Vowels) ଅଛି?", ["2", "3 (I, I, A)", "4"], "3 (I, I, A)", "'I-N-D-I-A' में तीन स्वर (I, I, A) हैं।", "'I-N-D-I-A' ରେ ତିନୋଟି ସ୍ୱର (I, I, A) ଅଛି।"],
+        ["How many TOTAL letters are in the word 'SCHOOL'?", "'SCHOOL' शब्द में कुल कितने अक्षर हैं?", "'SCHOOL' ଶବ୍ଦରେ ମୋଟ କେତୋଟି ଅକ୍ଷର ଅଛି?", ["5", "6", "7"], "6", "'S-C-H-O-O-L' में कुल 6 अक्षर हैं।", "'S-C-H-O-O-L' ରେ ମୋଟ 6ଟି ଅକ୍ଷର ଅଛି।"],
+        ["How many Consonants are in the word 'MILK'?", "'MILK' शब्द में कितने व्यंजन (Consonants) हैं?", "'MILK' ଶବ୍ଦରେ କେତୋଟି ବ୍ୟଞ୍ଜନ (Consonants) ଅଛି?", ["2", "3 (M, L, K)", "4"], "3 (M, L, K)", "'M-I-L-K' में M, L और K तीन व्यंजन हैं।", "'M-I-L-K' ରେ M, L ଓ K ତିନୋଟି ବ୍ୟଞ୍ଜନ ଅଛି।"]
+      ].forEach(([en, hi, or, opts, ok, expHi, expOr]) => {
+        list.push({
+          id: qid++, type: "count", en, hi, or, opts, ok,
+          rightHi: `शाबाश! ${expHi}`,
+          wrongHi: `याद रखें! ${expHi}`,
+          rightOr: `ଶାବାସ୍! ${expOr}`,
+          wrongOr: `ମନେରଖନ୍ତୁ! ${expOr}`
+        });
+      });
+
+      return list;
+    }
+
+    const QUIZZES = buildLetterQuizzes();
+
+    function getInitialLang() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem("e4a_lang", urlLang); } catch (e) {}
+          return urlLang;
+        }
+      } catch (e) {}
+      try {
+        const saved = localStorage.getItem("e4a_lang");
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (e) {}
+      return "hi";
+    }
+
+    const state = { lang: getInitialLang(), selectedIndex: 0, quizFilter: "all", quizIndex: 0, answers: {} };
+
+    const langHiBtn = document.getElementById("lang-hi");
+    const langOrBtn = document.getElementById("lang-or");
+    const homeLinkEl = document.getElementById("home-link");
+    const homeLabelEl = document.getElementById("home-label");
+    const jumpL2 = document.getElementById("jump-l2");
+    const jumpL3 = document.getElementById("jump-l3");
+    const lessonKickerEl = document.getElementById("lesson-kicker");
+    const lessonTitleLocalEl = document.getElementById("lesson-title-local");
+    const defLocalEl = document.getElementById("def-local");
+    const box1Lbl = document.getElementById("box1-lbl");
+    const box2Lbl = document.getElementById("box2-lbl");
+    const box3Lbl = document.getElementById("box3-lbl");
+    const tapPromptEl = document.getElementById("tap-prompt");
+    const chipsContainer = document.getElementById("chips-container");
+    const exampleCardEl = document.getElementById("example-card");
+    const exKickerEl = document.getElementById("ex-kicker");
+    const exSentenceEl = document.getElementById("ex-sentence");
+    const exLocalEl = document.getElementById("ex-local");
+    const exPillsEl = document.getElementById("ex-pills");
+    const azPairGridEl = document.getElementById("az-pair-grid");
+    const exDailyTitleEl = document.getElementById("ex-daily-title");
+    const exDailyListEl = document.getElementById("ex-daily-list");
+
+    const quizKickerEl = document.getElementById("quiz-kicker");
+    const quizCounterEl = document.getElementById("quiz-counter");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizFiltersEl = document.getElementById("quiz-filters");
+    const quizBarEl = document.getElementById("quiz-bar");
+    const quizVisualEl = document.getElementById("quiz-visual");
+    const quizEnEl = document.getElementById("quiz-en");
+    const quizLocalEl = document.getElementById("quiz-local");
+    const quizOptionsEl = document.getElementById("quiz-options");
+    const quizFeedbackEl = document.getElementById("quiz-feedback");
+    const quizPrevBtn = document.getElementById("quiz-prev");
+    const quizNextBtn = document.getElementById("quiz-next");
+    const quizTypeBadgeEl = document.getElementById("quiz-type-badge");
+
+    function getFilteredQuizzes() {
+      if (state.quizFilter === "all") return QUIZZES;
+      return QUIZZES.filter((q) => q.type === state.quizFilter);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      try { localStorage.setItem("e4a_lang", lang); } catch (e) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (e) {}
+      render();
+    }
+
+    langHiBtn.addEventListener("click", () => setLanguage("hi"));
+    langOrBtn.addEventListener("click", () => setLanguage("or"));
+    quizPrevBtn.addEventListener("click", () => { if (state.quizIndex > 0) { state.quizIndex -= 1; render(); } });
+    quizNextBtn.addEventListener("click", () => {
+      const list = getFilteredQuizzes();
+      if (state.quizIndex < list.length - 1) { state.quizIndex += 1; render(); }
+    });
+
+    function render() {
+      const ui = UI_TEXT[state.lang];
+      const isHi = state.lang === "hi";
+      const cur = DATA[state.selectedIndex];
+
+      langHiBtn.className = `px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors ${isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+      langOrBtn.className = `px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors ${!isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+      langHiBtn.setAttribute("aria-pressed", String(isHi));
+      langOrBtn.setAttribute("aria-pressed", String(!isHi));
+
+      homeLinkEl.href = `../index.html?lang=${state.lang}&level=1`;
+      jumpL2.href = `../l2/basics_L2.html?lang=${state.lang}`;
+      jumpL3.href = `../l3/basics_L3.html?lang=${state.lang}`;
+      homeLabelEl.textContent = ui.homeLabel;
+      lessonKickerEl.textContent = ui.lessonKicker;
+      lessonTitleLocalEl.textContent = ui.lessonTitleLocal;
+      defLocalEl.innerHTML = ui.defLocalHtml;
+      box1Lbl.textContent = ui.box1;
+      box2Lbl.textContent = ui.box2;
+      box3Lbl.textContent = ui.box3;
+      tapPromptEl.textContent = ui.tapPrompt;
+      quizKickerEl.textContent = ui.quizKicker;
+
+      chipsContainer.innerHTML = "";
+      DATA.forEach((item, idx) => {
+        const active = idx === state.selectedIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = `chip-btn min-h-[54px] px-1 py-1.5 rounded-[16px] border-2 border-navy font-extrabold leading-tight flex flex-col items-center justify-center cursor-pointer ${active ? "shadow-md scale-[1.03]" : "bg-white text-navy hover:bg-blue-50"}`;
+        btn.style.backgroundColor = active ? item.bg : "#FFFFFF";
+        btn.innerHTML = `<span class="text-[11.5px] sm:text-[13.5px] text-navy">${item.en}</span><span class="text-[10px] sm:text-[11px] font-bold text-slateBlue">${isHi ? item.hi : item.or}</span>`;
+        btn.addEventListener("click", () => { state.selectedIndex = idx; render(); });
+        chipsContainer.appendChild(btn);
+      });
+
+      exampleCardEl.style.backgroundColor = cur.bg;
+      exKickerEl.textContent = `${cur.kickerEn} · ${isHi ? cur.kickerHi : cur.kickerOr}`;
+      exSentenceEl.innerHTML = `${cur.pre}<span class="inline-block bg-white text-brandBlue rounded-[10px] px-2.5 py-0.5 mx-0.5 shadow-sm">${cur.highlight}</span>${cur.post}`;
+      exLocalEl.textContent = isHi ? cur.hiSentence : cur.orSentence;
+
+      exPillsEl.innerHTML = "";
+      cur.pills.forEach((p) => {
+        const pill = document.createElement("span");
+        pill.className = "inline-flex items-center bg-white text-navy rounded-full px-3 py-1 text-[11.5px] sm:text-[12.5px] font-bold shadow-sm border border-navy/10";
+        pill.textContent = `${p.en} · ${isHi ? p.hi : p.or}`;
+        exPillsEl.appendChild(pill);
+      });
+
+      // Render all 26 Aa–Zz pairs cleanly in Cap / Small tab
+      if (cur.showAZGrid) {
+        const vowels = new Set(["A", "E", "I", "O", "U"]);
+        azPairGridEl.className = "grid grid-cols-6 sm:grid-cols-7 gap-1.5 pt-1";
+        azPairGridEl.innerHTML = "";
+        for (let i = 0; i < 26; i++) {
+          const cap = String.fromCharCode(65 + i);
+          const sm = String.fromCharCode(97 + i);
+          const isV = vowels.has(cap);
+          const tile = document.createElement("div");
+          tile.className = `rounded-xl py-1.5 px-1 border text-center shadow-xs flex items-baseline justify-center gap-0.5 ${
+            isV ? "bg-[#FFF4DB] border-amber-300" : "bg-white border-navy/15"
+          }`;
+          tile.innerHTML = `<span class="text-[16px] sm:text-[18px] font-extrabold text-navy leading-none">${cap}</span><span class="text-[15px] sm:text-[17px] font-bold text-brandBlue leading-none">${sm}</span>`;
+          azPairGridEl.appendChild(tile);
+        }
+      } else {
+        azPairGridEl.className = "hidden";
+        azPairGridEl.innerHTML = "";
+      }
+
+      exDailyTitleEl.textContent = cur.dailyTitle[state.lang];
+      exDailyListEl.innerHTML = "";
+      cur.dailyExamples.forEach((ex) => {
+        const row = document.createElement("div");
+        row.className = "text-[13px] sm:text-[14px] leading-snug";
+        row.innerHTML = `<span class="font-extrabold text-navy">• ${ex.en}</span> <span class="font-medium text-slateBlue">— ${isHi ? ex.hi : ex.or}</span>`;
+        exDailyListEl.appendChild(row);
+      });
+
+      // Render 8-Type Quiz Filters
+      quizFiltersEl.innerHTML = "";
+      ["all", "match", "missing", "begin", "order", "pos", "vc", "odd", "count"].forEach((fId) => {
+        const isAct = state.quizFilter === fId;
+        const fBtn = document.createElement("button");
+        fBtn.type = "button";
+        fBtn.textContent = ui.filters[fId];
+        fBtn.className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold border-[1.5px] border-navy transition-colors cursor-pointer ${isAct ? "bg-navy text-brandYellow" : "bg-white text-navy hover:bg-blue-50"}`;
+        fBtn.addEventListener("click", () => { state.quizFilter = fId; state.quizIndex = 0; render(); });
+        quizFiltersEl.appendChild(fBtn);
+      });
+
+      // Render Active Quiz Question
+      const list = getFilteredQuizzes();
+      if (state.quizIndex >= list.length) state.quizIndex = 0;
+      const q = list[state.quizIndex];
+      const chosen = state.answers[q.id] || "";
+
+      const totalScore = QUIZZES.reduce((acc, item) => acc + (state.answers[item.id] === item.ok ? 1 : 0), 0);
+      quizCounterEl.textContent = `Question ${state.quizIndex + 1} / ${list.length}`;
+      quizScoreEl.textContent = `⭐ ${totalScore} / ${QUIZZES.length}`;
+      quizBarEl.style.width = `${Math.round(((state.quizIndex + 1) / list.length) * 100)}%`;
+      quizTypeBadgeEl.textContent = ui.typeNames[q.type];
+
+      if (q.icon && q.visualText) {
+        quizVisualEl.className = "rounded-2xl bg-[#F4F8FF] border border-blue-200 p-3 flex flex-col items-center justify-center text-center gap-1";
+        quizVisualEl.innerHTML = `<div class="text-5xl leading-none select-none">${q.icon}</div><div class="text-2xl font-extrabold tracking-widest text-navy">${q.visualText}</div>`;
+      } else if (q.visualText) {
+        quizVisualEl.className = "rounded-2xl bg-[#FFF8DB] border border-amber-300 px-4 py-3 flex flex-col items-center justify-center text-center";
+        quizVisualEl.innerHTML = `<div class="text-2xl sm:text-3xl font-extrabold tracking-widest text-navy">${q.visualText}</div>`;
+      } else {
+        quizVisualEl.className = "hidden";
+        quizVisualEl.innerHTML = "";
+      }
+
+      quizEnEl.textContent = q.en;
+      quizLocalEl.textContent = isHi ? q.hi : q.or;
+
+      quizOptionsEl.innerHTML = "";
+      q.opts.forEach((opt) => {
+        const isSelected = chosen === opt;
+        const isCorrect = isSelected && opt === q.ok;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt;
+        btn.className = `quiz-btn w-full min-h-[44px] px-3.5 py-2 rounded-[14px] border-2 border-navy text-[15px] sm:text-[16px] font-extrabold text-left cursor-pointer ${
+          isSelected ? (isCorrect ? "bg-[#2EC4B6] text-navy shadow-inner" : "bg-brandYellow text-navy shadow-inner") : "bg-[#F2F6FF] text-navy hover:bg-[#E1ECFF]"
+        }`;
+        btn.addEventListener("click", () => { state.answers[q.id] = opt; render(); });
+        quizOptionsEl.appendChild(btn);
+      });
+
+      if (chosen === "") {
+        quizFeedbackEl.className = "hidden";
+        quizFeedbackEl.textContent = "";
+      } else if (chosen === q.ok) {
+        quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-mintText bg-mintBg leading-snug animate-pop rounded-[12px] px-3 py-2";
+        quizFeedbackEl.textContent = isHi ? q.rightHi : q.rightOr;
+      } else {
+        quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-amberText bg-amberBg leading-snug animate-pop rounded-[12px] px-3 py-2";
+        quizFeedbackEl.textContent = isHi ? q.wrongHi : q.wrongOr;
+      }
+
+      quizPrevBtn.textContent = ui.prevBtn;
+      quizNextBtn.textContent = ui.nextBtn;
+      quizPrevBtn.disabled = state.quizIndex === 0;
+      quizNextBtn.disabled = state.quizIndex === list.length - 1;
+      quizPrevBtn.className = `px-3.5 py-1.5 rounded-xl border-[1.5px] text-[12px] font-extrabold ${quizPrevBtn.disabled ? "border-slate-300 bg-slate-100 text-slate-400 cursor-not-allowed" : "border-navy bg-white text-navy hover:bg-blue-50 cursor-pointer"}`;
+      quizNextBtn.className = `px-3.5 py-1.5 rounded-xl border-[1.5px] text-[12px] font-extrabold ${quizNextBtn.disabled ? "border-slate-300 bg-slate-100 text-slate-400 cursor-not-allowed" : "border-navy bg-navy text-brandYellow cursor-pointer"}`;
+    }
+
+    loadBrandLogo();
+    render();
+  </script>
+</body>
+</html>
