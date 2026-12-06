@@ -1,0 +1,2929 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <style id="e4a-critical-bg">
+    html, body { background-color: #DCEBFF !important; margin: 0; }
+    @view-transition { navigation: auto; }
+    #ref-drawer.hidden, #quiz-card.hidden { display: none !important; }
+  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Perfect &amp; Perfect Continuous Tenses (Level 3 · Advanced) – E4A Study Class</title>
+
+  <!-- Load Tailwind CSS for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Baloo 2, Noto Sans Devanagari (Hindi), and Noto Sans Oriya (Odia) fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["'Baloo 2'", "'Noto Sans Devanagari'", "'Noto Sans Oriya'", "system-ui", "sans-serif"],
+          },
+          colors: {
+            navy: "#1B2A4E",
+            slateBlue: "#3A4A72",
+            skyBg: "#E8F3FF",
+            brandBlue: "#2F6BFF",
+            sunny: "#FFD23F",
+            warmOrange: "#D9531E",
+            mintOk: "#2EC4B6",
+            softAmber: "#FDE68A",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Unified E4A layout: instant paint on #DCEBFF with zero blank-screen flicker */
+    html, body {
+      background-color: #DCEBFF;
+    }
+    body {
+      opacity: 1;
+      transition: none;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.18s ease-out;
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .acc-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
+
+  <!-- Main 9:16 Tenses Level 3 Container -->
+  <main
+    class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl border-2 border-white/80 p-4 sm:p-6 flex flex-col gap-3.5 overflow-hidden"
+    aria-label="Perfect and Perfect Continuous Tenses Level 3 Interactive Lesson"
+  >
+    <!-- Header Section: Brand Logo & Author on Left, Toggle + Home Stacked on Right -->
+    <header class="flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-white"
+          aria-label="E4A Study Class logo"
+        >
+          <img
+            id="brand-logo"
+            src="../assets/logo.png?v=2"
+            alt="E4A Study Class logo"
+            class="w-full h-full object-cover"
+          />
+          <svg
+            id="logo-fallback"
+            viewBox="0 0 80 80"
+            class="hidden w-14 h-14 sm:w-16 sm:h-16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="40" cy="40" r="36" fill="#E8F3FF" />
+            <path d="M18 32L40 20L62 32L40 44L18 32Z" fill="#2F6BFF" />
+            <path d="M26 38V50C26 53 32 57 40 57C48 57 54 53 54 50V38" stroke="#1B2A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="62" cy="44" r="3.5" fill="#FFD23F" />
+            <path d="M62 32V42" stroke="#1B2A4E" stroke-width="2.5" stroke-linecap="round" />
+            <text x="40" y="71" text-anchor="middle" fill="#1B2A4E" font-size="13" font-weight="800" font-family="Baloo 2, sans-serif">E4A</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-col min-w-0">
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight text-navy truncate">
+            E4A Study Class
+          </h1>
+          <p class="text-[12px] sm:text-[14px] leading-snug">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Action Stack: Hindi/Odia Toggle on Top, Home Button Below -->
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <div
+          class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            id="btn-lang-hi"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="true"
+          >
+            हिन्दी
+          </button>
+          <button
+            id="btn-lang-or"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="false"
+          >
+            ଓଡ଼ିଆ
+          </button>
+        </div>
+
+        <a
+          id="btn-home-link"
+          href="../index.html?lang=hi&level=3"
+          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy whitespace-nowrap"
+          aria-label="Back to Home"
+        >
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+          </svg>
+          <span id="btn-home-label">Home · होम</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Lesson Title Banner (Clear Heading Covering Both Perfect & Perfect Continuous) -->
+    <section class="bg-brandBlue rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col gap-1 shadow-sm">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-eyebrow" class="text-[14px] sm:text-[16px] font-bold text-sunny leading-tight">
+          Level 3 · Advanced · उच्च स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <a id="jump-l1" href="../l1/tenses_L1.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L1</a>
+          <a id="jump-l2" href="../l2/tenses_L2.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L2</a>
+          <span class="bg-sunny text-navy px-2 py-0.5 rounded-full">L3</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-0.5 mt-0.5">
+        <span class="text-[28px] sm:text-[36px] font-extrabold leading-tight">Perfect &amp; Perfect Continuous</span>
+        <span id="lesson-local-title" class="text-[20px] sm:text-[24px] font-extrabold text-sunny/95 leading-tight">पूर्ण व पूर्ण अपूर्ण काल</span>
+      </div>
+    </section>
+
+    <!-- Clean Overview: Side-by-Side Comparison + Key Rule & Memory Trick -->
+    <section class="bg-white rounded-[24px] p-4 sm:px-5 sm:py-4 flex flex-col gap-2.5 shadow-sm">
+      <div class="flex flex-col gap-1">
+        <p id="def-en" class="text-[15.5px] sm:text-[17px] font-bold leading-snug text-navy"></p>
+        <p id="def-local" class="text-[14px] sm:text-[15.5px] font-medium leading-snug text-slateBlue"></p>
+      </div>
+
+      <!-- Clear 2-Card Comparison: Perfect vs Perfect Continuous -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-[#E6F0FF] border border-blue-200 rounded-2xl px-3 py-2.5 text-xs sm:text-[13.5px] leading-snug">
+          <div id="cmp-perf-title" class="text-[10.5px] font-extrabold text-[#1D4ED8] uppercase tracking-wide">
+            PERFECT · पूर्ण काल
+          </div>
+          <strong class="font-extrabold text-navy block mt-0.5">I have studied.</strong>
+          <span id="cmp-perf-sub" class="text-[11px] font-semibold text-slateBlue block">मैं पढ़ चुका हूँ।</span>
+          <span class="text-[10.5px] font-extrabold text-[#1D4ED8] block mt-0.5">has/have/had/will have + V3</span>
+        </div>
+        <div class="bg-[#DDF7F1] border border-teal-200 rounded-2xl px-3 py-2.5 text-xs sm:text-[13.5px] leading-snug">
+          <div id="cmp-pc-title" class="text-[10.5px] font-extrabold text-[#0B6B5D] uppercase tracking-wide">
+            PERFECT CONT. · पूर्ण अपूर्ण
+          </div>
+          <strong class="font-extrabold text-navy block mt-0.5">I have been studying.</strong>
+          <span id="cmp-pc-sub" class="text-[11px] font-semibold text-slateBlue block">मैं सुबह से पढ़ रहा हूँ।</span>
+          <span class="text-[10.5px] font-extrabold text-[#0B6B5D] block mt-0.5">... + been + V1-ing (since/for)</span>
+        </div>
+      </div>
+
+      <!-- Key Rule & Memory Trick Box -->
+      <div class="bg-[#FFF8DB] border border-amber-200 rounded-2xl px-3.5 py-2.5 flex flex-col gap-1.5">
+        <div class="flex flex-col gap-0.5">
+          <div id="key-rule-en" class="text-[13px] font-extrabold text-navy leading-snug"></div>
+          <div id="key-rule-local" class="text-[12.5px] font-semibold text-[#8A4B08] leading-snug"></div>
+        </div>
+        <div class="border-t border-amber-200/80 pt-1.5 flex flex-col gap-0.5">
+          <div id="memory-trick-en" class="text-[12.5px] font-extrabold text-navy leading-snug"></div>
+          <div id="memory-trick-local" class="text-[12.5px] font-semibold text-slateBlue leading-snug"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Clear Top Navigation Pill Tabs: Pres. Perf. | Past Perf. | Fut. Perf. | Perf. Cont. -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-[14.5px] sm:text-[16px] font-bold text-navy"></div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="tablist" aria-label="Perfect and Perfect Continuous Navigation">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Main Dynamic Tab Body -->
+    <div id="tab-content" class="flex flex-col gap-3.5 min-h-[420px]" aria-live="polite"></div>
+
+    <!-- Collapsible Reference Drawer: 20 Everyday V3 Verbs & Common Mistakes Clinic -->
+    <details id="ref-drawer" class="hidden bg-white rounded-[24px] px-4 sm:px-5 py-3.5 shadow-sm border border-blue-200">
+      <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
+        <span id="ref-drawer-title" class="text-[13px] sm:text-[14px] font-extrabold uppercase tracking-wide text-brandBlue">
+          📖 20 Everyday V3 Verbs &amp; Common Mistakes Clinic
+        </span>
+        <span class="acc-chevron text-navy font-extrabold transition-transform duration-200">▾</span>
+      </summary>
+      <div id="ref-drawer-body" class="flex flex-col gap-3 mt-3"></div>
+    </details>
+
+    <!-- Interactive Quick Quiz Card (8 per Tab · or Full 32-Question Mixed Mode) -->
+    <section
+      id="quiz-card"
+      class="hidden bg-white rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-3 shadow-sm"
+      aria-label="Interactive Quick Quiz"
+    >
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div>
+          <div id="quiz-eyebrow" class="text-[12px] font-extrabold text-warmOrange tracking-widest uppercase">
+            QUICK QUIZ · अभ्यास प्रश्न
+          </div>
+          <div id="quiz-progress-text" class="text-xs font-bold text-slateBlue">Question 1 / 8</div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="btn-quiz-mode"
+            type="button"
+            class="px-2.5 py-1 rounded-full border-[1.5px] border-navy bg-[#F2F6FF] hover:bg-blue-100 text-navy text-[11px] font-extrabold transition-colors"
+          >
+            Mix All (32)
+          </button>
+          <span id="quiz-streak-pill" class="inline-flex items-center gap-1 bg-[#FFF4DB] text-[#9A5B00] border border-amber-300 text-xs font-extrabold px-2 py-1 rounded-full">
+            🔥 0
+          </span>
+          <span id="quiz-stars-pill" class="inline-flex items-center gap-0.5 bg-[#E6F0FF] text-navy border border-blue-200 text-xs font-extrabold px-2 py-1 rounded-full">
+            ⭐ 0/8
+          </span>
+        </div>
+      </div>
+
+      <!-- Visual Progress Bar -->
+      <div class="w-full h-2 bg-blue-100 rounded-full overflow-hidden">
+        <div id="quiz-progress-bar" class="h-full bg-brandBlue transition-all duration-300 rounded-full" style="width: 0%;"></div>
+      </div>
+
+      <!-- Dynamic Quiz Body -->
+      <div id="quiz-body" class="flex flex-col gap-2.5"></div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * E4A STUDY CLASS – L3 PERFECT & PERFECT CONTINUOUS TENSES
+     * - Standard Hindi (पूर्ण काल / पूर्ण अपूर्ण काल) & Odia (ସମ୍ପନ୍ନ କାଳ / ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ କାଳ)
+     * - Zero non-standard words ("जारी काल" removed completely)
+     * - Clean top design (no intro notes, no progress counters)
+     * - 32 Daily-Life Conversations (8 per tab across all 4 tabs)
+     * - 32 Quick Interactive Practice Checkpoints (8 per tab)
+     * - 32 Quick Quiz Questions (8 per tab + 1-tap Full 32 Mixed Mode)
+     * =========================================================================
+     */
+    const UI = {
+      homeLabel: { hi: "Home · होम", or: "Home · ହୋମ୍" },
+      eyebrow: { hi: "Level 3 · Advanced · उच्च स्तर", or: "Level 3 · Advanced · ଉଚ୍ଚ ସ୍ତର" },
+      localTitle: { hi: "पूर्ण व पूर्ण अपूर्ण काल", or: "ସମ୍ପନ୍ନ ଓ ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ କାଳ" },
+      def: {
+        en: "Perfect Tense shows a completed action (V3). Perfect Continuous shows an action that started earlier and continued over a period of time (been + V1-ing).",
+        hi: "Perfect Tense (पूर्ण काल) बताता है कि काम पूरा हो चुका है (V3)। Perfect Continuous (पूर्ण अपूर्ण काल) बताता है कि काम पहले शुरू होकर कुछ समय से हो रहा है, हो रहा था, या हो रहा होगा (been + V1-ing)।",
+        or: "Perfect Tense (ସମ୍ପନ୍ନ କାଳ) ବୁଝାଏ ଯେ କାମଟି ଶେଷ ହୋଇସାରିଛି (V3)। Perfect Continuous (ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ କାଳ) ବୁଝାଏ ଯେ କାମ ପୂର୍ବରୁ ଆରମ୍ଭ ହୋଇ କିଛି ସମୟ ଧରି ଚାଲିଛି, ଚାଲିଥିଲା ବା ଚାଲିଥିବ (been + V1-ing)।",
+      },
+      cmpPerfTitle: { hi: "PERFECT · पूर्ण काल", or: "PERFECT · ସମ୍ପନ୍ନ କାଳ" },
+      cmpPerfSub: { hi: "मैं पढ़ चुका हूँ।", or: "ମୁଁ ପଢ଼ିସାରିଛି।" },
+      cmpPcTitle: { hi: "PERFECT CONT. · पूर्ण अपूर्ण", or: "PERFECT CONT. · ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ" },
+      cmpPcSub: { hi: "मैं सुबह से पढ़ रहा हूँ।", or: "ମୁଁ ସକାଳୁ ପଢ଼ୁଛି।" },
+      keyRule: {
+        en: "Key Rule: Perfect always uses V3 (3rd form). Perfect Continuous always uses been + V1-ing (with since / for).",
+        hi: "हमेशा याद रखें: Perfect (पूर्ण काल) में हमेशा V3 (क्रिया का तीसरा रूप) और Perfect Continuous (पूर्ण अपूर्ण काल) में हमेशा been + V1-ing (since / for के साथ) लगता है।",
+        or: "ସବୁବେଳେ ମନେରଖନ୍ତୁ: Perfect (ସମ୍ପନ୍ନ କାଳ) ରେ V3 (ତୃତୀୟ ରୂପ) ଏବଂ Perfect Continuous (ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ) ରେ been + V1-ing (since / for ସହ) ବସେ।",
+      },
+      memoryTrick: {
+        en: 'Memory Trick: "Perfect = completed (V3)" · "Perfect Continuous = started earlier + still in progress with time (been + V1-ing)".',
+        hi: 'याद रखने का तरीका: "पूर्ण = काम पूरा हो चुका (V3)" · "पूर्ण अपूर्ण = पहले से शुरू होकर समय के साथ हो रहा है (been + V1-ing)"।',
+        or: 'ମନେରଖିବା ଉପାୟ: "ସମ୍ପନ୍ନ = କାମ ସରିଯାଇଛି (V3)" · "ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ = ପୂର୍ବରୁ ଆରମ୍ଭ ହୋଇ ସମୟ ସହ ଚାଲିଛି (been + V1-ing)"।',
+      },
+      tapPrompt: {
+        en: "Step-by-step learning — pick a tense:",
+        hi: "कदम-दर-कदम सीखने के लिए एक काल चुनें:",
+        or: "ଧୀରେ ଧୀରେ ଶିଖିବା ପାଇଁ ଗୋଟିଏ କାଳ ବାଛନ୍ତୁ:",
+      },
+      refDrawer: {
+        en: "20 Everyday V3 Verb Forms & Common Mistakes Clinic",
+        hi: "20 रोज़मर्रा की V3 क्रियाएँ और आम गलतियाँ",
+        or: "20 ଦୈନନ୍ଦିନ V3 କ୍ରିୟା ଓ ସାଧାରଣ ଭୁଲ୍",
+      },
+      sections: {
+        concept: { en: "A. Understand the Concept", hi: "A. अवधारणा समझें", or: "A. ଧାରଣା ବୁଝନ୍ତୁ" },
+        uses: { en: "B. When & Why We Use It", hi: "B. इसका उपयोग कब और क्यों करें", or: "B. ଏହା କେବେ ଓ କାହିଁକି ବ୍ୟବହାର କରିବା" },
+        structures: { en: "C. 4 Sentence Forms & Rules", hi: "C. वाक्य के 4 रूप और नियम", or: "C. ବାକ୍ୟର 4ଟି ରୂପ ଓ ନିୟମ" },
+        extraRules: { en: "Clear Comparisons & Key Notes", hi: "आसान तुलना और ज़रूरी बातें", or: "ସରଳ ତୁଳନା ଓ ଜରୁରୀ କଥା" },
+        dialogues: { en: "D. Daily-Life Conversations (8)", hi: "D. रोज़मर्रा की बातचीत (8)", or: "D. ଦୈନନ୍ଦିନ କଥାବାର୍ତ୍ତା (8)" },
+        clues: { en: "E. Time Expressions & Clue Words", hi: "E. समय बताने वाले शब्द (Clue Words)", or: "E. ସମୟ ସୂଚକ ଶବ୍ଦ (Clue Words)" },
+        inlinePractice: { en: "F. Quick Interactive Practice (8)", hi: "F. तुरंत अभ्यास करें (8)", or: "F. ତୁରନ୍ତ ଅଭ୍ୟାସ କରନ୍ତୁ (8)" },
+      },
+      forms: [
+        { id: "pos", en: "Positive (+)", hi: "हाँ (+)", or: "ହଁ (+)" },
+        { id: "neg", en: "Negative (-)", hi: "नहीं (-)", or: "ନା (-)" },
+        { id: "yn", en: "Yes/No (?)", hi: "क्या...?", or: "କି...?" },
+        { id: "wh", en: "WH-Ask (?)", hi: "WH सवाल", or: "WH ପ୍ରଶ୍ନ" },
+      ],
+      dlgFilters: [
+        { id: "all", en: "All", hi: "सभी", or: "ସବୁ" },
+        { id: "pos", en: "Positive", hi: "हाँ", or: "ହଁ" },
+        { id: "neg", en: "Negative", hi: "नहीं", or: "ନା" },
+        { id: "yn", en: "Yes/No", hi: "क्या..?", or: "କି..?" },
+        { id: "wh", en: "WH-?", hi: "WH-?", or: "WH-?" },
+      ],
+      quiz: {
+        eyebrowTab: { hi: "QUICK QUIZ (8) · इस पाठ का अभ्यास", or: "QUICK QUIZ (8) · ଏହି ପାଠର ଅଭ୍ୟାସ" },
+        eyebrowMixed: { hi: "MEGA MIXED QUIZ (32) · सभी L3 काल मिलाकर", or: "MEGA MIXED QUIZ (32) · ସମସ୍ତ L3 କାଳ ମିଶ୍ରିତ" },
+        btnToMixed: { hi: "Mix All (32)", or: "Mix All (32)" },
+        btnToTab: { hi: "Tab Only (8)", or: "Tab Only (8)" },
+        typeLabels: {
+          mcq: { en: "Multiple Choice", hi: "सही विकल्प चुनें", or: "ସଠିକ୍ ଉତ୍ତର ବାଛନ୍ତୁ" },
+          fill: { en: "Fill in the Blank", hi: "खाली जगह भरें", or: "ଖାଲି ସ୍ଥାନ ପୂରଣ କରନ୍ତୁ" },
+          tf: { en: "Correct or Incorrect?", hi: "सही या गलत?", or: "ଠିକ୍ ନା ଭୁଲ୍?" },
+          structure: { en: "Choose Correct Structure", hi: "सही वाक्य संरचना चुनें", or: "ସଠିକ୍ ବାକ୍ୟ ଗଠନ ବାଛନ୍ତୁ" },
+          mistake: { en: "Identify & Fix Mistake", hi: "गलती पहचानें और सुधारें", or: "ଭୁଲ୍ ଚିହ୍ନନ୍ତୁ ଓ ସୁଧାରନ୍ତୁ" },
+          translate: { en: "Translate to English", hi: "अंग्रेज़ी में बदलें", or: "ଇଂରାଜୀରେ ଅନୁବାଦ କରନ୍ତୁ" },
+          dialogue: { en: "Complete Conversation", hi: "बातचीत पूरी करें", or: "କଥାବାର୍ତ୍ତା ପୂରଣ କରନ୍ତୁ" },
+          arrange: { en: "Arrange the Words", hi: "शब्द सही क्रम में रखें", or: "ଶବ୍ଦ ସଠିକ୍ କ୍ରମରେ ସଜାନ୍ତୁ" },
+        },
+        checkBtn: { en: "Check", hi: "जाँचें", or: "ଯାଞ୍ଚ କରନ୍ତୁ" },
+        clearBtn: { en: "Clear", hi: "साफ़", or: "ସଫା" },
+        nextBtn: { en: "Next Question →", hi: "अगला सवाल →", or: "ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ →" },
+        finishBtn: { en: "See My Score", hi: "मेरा स्कोर देखें", or: "ମୋ ସ୍କୋର ଦେଖନ୍ତୁ" },
+        retryWrong: { en: "Retry Wrong Ones", hi: "गलत सवाल फिर से करें", or: "ଭୁଲ୍ ପ୍ରଶ୍ନ ପୁଣି କରନ୍ତୁ" },
+        playAgain: { en: "Practice Again", hi: "फिर से अभ्यास करें", or: "ପୁଣି ଅଭ୍ୟାସ କରନ୍ତୁ" },
+        correctOpt: { en: "Correct ✓", hi: "सही ✓", or: "ଠିକ୍ ✓" },
+        incorrectOpt: { en: "Incorrect ✗", hi: "गलत ✗", or: "ଭୁଲ୍ ✗" },
+        tapWordsHint: { en: "Tap words below in order:", hi: "नीचे के शब्दों पर सही क्रम में टैप करें:", or: "ତଳେ ଥିବା ଶବ୍ଦଗୁଡ଼ିକୁ ସଠିକ୍ କ୍ରମରେ ଟ୍ୟାପ୍ କରନ୍ତୁ:" },
+        perfectMsg: {
+          en: "Brilliant! You got a full score on this Level 3 quiz!",
+          hi: "शानदार! आपने इस Level 3 क्विज़ के सभी सवाल बिल्कुल सही किए!",
+          or: "ଚମତ୍କାର! ଆପଣ ଏହି Level 3 କୁଇଜ୍‌ର ସବୁ ପ୍ରଶ୍ନ ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍ କଲେ!",
+        },
+        goodMsg: {
+          en: "Great effort! Retry the missed questions to master Perfect & Perfect Continuous Tenses.",
+          hi: "बहुत अच्छा प्रयास! छूटे हुए सवाल फिर से हल करके नियम पक्का करें।",
+          or: "ଭଲ ଚେଷ୍ଟା! ଭୁଲ୍ ହୋଇଥିବା ପ୍ରଶ୍ନଗୁଡ଼ିକୁ ପୁଣି କରି ନିୟମ ପକ୍କା କରନ୍ତୁ।",
+        },
+      },
+    };
+
+    /* =========================================================================
+       4 TENSE TABS:
+       0: Present Perfect (has/have + V3)
+       1: Past Perfect (had + V3)
+       2: Future Perfect (will have + V3)
+       3: Perfect Continuous (has/have/had/will have + been + V1-ing + since/for)
+       ========================================================================= */
+    const TENSE_TABS = [
+      /* -----------------------------------------------------------------------
+         TAB 0: PRESENT PERFECT TENSE
+         ----------------------------------------------------------------------- */
+      {
+        id: "pres_perf",
+        label: { en: "Pres. Perf.", hi: "पूर्ण वर्तमान", or: "ସମ୍ପନ୍ନ ବର୍ତ୍ତମାନ" },
+        cardBg: "#CFE4FF",
+        title: { en: "Present Perfect Tense", hi: "पूर्ण वर्तमान काल", or: "ସମ୍ପନ୍ନ ବର୍ତ୍ତମାନ କାଳ" },
+        quickFormula: "Sub + has/have + V3",
+        concept: {
+          what: {
+            en: "Present Perfect talks about an action that has finished, and its result is still important right now.",
+            hi: "Present Perfect (पूर्ण वर्तमान काल) उस काम के बारे में बताता है जो अभी-अभी या पहले पूरा हो चुका है, और उसका असर या नतीजा अभी मौजूद है।",
+            or: "Present Perfect (ସମ୍ପନ୍ନ ବର୍ତ୍ତମାନ କାଳ) ସେହି କାମ ବିଷୟରେ କହେ ଯାହା ଶେଷ ହୋଇସାରିଛି, ଏବଂ ତା'ର ଫଳାଫଳ ଏବେ ମଧ୍ୟ ରହିଛି।",
+          },
+          situation: {
+            en: "Real-life scene: Riya has finished her homework, so her desk is clean and she is free to play now!",
+            hi: "असली उदाहरण: रिया ने अपना होमवर्क पूरा कर लिया है (कर चुकी है), इसलिए अब वह खेलने के लिए आज़ाद है!",
+            or: "ବାସ୍ତବ ଉଦାହରଣ: ରିୟା ତା' ହୋମୱାର୍କ ସାରିସାରିଛି, ତେଣୁ ସେ ଏବେ ଖେଳିବାକୁ ମୁକ୍ତ ଅଛି!",
+          },
+        },
+        uses: [
+          {
+            tag: { en: "1. Just Completed Actions", hi: "1. अभी-अभी पूरा हुआ काम", or: "1. ଏବେ ଏବେ ସରିଥିବା କାମ" },
+            desc: { en: "Actions finished a short time ago (often with 'just' or 'already').", hi: "जो काम कुछ ही देर पहले पूरा हुआ है।", or: "ଯେଉଁ କାମ କିଛି ସମୟ ପୂର୍ବରୁ ସରିଯାଇଛି।" },
+            en: "Mother has just made hot tea for everyone.",
+            hi: "माँ ने अभी-अभी सबके लिए गरम चाय बनाई है।",
+            or: "ମାଆ ଏବେ ଏବେ ସମସ୍ତଙ୍କ ପାଇଁ ଗରମ ଚା ତିଆରି କରିଛନ୍ତି।",
+          },
+          {
+            tag: { en: "2. Life Experiences (No Exact Time)", hi: "2. जीवन के अनुभव (बिना तय समय के)", or: "2. ଜୀବନର ଅଭିଜ୍ଞତା" },
+            desc: { en: "Things you have or have never done in your life so far.", hi: "जो काम आपने अब तक जीवन में किया है या कभी नहीं किया।", or: "ଯାହା ଆପଣ ଜୀବନରେ କେବେ କରିଛନ୍ତି ବା କେବେ କରିନାହାନ୍ତି।" },
+            en: "I have visited Puri twice, but I have never seen snow.",
+            hi: "मैं दो बार पुरी जा चुका हूँ, लेकिन मैंने कभी बर्फ़ नहीं देखी है।",
+            or: "ମୁଁ ଦୁଇଥର ପୁରୀ ଯାଇସାରିଛି, କିନ୍ତୁ କେବେ ବରଫ ଦେଖିନାହିଁ।",
+          },
+          {
+            tag: { en: "3. Action with a Present Result", hi: "3. जिसका असर अभी दिख रहा है", or: "3. ଯାହାର ପ୍ରଭାବ ଏବେ ଅଛି" },
+            desc: { en: "Something happened, and we can see the result right now.", hi: "काम पहले हुआ, लेकिन उसका परिणाम अभी सामने है।", or: "କାମ ହୋଇସାରିଛି ଏବଂ ତା'ର ଫଳ ଏବେ ଦେଖାଯାଉଛି।" },
+            en: "Ravi has lost his house keys, so he cannot open the door.",
+            hi: "रवि की घर की चाबियाँ खो गई हैं, इसलिए वह दरवाज़ा नहीं खोल पा रहा है।",
+            or: "ରବି ତା' ଘର ଚାବି ହଜାଇ ଦେଇଛି, ତେଣୁ ସେ କବାଟ ଖୋଲିପାରୁ ନାହିଁ।",
+          },
+        ],
+        forms: {
+          pos: {
+            formula: "Subject + has / have + V3",
+            breakdown: {
+              en: "Use 'has' with He / She / It / 1 name · Use 'have' with I / You / We / They / plural — then add V3 (3rd form).",
+              hi: "He, She, It, 1 नाम के साथ 'has' · I, You, We, They के साथ 'have' लगाएँ — और हमेशा क्रिया का तीसरा रूप (V3) जोड़ें।",
+              or: "He, She, It, 1 ନାମ ସହ 'has' · I, You, We, They ସହ 'have' ବସାନ୍ତୁ — ଏବଂ ସବୁବେଳେ V3 ଯୋଡ଼ନ୍ତୁ।",
+            },
+            examples: [
+              { en: "I have completed all my science notes.", hi: "मैंने अपने विज्ञान के सभी नोट्स पूरे कर लिए हैं।", or: "ମୁଁ ମୋର ସମସ୍ତ ବିଜ୍ଞାନ ନୋଟ୍ସ ସାରିଦେଇଛି।" },
+              { en: "She has written a neat letter to her teacher.", hi: "उसने अपने शिक्षक को एक सुंदर पत्र लिखा है।", or: "ସେ ତା' ଶିକ୍ଷକଙ୍କୁ ଗୋଟିଏ ସୁନ୍ଦର ଚିଠି ଲେଖିଛି।" },
+            ],
+            mistake: {
+              wrong: "He has went to the market.",
+              right: "He has gone to the market.",
+              why: {
+                en: "'went' is V2. After 'has / have', ALWAYS use V3 ('gone')!",
+                hi: "'went' दूसरा रूप (V2) है। 'has / have' के बाद हमेशा तीसरा रूप V3 ('gone') आता है!",
+                or: "'went' ହେଉଛି V2। 'has / have' ପରେ ସବୁବେଳେ V3 ('gone') ବସେ!",
+              },
+            },
+          },
+          neg: {
+            formula: "Subject + has / have + not + V3",
+            breakdown: {
+              en: "Put 'not' right after 'has / have' (short forms: hasn't / haven't) + V3.",
+              hi: "'has / have' के ठीक बाद 'not' (छोटे रूप: hasn't / haven't) और V3 लगाएँ।",
+              or: "'has / have' ପରେ 'not' (ଛୋଟ ରୂପ: hasn't / haven't) ଏବଂ V3 ବସାନ୍ତୁ।",
+            },
+            examples: [
+              { en: "We have not eaten lunch yet.", hi: "हमने अभी तक दोपहर का खाना नहीं खाया है।", or: "ଆମେ ଏପର୍ଯ୍ୟନ୍ତ ମଧ୍ୟାହ୍ନ ଭୋଜନ ଖାଇନାହୁଁ।" },
+              { en: "Aman has not finished his drawing.", hi: "अमन ने अपनी चित्रकारी पूरी नहीं की है।", or: "ଅମନ ତା' ଚିତ୍ର ଶେଷ କରିନାହିଁ।" },
+            ],
+            mistake: {
+              wrong: "I have not saw that movie.",
+              right: "I have not seen that movie.",
+              why: {
+                en: "Use V3 ('seen'), not V2 ('saw'), after 'have not'.",
+                hi: "'have not' के बाद V2 ('saw') नहीं, बल्कि V3 ('seen') आता है।",
+                or: "'have not' ପରେ V2 ('saw') ନୁହେଁ, V3 ('seen') ବସେ।",
+              },
+            },
+          },
+          yn: {
+            formula: "Has / Have + Subject + V3 + ...?",
+            breakdown: {
+              en: "Move 'Has' or 'Have' before the Subject, followed by V3.",
+              hi: "'Has' या 'Have' को Subject से पहले आगे ले आएँ, फिर V3 लगाएँ।",
+              or: "'Has' ବା 'Have' କୁ Subject ଆଗକୁ ଆଣନ୍ତୁ, ତା'ପରେ V3 ବସାନ୍ତୁ।",
+            },
+            examples: [
+              { en: "Have you ever travelled by train?", hi: "क्या तुमने कभी ट्रेन से यात्रा की है?", or: "ତୁମେ କେବେ ଟ୍ରେନ୍‌ରେ ଯାତ୍ରା କରିଛ କି?" },
+              { en: "Has the school bus arrived yet?", hi: "क्या स्कूल बस अभी तक पहुँच चुकी है?", or: "ସ୍କୁଲ୍ ବସ୍ ଏପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚିଲାଣି କି?" },
+            ],
+            mistake: {
+              wrong: "Did you have finished your work?",
+              right: "Have you finished your work?",
+              why: {
+                en: "Never mix 'Did' with 'have + V3'! Start the question directly with 'Have'.",
+                hi: "'Did' और 'have + V3' कभी साथ नहीं आते! सवाल सीधे 'Have' से शुरू करें।",
+                or: "'Did' ଓ 'have + V3' ଏକାଠି ଆସେ ନାହିଁ! ପ୍ରଶ୍ନ ସିଧା 'Have' ରୁ ଆରମ୍ଭ କରନ୍ତୁ।",
+              },
+            },
+          },
+          wh: {
+            formula: "WH-word + has / have + Subject + V3 + ...?",
+            breakdown: {
+              en: "Put WH-word (What, Where, Why, How many) first, then has/have + Subject + V3.",
+              hi: "सबसे पहले WH-शब्द रखें, फिर has/have + Subject + V3।",
+              or: "ପ୍ରଥମେ WH-ଶବ୍ଦ, ତା'ପରେ has/have + Subject + V3।",
+            },
+            examples: [
+              { en: "Where have you kept my English notebook?", hi: "तुमने मेरी अंग्रेज़ी की कॉपी कहाँ रखी है?", or: "ତୁମେ ମୋ ଇଂରାଜୀ ଖାତା କେଉଁଠି ରଖିଛ?" },
+              { en: "What has mother cooked today?", hi: "आज माँ ने क्या पकाया है?", or: "ଆଜି ମାଆ କ'ଣ ରାନ୍ଧିଛନ୍ତି?" },
+            ],
+            mistake: {
+              wrong: "Where you have kept the keys?",
+              right: "Where have you kept the keys?",
+              why: {
+                en: "Put 'have' right after 'Where' and BEFORE the subject ('you').",
+                hi: "सवाल में 'have' को 'Where' के तुरंत बाद और 'you' से पहले रखें।",
+                or: "ପ୍ରଶ୍ନରେ 'have' କୁ 'Where' ପରେ ଓ 'you' ପୂର୍ବରୁ ରଖନ୍ତୁ।",
+              },
+            },
+          },
+        },
+        extraRules: [
+          {
+            title: { en: "Simple Past vs Present Perfect (No 'yesterday'!)", hi: "Simple Past बनाम Present Perfect ('yesterday' के साथ नहीं!)", or: "Simple Past ବନାମ Present Perfect ('yesterday' ସହ ନୁହେଁ!)" },
+            en: "• Finished past time (yesterday, last week, in 2020) → Use Simple Past (V2): ✓ 'I saw him yesterday.' ✗ 'I have seen him yesterday.'\n• No exact past time / result matters now → Use Present Perfect (has/have + V3): ✓ 'I have seen him already.'",
+            hi: "• अगर बीता हुआ पक्का समय (yesterday, last week, in 2020) दिया हो तो हमेशा Simple Past (V2) लगाएँ: ✓ 'I saw him yesterday.' (✗ 'I have seen him yesterday.')\n• अगर पक्का समय न हो और काम पूरा होना ज़रूरी हो तो Present Perfect लगाएँ: ✓ 'I have seen him already.'",
+            or: "• ଯଦି ନିର୍ଦ୍ଦିଷ୍ଟ ଅତୀତ ସମୟ (yesterday, last week, in 2020) ଅଛି, ତେବେ Simple Past (V2) ବସେ: ✓ 'I saw him yesterday.'\n• ନିର୍ଦ୍ଦିଷ୍ଟ ଅତୀତ ସମୟ ନ ଥିଲେ Present Perfect ବସେ: ✓ 'I have seen him already.'",
+          },
+        ],
+        /* 8 Present Perfect Daily-Life Conversations */
+        dialogues: [
+          {
+            form: "yn",
+            topic: { en: "Homework Done", hi: "होमवर्क पूरा", or: "ହୋମୱାର୍କ ଶେଷ" },
+            aEn: "A: Have you finished your English homework?",
+            bEn: "B: Yes, I have! I have also revised the verb list.",
+            aLocal: { hi: "A: क्या तुमने अपना अंग्रेज़ी होमवर्क पूरा कर लिया है?", or: "A: ତୁମେ ତୁମ ଇଂରାଜୀ ହୋମୱାର୍କ ସାରିସାରିଛ କି?" },
+            bLocal: { hi: "B: हाँ, मैंने कर लिया है! मैंने क्रिया सूची भी दोहरा ली है।", or: "B: ହଁ, ମୁଁ ସାରିସାରିଛି! ମୁଁ କ୍ରିୟା ତାଲିକା ବି ଅଭ୍ୟାସ କରିଛି।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Lunch Time", hi: "दोपहर का खाना", or: "ମଧ୍ୟାହ୍ନ ଭୋଜନ" },
+            aEn: "A: Has Ravi eaten his lunch yet?",
+            bEn: "B: No, he hasn't eaten yet. He is washing his hands.",
+            aLocal: { hi: "A: क्या रवि ने अभी तक दोपहर का खाना खाया है?", or: "A: ରବି ଏପର୍ଯ୍ୟନ୍ତ ମଧ୍ୟାହ୍ନ ଭୋଜନ ଖାଇଛି କି?" },
+            bLocal: { hi: "B: नहीं, उसने अभी तक नहीं खाया है। वह हाथ धो रहा है।", or: "B: ନା, ସେ ଏପର୍ଯ୍ୟନ୍ତ ଖାଇନାହିଁ। ସେ ହାତ ଧୋଉଛି।" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Lost Keys", hi: "चाबी खोना", or: "ଚାବି ହଜିବା" },
+            aEn: "A: Where have you put the bicycle key?",
+            bEn: "B: I have kept it on the study table near the lamp.",
+            aLocal: { hi: "A: तुमने साइकिल की चाबी कहाँ रखी है?", or: "A: ତୁମେ ସାଇକେଲ୍ ଚାବି କେଉଁଠି ରଖିଛ?" },
+            bLocal: { hi: "B: मैंने इसे लैंप के पास पढ़ने की मेज़ पर रखा है।", or: "B: ମୁଁ ଏହାକୁ ଲ୍ୟାମ୍ପ ପାଖ ପଢ଼ା ଟେବୁଲ୍ ଉପରେ ରଖିଛି।" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Just Arrived", hi: "अभी पहुँचना", or: "ଏବେ ପହଞ୍ଚିବା" },
+            aEn: "A: Uncle has just arrived from Bhubaneswar!",
+            bEn: "B: Wonderful! He has brought sweet rasgullas for us.",
+            aLocal: { hi: "A: चाचा अभी-अभी भुवनेश्वर से पहुँचे हैं!", or: "A: ଦାଦା ଏବେ ଏବେ ଭୁବନେଶ୍ୱରରୁ ପହଞ୍ଚିଛନ୍ତି!" },
+            bLocal: { hi: "B: शानदार! वे हमारे लिए मीठे रसगुल्ले लाए हैं।", or: "B: ବହୁତ ବଢ଼ିଆ! ସେ ଆମ ପାଇଁ ମିଠା ରସଗୋଲା ଆଣିଛନ୍ତି।" },
+          },
+          {
+            form: "yn",
+            topic: { en: "Travel Experience", hi: "यात्रा अनुभव", or: "ଭ୍ରମଣ ଅଭିଜ୍ଞତା" },
+            aEn: "A: Have you ever seen the Konark Sun Temple?",
+            bEn: "B: Yes, I have visited it once with my parents.",
+            aLocal: { hi: "A: क्या तुमने कभी कोणार्क सूर्य मंदिर देखा है?", or: "A: ତୁମେ କେବେ କୋଣାର୍କ ସୂର୍ଯ୍ୟ ମନ୍ଦିର ଦେଖିଛ କି?" },
+            bLocal: { hi: "B: हाँ, मैं अपने माता-पिता के साथ एक बार वहाँ जा चुका हूँ।", or: "B: ହଁ, ମୁଁ ବାପାମାଆଙ୍କ ସହ ଥରେ ସେଠାକୁ ଯାଇସାରିଛି।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "School Notice", hi: "स्कूल सूचना", or: "ସ୍କୁଲ୍ ସୂଚନା" },
+            aEn: "A: Have they announced the exam dates yet?",
+            bEn: "B: No, they haven't announced the dates yet.",
+            aLocal: { hi: "A: क्या उन्होंने अभी तक परीक्षा की तारीखें घोषित की हैं?", or: "A: ସେମାନେ ଏପର୍ଯ୍ୟନ୍ତ ପରୀକ୍ଷା ତାରିଖ ଘୋଷଣା କରିଛନ୍ତି କି?" },
+            bLocal: { hi: "B: नहीं, उन्होंने अभी तक तारीखें घोषित नहीं की हैं।", or: "B: ନା, ସେମାନେ ଏପର୍ଯ୍ୟନ୍ତ ତାରିଖ ଘୋଷଣା କରିନାହାନ୍ତି।" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Books Read", hi: "किताबें पढ़ना", or: "ବହି ପଢ଼ିବା" },
+            aEn: "A: How many storybooks have you read this month?",
+            bEn: "B: I have read three books already.",
+            aLocal: { hi: "A: तुमने इस महीने कितनी कहानी की किताबें पढ़ी हैं?", or: "A: ତୁମେ ଏହି ମାସରେ କେତୋଟି ଗପ ବହି ପଢ଼ିସାରିଛ?" },
+            bLocal: { hi: "B: मैं पहले ही तीन किताबें पढ़ चुका हूँ।", or: "B: ମୁଁ ଆଗରୁ ତିନୋଟି ବହି ପଢ଼ିସାରିଛି।" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Clean Room", hi: "साफ़ कमरा", or: "ସଫା ରୁମ୍" },
+            aEn: "A: Your study room looks so neat today!",
+            bEn: "B: Thank you! I have cleaned my desk and arranged all my books.",
+            aLocal: { hi: "A: आज तुम्हारा पढ़ने का कमरा बहुत साफ़ दिख रहा है!", or: "A: ଆଜି ତୁମ ପଢ଼ା ରୁମ୍ ବହୁତ ସଫା ଦେଖାଯାଉଛି!" },
+            bLocal: { hi: "B: धन्यवाद! मैंने अपनी मेज़ साफ़ की है और सारी किताबें सजा दी हैं।", or: "B: ଧନ୍ୟବାଦ! ମୁଁ ମୋ ଟେବୁଲ୍ ସଫା କରିଛି ଏବଂ ସବୁ ବହି ସଜାଇ ଦେଇଛି।" },
+          },
+        ],
+        clues: {
+          words: ["just", "already", "yet", "ever", "never", "recently", "so far"],
+          note: {
+            en: "Remember: Never use 'yesterday', 'last night', or 'ago' with Present Perfect! Those always take Simple Past (V2).",
+            hi: "याद रखें: Present Perfect के साथ कभी 'yesterday', 'last night' या 'ago' न लगाएँ! उनके साथ हमेशा Simple Past (V2) आता है।",
+            or: "ମନେରଖନ୍ତୁ: Present Perfect ସହ କେବେ 'yesterday', 'last night' ବା 'ago' ବସେ ନାହିଁ! ସେଥିରେ Simple Past (V2) ବସେ।",
+          },
+        },
+        /* 8 Present Perfect Practice Items */
+        inlineChecks: [
+          {
+            id: "pp_p1",
+            badge: { en: "Has vs Have", hi: "Has बनाम Have", or: "Has ବନାମ Have" },
+            prompt: { en: "Riya ____ just completed her science project.", hi: "रिया ने अभी-अभी अपना विज्ञान प्रोजेक्ट पूरा किया है।", or: "ରିୟା ଏବେ ଏବେ ତା' ବିଜ୍ଞାନ ପ୍ରୋଜେକ୍ଟ ସାରିଛି।" },
+            opts: ["has", "have", "had"],
+            ok: "has",
+            right: { en: "Correct! 'Riya' is singular (She) + 'just' → 'has completed'.", hi: "सही! 'Riya' एकवचन है और 'just' लगा है → 'has completed'।", or: "ଠିକ୍! 'Riya' ଏକବଚନ ଏବଂ 'just' ଅଛି → 'has completed'।" },
+            wrong: { en: "With singular subjects (He/She/It/1 name) in Present Perfect, use 'has'.", hi: "Present Perfect में एकवचन (Riya) के साथ 'has' लगता है।", or: "Present Perfect ରେ ଏକବଚନ (Riya) ସହ 'has' ବସେ।" },
+          },
+          {
+            id: "pp_p2",
+            badge: { en: "Choose V3", hi: "V3 चुनें", or: "V3 ବାଛନ୍ତୁ" },
+            prompt: { en: "They have ____ a new cricket bat from the shop.", hi: "उन्होंने दुकान से एक नया क्रिकेट बैट खरीदा है (buy)।", or: "ସେମାନେ ଦୋକାନରୁ ଗୋଟିଏ ନୂଆ କ୍ରିକେଟ୍ ବ୍ୟାଟ୍ କିଣିଛନ୍ତି (buy)।" },
+            opts: ["buy", "buyed", "bought"],
+            ok: "bought",
+            right: { en: "Yes! V3 of 'buy' is 'bought' (buy – bought – bought).", hi: "बिल्कुल सही! 'buy' का V3 रूप 'bought' होता है।", or: "ଠିକ୍! 'buy' ର V3 ରୂପ 'bought' ଅଟେ।" },
+            wrong: { en: "Always use the 3rd form (V3) after 'have': buy → bought.", hi: "'have' के बाद हमेशा V3 आता है: buy → bought।", or: "'have' ପରେ ସବୁବେଳେ V3 ବସେ: buy → bought।" },
+          },
+          {
+            id: "pp_p3",
+            badge: { en: "Positive → Negative", hi: "हाँ → नहीं", or: "ହଁ → ନା" },
+            prompt: { en: "Make Negative: \"I have seen that film.\"", hi: "नकारात्मक बनाएँ: \"I have seen that film.\"", or: "Negative କରନ୍ତୁ: \"I have seen that film.\"" },
+            opts: ["I have not saw that film.", "I have not seen that film.", "I do not have seen that film."],
+            ok: "I have not seen that film.",
+            right: { en: "Spot on! Put 'not' after 'have' and keep V3 ('seen').", hi: "बिल्कुल सही! 'have' के बाद 'not' और V3 ('seen') रखें।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! 'have' ପରେ 'not' ଏବଂ V3 ('seen') ରଖନ୍ତୁ।" },
+            wrong: { en: "Present Perfect Negative: Subject + has/have + not + V3 ('seen').", hi: "सही नियम: Subject + has/have + not + V3 ('seen')।", or: "ସଠିକ୍ ନିୟମ: Subject + has/have + not + V3 ('seen')।" },
+          },
+          {
+            id: "pp_p4",
+            badge: { en: "Statement → Question", hi: "वाक्य → सवाल", or: "ବାକ୍ୟ → ପ୍ରଶ୍ନ" },
+            prompt: { en: "Make a Question: \"She has written the essay.\"", hi: "सवाल बनाएँ: \"She has written the essay.\"", or: "ପ୍ରଶ୍ନ କରନ୍ତୁ: \"She has written the essay.\"" },
+            opts: ["Has she wrote the essay?", "Has she written the essay?", "Does she has written the essay?"],
+            ok: "Has she written the essay?",
+            right: { en: "Great! Move 'Has' to the front and keep V3 ('written').", hi: "शाबाश! 'Has' को आगे लाएँ और V3 ('written') रखें।", or: "ଶାବାସ୍! 'Has' କୁ ଆଗକୁ ଆଣନ୍ତୁ ଓ V3 ('written') ରଖନ୍ତୁ।" },
+            wrong: { en: "Keep V3 ('written') after 'Has': 'Has she written the essay?'", hi: "'Has' के बाद भी V3 ('written') ही रहता है।", or: "'Has' ପରେ ମଧ୍ୟ V3 ('written') ରହେ।" },
+          },
+          {
+            id: "pp_p5",
+            badge: { en: "Yesterday Trap!", hi: "Yesterday जाँच", or: "Yesterday ଯାଞ୍ଚ" },
+            prompt: { en: "Choose the grammatically CORRECT sentence:", hi: "व्याकरण के अनुसार सही वाक्य चुनें:", or: "ବ୍ୟାକରଣ ଅନୁସାରେ ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ:" },
+            opts: ["I have met my uncle yesterday.", "I met my uncle yesterday.", "I have meet my uncle yesterday."],
+            ok: "I met my uncle yesterday.",
+            right: { en: "Smart catch! 'yesterday' is a finished past time → Simple Past ('met').", hi: "शाबाश! 'yesterday' के साथ हमेशा Simple Past ('met') लगता है, 'have met' नहीं।", or: "ଶାବାସ୍! 'yesterday' ସହ ସବୁବେଳେ Simple Past ('met') ବସେ, 'have met' ନୁହେଁ।" },
+            wrong: { en: "Never pair 'yesterday' with 'have + V3'! Use Simple Past ('I met').", hi: "'yesterday' के साथ 'have + V3' नहीं लगता — Simple Past ('I met') चुनें।", or: "'yesterday' ସହ 'have + V3' ବସେ ନାହିଁ — Simple Past ('I met') ବାଛନ୍ତୁ।" },
+          },
+          {
+            id: "pp_p6",
+            badge: { en: "Just / Yet", hi: "Just / Yet प्रयोग", or: "Just / Yet ବ୍ୟବହାର" },
+            prompt: { en: "The train has not reached the station ____.", hi: "ट्रेन अभी तक स्टेशन नहीं पहुँची है।", or: "ଟ୍ରେନ୍ ଏପର୍ଯ୍ୟନ୍ତ ଷ୍ଟେସନ୍‌ରେ ପହଞ୍ଚିନାହିଁ।" },
+            opts: ["already", "yet", "yesterday"],
+            ok: "yet",
+            right: { en: "Exact! 'yet' is used at the end of negative sentences and questions.", hi: "बिल्कुल सही! नकारात्मक वाक्यों और सवालों के अंत में 'yet' (अभी तक) आता है।", or: "ଠିକ୍! ନାସ୍ତିବାଚକ ବାକ୍ୟ ଓ ପ୍ରଶ୍ନ ଶେଷରେ 'yet' (ଏପର୍ଯ୍ୟନ୍ତ) ବସେ।" },
+            wrong: { en: "Use 'yet' at the end of a negative Present Perfect sentence ('has not ... yet').", hi: "नकारात्मक वाक्य के अंत में 'yet' का प्रयोग होता है।", or: "ନାସ୍ତିବାଚକ ବାକ୍ୟ ଶେଷରେ 'yet' ବ୍ୟବହାର ହୁଏ।" },
+          },
+          {
+            id: "pp_p7",
+            badge: { en: "Find & Fix Error", hi: "गलती सुधारें", or: "ଭୁଲ୍ ସୁଧାରନ୍ତୁ" },
+            prompt: { en: "Fix this sentence: \"We has already ate breakfast.\"", hi: "इस वाक्य को सुधारें: \"We has already ate breakfast.\"", or: "ଏହି ବାକ୍ୟକୁ ସୁଧାରନ୍ତୁ: \"We has already ate breakfast.\"" },
+            opts: ["We have already ate breakfast.", "We have already eaten breakfast.", "We has already eaten breakfast."],
+            ok: "We have already eaten breakfast.",
+            right: { en: "Well done! 'We' takes 'have', and V3 of 'eat' is 'eaten'.", hi: "शाबाश! 'We' के साथ 'have' और 'eat' का V3 रूप 'eaten' सही है।", or: "ଶାବାସ୍! 'We' ସହ 'have' ଏବଂ 'eat' ର V3 'eaten' ସଠିକ୍।" },
+            wrong: { en: "Fix BOTH errors: 'We' → 'have', and 'ate' (V2) → 'eaten' (V3).", hi: "दोनों गलतियाँ सुधारें: 'We' के साथ 'have' और V3 'eaten' लगाएँ।", or: "ଉଭୟ ଭୁଲ୍ ସୁଧାରନ୍ତୁ: 'We' ସହ 'have' ଏବଂ V3 'eaten' ବସାନ୍ତୁ।" },
+          },
+          {
+            id: "pp_p8",
+            badge: { en: "Conversation Reply", hi: "बातचीत का उत्तर", or: "କଥାବାର୍ତ୍ତା ଉତ୍ତର" },
+            prompt: { en: "A: Have you ever visited Konark?  |  B: ____", hi: "उत्तर चुनें — A: क्या तुम कभी कोणार्क गए हो?", or: "ଉତ୍ତର ବାଛନ୍ତୁ — A: ତୁମେ କେବେ କୋଣାର୍କ ଯାଇଛ କି?" },
+            opts: ["Yes, I did.", "Yes, I have.", "Yes, I am."],
+            ok: "Yes, I have.",
+            right: { en: "Correct! Match 'Have you...?' with 'Yes, I have.'", hi: "सही! 'Have you...?' का सही छोटा उत्तर 'Yes, I have.' है।", or: "ଠିକ୍! 'Have you...?' ର ସଠିକ୍ ଉତ୍ତର 'Yes, I have.'।" },
+            wrong: { en: "Always match the helper verb in the question: 'Have you...?' → 'Yes, I have.'", hi: "सवाल की सहायक क्रिया से उत्तर मिलाएँ: 'Have you...?' → 'Yes, I have.'", or: "ପ୍ରଶ୍ନର ସହାୟକ କ୍ରିୟା ସହ ଉତ୍ତର ମିଳାନ୍ତୁ: 'Have you...?' → 'Yes, I have.'" },
+          },
+        ],
+        /* 8 Present Perfect Quiz Questions */
+        quiz: [
+          {
+            difficulty: 1,
+            type: "fill",
+            prompt: { en: "My sister ____ already ____ her school bag.", hi: "मेरी बहन अपना स्कूल बैग पहले ही पैक कर चुकी है (pack)।", or: "ମୋ ଭଉଣୀ ଆଗରୁ ତା' ସ୍କୁଲ୍ ବ୍ୟାଗ୍ ପ୍ୟାକ୍ କରିସାରିଛି (pack)।" },
+            opts: ["has / packed", "have / packed", "has / pack"],
+            ok: "has / packed",
+            explain: { en: "'My sister' is singular → 'has' + V3 ('packed').", hi: "'My sister' एकवचन है → 'has' + V3 ('packed') सही है।", or: "'My sister' ଏକବଚନ → 'has' + V3 ('packed') ସଠିକ୍।" },
+          },
+          {
+            difficulty: 1,
+            type: "tf",
+            prompt: { en: "Check this sentence: \"He has drank two glasses of water.\"", hi: "इस वाक्य को जाँचें: \"He has drank two glasses of water.\"", or: "ଏହି ବାକ୍ୟଟି ଯାଞ୍ଚ କରନ୍ତୁ: \"He has drank two glasses of water.\"" },
+            ok: false,
+            explain: { en: "Incorrect! 'drank' is V2. V3 of 'drink' is 'drunk': 'He has drunk two glasses of water.'", hi: "गलत! 'drank' V2 है; 'drink' का V3 'drunk' होता है: 'He has drunk...'", or: "ଭୁଲ୍! 'drank' ହେଉଛି V2; 'drink' ର V3 'drunk': 'He has drunk...'" },
+          },
+          {
+            difficulty: 1,
+            type: "dialogue",
+            prompt: { en: "A: Has mother cooked dinner yet?  |  B: ____", hi: "बातचीत पूरी करें — A: क्या माँ ने अभी तक रात का खाना बना लिया है?", or: "କଥାବାର୍ତ୍ତା ପୂରଣ କରନ୍ତୁ — A: ମାଆ ଏପର୍ଯ୍ୟନ୍ତ ରାତ୍ରୀ ଭୋଜନ ରାନ୍ଧିସାରିଛନ୍ତି କି?" },
+            opts: ["Yes, she has.", "Yes, she have.", "Yes, she did."],
+            ok: "Yes, she has.",
+            explain: { en: "Question starts with 'Has mother...?' → Short reply: 'Yes, she has.'", hi: "सवाल 'Has mother...?' से है → सही उत्तर: 'Yes, she has.'", or: "ପ୍ରଶ୍ନ 'Has mother...?' ରୁ ଅଛି → ସଠିକ୍ ଉତ୍ତର: 'Yes, she has.'" },
+          },
+          {
+            difficulty: 2,
+            type: "mistake",
+            prompt: { en: "Choose the sentence with NO grammar mistake:", hi: "बिना किसी गलती वाला सही वाक्य चुनें:", or: "ବିନା ଭୁଲ୍ ଥିବା ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ:" },
+            opts: ["I have gone to Delhi last year.", "I went to Delhi last year.", "I have went to Delhi."],
+            ok: "I went to Delhi last year.",
+            explain: { en: "'last year' is a specific finished past time, so Simple Past ('went') is required!", hi: "'last year' निश्चित बीता समय है, इसलिए Simple Past ('went') सही है।", or: "'last year' ନିର୍ଦ୍ଦିଷ୍ଟ ଅତୀତ ସମୟ, ତେଣୁ Simple Past ('went') ସଠିକ୍।" },
+          },
+          {
+            difficulty: 2,
+            type: "translate",
+            prompt: { en: "Translate into natural English:", hi: "अंग्रेज़ी में बदलें: \"उन्होंने अभी तक मैच नहीं जीता है।\"", or: "ଇଂରାଜୀରେ ଅନୁବାଦ କରନ୍ତୁ: \"ସେମାନେ ଏପର୍ଯ୍ୟନ୍ତ ମ୍ୟାଚ୍ ଜିତିନାହାନ୍ତି।\"" },
+            opts: ["They have not won the match yet.", "They has not won the match yet.", "They have not win the match yet."],
+            ok: "They have not won the match yet.",
+            explain: { en: "'They' takes 'have not' + V3 ('won') + 'yet'.", hi: "'They' के साथ 'have not' + V3 ('won') + 'yet' सही है।", or: "'They' ସହ 'have not' + V3 ('won') + 'yet' ଠିକ୍।" },
+          },
+          {
+            difficulty: 2,
+            type: "structure",
+            prompt: { en: "Choose the correct WH-question in Present Perfect:", hi: "Present Perfect का सही WH-सवाल चुनें:", or: "Present Perfect ର ସଠିକ୍ WH-ପ୍ରଶ୍ନ ବାଛନ୍ତୁ:" },
+            opts: ["Where has Ravi gone?", "Where Ravi has gone?", "Where has Ravi went?"],
+            ok: "Where has Ravi gone?",
+            explain: { en: "WH-formula: Where + has + Subject (Ravi) + V3 (gone?).", hi: "सही क्रम: Where + has + Subject (Ravi) + V3 (gone?)।", or: "ସଠିକ୍ କ୍ରମ: Where + has + Subject (Ravi) + V3 (gone?)।" },
+          },
+          {
+            difficulty: 3,
+            type: "mcq",
+            prompt: { en: "Oh no! Someone ____ my red pen from the desk.", hi: "अरे नहीं! किसी ने मेज़ से मेरा लाल पेन ले लिया है (take)।", or: "ଓଃ ନା! କେହି ଟେବୁଲ୍‌ରୁ ମୋ ଲାଲ୍ କଲମ ନେଇଯାଇଛି (take)।" },
+            opts: ["have taken", "has taken", "has took"],
+            ok: "has taken",
+            explain: { en: "'Someone' is always singular → 'has' + V3 ('taken').", hi: "'Someone' हमेशा एकवचन माना जाता है → 'has taken' सही है।", or: "'Someone' ସବୁବେଳେ ଏକବଚନ → 'has taken' ସଠିକ୍।" },
+          },
+          {
+            difficulty: 3,
+            type: "arrange",
+            prompt: { en: "Arrange the words to ask a Present Perfect question:", hi: "सही सवाल बनाएँ: \"क्या तुमने कभी ताजमहल देखा है?\"", or: "ସଠିକ୍ ପ୍ରଶ୍ନ ଗଠନ କରନ୍ତୁ: \"ତୁମେ କେବେ ତାଜମହଲ ଦେଖିଛ କି?\"" },
+            words: ["ever", "Have", "seen", "you", "the Taj Mahal?"],
+            ok: "Have you ever seen the Taj Mahal?",
+            explain: { en: "Order: Have + Subject (you) + ever + V3 (seen) + Object?", hi: "सही क्रम: Have + you + ever + seen + the Taj Mahal?", or: "ସଠିକ୍ କ୍ରମ: Have + you + ever + seen + the Taj Mahal?" },
+          },
+        ],
+      },
+
+      /* -----------------------------------------------------------------------
+         TAB 1: PAST PERFECT TENSE
+         ----------------------------------------------------------------------- */
+      {
+        id: "past_perf",
+        label: { en: "Past Perf.", hi: "पूर्ण भूत", or: "ସମ୍ପନ୍ନ ଅତୀତ" },
+        cardBg: "#FFF1B8",
+        title: { en: "Past Perfect Tense", hi: "पूर्ण भूतकाल", or: "ସମ୍ପନ୍ନ ଅତୀତ କାଳ" },
+        quickFormula: "Sub + had + V3",
+        concept: {
+          what: {
+            en: "Past Perfect shows which of TWO past actions finished FIRST — before another past action or past time.",
+            hi: "Past Perfect (पूर्ण भूतकाल) बताता है कि बीते समय के दो कामों में से कौन सा काम पहले पूरा हो चुका था (दूसरे काम या समय से पहले)।",
+            or: "Past Perfect (ସମ୍ପନ୍ନ ଅତୀତ କାଳ) ବୁଝାଏ ଯେ ଅତୀତର ଦୁଇଟି କାମ ମଧ୍ୟରୁ କେଉଁ କାମଟି ପ୍ରଥମେ ଶେଷ ହୋଇସାରିଥିଲା।",
+          },
+          situation: {
+            en: "Real-life scene: We reached the station at 8:10 am, and the train left at 8:00 am. Because the train left FIRST, we say: 'The train had left before we reached the station.'",
+            hi: "असली उदाहरण: हम 8:10 बजे स्टेशन पहुँचे, पर ट्रेन 8:00 बजे ही छूट चुकी थी। ट्रेन पहले छूटी थी, इसलिए कहेंगे: 'The train had left before we reached the station.'",
+            or: "ବାସ୍ତବ ଉଦାହରଣ: ଆମେ 8:10 ରେ ଷ୍ଟେସନ୍ ପହଞ୍ଚିଲୁ, କିନ୍ତୁ ଟ୍ରେନ୍ 8:00 ରେ ଛାଡ଼ିସାରିଥିଲା। ଟ୍ରେନ୍ ଆଗେ ଛାଡ଼ିଥିଲା, ତେଣୁ: 'The train had left before we reached.'",
+          },
+        },
+        uses: [
+          {
+            tag: { en: "1. Earlier of Two Past Actions", hi: "1. दो बीते कामों में जो पहले हुआ", or: "1. ଦୁଇ ଅତୀତ କାମରୁ ଯାହା ଆଗେ ହେଲା" },
+            desc: { en: "1st action = had + V3 · 2nd action = Simple Past (V2).", hi: "पहला काम = had + V3 · दूसरा काम = Simple Past (V2)।", or: "ପ୍ରଥମ କାମ = had + V3 · ଦ୍ୱିତୀୟ କାମ = Simple Past (V2)।" },
+            en: "The bell had rung before I entered the classroom.",
+            hi: "मेरे कक्षा में आने से पहले घंटी बज चुकी थी।",
+            or: "ମୁଁ ଶ୍ରେଣୀରେ ପଶିବା ପୂର୍ବରୁ ଘଣ୍ଟି ବାଜିସାରିଥିଲା।",
+          },
+          {
+            tag: { en: "2. Completed Before a Specific Past Time", hi: "2. बीते तय समय से पहले पूरा काम", or: "2. ଅତୀତର ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟ ପୂର୍ବରୁ ସରିଥିବା କାମ" },
+            desc: { en: "An action already finished by a certain time yesterday or earlier.", hi: "जब कोई काम बीते किसी समय तक पूरा हो चुका था।", or: "ଯେତେବେଳେ କୌଣସି କାମ ଅତୀତର ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟ ସୁଦ୍ଧା ସରିଥିଲା।" },
+            en: "By 9 pm last night, we had finished our dinner.",
+            hi: "कल रात 9 बजे तक हम अपना खाना खा चुके थे।",
+            or: "ଗତ ରାତି 9ଟା ସୁଦ୍ଧା ଆମେ ରାତ୍ରୀ ଭୋଜନ ଖାଇସାରିଥିଲୁ।",
+          },
+          {
+            tag: { en: "3. Giving a Past Reason (because)", hi: "3. बीती बात का कारण बताना", or: "3. ଅତୀତ ଘଟଣାର କାରଣ କହିବା" },
+            desc: { en: "Explaining why something happened in the past.", hi: "यह बताना कि अतीत में कोई बात क्यों हुई थी।", or: "ଅତୀତରେ କୌଣସି ଘଟଣା କାହିଁକି ଘଟିଲା ତାହା କହିବା।" },
+            en: "Meera was happy because she had won the prize.",
+            hi: "मीरा खुश थी क्योंकि उसने पुरस्कार जीता था।",
+            or: "ମୀରା ଖୁସି ଥିଲା କାରଣ ସେ ପୁରସ୍କାର ଜିତିଥିଲା।",
+          },
+        ],
+        forms: {
+          pos: {
+            formula: "Subject + had + V3",
+            breakdown: {
+              en: "Super easy! EVERY subject (I, You, He, She, It, We, They) uses 'had' + V3 (3rd form).",
+              hi: "बहुत आसान! सभी Subjects (I, You, He, She, It, We, They) के साथ एक ही 'had' + V3 लगता है।",
+              or: "ବହୁତ ସହଜ! ସମସ୍ତ Subject (I, You, He, She, It, We, They) ସହିତ ଏକା 'had' + V3 ବସେ।",
+            },
+            examples: [
+              { en: "He had locked the gate before he went to bed.", hi: "सोने जाने से पहले उसने गेट बंद कर दिया था।", or: "ଶୋଇବାକୁ ଯିବା ପୂର୍ବରୁ ସେ ଗେଟ୍ ବନ୍ଦ କରିସାରିଥିଲା।" },
+              { en: "We had already packed our bags before the taxi arrived.", hi: "टैक्सी आने से पहले हम अपने बैग पैक कर चुके थे।", or: "ଟ୍ୟାକ୍ସି ଆସିବା ପୂର୍ବରୁ ଆମେ ବ୍ୟାଗ୍ ପ୍ୟାକ୍ କରିସାରିଥିଲୁ।" },
+            ],
+            mistake: {
+              wrong: "The train had left before we had reached.",
+              right: "The train had left before we reached.",
+              why: {
+                en: "Use 'had + V3' ONLY for the FIRST action ('had left'). The SECOND action uses Simple Past V2 ('reached').",
+                hi: "केवल पहले पूरे हुए काम में 'had + V3' ('had left') लगाएँ। दूसरे काम में Simple Past V2 ('reached') आता है।",
+                or: "କେବଳ ପ୍ରଥମ କାମରେ 'had + V3' ('had left') ବସେ। ଦ୍ୱିତୀୟ କାମରେ Simple Past V2 ('reached') ବସେ।",
+              },
+            },
+          },
+          neg: {
+            formula: "Subject + had not (hadn't) + V3",
+            breakdown: {
+              en: "Place 'not' right after 'had' → 'had not (hadn't)' + V3.",
+              hi: "'had' के ठीक बाद 'not' (छोटा रूप: hadn't) और V3 लगाएँ।",
+              or: "'had' ପରେ 'not' (ଛୋଟ ରୂପ: hadn't) ଏବଂ V3 ବସାନ୍ତୁ।",
+            },
+            examples: [
+              { en: "I had not seen the sea before our Puri trip.", hi: "हमारी पुरी यात्रा से पहले मैंने समुद्र नहीं देखा था।", or: "ଆମ ପୁରୀ ଯାତ୍ରା ପୂର୍ବରୁ ମୁଁ ସମୁଦ୍ର ଦେଖିନଥିଲି।" },
+              { en: "She hadn't finished the test when the bell rang.", hi: "जब घंटी बजी तब उसने परीक्षा पूरी नहीं की थी।", or: "ଘଣ୍ଟି ବାଜିବା ବେଳେ ସେ ପରୀକ୍ଷା ସାରିନଥିଲା।" },
+            ],
+            mistake: {
+              wrong: "He did not had eaten before school.",
+              right: "He had not eaten before school.",
+              why: {
+                en: "Never use 'did' with Past Perfect! Just put 'not' after 'had' + V3.",
+                hi: "Past Perfect में कभी 'did' नहीं लगता! सीधे 'had not' + V3 लगाएँ।",
+                or: "Past Perfect ରେ କେବେ 'did' ବସେ ନାହିଁ! ସିଧା 'had not' + V3 ବସାନ୍ତୁ।",
+              },
+            },
+          },
+          yn: {
+            formula: "Had + Subject + V3 + ...?",
+            breakdown: {
+              en: "Move 'Had' to the very start before the Subject, followed by V3.",
+              hi: "'Had' को Subject से पहले सबसे आगे रखें, फिर V3 लगाएँ।",
+              or: "'Had' କୁ Subject ଆଗରେ ରଖନ୍ତୁ, ତା'ପରେ V3 ବସାନ୍ତୁ।",
+            },
+            examples: [
+              { en: "Had you studied English before joining E4A?", hi: "क्या तुमने E4A जुड़ने से पहले अंग्रेज़ी पढ़ी थी?", or: "E4A ରେ ଯୋଗ ଦେବା ପୂର୍ବରୁ ତୁମେ ଇଂରାଜୀ ପଢ଼ିଥିଲ କି?" },
+              { en: "Had the rain stopped when you left home?", hi: "जब तुम घर से निकले तो क्या बारिश रुक चुकी थी?", or: "ତୁମେ ଘରୁ ବାହାରିବା ବେଳେ ବର୍ଷା ବନ୍ଦ ହୋଇସାରିଥିଲା କି?" },
+            ],
+            mistake: {
+              wrong: "Had she went home before 6 pm?",
+              right: "Had she gone home before 6 pm?",
+              why: {
+                en: "Always use V3 ('gone') after 'Had', never V2 ('went').",
+                hi: "'Had' के बाद हमेशा V3 ('gone') आता है, V2 ('went') नहीं।",
+                or: "'Had' ପରେ ସବୁବେଳେ V3 ('gone') ବସେ, V2 ('went') ନୁହେଁ।",
+              },
+            },
+          },
+          wh: {
+            formula: "WH-word + had + Subject + V3 + ...?",
+            breakdown: {
+              en: "Start with WH-word (What, Where, Why, Who) + had + Subject + V3.",
+              hi: "सबसे पहले WH-शब्द रखें, फिर had + Subject + V3।",
+              or: "ପ୍ରଥମେ WH-ଶବ୍ଦ, ତା'ପରେ had + Subject + V3।",
+            },
+            examples: [
+              { en: "Where had Ravi gone before we called him?", hi: "हमारे फ़ोन करने से पहले रवि कहाँ जा चुका था?", or: "ଆମେ ଫୋନ୍ କରିବା ପୂର୍ବରୁ ରବି କେଉଁଠିକୁ ଯାଇସାରିଥିଲା?" },
+              { en: "What had she cooked before the guests arrived?", hi: "मेहमानों के आने से पहले उसने क्या पकाया था?", or: "ଅତିଥି ଆସିବା ପୂର୍ବରୁ ସେ କ'ଣ ରାନ୍ଧିସାରିଥିଲା?" },
+            ],
+            mistake: {
+              wrong: "Why you had left early?",
+              right: "Why had you left early?",
+              why: {
+                en: "Place 'had' BEFORE the subject ('you') in a question.",
+                hi: "सवाल में 'had' को Subject ('you') से पहले रखते हैं।",
+                or: "ପ୍ରଶ୍ନରେ 'had' କୁ Subject ('you') ପୂର୍ବରୁ ରଖନ୍ତି।",
+              },
+            },
+          },
+        },
+        extraRules: [
+          {
+            title: { en: "Simple Formula for 'before' & 'after'", hi: "'before' और 'after' का आसान नियम", or: "'before' ଓ 'after' ର ସରଳ ନିୟମ" },
+            en: "• (had + V3) + BEFORE + (V2): 'I had eaten before he came.'\n• (V2) + AFTER + (had + V3): 'He came after I had eaten.'",
+            hi: "• (had + V3) + BEFORE + (V2): 'I had eaten before he came.' (उसके आने से पहले मैं खा चुका था।)\n• (V2) + AFTER + (had + V3): 'He came after I had eaten.' (मेरे खाने के बाद वह आया।)",
+            or: "• (had + V3) + BEFORE + (V2): 'I had eaten before he came.'\n• (V2) + AFTER + (had + V3): 'He came after I had eaten.'",
+          },
+        ],
+        /* 8 Past Perfect Daily-Life Conversations */
+        dialogues: [
+          {
+            form: "pos",
+            topic: { en: "Missed Train", hi: "ट्रेन छूटना", or: "ଟ୍ରେନ୍ ଛାଡ଼ିଯିବା" },
+            aEn: "A: Why did you come back from the station?",
+            bEn: "B: The train had already left before we reached the platform.",
+            aLocal: { hi: "A: तुम स्टेशन से वापस क्यों आ गए?", or: "A: ତୁମେ ଷ୍ଟେସନ୍‌ରୁ କାହିଁକି ଫେରିଆସିଲ?" },
+            bLocal: { hi: "B: हमारे प्लेटफ़ॉर्म पहुँचने से पहले ही ट्रेन जा चुकी थी।", or: "B: ଆମେ ପ୍ଲାଟଫର୍ମରେ ପହଞ୍ଚିବା ପୂର୍ବରୁ ଟ୍ରେନ୍ ଛାଡ଼ିସାରିଥିଲା।" },
+          },
+          {
+            form: "yn",
+            topic: { en: "Before the Bell", hi: "घंटी से पहले", or: "ଘଣ୍ଟି ପୂର୍ବରୁ" },
+            aEn: "A: Had you finished all the questions before the bell rang?",
+            bEn: "B: Yes, I had! I even checked my answers twice.",
+            aLocal: { hi: "A: क्या तुमने घंटी बजने से पहले सारे सवाल पूरे कर लिए थे?", or: "A: ଘଣ୍ଟି ବାଜିବା ପୂର୍ବରୁ ତୁମେ ସବୁ ପ୍ରଶ୍ନ ସାରିସାରିଥିଲ କି?" },
+            bLocal: { hi: "B: हाँ, मैंने कर लिए थे! मैंने अपने उत्तर दो बार जाँचे भी थे।", or: "B: ହଁ, ସାରିସାରିଥିଲି! ମୁଁ ଉତ୍ତର ଦୁଇଥର ଯାଞ୍ଚ ମଧ୍ୟ କରିଥିଲି।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "First Visit", hi: "पहली यात्रा", or: "ପ୍ରଥମ ଭ୍ରମଣ" },
+            aEn: "A: Had Meera ever seen a zoo before yesterday?",
+            bEn: "B: No, she hadn't seen a zoo before, so she was very excited!",
+            aLocal: { hi: "A: क्या मीरा ने कल से पहले कभी चिड़ियाघर देखा था?", or: "A: ମୀରା ଗତକାଲି ପୂର୍ବରୁ କେବେ ଚିଡ଼ିଆଖାନା ଦେଖିଥିଲା କି?" },
+            bLocal: { hi: "B: नहीं, उसने पहले कभी चिड़ियाघर नहीं देखा था, इसलिए वह बहुत खुश थी!", or: "B: ନା, ସେ ଆଗରୁ କେବେ ଦେଖିନଥିଲା, ତେଣୁ ସେ ବହୁତ ଖୁସି ଥିଲା!" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Guests Arrived", hi: "मेहमान आना", or: "ଅତିଥି ଆସିବା" },
+            aEn: "A: What had mother prepared before the guests arrived?",
+            bEn: "B: She had made hot samosas and sweet kheer.",
+            aLocal: { hi: "A: मेहमानों के आने से पहले माँ ने क्या तैयार किया था?", or: "A: ଅତିଥି ଆସିବା ପୂର୍ବରୁ ମାଆ କ'ଣ ତିଆରି କରିଥିଲେ?" },
+            bLocal: { hi: "B: उन्होंने गरम समोसे और मीठी खीर बनाई थी।", or: "B: ସେ ଗରମ ସିଙ୍ଗଡ଼ା ଓ ମିଠା ଖିରି ତିଆରି କରିଥିଲେ।" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Past Reason", hi: "ख़ुशी का कारण", or: "ଖୁସିର କାରଣ" },
+            aEn: "A: Aman looked so happy yesterday!",
+            bEn: "B: Yes, because he had scored full marks in his English test.",
+            aLocal: { hi: "A: अमन कल बहुत खुश दिख रहा था!", or: "A: ଅମନ ଗତକାଲି ବହୁତ ଖୁସି ଦେଖାଯାଉଥିଲା!" },
+            bLocal: { hi: "B: हाँ, क्योंकि उसने अंग्रेज़ी की परीक्षा में पूरे अंक पाए थे।", or: "B: ହଁ, କାରଣ ସେ ଇଂରାଜୀ ପରୀକ୍ଷାରେ ପୂର୍ଣ୍ଣ ନମ୍ବର ପାଇଥିଲା।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Hungry Evening", hi: "भूख लगना", or: "ଭୋକ ଲାଗିବା" },
+            aEn: "A: Why were you so hungry at 4 pm?",
+            bEn: "B: Because I hadn't eaten my lunch at school.",
+            aLocal: { hi: "A: शाम 4 बजे तुम्हें इतनी भूख क्यों लगी थी?", or: "A: ଅପରାହ୍ନ 4ଟାରେ ତୁମକୁ ଏତେ ଭୋକ କାହିଁକି ଲାଗିଥିଲା?" },
+            bLocal: { hi: "B: क्योंकि मैंने स्कूल में अपना लंच नहीं खाया था।", or: "B: କାରଣ ମୁଁ ସ୍କୁଲ୍‌ରେ ମୋ ମଧ୍ୟାହ୍ନ ଭୋଜନ ଖାଇନଥିଲି।" },
+          },
+          {
+            form: "yn",
+            topic: { en: "Rain Stopped", hi: "बारिश रुकना", or: "ବର୍ଷା ବନ୍ଦ ହେବା" },
+            aEn: "A: Had the rain stopped before the match started?",
+            bEn: "B: Yes, it had stopped, and the sun came out!",
+            aLocal: { hi: "A: क्या मैच शुरू होने से पहले बारिश रुक चुकी थी?", or: "A: ମ୍ୟାଚ୍ ଆରମ୍ଭ ହେବା ପୂର୍ବରୁ ବର୍ଷା ବନ୍ଦ ହୋଇସାରିଥିଲା କି?" },
+            bLocal: { hi: "B: हाँ, बारिश रुक चुकी थी और धूप निकल आई थी!", or: "B: ହଁ, ବର୍ଷା ବନ୍ଦ ହୋଇସାରିଥିଲା ଏବଂ ଖରା ବାହାରିଥିଲା!" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Left Early", hi: "जल्दी निकलना", or: "ଶୀଘ୍ର ଯିବା" },
+            aEn: "A: Where had Ravi gone before I reached his house?",
+            bEn: "B: He had gone to the market with his grandfather.",
+            aLocal: { hi: "A: मेरे उसके घर पहुँचने से पहले रवि कहाँ चला गया था?", or: "A: ମୁଁ ତା' ଘରେ ପହଞ୍ଚିବା ପୂର୍ବରୁ ରବି କେଉଁଠିକୁ ଯାଇଥିଲା?" },
+            bLocal: { hi: "B: वह अपने दादाजी के साथ बाज़ार चला गया था।", or: "B: ସେ ତା' ଜେଜେବାପାଙ୍କ ସହ ବଜାରକୁ ଯାଇସାରିଥିଲା।" },
+          },
+        ],
+        clues: {
+          words: ["before + V2", "after + had + V3", "by the time", "already", "by 8 pm yesterday"],
+          note: {
+            en: "Remember: For just ONE simple past event ('I ate rice yesterday'), use Simple Past (V2). Use Past Perfect ('had + V3') when showing what happened BEFORE another past event!",
+            hi: "याद रखें: केवल एक बीती घटना के लिए Simple Past ('I ate rice yesterday') लगाएँ। Past Perfect ('had + V3') तब आता है जब एक काम दूसरे बीते काम से पहले पूरा हो चुका था!",
+            or: "ମନେରଖନ୍ତୁ: ଗୋଟିଏ ଅତୀତ ଘଟଣା ପାଇଁ Simple Past ବସେ। Past Perfect ('had + V3') ସେତେବେଳେ ବସେ ଯେତେବେଳେ ଗୋଟିଏ କାମ ଅନ୍ୟ ଅତୀତ କାମ ପୂର୍ବରୁ ସରିଥିଲା!",
+          },
+        },
+        /* 8 Past Perfect Practice Items */
+        inlineChecks: [
+          {
+            id: "pap_p1",
+            badge: { en: "1st vs 2nd Action", hi: "पहला बनाम दूसरा काम", or: "ପ୍ରଥମ ବନାମ ଦ୍ୱିତୀୟ କାମ" },
+            prompt: { en: "The bus ____ before we reached the stop.", hi: "हमारे स्टॉप पहुँचने से पहले बस जा चुकी थी (leave)।", or: "ଆମେ ଷ୍ଟପ୍‌ରେ ପହଞ୍ଚିବା ପୂର୍ବରୁ ବସ୍ ଛାଡ଼ିସାରିଥିଲା (leave)।" },
+            opts: ["has left", "had left", "left"],
+            ok: "had left",
+            right: { en: "Correct! Leaving happened FIRST (before 'reached') → 'had left'.", hi: "सही! बस जाने का काम पहले हुआ था → 'had left'।", or: "ଠିକ୍! ବସ୍ ଛାଡ଼ିବା କାମ ଆଗେ ହୋଇଥିଲା → 'had left'।" },
+            wrong: { en: "The earlier of two past actions uses Past Perfect: 'had left'.", hi: "दो बीते कामों में जो पहले हुआ उसमें 'had + V3' ('had left') लगता है।", or: "ଦୁଇ ଅତୀତ କାମରୁ ଯାହା ଆଗେ ହେଲା ସେଥିରେ 'had + V3' ('had left') ବସେ।" },
+          },
+          {
+            id: "pap_p2",
+            badge: { en: "Choose V3", hi: "V3 चुनें", or: "V3 ବାଛନ୍ତୁ" },
+            prompt: { en: "She had ____ her homework before dinner.", hi: "रात के खाने से पहले उसने अपना होमवर्क लिख लिया था (write)।", or: "ରାତି ଖାଇବା ପୂର୍ବରୁ ସେ ତା' ହୋମୱାର୍କ ଲେଖିସାରିଥିଲା (write)।" },
+            opts: ["wrote", "written", "write"],
+            ok: "written",
+            right: { en: "Yes! V3 of 'write' is 'written' (write – wrote – written).", hi: "बिल्कुल सही! 'write' का V3 रूप 'written' होता है।", or: "ଠିକ୍! 'write' ର V3 ରୂପ 'written' ଅଟେ।" },
+            wrong: { en: "Always use V3 ('written') after 'had', never V2 ('wrote').", hi: "'had' के बाद हमेशा V3 ('written') आता है।", or: "'had' ପରେ ସବୁବେଳେ V3 ('written') ବସେ।" },
+          },
+          {
+            id: "pap_p3",
+            badge: { en: "Positive → Negative", hi: "हाँ → नहीं", or: "ହଁ → ନା" },
+            prompt: { en: "Make Negative: \"They had seen the sea before.\"", hi: "नकारात्मक बनाएँ: \"They had seen the sea before.\"", or: "Negative କରନ୍ତୁ: \"They had seen the sea before.\"" },
+            opts: ["They did not had seen the sea before.", "They had not seen the sea before.", "They had not saw the sea before."],
+            ok: "They had not seen the sea before.",
+            right: { en: "Spot on! Put 'not' after 'had' and keep V3 ('seen').", hi: "बिल्कुल सही! 'had' के बाद 'not' और V3 ('seen') रखें।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! 'had' ପରେ 'not' ଓ V3 ('seen') ରଖନ୍ତୁ।" },
+            wrong: { en: "Past Perfect Negative: Subject + had not (hadn't) + V3 ('seen').", hi: "सही नियम: Subject + had not (hadn't) + V3 ('seen')।", or: "ସଠିକ୍ ନିୟମ: Subject + had not (hadn't) + V3 ('seen')।" },
+          },
+          {
+            id: "pap_p4",
+            badge: { en: "Statement → Question", hi: "वाक्य → सवाल", or: "ବାକ୍ୟ → ପ୍ରଶ୍ନ" },
+            prompt: { en: "Make a Question: \"Ravi had cooked dinner before 8 pm.\"", hi: "सवाल बनाएँ: \"Ravi had cooked dinner before 8 pm.\"", or: "ପ୍ରଶ୍ନ କରନ୍ତୁ: \"Ravi had cooked dinner before 8 pm.\"" },
+            opts: ["Did Ravi had cooked dinner before 8 pm?", "Had Ravi cooked dinner before 8 pm?", "Has Ravi cooked dinner before 8 pm?"],
+            ok: "Had Ravi cooked dinner before 8 pm?",
+            right: { en: "Great! Move 'Had' to the start before 'Ravi' + V3 ('cooked').", hi: "शाबाश! 'Had' को 'Ravi' से आगे रखें + V3 ('cooked')।", or: "ଶାବାସ୍! 'Had' କୁ 'Ravi' ଆଗରେ ରଖନ୍ତୁ + V3 ('cooked')।" },
+            wrong: { en: "Just move 'Had' to the front: 'Had Ravi cooked...?'", hi: "केवल 'Had' को आगे लाएँ: 'Had Ravi cooked...?'", or: "କେବଳ 'Had' କୁ ଆଗକୁ ଆଣନ୍ତୁ: 'Had Ravi cooked...?'" },
+          },
+          {
+            id: "pap_p5",
+            badge: { en: "Find & Fix Error", hi: "गलती सुधारें", or: "ଭୁଲ୍ ସୁଧାରନ୍ତୁ" },
+            prompt: { en: "Fix this sentence: \"He had ate before we had arrived.\"", hi: "इस वाक्य को सुधारें: \"He had ate before we had arrived.\"", or: "ଏହି ବାକ୍ୟକୁ ସୁଧାରନ୍ତୁ: \"He had ate before we had arrived.\"" },
+            opts: ["He had eaten before we arrived.", "He had eaten before we had arrived.", "He ate before we had arrived."],
+            ok: "He had eaten before we arrived.",
+            right: { en: "Excellent! 1st action = 'had eaten' (V3); 2nd action = 'arrived' (V2).", hi: "शानदार! पहला काम = 'had eaten' (V3); दूसरा काम = 'arrived' (V2)।", or: "ଚମତ୍କାର! ପ୍ରଥମ କାମ = 'had eaten' (V3); ଦ୍ୱିତୀୟ = 'arrived' (V2)।" },
+            wrong: { en: "Use 'had + V3' ('had eaten') ONLY for the 1st action, and V2 ('arrived') for the 2nd.", hi: "पहले काम में 'had eaten' और दूसरे में 'arrived' (V2) लगाएँ।", or: "ପ୍ରଥମ କାମରେ 'had eaten' ଓ ଦ୍ୱିତୀୟରେ 'arrived' (V2) ବସାନ୍ତୁ।" },
+          },
+          {
+            id: "pap_p6",
+            badge: { en: "Past Reason", hi: "बीता कारण", or: "ଅତୀତ କାରଣ" },
+            prompt: { en: "She was tired because she ____ all morning.", hi: "वह थकी हुई थी क्योंकि उसने पूरी सुबह काम किया था (work)।", or: "ସେ ଥକିଯାଇଥିଲା କାରଣ ସେ ପୂରା ସକାଳ କାମ କରିଥିଲା (work)।" },
+            opts: ["has worked", "had worked", "works"],
+            ok: "had worked",
+            right: { en: "Yes! 'was tired' is Past, and the reason happened before it → 'had worked'.", hi: "सही! 'was tired' भूतकाल है, और उसका कारण उससे पहले हुआ था → 'had worked'।", or: "ଠିକ୍! 'was tired' ଅତୀତ କାଳ, ତେଣୁ କାରଣ ପାଇଁ 'had worked' ବସେ।" },
+            wrong: { en: "Match Past 'was tired' with Past Perfect 'had worked' for the earlier reason.", hi: "भूतकाल 'was tired' के पहले हुए कारण के लिए 'had worked' आता है।", or: "ଅତୀତ 'was tired' ର କାରଣ ପାଇଁ 'had worked' ବସେ।" },
+          },
+          {
+            id: "pap_p7",
+            badge: { en: "After Pattern", hi: "After नियम", or: "After ନିୟମ" },
+            prompt: { en: "We went out to play after the rain ____.", hi: "बारिश रुकने के बाद हम बाहर खेलने गए (stop)।", or: "ବର୍ଷା ବନ୍ଦ ହେବା ପରେ ଆମେ ବାହାରକୁ ଖେଳିବାକୁ ଗଲୁ (stop)।" },
+            opts: ["had stopped", "has stopped", "is stopping"],
+            ok: "had stopped",
+            right: { en: "Exact! Pattern: V2 ('went out') + after + had + V3 ('had stopped').", hi: "बिल्कुल सही! पैटर्न: V2 ('went out') + after + had + V3 ('had stopped')।", or: "ଠିକ୍! ପ୍ୟାଟର୍ନ୍: V2 ('went out') + after + had + V3 ('had stopped')।" },
+            wrong: { en: "Rain stopped FIRST (after + had + V3), then we went out (V2).", hi: "बारिश पहले रुकी थी, इसलिए 'after the rain had stopped' सही है।", or: "ବର୍ଷା ଆଗେ ବନ୍ଦ ହୋଇଥିଲା, ତେଣୁ 'after the rain had stopped' ଠିକ୍।" },
+          },
+          {
+            id: "pap_p8",
+            badge: { en: "Conversation Reply", hi: "बातचीत का उत्तर", or: "କଥାବାର୍ତ୍ତା ଉତ୍ତର" },
+            prompt: { en: "A: Had they reached home before dark?  |  B: ____", hi: "उत्तर चुनें — A: क्या वे अंधेरे से पहले घर पहुँच चुके थे?", or: "ଉତ୍ତର ବାଛନ୍ତୁ — A: ଅନ୍ଧାର ପୂର୍ବରୁ ସେମାନେ ଘରେ ପହଞ୍ଚିସାରିଥିଲେ କି?" },
+            opts: ["Yes, they had.", "Yes, they have.", "Yes, they did."],
+            ok: "Yes, they had.",
+            right: { en: "Correct! Match 'Had they...?' with 'Yes, they had.'", hi: "सही! 'Had they...?' का सही छोटा उत्तर 'Yes, they had.' है।", or: "ଠିକ୍! 'Had they...?' ର ସଠିକ୍ ଉତ୍ତର 'Yes, they had.'।" },
+            wrong: { en: "Match the auxiliary 'Had' from the question: 'Yes, they had.'", hi: "सवाल की सहायक क्रिया 'Had' से उत्तर मिलाएँ: 'Yes, they had.'", or: "ପ୍ରଶ୍ନର ସହାୟକ କ୍ରିୟା 'Had' ସହ ଉତ୍ତର ମିଳାନ୍ତୁ: 'Yes, they had.'" },
+          },
+        ],
+        /* 8 Past Perfect Quiz Questions */
+        quiz: [
+          {
+            difficulty: 1,
+            type: "fill",
+            prompt: { en: "The patient ____ before the doctor arrived.", hi: "डॉक्टर के आने से पहले मरीज़ सो चुका था (sleep)।", or: "ଡାକ୍ତର ଆସିବା ପୂର୍ବରୁ ରୋଗୀ ଶୋଇସାରିଥିଲା (sleep)।" },
+            opts: ["has slept", "had slept", "is sleeping"],
+            ok: "had slept",
+            explain: { en: "Sleeping finished BEFORE the doctor arrived (V2) → Past Perfect ('had slept').", hi: "सोना डॉक्टर के आने ('arrived') से पहले पूरा हुआ था → 'had slept'।", or: "ଶୋଇବା ଡାକ୍ତର ଆସିବା ('arrived') ପୂର୍ବରୁ ସରିଥିଲା → 'had slept'।" },
+          },
+          {
+            difficulty: 1,
+            type: "tf",
+            prompt: { en: "Check this sentence: \"I had finished my homework before 7 pm yesterday.\"", hi: "इस वाक्य को जाँचें: \"I had finished my homework before 7 pm yesterday.\"", or: "ଏହି ବାକ୍ୟଟି ଯାଞ୍ଚ କରନ୍ତୁ: \"I had finished my homework before 7 pm yesterday.\"" },
+            ok: true,
+            explain: { en: "Correct! 'had finished' shows completion before a specific past time (7 pm yesterday).", hi: "बिल्कुल सही! कल शाम 7 बजे से पहले काम पूरा हो चुका था → 'had finished' सही है।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! ଗତକାଲି 7ଟା ପୂର୍ବରୁ କାମ ସରିଥିଲା → 'had finished' ଠିକ୍।" },
+          },
+          {
+            difficulty: 1,
+            type: "dialogue",
+            prompt: { en: "A: Had Aman visited Ranchi before 2022?  |  B: ____", hi: "बातचीत पूरी करें — A: क्या अमन 2022 से पहले राँची गया था?", or: "କଥାବାର୍ତ୍ତା ପୂରଣ କରନ୍ତୁ — A: ଅମନ 2022 ପୂର୍ବରୁ ରାଞ୍ଚି ଯାଇଥିଲା କି?" },
+            opts: ["No, he hadn't.", "No, he hasn't.", "No, he didn't."],
+            ok: "No, he hadn't.",
+            explain: { en: "Question starts with 'Had Aman...?' → Matching short reply: 'No, he hadn't.'", hi: "सवाल 'Had Aman...?' से है → सही छोटा उत्तर: 'No, he hadn't.'", or: "ପ୍ରଶ୍ନ 'Had Aman...?' ରୁ ଅଛି → ସଠିକ୍ ଉତ୍ତର: 'No, he hadn't.'" },
+          },
+          {
+            difficulty: 2,
+            type: "mistake",
+            prompt: { en: "Choose the sentence with NO grammar mistake:", hi: "बिना किसी गलती वाला सही वाक्य चुनें:", or: "ବିନା ଭୁଲ୍ ଥିବା ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ:" },
+            opts: ["She had went home before rain started.", "She had gone home before rain started.", "She has gone home before rain started."],
+            ok: "She had gone home before rain started.",
+            explain: { en: "Past Perfect needs 'had + V3' ('had gone'), never 'had went'.", hi: "Past Perfect में 'had + V3' ('had gone') आता है, 'had went' नहीं।", or: "Past Perfect ରେ 'had + V3' ('had gone') ବସେ, 'had went' ନୁହେଁ।" },
+          },
+          {
+            difficulty: 2,
+            type: "translate",
+            prompt: { en: "Translate into natural English:", hi: "अंग्रेज़ी में बदलें: \"मेरे स्कूल पहुँचने से पहले घंटी बज चुकी थी।\"", or: "ଇଂରାଜୀରେ ଅନୁବାଦ କରନ୍ତୁ: \"ମୁଁ ସ୍କୁଲ୍‌ରେ ପହଞ୍ଚିବା ପୂର୍ବରୁ ଘଣ୍ଟି ବାଜିସାରିଥିଲା।\"" },
+            opts: ["The bell had rung before I reached school.", "The bell has rung before I reached school.", "The bell had rang before I reached school."],
+            ok: "The bell had rung before I reached school.",
+            explain: { en: "1st action = 'had rung' (V3 of ring is rung) + before + 2nd action ('reached').", hi: "पहला काम = 'had rung' ('ring' का V3 'rung') + before + 'reached'।", or: "ପ୍ରଥମ କାମ = 'had rung' ('ring' ର V3 'rung') + before + 'reached'।" },
+          },
+          {
+            difficulty: 2,
+            type: "structure",
+            prompt: { en: "Choose the correct Past Perfect WH-question:", hi: "Past Perfect का सही WH-सवाल चुनें:", or: "Past Perfect ର ସଠିକ୍ WH-ପ୍ରଶ୍ନ ବାଛନ୍ତୁ:" },
+            opts: ["What had they cooked before you came?", "What they had cooked before you came?", "What did they had cooked before you came?"],
+            ok: "What had they cooked before you came?",
+            explain: { en: "WH-formula: What + had + Subject (they) + V3 (cooked)?", hi: "सही क्रम: What + had + Subject (they) + V3 (cooked)?", or: "ସଠିକ୍ କ୍ରମ: What + had + Subject (they) + V3 (cooked)?" },
+          },
+          {
+            difficulty: 3,
+            type: "mcq",
+            prompt: { en: "We reached the cinema late; the movie ____ ten minutes earlier.", hi: "हम सिनेमा देर से पहुँचे; फ़िल्म दस मिनट पहले शुरू हो चुकी थी (begin)।", or: "ଆମେ ସିନେମା ହଲ୍ ଡେରିରେ ପହଞ୍ଚିଲୁ; ସିନେମା ଦଶ ମିନିଟ୍ ଆଗରୁ ଆରମ୍ଭ ହୋଇସାରିଥିଲା (begin)।" },
+            opts: ["had began", "had begun", "has begun"],
+            ok: "had begun",
+            explain: { en: "V3 of 'begin' is 'begun' (begin – began – begun) → 'had begun'.", hi: "'begin' का तीसरा रूप (V3) 'begun' होता है → 'had begun' सही है।", or: "'begin' ର V3 ରୂପ 'begun' ଅଟେ → 'had begun' ଠିକ୍।" },
+          },
+          {
+            difficulty: 3,
+            type: "arrange",
+            prompt: { en: "Arrange the words to make a Past Perfect sentence:", hi: "शब्द सही क्रम में रखें: \"मेहमानों के आने से पहले माँ खाना बना चुकी थीं।\"", or: "ଶବ୍ଦ ସଠିକ୍ କ୍ରମରେ ସଜାନ୍ତୁ: \"ଅତିଥି ଆସିବା ପୂର୍ବରୁ ମାଆ ରାନ୍ଧିସାରିଥିଲେ।\"" },
+            words: ["cooked", "Mother", "before", "had", "the guests came."],
+            ok: "Mother had cooked before the guests came.",
+            explain: { en: "Order: Subject (Mother) + had + V3 (cooked) + before + V2 clause.", hi: "सही क्रम: Mother + had + cooked + before + the guests came.", or: "ସଠିକ୍ କ୍ରମ: Mother + had + cooked + before + the guests came." },
+          },
+        ],
+      },
+
+      /* -----------------------------------------------------------------------
+         TAB 2: FUTURE PERFECT TENSE
+         ----------------------------------------------------------------------- */
+      {
+        id: "fut_perf",
+        label: { en: "Fut. Perf.", hi: "पूर्ण भविष्य", or: "ସମ୍ପନ୍ନ ଭବିଷ୍ୟତ" },
+        cardBg: "#DDF7F1",
+        title: { en: "Future Perfect Tense", hi: "पूर्ण भविष्य काल", or: "ସମ୍ପନ୍ନ ଭବିଷ୍ୟତ କାଳ" },
+        quickFormula: "Sub + will have + V3",
+        concept: {
+          what: {
+            en: "Future Perfect talks about an action that will already be finished BEFORE a specific time or event in the future.",
+            hi: "Future Perfect (पूर्ण भविष्य काल) बताता है कि आने वाले किसी तय समय या घटना से पहले कोई काम पूरा हो चुका होगा।",
+            or: "Future Perfect (ସମ୍ପନ୍ନ ଭବିଷ୍ୟତ କାଳ) ବୁଝାଏ ଯେ ଆଗାମୀ କୌଣସି ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟ ବା ଘଟଣା ପୂର୍ବରୁ କାମଟି ଶେଷ ହୋଇସାରିଥିବ।",
+          },
+          situation: {
+            en: "Real-life scene: It is 4 pm now. Riya has a deadline at 6 pm. She says, 'By 6 pm, I will have finished my project!'",
+            hi: "असली उदाहरण: अभी शाम 4 बजे हैं। रिया का लक्ष्य 6 बजे का है। वह कहती है, 'शाम 6 बजे तक मैं अपना प्रोजेक्ट पूरा कर चुकी होऊँगी!'",
+            or: "ବାସ୍ତବ ଉଦାହରଣ: ଏବେ 4ଟା ବାଜିଛି। ରିୟା 6ଟା ସୁଦ୍ଧା କାମ ସାରିବ। ସେ କହେ, '6ଟା ସୁଦ୍ଧା ମୁଁ ମୋ ପ୍ରୋଜେକ୍ଟ ସାରିସାରିଥିବି!'",
+          },
+        },
+        uses: [
+          {
+            tag: { en: "1. Completed By a Future Deadline", hi: "1. भविष्य के तय समय तक पूरा काम", or: "1. ଭବିଷ୍ୟତର ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟ ସୁଦ୍ଧା ଶେଷ କାମ" },
+            desc: { en: "Almost always paired with 'by + future time' (by 5 pm, by tomorrow, by next year).", hi: "अक्सर 'by + भविष्य का समय' (by 5 pm, by tomorrow, by next year) के साथ आता है।", or: "ପ୍ରାୟତଃ 'by + ଭବିଷ୍ୟତ ସମୟ' (by 5 pm, by tomorrow) ସହ ବସେ।" },
+            en: "By tomorrow evening, I will have read the whole book.",
+            hi: "कल शाम तक मैं पूरी किताब पढ़ चुका होऊँगा।",
+            or: "ଆସନ୍ତାକାଲି ସନ୍ଧ୍ୟା ସୁଦ୍ଧା ମୁଁ ପୂରା ବହି ପଢ଼ିସାରିଥିବି।",
+          },
+          {
+            tag: { en: "2. Finished Before Another Future Event", hi: "2. किसी आगामी घटना से पहले पूरा काम", or: "2. ଅନ୍ୟ ଭବିଷ୍ୟତ ଘଟଣା ପୂର୍ବରୁ ଶେଷ କାମ" },
+            desc: { en: "Future Perfect (will have + V3) + before + Simple Present (V1)!", hi: "पहला काम = will have + V3 · दूसरा काम ('before' के बाद) = Simple Present (V1)।", or: "ପ୍ରଥମ କାମ = will have + V3 · ଦ୍ୱିତୀୟ କାମ ('before' ପରେ) = Simple Present (V1)।" },
+            en: "We will have reached home before it gets dark.",
+            hi: "अंधेरा होने से पहले हम घर पहुँच चुके होंगे।",
+            or: "ଅନ୍ଧାର ହେବା ପୂର୍ବରୁ ଆମେ ଘରେ ପହଞ୍ଚିସାରିଥିବୁ।",
+          },
+          {
+            tag: { en: "3. Future Achievements & Goals", hi: "3. भविष्य की उपलब्धियाँ और लक्ष्य", or: "3. ଭବିଷ୍ୟତର ଲକ୍ଷ୍ୟ ଓ ସଫଳତା" },
+            desc: { en: "Looking ahead to a goal that will be completed by a future year.", hi: "आगे किसी साल तक पूरे होने वाले लक्ष्य के बारे में बताना।", or: "ଆଗାମୀ ବର୍ଷ ସୁଦ୍ଧା ପୂରଣ ହେବାକୁ ଥିବା ଲକ୍ଷ୍ୟ ବିଷୟରେ କହିବା।" },
+            en: "By next June, she will have learnt all twelve tenses.",
+            hi: "अगले जून तक वह सभी बारह काल सीख चुकी होगी।",
+            or: "ଆସନ୍ତା ଜୁନ୍ ସୁଦ୍ଧା ସେ ସମସ୍ତ ବାରଟି କାଳ ଶିଖିସାରିଥିବ।",
+          },
+        ],
+        forms: {
+          pos: {
+            formula: "Subject + will have + V3",
+            breakdown: {
+              en: "Super simple! EVERY subject (I, You, He, She, It, We, They) uses 'will have' + V3. NEVER say 'will has'!",
+              hi: "सबसे आसान! सभी Subjects (I, You, He, She, It, We, They) के साथ हमेशा 'will have' + V3 लगता है। कभी 'will has' न लिखें!",
+              or: "ବହୁତ ସହଜ! ସମସ୍ତ Subject ସହ ସବୁବେଳେ 'will have' + V3 ବସେ। କେବେ 'will has' ଲେଖନ୍ତୁ ନାହିଁ!",
+            },
+            examples: [
+              { en: "By 8 pm tonight, mother will have cooked dinner.", hi: "आज रात 8 बजे तक माँ खाना बना चुकी होंगी।", or: "ଆଜି ରାତି 8ଟା ସୁଦ୍ଧା ମାଆ ରାତ୍ରୀ ଭୋଜନ ରାନ୍ଧିସାରିଥିବେ।" },
+              { en: "They will have built the new school by 2028.", hi: "2028 तक वे नया स्कूल बना चुके होंगे।", or: "2028 ସୁଦ୍ଧା ସେମାନେ ନୂଆ ବିଦ୍ୟାଳୟ ତିଆରି କରିସାରିଥିବେ।" },
+            ],
+            mistake: {
+              wrong: "He will has finished the work by 5 pm.",
+              right: "He will have finished the work by 5 pm.",
+              why: {
+                en: "After 'will', ALWAYS use base 'have', never 'has' — even with He/She/It!",
+                hi: "'will' के बाद हमेशा 'have' आता है, 'has' कभी नहीं — चाहे कर्ता He/She/It ही क्यों न हो!",
+                or: "'will' ପରେ ସବୁବେଳେ 'have' ବସେ, 'has' କେବେ ନୁହେଁ — He/She/It ସହ ମଧ୍ୟ!",
+              },
+            },
+          },
+          neg: {
+            formula: "Subject + will not (won't) + have + V3",
+            breakdown: {
+              en: "Put 'not' right after 'will' (BEFORE 'have') → will not have / won't have + V3.",
+              hi: "'not' हमेशा 'will' और 'have' के बीच में आता है → will not have (won't have) + V3।",
+              or: "'not' ସବୁବେଳେ 'will' ଓ 'have' ମଝିରେ ବସେ → will not have (won't have) + V3।",
+            },
+            examples: [
+              { en: "I will not have finished my project by noon.", hi: "दोपहर तक मैं अपना प्रोजेक्ट पूरा नहीं कर चुका होऊँगा।", or: "ମଧ୍ୟାହ୍ନ ସୁଦ୍ଧା ମୁଁ ମୋ ପ୍ରୋଜେକ୍ଟ ସାରିନଥିବି।" },
+              { en: "The train won't have left before 7 am.", hi: "सुबह 7 बजे से पहले ट्रेन नहीं छूट चुकी होगी।", or: "ସକାଳ 7ଟା ପୂର୍ବରୁ ଟ୍ରେନ୍ ଛାଡ଼ିନଥିବ।" },
+            ],
+            mistake: {
+              wrong: "She will have not completed the notes.",
+              right: "She will not have completed the notes.",
+              why: {
+                en: "Put 'not' right after 'will', BEFORE 'have': 'will not have completed'.",
+                hi: "'not' को हमेशा 'will' के ठीक बाद और 'have' से पहले रखें: 'will not have completed'।",
+                or: "'not' କୁ ସବୁବେଳେ 'will' ପରେ ଓ 'have' ପୂର୍ବରୁ ରଖନ୍ତୁ: 'will not have completed'।" ,
+              },
+            },
+          },
+          yn: {
+            formula: "Will + Subject + have + V3 + ...?",
+            breakdown: {
+              en: "Move ONLY 'Will' to the start before the Subject, keeping 'have + V3' after the Subject.",
+              hi: "केवल 'Will' को Subject से आगे रखें, और 'have + V3' Subject के बाद रहेगा।",
+              or: "କେବଳ 'Will' କୁ Subject ଆଗରେ ରଖନ୍ତୁ, ଏବଂ 'have + V3' Subject ପରେ ରହିବ।",
+            },
+            examples: [
+              { en: "Will you have finished the book by Sunday?", hi: "क्या तुम रविवार तक यह किताब पढ़ चुके होगे?", or: "ତୁମେ ରବିବାର ସୁଦ୍ଧା ଏହି ବହି ପଢ଼ିସାରିଥିବ କି?" },
+              { en: "Will they have reached Puri by 6 pm?", hi: "क्या वे शाम 6 बजे तक पुरी पहुँच चुके होंगे?", or: "ସେମାନେ ସନ୍ଧ୍ୟା 6ଟା ସୁଦ୍ଧା ପୁରୀ ପହଞ୍ଚିସାରିଥିବେ କି?" },
+            ],
+            mistake: {
+              wrong: "Will have you completed the work?",
+              right: "Will you have completed the work?",
+              why: {
+                en: "The Subject ('you') goes BETWEEN 'Will' and 'have': 'Will you have completed?'",
+                hi: "Subject ('you') हमेशा 'Will' और 'have' के बीच में आता है: 'Will you have completed?'",
+                or: "Subject ('you') ସବୁବେଳେ 'Will' ଓ 'have' ମଝିରେ ବସେ: 'Will you have completed?'",
+              },
+            },
+          },
+          wh: {
+            formula: "WH-word + will + Subject + have + V3 + ...?",
+            breakdown: {
+              en: "Start with WH-word + will + Subject + have + V3.",
+              hi: "सबसे पहले WH-शब्द + will + Subject + have + V3।",
+              or: "ପ୍ରଥମେ WH-ଶବ୍ଦ + will + Subject + have + V3।",
+            },
+            examples: [
+              { en: "How many chapters will you have revised by Friday?", hi: "शुक्रवार तक तुम कितने अध्याय दोहरा चुके होगे?", or: "ଶୁକ୍ରବାର ସୁଦ୍ଧା ତୁମେ କେତୋଟି ଅଧ୍ୟାୟ ଅଭ୍ୟାସ କରିସାରିଥିବ?" },
+              { en: "What will he have learnt by the end of this course?", hi: "इस कोर्स के अंत तक वह क्या सीख चुका होगा?", or: "ଏହି କୋର୍ସ ଶେଷ ସୁଦ୍ଧା ସେ କ'ଣ ଶିଖିସାରିଥିବ?" },
+            ],
+            mistake: {
+              wrong: "When will have they reached home?",
+              right: "When will they have reached home?",
+              why: {
+                en: "Keep 'they' between 'will' and 'have': 'When will they have reached...?'",
+                hi: "'they' को 'will' और 'have' के बीच रखें: 'When will they have reached...?'",
+                or: "'they' କୁ 'will' ଓ 'have' ମଝିରେ ରଖନ୍ତୁ: 'When will they have reached...?'",
+              },
+            },
+          },
+        },
+        extraRules: [
+          {
+            title: { en: "Simple Future vs Future Perfect", hi: "Simple Future बनाम Future Perfect", or: "Simple Future ବନାମ Future Perfect" },
+            en: "• Simple Future = action at a future time: 'I will finish my work at 6 pm.'\n• Future Perfect = ALREADY finished BEFORE that time: 'I will have finished my work by 6 pm.'",
+            hi: "• Simple Future = उस समय काम होगा: 'I will finish at 6 pm.' (मैं 6 बजे पूरा करूँगा।)\n• Future Perfect = उस समय से पहले पूरा हो चुका होगा: 'I will have finished by 6 pm.' (मैं 6 बजे तक पूरा कर चुका होऊँगा।)",
+            or: "• Simple Future = ସେହି ସମୟରେ ହେବ: 'I will finish at 6 pm.'\n• Future Perfect = ସେହି ସମୟ ସୁଦ୍ଧା ସରିଥିବ: 'I will have finished by 6 pm.'",
+          },
+        ],
+        /* 8 Future Perfect Daily-Life Conversations */
+        dialogues: [
+          {
+            form: "yn",
+            topic: { en: "Project Deadline", hi: "प्रोजेक्ट समय-सीमा", or: "ପ୍ରୋଜେକ୍ଟ ସମୟସୀମା" },
+            aEn: "A: Will you have finished your science chart by 5 pm?",
+            bEn: "B: Yes, I will! I have already drawn the diagrams.",
+            aLocal: { hi: "A: क्या तुम शाम 5 बजे तक अपना विज्ञान चार्ट पूरा कर चुके होगे?", or: "A: ତୁମେ ସନ୍ଧ୍ୟା 5ଟା ସୁଦ୍ଧା ତୁମ ବିଜ୍ଞାନ ଚାର୍ଟ ସାରିସାରିଥିବ କି?" },
+            bLocal: { hi: "B: हाँ, कर चुका होऊँगा! मैंने चित्र पहले ही बना लिए हैं।", or: "B: ହଁ, ସାରିସାରିଥିବି! ମୁଁ ଚିତ୍ରଗୁଡ଼ିକ ଆଗରୁ ଆଙ୍କିସାରିଛି।" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Reaching Home", hi: "घर पहुँचना", or: "ଘରେ ପହଞ୍ଚିବା" },
+            aEn: "A: Don't worry about the rain. We will have reached home before 6 pm.",
+            bEn: "B: Good! Mother will have made hot snacks for us by then.",
+            aLocal: { hi: "A: बारिश की चिंता मत करो। हम शाम 6 बजे से पहले घर पहुँच चुके होंगे।", or: "A: ବର୍ଷା ପାଇଁ ଚିନ୍ତା କର ନାହିଁ। ଆମେ 6ଟା ପୂର୍ବରୁ ଘରେ ପହଞ୍ଚିସାରିଥିବୁ।" },
+            bLocal: { hi: "B: बढ़िया! तब तक माँ हमारे लिए गरम नाश्ता बना चुकी होंगी।", or: "B: ଭଲ! ସେତେବେଳକୁ ମାଆ ଆମ ପାଇଁ ଗରମ ଜଳଖିଆ ତିଆରି କରିସାରିଥିବେ।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Big Novel", hi: "बड़ी किताब", or: "ବଡ଼ ବହି" },
+            aEn: "A: Will Aman have read the entire 300-page book by tomorrow?",
+            bEn: "B: No, he won't have read all of it by tomorrow. It is too long!",
+            aLocal: { hi: "A: क्या अमन कल तक पूरी 300 पन्नों की किताब पढ़ चुका होगा?", or: "A: ଅମନ ଆସନ୍ତାକାଲି ସୁଦ୍ଧା ପୂରା 300 ପୃଷ୍ଠାର ବହି ପଢ଼ିସାରିଥିବ କି?" },
+            bLocal: { hi: "B: नहीं, वह कल तक पूरी किताब नहीं पढ़ चुका होगा। यह बहुत लंबी है!", or: "B: ନା, ସେ ଆସନ୍ତାକାଲି ସୁଦ୍ଧା ପୂରା ପଢ଼ିସାରିନଥିବ। ଏହା ବହୁତ ଲମ୍ବା!" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Exam Revision", hi: "परीक्षा दोहराव", or: "ପରୀକ୍ଷା ଅଭ୍ୟାସ" },
+            aEn: "A: How many lessons will we have revised by Sunday night?",
+            bEn: "B: We will have revised all sixteen grammar topics!",
+            aLocal: { hi: "A: रविवार रात तक हम कितने पाठ दोहरा चुके होंगे?", or: "A: ରବିବାର ରାତି ସୁଦ୍ଧା ଆମେ କେତୋଟି ପାଠ ଅଭ୍ୟାସ କରିସାରିଥିବୁ?" },
+            bLocal: { hi: "B: हम सभी सोलह व्याकरण के पाठ दोहरा चुके होंगे!", or: "B: ଆମେ ସମସ୍ତ ଷୋହଳଟି ବ୍ୟାକରଣ ପାଠ ଅଭ୍ୟାସ କରିସାରିଥିବୁ!" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Train Arrival", hi: "ट्रेन पहुँचना", or: "ଟ୍ରେନ୍ ପହଞ୍ଚିବା" },
+            aEn: "A: By 9 am tomorrow, the train will have crossed Jamshedpur.",
+            bEn: "B: Yes, and we will have eaten our morning breakfast by then.",
+            aLocal: { hi: "A: कल सुबह 9 बजे तक ट्रेन जमशेदपुर पार कर चुकी होगी।", or: "A: ଆସନ୍ତାକାଲି ସକାଳ 9ଟା ସୁଦ୍ଧା ଟ୍ରେନ୍ ଜାମସେଦପୁର ପାର ହୋଇସାରିଥିବ।" },
+            bLocal: { hi: "B: हाँ, और तब तक हम सुबह का नाश्ता कर चुके होंगे।", or: "B: ହଁ, ଏବଂ ସେତେବେଳକୁ ଆମେ ସକାଳ ଜଳଖିଆ ଖାଇସାରିଥିବୁ।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Shop Closing", hi: "दुकान बंद होना", or: "ଦୋକାନ ବନ୍ଦ ହେବା" },
+            aEn: "A: Hurry up! Will the bookshop have closed before 8 pm?",
+            bEn: "B: No, it won't have closed yet. It stays open until 9 pm.",
+            aLocal: { hi: "A: जल्दी करो! क्या रात 8 बजे से पहले किताबों की दुकान बंद हो चुकी होगी?", or: "A: ଶୀଘ୍ର କର! ରାତି 8ଟା ପୂର୍ବରୁ ବହି ଦୋକାନ ବନ୍ଦ ହୋଇସାରିଥିବ କି?" },
+            bLocal: { hi: "B: नहीं, यह अभी बंद नहीं हुई होगी। यह रात 9 बजे तक खुली रहती है।", or: "B: ନା, ଏହା ବନ୍ଦ ହୋଇନଥିବ। ଏହା ରାତି 9ଟା ପର୍ଯ୍ୟନ୍ତ ଖୋଲା ରହେ।" },
+          },
+          {
+            form: "yn",
+            topic: { en: "Festival Cleaning", hi: "त्योहार की सफ़ाई", or: "ପର୍ବ ସଫେଇ" },
+            aEn: "A: Will they have painted the house before Diwali?",
+            bEn: "B: Yes, they will have completed the work by next Tuesday.",
+            aLocal: { hi: "A: क्या वे दिवाली से पहले घर की पुताई कर चुके होंगे?", or: "A: ସେମାନେ ଦୀପାବଳି ପୂର୍ବରୁ ଘର ରଙ୍ଗ କରିସାରିଥିବେ କି?" },
+            bLocal: { hi: "B: हाँ, वे अगले मंगलवार तक काम पूरा कर चुके होंगे।", or: "B: ହଁ, ସେମାନେ ଆସନ୍ତା ମଙ୍ଗଳବାର ସୁଦ୍ଧା କାମ ସାରିସାରିଥିବେ।" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Saving Money", hi: "पैसे बचाना", or: "ଟଙ୍କା ସଞ୍ଚୟ" },
+            aEn: "A: How much money will Ravi have saved by December?",
+            bEn: "B: He will have saved enough to buy a new bicycle!",
+            aLocal: { hi: "A: दिसंबर तक रवि कितने पैसे बचा चुका होगा?", or: "A: ଡିସେମ୍ବର ସୁଦ୍ଧା ରବି କେତେ ଟଙ୍କା ସଞ୍ଚୟ କରିସାରିଥିବ?" },
+            bLocal: { hi: "B: वह एक नई साइकिल खरीदने के लिए पर्याप्त पैसे बचा चुका होगा!", or: "B: ସେ ଗୋଟିଏ ନୂଆ ସାଇକେଲ୍ କିଣିବା ପାଇଁ ଯଥେଷ୍ଟ ଟଙ୍କା ସଞ୍ଚୟ କରିସାରିଥିବ!" },
+          },
+        ],
+        clues: {
+          words: ["by tomorrow", "by 6 pm", "by next week", "by 2028", "before + V1"],
+          note: {
+            en: "Look for the magic word 'by' (= on or before that time)! 'By 5 pm, I will have finished' is the classic Future Perfect clue.",
+            hi: "जादुई शब्द 'by' (= उस समय तक) को पहचानें! 'By 5 pm, I will have finished' Future Perfect का सबसे पक्का संकेत है।",
+            or: "ସହଜ ସଂକେତ 'by' (= ସେହି ସମୟ ସୁଦ୍ଧା) ଦେଖନ୍ତୁ! 'By 5 pm, I will have finished' Future Perfect ର ସବୁଠାରୁ ଭଲ ଉଦାହରଣ।",
+          },
+        },
+        /* 8 Future Perfect Practice Items */
+        inlineChecks: [
+          {
+            id: "fup_p1",
+            badge: { en: "Will Have + V3", hi: "Will Have + V3", or: "Will Have + V3" },
+            prompt: { en: "By 8 pm tonight, she ____ the entire essay.", hi: "आज रात 8 बजे तक वह पूरा निबंध लिख चुकी होगी (write)।", or: "ଆଜି ରାତି 8ଟା ସୁଦ୍ଧା ସେ ପୂରା ରଚନା ଲେଖିସାରିଥିବ (write)।" },
+            opts: ["will has written", "will have written", "will have wrote"],
+            ok: "will have written",
+            right: { en: "Correct! Always use 'will have' (never 'will has') + V3 ('written').", hi: "सही! हमेशा 'will have' + V3 ('written') लगता है, 'will has' कभी नहीं।", or: "ଠିକ୍! ସବୁବେଳେ 'will have' + V3 ('written') ବସେ, 'will has' କେବେ ନୁହେଁ।" },
+            wrong: { en: "Formula for ALL subjects: Subject + will have + V3 ('written').", hi: "सभी Subjects के लिए सूत्र: Subject + will have + V3 ('written')।", or: "ସମସ୍ତ Subject ପାଇଁ ସୂତ୍ର: Subject + will have + V3 ('written')।" },
+          },
+          {
+            id: "fup_p2",
+            badge: { en: "Positive → Negative", hi: "हाँ → नहीं", or: "ହଁ → ନା" },
+            prompt: { en: "Make Negative: \"We will have reached home by 6 pm.\"", hi: "नकारात्मक बनाएँ: \"We will have reached home by 6 pm.\"", or: "Negative କରନ୍ତୁ: \"We will have reached home by 6 pm.\"" },
+            opts: ["We will have not reached home by 6 pm.", "We will not have reached home by 6 pm.", "We not will have reached home by 6 pm."],
+            ok: "We will not have reached home by 6 pm.",
+            right: { en: "Spot on! Put 'not' right between 'will' and 'have'.", hi: "बिल्कुल सही! 'not' को 'will' और 'have' के बीच रखें।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! 'not' କୁ 'will' ଓ 'have' ମଝିରେ ରଖନ୍ତୁ।" },
+            wrong: { en: "Future Perfect Negative order: will not (won't) + have + V3.", hi: "सही क्रम: will not (won't) + have + V3।", or: "ସଠିକ୍ କ୍ରମ: will not (won't) + have + V3।" },
+          },
+          {
+            id: "fup_p3",
+            badge: { en: "Statement → Question", hi: "वाक्य → सवाल", or: "ବାକ୍ୟ → ପ୍ରଶ୍ନ" },
+            prompt: { en: "Make a Question: \"They will have built the bridge by June.\"", hi: "सवाल बनाएँ: \"They will have built the bridge by June.\"", or: "ପ୍ରଶ୍ନ କରନ୍ତୁ: \"They will have built the bridge by June.\"" },
+            opts: ["Will have they built the bridge by June?", "Will they have built the bridge by June?", "Will they has built the bridge by June?"],
+            ok: "Will they have built the bridge by June?",
+            right: { en: "Great! Move ONLY 'Will' before 'they', keeping 'have built' after it.", hi: "शाबाश! केवल 'Will' को 'they' से आगे लाएँ, 'have built' बाद में रहे।", or: "ଶାବାସ୍! କେବଳ 'Will' କୁ 'they' ଆଗକୁ ଆଣନ୍ତୁ, 'have built' ପରେ ରହୁ।" },
+            wrong: { en: "Order: Will + Subject ('they') + have + V3 ('built').", hi: "सही क्रम: Will + Subject ('they') + have + V3 ('built')।", or: "ସଠିକ୍ କ୍ରମ: Will + Subject ('they') + have + V3 ('built')।" },
+          },
+          {
+            id: "fup_p4",
+            badge: { en: "Choose V3", hi: "V3 चुनें", or: "V3 ବାଛନ୍ତୁ" },
+            prompt: { en: "By next month, Aman will have ____ 100 new English words.", hi: "अगले महीने तक अमन 100 नए अंग्रेज़ी शब्द सीख चुका होगा (learn)।", or: "ଆସନ୍ତା ମାସ ସୁଦ୍ଧା ଅମନ 100 ନୂଆ ଇଂରାଜୀ ଶବ୍ଦ ଶିଖିସାରିଥିବ (learn)।" },
+            opts: ["learn", "learning", "learnt"],
+            ok: "learnt",
+            right: { en: "Yes! 'learnt' (or 'learned') is the V3 form needed after 'will have'.", hi: "सही! 'will have' के बाद V3 रूप 'learnt' (या 'learned') आता है।", or: "ଠିକ୍! 'will have' ପରେ V3 ରୂପ 'learnt' ବସେ।" },
+            wrong: { en: "Future Perfect always takes V3 ('learnt'), never V1 or V1-ing.", hi: "Future Perfect में हमेशा V3 ('learnt') लगता है।", or: "Future Perfect ରେ ସବୁବେଳେ V3 ('learnt') ବସେ।" },
+          },
+          {
+            id: "fup_p5",
+            badge: { en: "Find & Fix Error", hi: "गलती सुधारें", or: "ଭୁଲ୍ ସୁଧାରନ୍ତୁ" },
+            prompt: { en: "Fix this sentence: \"By 9 am, Ravi will have went to school.\"", hi: "इस वाक्य को सुधारें: \"By 9 am, Ravi will have went to school.\"", or: "ଏହି ବାକ୍ୟକୁ ସୁଧାରନ୍ତୁ: \"By 9 am, Ravi will have went to school.\"" },
+            opts: ["By 9 am, Ravi will have gone to school.", "By 9 am, Ravi will has gone to school.", "By 9 am, Ravi will have go to school."],
+            ok: "By 9 am, Ravi will have gone to school.",
+            right: { en: "Well done! V3 of 'go' is 'gone' → 'will have gone'.", hi: "शाबाश! 'go' का V3 रूप 'gone' है → 'will have gone'।", or: "ଶାବାସ୍! 'go' ର V3 ରୂପ 'gone' → 'will have gone'।" },
+            wrong: { en: "Use 'will have' + V3 ('gone'), not 'went' or 'will has'.", hi: "'will have' के साथ V3 ('gone') लगाएँ।", or: "'will have' ସହ V3 ('gone') ବସାନ୍ତୁ।" },
+          },
+          {
+            id: "fup_p6",
+            badge: { en: "Before + Present", hi: "Before + वर्तमान", or: "Before + ବର୍ତ୍ତମାନ" },
+            prompt: { en: "We will have eaten dinner before father ____ home.", hi: "पिताजी के घर आने से पहले हम खाना खा चुके होंगे (come)।", or: "ବାପା ଘରକୁ ଆସିବା ପୂର୍ବରୁ ଆମେ ଖାଇସାରିଥିବୁ (come)।" },
+            opts: ["comes", "will come", "came"],
+            ok: "comes",
+            right: { en: "Smart! After 'before' in a future sentence, use Simple Present ('comes'), not 'will come'.", hi: "बहुत बढ़िया! भविष्य वाक्य में 'before' के बाद Simple Present ('comes') आता है, 'will come' नहीं।", or: "ବହୁତ ଭଲ! ଭବିଷ୍ୟତ ବାକ୍ୟରେ 'before' ପରେ Simple Present ('comes') ବସେ।" },
+            wrong: { en: "English rule: Future Perfect ('will have eaten') + before + Simple Present ('comes').", hi: "नियम: Future Perfect + before + Simple Present ('comes')।", or: "ନିୟମ: Future Perfect + before + Simple Present ('comes')।" },
+          },
+          {
+            id: "fup_p7",
+            badge: { en: "Contraction Check", hi: "छोटा रूप जाँचें", or: "ଛୋଟ ରୂପ ଯାଞ୍ଚ" },
+            prompt: { en: "The painters ____ finished the room before 5 pm.", hi: "पेंटर शाम 5 बजे से पहले कमरा पूरा नहीं कर चुके होंगे।", or: "ପେଣ୍ଟର୍ ସନ୍ଧ୍ୟା 5ଟା ପୂର୍ବରୁ ରୁମ୍ କାମ ସାରିନଥିବେ।" },
+            opts: ["won't have", "willn't have", "haven't will"],
+            ok: "won't have",
+            right: { en: "Exact! 'will not have' shortens cleanly to 'won't have'.", hi: "बिल्कुल सही! 'will not have' का छोटा रूप 'won't have' होता है।", or: "ଠିକ୍! 'will not have' ର ଛୋଟ ରୂପ 'won't have'।" },
+            wrong: { en: "'will not' contracts to 'won't' → 'won't have'.", hi: "'will not' का सही छोटा रूप 'won't' है → 'won't have'।", or: "'will not' ର ସଠିକ୍ ଛୋଟ ରୂପ 'won't' → 'won't have'।" },
+          },
+          {
+            id: "fup_p8",
+            badge: { en: "Conversation Reply", hi: "बातचीत का उत्तर", or: "କଥାବାର୍ତ୍ତା ଉତ୍ତର" },
+            prompt: { en: "A: Will she have packed her bags by 7 am?  |  B: ____", hi: "उत्तर चुनें — A: क्या वह सुबह 7 बजे तक बैग पैक कर चुकी होगी?", or: "ଉତ୍ତର ବାଛନ୍ତୁ — A: ସେ ସକାଳ 7ଟା ସୁଦ୍ଧା ବ୍ୟାଗ୍ ପ୍ୟାକ୍ କରିସାରିଥିବ କି?" },
+            opts: ["Yes, she will.", "Yes, she has.", "Yes, she does."],
+            ok: "Yes, she will.",
+            right: { en: "Correct! Short replies match the first auxiliary: 'Yes, she will.' (or 'Yes, she will have.')", hi: "सही! पहली सहायक क्रिया 'Will' से उत्तर मिलता है: 'Yes, she will.'", or: "ଠିକ୍! ପ୍ରଥମ ସହାୟକ କ୍ରିୟା 'Will' ସହ ଉତ୍ତର ମିଳେ: 'Yes, she will.'" },
+            wrong: { en: "Match the first helper verb 'Will': 'Yes, she will.'", hi: "पहली सहायक क्रिया 'Will' से उत्तर मिलाएँ: 'Yes, she will.'", or: "ପ୍ରଥମ ସହାୟକ କ୍ରିୟା 'Will' ସହ ଉତ୍ତର ମିଳାନ୍ତୁ: 'Yes, she will.'" },
+          },
+        ],
+        /* 8 Future Perfect Quiz Questions */
+        quiz: [
+          {
+            difficulty: 1,
+            type: "fill",
+            prompt: { en: "By next Friday, the workers ____ the new road.", hi: "अगले शुक्रवार तक मज़दूर नई सड़क बना चुके होंगे (build)।", or: "ଆସନ୍ତା ଶୁକ୍ରବାର ସୁଦ୍ଧା ଶ୍ରମିକମାନେ ନୂଆ ରାସ୍ତା ତିଆରି କରିସାରିଥିବେ (build)।" },
+            opts: ["will have built", "will has built", "will building"],
+            ok: "will have built",
+            explain: { en: "'By next Friday' + completion → 'will have' + V3 ('built').", hi: "'By next Friday' के साथ Future Perfect ('will have built') सही है।", or: "'By next Friday' ସହ Future Perfect ('will have built') ସଠିକ୍।" },
+          },
+          {
+            difficulty: 1,
+            type: "tf",
+            prompt: { en: "Check this sentence: \"Riya will has completed her painting by 6 pm.\"", hi: "इस वाक्य को जाँचें: \"Riya will has completed her painting by 6 pm.\"", or: "ଏହି ବାକ୍ୟଟି ଯାଞ୍ଚ କରନ୍ତୁ: \"Riya will has completed her painting by 6 pm.\"" },
+            ok: false,
+            explain: { en: "Incorrect! Never use 'will has'. Always use 'will have': 'Riya will have completed...'", hi: "गलत! कभी 'will has' नहीं होता — हमेशा 'will have completed' सही है।", or: "ଭୁଲ୍! କେବେ 'will has' ହୁଏ ନାହିଁ — ସବୁବେଳେ 'will have completed' ଠିକ୍।" },
+          },
+          {
+            difficulty: 1,
+            type: "dialogue",
+            prompt: { en: "A: Will you have finished lunch by 2 pm?  |  B: ____", hi: "बातचीत पूरी करें — A: क्या तुम दोपहर 2 बजे तक खाना खा चुके होगे?", or: "କଥାବାର୍ତ୍ତା ପୂରଣ କରନ୍ତୁ — A: ତୁମେ ଅପରାହ୍ନ 2ଟା ସୁଦ୍ଧା ଖାଇସାରିଥିବ କି?" },
+            opts: ["Yes, I will.", "Yes, I have.", "Yes, I am."],
+            ok: "Yes, I will.",
+            explain: { en: "Question starts with 'Will you...?' → Short reply: 'Yes, I will.'", hi: "सवाल 'Will you...?' से है → सही छोटा उत्तर: 'Yes, I will.'", or: "ପ୍ରଶ୍ନ 'Will you...?' ରୁ ଅଛି → ସଠିକ୍ ଉତ୍ତର: 'Yes, I will.'" },
+          },
+          {
+            difficulty: 2,
+            type: "mistake",
+            prompt: { en: "Choose the sentence with NO grammar mistake:", hi: "बिना किसी गलती वाला सही वाक्य चुनें:", or: "ବିନା ଭୁଲ୍ ଥିବା ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ:" },
+            opts: ["He will have not reached by noon.", "He will not have reached by noon.", "He will not have reach by noon."],
+            ok: "He will not have reached by noon.",
+            explain: { en: "Future Perfect Negative: Subject + will not + have + V3 ('reached').", hi: "सही क्रम: Subject + will not + have + V3 ('reached')।", or: "ସଠିକ୍ କ୍ରମ: Subject + will not + have + V3 ('reached')।" },
+          },
+          {
+            difficulty: 2,
+            type: "translate",
+            prompt: { en: "Translate into natural English:", hi: "अंग्रेज़ी में बदलें: \"कल शाम तक वे पुरी पहुँच चुके होंगे।\"", or: "ଇଂରାଜୀରେ ଅନୁବାଦ କରନ୍ତୁ: \"ଆସନ୍ତାକାଲି ସନ୍ଧ୍ୟା ସୁଦ୍ଧା ସେମାନେ ପୁରୀ ପହଞ୍ଚିସାରିଥିବେ।\"" },
+            opts: ["By tomorrow evening, they will have reached Puri.", "By tomorrow evening, they have reached Puri.", "By tomorrow evening, they will reached Puri."],
+            ok: "By tomorrow evening, they will have reached Puri.",
+            explain: { en: "'By tomorrow evening' + completion → 'will have reached'.", hi: "कल शाम तक पूरा होने वाले काम के लिए 'will have reached' बिल्कुल सही है।", or: "ଆସନ୍ତାକାଲି ସନ୍ଧ୍ୟା ସୁଦ୍ଧା ସରିବାକୁ ଥିବା କାମ ପାଇଁ 'will have reached' ଠିକ୍।" },
+          },
+          {
+            difficulty: 2,
+            type: "structure",
+            prompt: { en: "Choose the correct Future Perfect Yes/No question:", hi: "Future Perfect का सही Yes/No सवाल चुनें:", or: "Future Perfect ର ସଠିକ୍ Yes/No ପ୍ରଶ୍ନ ବାଛନ୍ତୁ:" },
+            opts: ["Will have she written the letter?", "Will she have written the letter?", "Will she has written the letter?"],
+            ok: "Will she have written the letter?",
+            explain: { en: "Put 'she' between 'Will' and 'have': 'Will she have written...?'", hi: "'she' को 'Will' और 'have' के बीच रखें: 'Will she have written...?'", or: "'she' କୁ 'Will' ଓ 'have' ମଝିରେ ରଖନ୍ତୁ: 'Will she have written...?'" },
+          },
+          {
+            difficulty: 3,
+            type: "mcq",
+            prompt: { en: "By the end of this year, I ____ all my grammar lessons.", hi: "इस साल के अंत तक मैं अपने सभी व्याकरण के पाठ पूरे कर चुका होऊँगा (complete)।", or: "ଏହି ବର୍ଷ ଶେଷ ସୁଦ୍ଧା ମୁଁ ମୋର ସବୁ ବ୍ୟାକରଣ ପାଠ ଶେଷ କରିସାରିଥିବି (complete)।" },
+            opts: ["will have completed", "had completed", "will be completing"],
+            ok: "will have completed",
+            explain: { en: "'By the end of this year' focuses on completion before a future point → 'will have completed'.", hi: "साल के अंत तक पूरा होने के लिए Future Perfect ('will have completed') सही है।", or: "ବର୍ଷ ଶେଷ ସୁଦ୍ଧା ସମ୍ପୂର୍ଣ୍ଣ ହେବା ପାଇଁ 'will have completed' ଠିକ୍।" },
+          },
+          {
+            difficulty: 3,
+            type: "arrange",
+            prompt: { en: "Arrange the words to make a Future Perfect sentence:", hi: "शब्द सही क्रम में रखें: \"शाम 6 बजे तक हम खाना खा चुके होंगे।\"", or: "ଶବ୍ଦ ସଠିକ୍ କ୍ରମରେ ସଜାନ୍ତୁ: \"ସନ୍ଧ୍ୟା 6ଟା ସୁଦ୍ଧା ଆମେ ଖାଇସାରିଥିବୁ।\"" },
+            words: ["eaten", "We", "by 6 pm.", "will have", "dinner"],
+            ok: "We will have eaten dinner by 6 pm.",
+            explain: { en: "Order: Subject (We) + will have + V3 (eaten) + Object (dinner) + by 6 pm.", hi: "सही क्रम: We + will have + eaten + dinner + by 6 pm.", or: "ସଠିକ୍ କ୍ରମ: We + will have + eaten + dinner + by 6 pm." },
+          },
+        ],
+      },
+
+      /* -----------------------------------------------------------------------
+         TAB 3: PERFECT CONTINUOUS TENSE (PRESENT, PAST & FUTURE + SINCE / FOR)
+         ----------------------------------------------------------------------- */
+      {
+        id: "perf_cont",
+        label: { en: "Perf. Cont.", hi: "पूर्ण अपूर्ण", or: "ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ" },
+        cardBg: "#E2DBFF",
+        title: { en: "Perfect Continuous Tense", hi: "पूर्ण अपूर्ण काल", or: "ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ କାଳ" },
+        quickFormula: "has/have/had/will have + been + V1-ing",
+        concept: {
+          what: {
+            en: "Perfect Continuous shows an action that started earlier and continued over a duration of time (almost always with 'since' or 'for').",
+            hi: "Perfect Continuous (पूर्ण अपूर्ण काल) बताता है कि कोई काम पहले शुरू हुआ और किसी निश्चित समय (since) या अवधि (for) से लगातार हो रहा है, हो रहा था, या हो रहा होगा।",
+            or: "Perfect Continuous (ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ କାଳ) ବୁଝାଏ ଯେ ଗୋଟିଏ କାମ ପୂର୍ବରୁ ଆରମ୍ଭ ହୋଇ ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟ (since) ବା ଅବଧି (for) ଧରି ଚାଲିଛି, ଚାଲିଥିଲା ବା ଚାଲିଥିବ।",
+          },
+          situation: {
+            en: "Real-life scene: It started raining at 7 am and it is still raining now! Instead of 'It is raining', we add the duration: 'It has been raining since 7 am.'",
+            hi: "असली उदाहरण: सुबह 7 बजे बारिश शुरू हुई और अभी तक हो रही है! समय बताने के लिए हम कहते हैं: 'It has been raining since 7 am.'",
+            or: "ବାସ୍ତବ ଉଦାହରଣ: ସକାଳ 7ଟାରୁ ବର୍ଷା ଆରମ୍ଭ ହୋଇ ଏବେ ବି ହେଉଛି! ସମୟ ଯୋଡ଼ି ଆମେ କହୁ: 'It has been raining since 7 am.'",
+          },
+        },
+        uses: [
+          {
+            tag: { en: "1. Present Perfect Continuous (Still Happening Now)", hi: "1. पूर्ण अपूर्ण वर्तमान (पहले से अब तक हो रहा है)", or: "1. ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ ବର୍ତ୍ତମାନ (ପୂର୍ବରୁ ଏବେ ବି ଚାଲିଛି)" },
+            desc: { en: "Formula: Subject + has / have + been + V1-ing (+ since / for).", hi: "सूत्र: Subject + has / have + been + V1-ing (+ since / for)।", or: "ସୂତ୍ର: Subject + has / have + been + V1-ing (+ since / for)।" },
+            en: "I have been studying English for two hours.",
+            hi: "मैं दो घंटे से अंग्रेज़ी पढ़ रहा हूँ।",
+            or: "ମୁଁ ଦୁଇ ଘଣ୍ଟା ଧରି ଇଂରାଜୀ ପଢ଼ୁଛି।",
+          },
+          {
+            tag: { en: "2. Past Perfect Continuous (Continued Until a Past Point)", hi: "2. पूर्ण अपूर्ण भूत (बीते समय तक चलता रहा था)", or: "2. ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ ଅତୀତ (ଅତୀତ ସମୟ ପର୍ଯ୍ୟନ୍ତ ଚାଲିଥିଲା)" },
+            desc: { en: "Formula: Subject + had + been + V1-ing (+ since / for).", hi: "सूत्र: Subject + had + been + V1-ing (+ since / for)।", or: "ସୂତ୍ର: Subject + had + been + V1-ing (+ since / for)।" },
+            en: "They had been waiting for an hour before the bus came.",
+            hi: "बस आने से पहले वे एक घंटे से इंतज़ार कर रहे थे।",
+            or: "ବସ୍ ଆସିବା ପୂର୍ବରୁ ସେମାନେ ଏକ ଘଣ୍ଟା ଧରି ଅପେକ୍ଷା କରୁଥିଲେ।",
+          },
+          {
+            tag: { en: "3. Future Perfect Continuous (Duration Up to a Future Point)", hi: "3. पूर्ण अपूर्ण भविष्य (भविष्य के समय तक होता रहेगा)", or: "3. ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ ଭବିଷ୍ୟତ (ଭବିଷ୍ୟତ ସମୟ ପର୍ଯ୍ୟନ୍ତ ଚାଲିଥିବ)" },
+            desc: { en: "Formula: Subject + will have + been + V1-ing (+ for).", hi: "सूत्र: Subject + will have + been + V1-ing (+ for)।", or: "ସୂତ୍ର: Subject + will have + been + V1-ing (+ for)।" },
+            en: "By next year, she will have been teaching here for five years.",
+            hi: "अगले साल तक वह यहाँ पाँच सालों से पढ़ा रही होगी।",
+            or: "ଆସନ୍ତା ବର୍ଷ ସୁଦ୍ଧା ସେ ଏଠାରେ ପାଞ୍ଚ ବର୍ଷ ଧରି ପଢ଼ାଉଥିବ।",
+          },
+        ],
+        forms: {
+          pos: {
+            formula: "Subject + has/have/had/will have + been + V1-ing",
+            breakdown: {
+              en: "Present: has/have been + V1-ing · Past: had been + V1-ing · Future: will have been + V1-ing. Always include 'been'!",
+              hi: "वर्तमान: has/have been + V1-ing · भूत: had been + V1-ing · भविष्य: will have been + V1-ing। 'been' कभी न भूलें!",
+              or: "ବର୍ତ୍ତମାନ: has/have been + V1-ing · ଅତୀତ: had been + V1-ing · ଭବିଷ୍ୟତ: will have been + V1-ing। 'been' କେବେ ଭୁଲନ୍ତୁ ନାହିଁ!",
+            },
+            examples: [
+              { en: "She has been living in Jamshedpur since 2020.", hi: "वह 2020 से जमशेदपुर में रह रही है।", or: "ସେ 2020 ରୁ ଜାମସେଦପୁରରେ ରହୁଛି।" },
+              { en: "He had been running for twenty minutes before he rested.", hi: "आराम करने से पहले वह बीस मिनट से दौड़ रहा था।", or: "ବିଶ୍ରାମ ନେବା ପୂର୍ବରୁ ସେ କୋଡ଼ିଏ ମିନିଟ୍ ଧରି ଦୌଡ଼ୁଥିଲା।" },
+            ],
+            mistake: {
+              wrong: "I am living here since 2021.",
+              right: "I have been living here since 2021.",
+              why: {
+                en: "When 'since / for' shows duration up to now, NEVER use 'is/am/are'! Always use 'has/have been + V1-ing'.",
+                hi: "जब वाक्य में 'since / for' से समय दिया हो, तो 'am living' गलत है — हमेशा 'have been living' लगाएँ।",
+                or: "ବାକ୍ୟରେ 'since / for' ଥିଲେ 'am living' ଭୁଲ୍ — ସବୁବେଳେ 'have been living' ବସେ।",
+              },
+            },
+          },
+          neg: {
+            formula: "Subject + has/have/had + not + been + V1-ing",
+            breakdown: {
+              en: "Put 'not' right after the FIRST helper (has/have/had/will), BEFORE 'been + V1-ing'.",
+              hi: "'not' हमेशा पहली सहायक क्रिया (has/have/had/will) के ठीक बाद और 'been + V1-ing' से पहले आता है।",
+              or: "'not' ସବୁବେଳେ ପ୍ରଥମ ସହାୟକ କ୍ରିୟା (has/have/had/will) ପରେ ଓ 'been + V1-ing' ପୂର୍ବରୁ ବସେ।",
+            },
+            examples: [
+              { en: "It has not been raining since noon.", hi: "दोपहर से बारिश नहीं हो रही है।", or: "ମଧ୍ୟାହ୍ନରୁ ବର୍ଷା ହେଉନାହିଁ।" },
+              { en: "They had not been practising for two weeks.", hi: "वे दो हफ्तों से अभ्यास नहीं कर रहे थे।", or: "ସେମାନେ ଦୁଇ ସପ୍ତାହ ଧରି ଅଭ୍ୟାସ କରୁନଥିଲେ।" },
+            ],
+            mistake: {
+              wrong: "He has been not studying since morning.",
+              right: "He has not been studying since morning.",
+              why: {
+                en: "Always place 'not' BEFORE 'been': 'has not been studying'.",
+                hi: "हमेशा 'not' को 'been' से पहले रखें: 'has not been studying'।",
+                or: "ସବୁବେଳେ 'not' କୁ 'been' ପୂର୍ବରୁ ରଖନ୍ତୁ: 'has not been studying'।" ,
+              },
+            },
+          },
+          yn: {
+            formula: "Has/Have/Had + Subject + been + V1-ing + ...?",
+            breakdown: {
+              en: "Move the FIRST helper (Has/Have/Had/Will) before the Subject, keeping 'been + V1-ing' after it.",
+              hi: "पहली सहायक क्रिया (Has/Have/Had/Will) को Subject से आगे लाएँ, और 'been + V1-ing' बाद में रखें।",
+              or: "ପ୍ରଥମ ସହାୟକ କ୍ରିୟା (Has/Have/Had/Will) କୁ Subject ଆଗକୁ ଆଣନ୍ତୁ, ଓ 'been + V1-ing' ପରେ ରଖନ୍ତୁ।",
+            },
+            examples: [
+              { en: "Have you been waiting here for a long time?", hi: "क्या तुम यहाँ काफ़ी देर से इंतज़ार कर रहे हो?", or: "ତୁମେ ଏଠାରେ ବହୁତ ସମୟ ଧରି ଅପେକ୍ଷା କରୁଛ କି?" },
+              { en: "Had she been sleeping since 9 pm?", hi: "क्या वह रात 9 बजे से सो रही थी?", or: "ସେ ରାତି 9ଟାରୁ ଶୋଇଥିଲା କି?" },
+            ],
+            mistake: {
+              wrong: "Have been you waiting long?",
+              right: "Have you been waiting long?",
+              why: {
+                en: "Keep the Subject ('you') between 'Have' and 'been': 'Have you been waiting?'",
+                hi: "Subject ('you') को 'Have' और 'been' के बीच रखें: 'Have you been waiting?'",
+                or: "Subject ('you') କୁ 'Have' ଓ 'been' ମଝିରେ ରଖନ୍ତୁ: 'Have you been waiting?'",
+              },
+            },
+          },
+          wh: {
+            formula: "How long + has/have/had + Subject + been + V1-ing?",
+            breakdown: {
+              en: "'How long' is the most common WH-phrase with Perfect Continuous! Put it before has/have/had + Subject + been + V1-ing.",
+              hi: "Perfect Continuous में 'How long' (कितनी देर से / कब से) सबसे ज़्यादा पूछा जाता है।",
+              or: "Perfect Continuous ରେ 'How long' (କେତେ ସମୟ ଧରି / କେବେଠାରୁ) ସବୁଠାରୁ ଅଧିକ ବ୍ୟବହାର ହୁଏ।",
+            },
+            examples: [
+              { en: "How long have you been learning English?", hi: "तुम कितने समय से अंग्रेज़ी सीख रहे हो?", or: "ତୁମେ କେତେ ସମୟ ଧରି ଇଂରାଜୀ ଶିଖୁଛ?" },
+              { en: "What has Ravi been doing since morning?", hi: "रवि सुबह से क्या कर रहा है?", or: "ରବି ସକାଳୁ କ'ଣ କରୁଛି?" },
+            ],
+            mistake: {
+              wrong: "Since how long you are learning English?",
+              right: "How long have you been learning English?",
+              why: {
+                en: "Never say 'Since how long' or 'are learning' — say 'How long have you been learning?'",
+                hi: "'Since how long' गलत है — सही अंग्रेज़ी है 'How long have you been learning?'",
+                or: "'Since how long' ଭୁଲ୍ — ସଠିକ୍ ଇଂରାଜୀ ହେଉଛି 'How long have you been learning?'",
+              },
+            },
+          },
+        },
+        extraRules: [
+          {
+            title: { en: "SINCE vs FOR — Super Easy Guide", hi: "SINCE बनाम FOR — सबसे आसान नियम", or: "SINCE ବନାମ FOR — ସବୁଠାରୁ ସହଜ ନିୟମ" },
+            en: "• SINCE = Exact starting point (when it began): since 7 am, since morning, since Monday, since January, since 2020.\n• FOR = Total length / count of time (how long): for 10 minutes, for 2 hours, for 3 days, for 5 years, for a long time.",
+            hi: "• SINCE = शुरुआती बिंदु (कब शुरू हुआ): since 7 am, since morning, since Monday, since 2020।\n• FOR = कुल समय की गिनती (कितनी देर): for 10 minutes, for 2 hours, for 3 days, for 5 years।",
+            or: "• SINCE = ଆରମ୍ଭ ସମୟ (କେବେ ଆରମ୍ଭ ହେଲା): since 7 am, since morning, since Monday, since 2020।\n• FOR = ମୋଟ ସମୟ ଅବଧି (କେତେ ସମୟ): for 10 minutes, for 2 hours, for 3 days, for 5 years।",
+          },
+        ],
+        /* 8 Perfect Continuous Daily-Life Conversations */
+        dialogues: [
+          {
+            form: "wh",
+            topic: { en: "Learning English", hi: "अंग्रेज़ी सीखना", or: "ଇଂରାଜୀ ଶିଖିବା" },
+            aEn: "A: How long have you been learning English at E4A?",
+            bEn: "B: I have been learning here for six months.",
+            aLocal: { hi: "A: तुम E4A में कितने समय से अंग्रेज़ी सीख रहे हो?", or: "A: ତୁମେ E4A ରେ କେତେ ସମୟ ଧରି ଇଂରାଜୀ ଶିଖୁଛ?" },
+            bLocal: { hi: "B: मैं यहाँ छह महीने से सीख रहा हूँ।", or: "B: ମୁଁ ଏଠାରେ ଛଅ ମାସ ଧରି ଶିଖୁଛି।" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Morning Rain", hi: "सुबह से बारिश", or: "ସକାଳୁ ବର୍ଷା" },
+            aEn: "A: The roads are completely wet today!",
+            bEn: "B: Yes, it has been raining heavily since 6 o'clock.",
+            aLocal: { hi: "A: आज सड़कें पूरी तरह गीली हैं!", or: "A: ଆଜି ରାସ୍ତା ସମ୍ପୂର୍ଣ୍ଣ ଓଦା ହୋଇଯାଇଛି!" },
+            bLocal: { hi: "B: हाँ, सुबह 6 बजे से तेज़ बारिश हो रही है।", or: "B: ହଁ, ସକାଳ 6ଟାରୁ ଜୋରରେ ବର୍ଷା ହେଉଛି।" },
+          },
+          {
+            form: "yn",
+            topic: { en: "Waiting at Stop", hi: "स्टॉप पर इंतज़ार", or: "ଷ୍ଟପ୍‌ରେ ଅପେକ୍ଷା" },
+            aEn: "A: Have you been waiting here for a long time?",
+            bEn: "B: No, I haven't. I have been waiting for only ten minutes.",
+            aLocal: { hi: "A: क्या तुम यहाँ काफ़ी देर से इंतज़ार कर रहे हो?", or: "A: ତୁମେ ଏଠାରେ ବହୁତ ସମୟ ଧରି ଅପେକ୍ଷା କରୁଛ କି?" },
+            bLocal: { hi: "B: नहीं। मैं केवल दस मिनट से इंतज़ार कर रहा हूँ।", or: "B: ନା। ମୁଁ କେବଳ ଦଶ ମିନିଟ୍ ଧରି ଅପେକ୍ଷା କରୁଛି।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "Feeling Better", hi: "तबीयत ठीक होना", or: "ଦେହ ଭଲ ହେବା" },
+            aEn: "A: Is Ravi feeling better now?",
+            bEn: "B: Yes, he hasn't been coughing since yesterday evening.",
+            aLocal: { hi: "A: क्या रवि अब बेहतर महसूस कर रहा है?", or: "A: ରବି ଏବେ ଭଲ ଅନୁଭବ କରୁଛି କି?" },
+            bLocal: { hi: "B: हाँ, कल शाम से उसे खाँसी नहीं हो रही है।", or: "B: ହଁ, ଗତକାଲି ସନ୍ଧ୍ୟାରୁ ତାକୁ କାଶ ହେଉନାହିଁ।" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Past Waiting", hi: "पहले से इंतज़ार", or: "ଅତୀତ ଅପେକ୍ଷା" },
+            aEn: "A: Why were they so tired when the train finally arrived?",
+            bEn: "B: Because they had been standing on the platform for two hours!",
+            aLocal: { hi: "A: जब ट्रेन आखिरकार आई तो वे इतने थके क्यों थे?", or: "A: ଟ୍ରେନ୍ ଆସିବା ବେଳେ ସେମାନେ ଏତେ ଥକିଯାଇଥିଲେ କାହିଁକି?" },
+            bLocal: { hi: "B: क्योंकि वे दो घंटे से प्लेटफ़ॉर्म पर खड़े थे!", or: "B: କାରଣ ସେମାନେ ଦୁଇ ଘଣ୍ଟା ଧରି ପ୍ଲାଟଫର୍ମରେ ଠିଆ ହୋଇଥିଲେ!" },
+          },
+          {
+            form: "wh",
+            topic: { en: "Kitchen Work", hi: "रसोई में काम", or: "ରୋଷେଇ ଘର କାମ" },
+            aEn: "A: What has mother been cooking since morning?",
+            bEn: "B: She has been preparing sweets for the festival!",
+            aLocal: { hi: "A: माँ सुबह से क्या पका रही हैं?", or: "A: ମାଆ ସକାଳୁ କ'ଣ ରାନ୍ଧୁଛନ୍ତି?" },
+            bLocal: { hi: "B: वे त्योहार के लिए मिठाइयाँ बना रही हैं!", or: "B: ସେ ପର୍ବ ପାଇଁ ମିଠା ତିଆରି କରୁଛନ୍ତି!" },
+          },
+          {
+            form: "pos",
+            topic: { en: "Future Milestone", hi: "भविष्य की उपलब्धि", or: "ଭବିଷ୍ୟତ ସଫଳତା" },
+            aEn: "A: How long has your father worked in that school?",
+            bEn: "B: By next March, he will have been teaching there for ten years.",
+            aLocal: { hi: "A: तुम्हारे पिताजी ने उस स्कूल में कितने समय से काम किया है?", or: "A: ତୁମ ବାପା ସେଇ ସ୍କୁଲ୍‌ରେ କେତେ ବର୍ଷ ହେଲା କାମ କରୁଛନ୍ତି?" },
+            bLocal: { hi: "B: अगले मार्च तक वे वहाँ दस सालों से पढ़ा रहे होंगे।", or: "B: ଆସନ୍ତା ମାର୍ଚ୍ଚ ସୁଦ୍ଧା ସେ ସେଠାରେ ଦଶ ବର୍ଷ ଧରି ପଢ଼ାଉଥିବେ।" },
+          },
+          {
+            form: "neg",
+            topic: { en: "No Practice", hi: "अभ्यास न करना", or: "ଅଭ୍ୟାସ ନ କରିବା" },
+            aEn: "A: Why did Aman miss the easy catch today?",
+            bEn: "B: He hasn't been practising cricket for the last two weeks.",
+            aLocal: { hi: "A: आज अमन से आसान कैच क्यों छूट गया?", or: "A: ଆଜି ଅମନ ହାତରୁ ସହଜ କ୍ୟାଚ୍ କାହିଁକି ଖସିଗଲା?" },
+            bLocal: { hi: "B: वह पिछले दो हफ्तों से क्रिकेट का अभ्यास नहीं कर रहा है।", or: "B: ସେ ଗତ ଦୁଇ ସପ୍ତାହ ଧରି କ୍ରିକେଟ୍ ଅଭ୍ୟାସ କରୁନାହିଁ।" },
+          },
+        ],
+        clues: {
+          words: ["since morning", "since 2020", "for two hours", "for five years", "how long", "all day"],
+          note: {
+            en: "Quick Check: Exact starting point → 'since' (since Monday). Number/count of time → 'for' (for 3 days). Never use 'from' instead of 'since' in Perfect Continuous!",
+            hi: "आसान जाँच: शुरुआती समय → 'since' (since Monday)। समय की गिनती → 'for' (for 3 days)। यहाँ कभी 'from' न लगाएँ!",
+            or: "ସହଜ ଯାଞ୍ଚ: ଆରମ୍ଭ ସମୟ → 'since' (since Monday)। ସମୟର ଗଣନା → 'for' (for 3 days)। ଏଠାରେ 'from' ଲଗାନ୍ତୁ ନାହିଁ!",
+          },
+        },
+        /* 8 Perfect Continuous Practice Items */
+        inlineChecks: [
+          {
+            id: "pc_p1",
+            badge: { en: "Since vs For", hi: "Since बनाम For", or: "Since ବନାମ For" },
+            prompt: { en: "It has been raining ____ 7 o'clock this morning.", hi: "आज सुबह 7 बजे से बारिश हो रही है।", or: "ଆଜି ସକାଳ 7ଟାରୁ ବର୍ଷା ହେଉଛି।" },
+            opts: ["since", "for", "from"],
+            ok: "since",
+            right: { en: "Correct! '7 o'clock' is an exact starting point → 'since'.", hi: "सही! '7 o'clock' काम शुरू होने का पक्का समय है → 'since'।", or: "ଠିକ୍! '7 o'clock' ଆରମ୍ଭ ସମୟ → 'since'।" },
+            wrong: { en: "Use 'since' for a starting point (7 o'clock, Monday, 2020), not 'for' or 'from'.", hi: "शुरुआती बिंदु (7 o'clock) के साथ हमेशा 'since' आता है।", or: "ଆରମ୍ଭ ସମୟ (7 o'clock) ସହ ସବୁବେଳେ 'since' ବସେ।" },
+          },
+          {
+            id: "pc_p2",
+            badge: { en: "Since vs For", hi: "Since बनाम For", or: "Since ବନାମ For" },
+            prompt: { en: "We have been studying grammar ____ two hours.", hi: "हम दो घंटे से व्याकरण पढ़ रहे हैं।", or: "ଆମେ ଦୁଇ ଘଣ୍ଟା ଧରି ବ୍ୟାକରଣ ପଢ଼ୁଛୁ।" },
+            opts: ["since", "for", "by"],
+            ok: "for",
+            right: { en: "Yes! 'two hours' is a total duration/count → 'for'.", hi: "बिल्कुल सही! 'two hours' कुल समय की अवधि है → 'for'।", or: "ଠିକ୍! 'two hours' ମୋଟ ସମୟ ଅବଧି → 'for'।" },
+            wrong: { en: "Use 'for' with countable durations (for 2 hours, for 5 days).", hi: "समय की गिनती (2 hours, 5 days) के साथ 'for' लगता है।", or: "ସମୟର ଗଣନା (2 hours, 5 days) ସହ 'for' ବସେ।" },
+          },
+          {
+            id: "pc_p3",
+            badge: { en: "Don't Drop 'been'", hi: "'been' न भूलें", or: "'been' ଭୁଲନ୍ତୁ ନାହିଁ" },
+            prompt: { en: "Rohan ____ English since January.", hi: "रोहन जनवरी से अंग्रेज़ी सीख रहा है (learn)।", or: "ରୋହନ ଜାନୁଆରୀରୁ ଇଂରାଜୀ ଶିଖୁଛି (learn)।" },
+            opts: ["is learning", "has learning", "has been learning"],
+            ok: "has been learning",
+            right: { en: "Spot on! 'since January' + singular 'Rohan' → 'has been learning'.", hi: "बिल्कुल सही! 'since January' के साथ 'has been learning' सही है।", or: "ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍! 'since January' ସହ 'has been learning' ଠିକ୍।" },
+            wrong: { en: "With 'since / for', use 'has/have been + V1-ing' (not 'is learning').", hi: "'since / for' के साथ 'has/have been + V1-ing' लगता है।", or: "'since / for' ସହ 'has/have been + V1-ing' ବସେ।" },
+          },
+          {
+            id: "pc_p4",
+            badge: { en: "Past Perf. Cont.", hi: "पूर्ण अपूर्ण भूत", or: "ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ ଅତୀତ" },
+            prompt: { en: "They ____ for an hour before the bus finally arrived.", hi: "बस आने से पहले वे एक घंटे से इंतज़ार कर रहे थे (wait)।", or: "ବସ୍ ଆସିବା ପୂର୍ବରୁ ସେମାନେ ଏକ ଘଣ୍ଟା ଧରି ଅପେକ୍ଷା କରୁଥିଲେ (wait)।" },
+            opts: ["have been waiting", "had been waiting", "were waiting"],
+            ok: "had been waiting",
+            right: { en: "Great! Duration ('for an hour') before a past event ('arrived') → 'had been waiting'.", hi: "शाबाश! बीते काम ('arrived') से पहले समय अवधि ('for an hour') → 'had been waiting'।", or: "ଶାବାସ୍! ଅତୀତ ଘଟଣା ('arrived') ପୂର୍ବରୁ ସମୟ ଅବଧି → 'had been waiting'।" },
+            wrong: { en: "For an ongoing duration before a past event, use Past Perfect Continuous ('had been waiting').", hi: "बीती घटना से पहले चलते आ रहे काम के लिए 'had been waiting' सही है।", or: "ଅତୀତ ଘଟଣା ପୂର୍ବରୁ ଚାଲିଥିବା କାମ ପାଇଁ 'had been waiting' ଠିକ୍।" },
+          },
+          {
+            id: "pc_p5",
+            badge: { en: "Positive → Negative", hi: "हाँ → नहीं", or: "ହଁ → ନା" },
+            prompt: { en: "Make Negative: \"She has been sleeping since 2 pm.\"", hi: "नकारात्मक बनाएँ: \"She has been sleeping since 2 pm.\"", or: "Negative କରନ୍ତୁ: \"She has been sleeping since 2 pm.\"" },
+            opts: ["She has been not sleeping since 2 pm.", "She has not been sleeping since 2 pm.", "She is not been sleeping since 2 pm."],
+            ok: "She has not been sleeping since 2 pm.",
+            right: { en: "Exact! Put 'not' right after 'has', BEFORE 'been sleeping'.", hi: "बिल्कुल सही! 'not' हमेशा 'has' और 'been' के बीच में आता है।", or: "ଠିକ୍! 'not' ସବୁବେଳେ 'has' ଓ 'been' ମଝିରେ ବସେ।" },
+            wrong: { en: "Order: Subject + has not + been + V1-ing.", hi: "सही क्रम: Subject + has not + been + V1-ing।", or: "ସଠିକ୍ କ୍ରମ: Subject + has not + been + V1-ing।" },
+          },
+          {
+            id: "pc_p6",
+            badge: { en: "Future Perf. Cont.", hi: "पूर्ण अपूर्ण भविष्य", or: "ସମ୍ପନ୍ନ ଅପୂର୍ଣ୍ଣ ଭବିଷ୍ୟତ" },
+            prompt: { en: "By next July, we ____ in this house for ten years.", hi: "अगले जुलाई तक हम इस घर में दस सालों से रह रहे होंगे (live)।", or: "ଆସନ୍ତା ଜୁଲାଇ ସୁଦ୍ଧା ଆମେ ଏହି ଘରେ ଦଶ ବର୍ଷ ଧରି ରହୁଥିବୁ (live)।" },
+            opts: ["will have been living", "will has been living", "will be living"],
+            ok: "will have been living",
+            right: { en: "Well done! 'By next July' + 'for ten years' → 'will have been living'.", hi: "शाबाश! 'By next July' और 'for ten years' के साथ 'will have been living' सही है।", or: "ଶାବାସ୍! 'By next July' ଓ 'for ten years' ସହ 'will have been living' ଠିକ୍।" },
+            wrong: { en: "Future Perfect Continuous formula: will have + been + V1-ing.", hi: "सूत्र: will have + been + V1-ing (कभी 'will has' नहीं)।", or: "ସୂତ୍ର: will have + been + V1-ing (କେବେ 'will has' ନୁହେଁ)।" },
+          },
+          {
+            id: "pc_p7",
+            badge: { en: "Fix the Question", hi: "सवाल सुधारें", or: "ପ୍ରଶ୍ନ ସୁଧାରନ୍ତୁ" },
+            prompt: { en: "Choose the natural, correct English question:", hi: "सही और स्वाभाविक अंग्रेज़ी सवाल चुनें:", or: "ସଠିକ୍ ଓ ସ୍ୱାଭାବିକ ଇଂରାଜୀ ପ୍ରଶ୍ନ ବାଛନ୍ତୁ:" },
+            opts: ["Since how long are you living here?", "How long have you been living here?", "How long you have been living here?"],
+            ok: "How long have you been living here?",
+            right: { en: "Yes! Always ask 'How long have you been + V1-ing?'", hi: "बिल्कुल सही! हमेशा पूछें: 'How long have you been living here?'", or: "ଠିକ୍! ସବୁବେଳେ ପଚାରନ୍ତୁ: 'How long have you been living here?'" },
+            wrong: { en: "Avoid 'Since how long'; use 'How long + have + you + been + V1-ing?'", hi: "'Since how long' गलत है; 'How long have you been...?' सही है।", or: "'Since how long' ଭୁଲ୍; 'How long have you been...?' ଠିକ୍।" },
+          },
+          {
+            id: "pc_p8",
+            badge: { en: "Conversation Reply", hi: "बातचीत का उत्तर", or: "କଥାବାର୍ତ୍ତା ଉତ୍ତର" },
+            prompt: { en: "A: Have they been playing since 4 pm?  |  B: ____", hi: "उत्तर चुनें — A: क्या वे शाम 4 बजे से खेल रहे हैं?", or: "ଉତ୍ତର ବାଛନ୍ତୁ — A: ସେମାନେ ଅପରାହ୍ନ 4ଟାରୁ ଖେଳୁଛନ୍ତି କି?" },
+            opts: ["Yes, they have.", "Yes, they are.", "Yes, they did."],
+            ok: "Yes, they have.",
+            right: { en: "Correct! Match 'Have they been...?' with 'Yes, they have.'", hi: "सही! 'Have they been...?' का सही छोटा उत्तर 'Yes, they have.' है।", or: "ଠିକ୍! 'Have they been...?' ର ସଠିକ୍ ଉତ୍ତର 'Yes, they have.'।" },
+            wrong: { en: "Match the first helper verb 'Have': 'Yes, they have.'", hi: "पहली सहायक क्रिया 'Have' से उत्तर मिलाएँ: 'Yes, they have.'", or: "ପ୍ରଥମ ସହାୟକ କ୍ରିୟା 'Have' ସହ ଉତ୍ତର ମିଳାନ୍ତୁ: 'Yes, they have.'" },
+          },
+        ],
+        /* 8 Perfect Continuous Quiz Questions */
+        quiz: [
+          {
+            difficulty: 1,
+            type: "fill",
+            prompt: { en: "Meera ____ painting this picture since morning.", hi: "मीरा सुबह से यह चित्र बना रही है (paint)।", or: "ମୀରା ସକାଳୁ ଏହି ଚିତ୍ର ଆଙ୍କୁଛି (paint)।" },
+            opts: ["is", "has been", "have been"],
+            ok: "has been",
+            explain: { en: "'since morning' + singular 'Meera' → Present Perfect Continuous ('has been painting').", hi: "'since morning' और एकवचन 'Meera' के साथ 'has been' सही है।", or: "'since morning' ଓ ଏକବଚନ 'Meera' ସହ 'has been' ଠିକ୍।" },
+          },
+          {
+            difficulty: 1,
+            type: "fill",
+            prompt: { en: "My uncle has been working in this bank ____ twelve years.", hi: "मेरे चाचा बारह साल से इस बैंक में काम कर रहे हैं।", or: "ମୋ ଦାଦା ବାର ବର୍ଷ ଧରି ଏହି ବ୍ୟାଙ୍କରେ କାମ କରୁଛନ୍ତି।" },
+            opts: ["since", "for", "from"],
+            ok: "for",
+            explain: { en: "'twelve years' is a total period/count of time → use 'for'.", hi: "'twelve years' कुल समय की अवधि है, इसलिए 'for' बिल्कुल सही है।", or: "'twelve years' ମୋଟ ସମୟ ଅବଧି, ତେଣୁ 'for' ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍।" },
+          },
+          {
+            difficulty: 1,
+            type: "tf",
+            prompt: { en: "Check this sentence: \"I am living in Odisha since 2018.\"", hi: "इस वाक्य को जाँचें: \"I am living in Odisha since 2018.\"", or: "ଏହି ବାକ୍ୟଟି ଯାଞ୍ଚ କରନ୍ତୁ: \"I am living in Odisha since 2018.\"" },
+            ok: false,
+            explain: { en: "Incorrect! With 'since 2018', use Present Perfect Continuous: 'I have been living in Odisha since 2018.'", hi: "गलत! 'since 2018' के साथ 'am living' नहीं, बल्कि 'have been living' सही है।", or: "ଭୁଲ୍! 'since 2018' ସହ 'am living' ନୁହେଁ, 'have been living' ଠିକ୍।" },
+          },
+          {
+            difficulty: 2,
+            type: "mistake",
+            prompt: { en: "Choose the sentence with NO grammar mistake:", hi: "बिना किसी गलती वाला सही वाक्य चुनें:", or: "ବିନା ଭୁଲ୍ ଥିବା ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ:" },
+            opts: ["They have been not waiting for long.", "They have not been waiting for long.", "They has not been waiting for long."],
+            ok: "They have not been waiting for long.",
+            explain: { en: "'They' takes 'have not been + V1-ing' (with 'not' BEFORE 'been').", hi: "'They' के साथ 'have not been + V1-ing' ('not' हमेशा 'been' से पहले) सही है।", or: "'They' ସହ 'have not been + V1-ing' ('not' ସବୁବେଳେ 'been' ପୂର୍ବରୁ) ଠିକ୍।" },
+          },
+          {
+            difficulty: 2,
+            type: "translate",
+            prompt: { en: "Translate into natural English:", hi: "अंग्रेज़ी में बदलें: \"हम सुबह 8 बजे से पढ़ रहे हैं।\"", or: "ଇଂରାଜୀରେ ଅନୁବାଦ କରନ୍ତୁ: \"ଆମେ ସକାଳ 8ଟାରୁ ପଢ଼ୁଛୁ।\"" },
+            opts: ["We are studying since 8 am.", "We have been studying since 8 am.", "We have been studying for 8 am."],
+            ok: "We have been studying since 8 am.",
+            explain: { en: "'We' + 'have been studying' + 'since 8 am' (exact starting point).", hi: "'We' + 'have been studying' + 'since 8 am' बिल्कुल सही है।", or: "'We' + 'have been studying' + 'since 8 am' ସମ୍ପୂର୍ଣ୍ଣ ଠିକ୍।" },
+          },
+          {
+            difficulty: 2,
+            type: "mcq",
+            prompt: { en: "Before the rain stopped, we ____ inside the shop for thirty minutes.", hi: "बारिश रुकने से पहले हम तीस मिनट से दुकान के अंदर इंतज़ार कर रहे थे (wait)।", or: "ବର୍ଷା ବନ୍ଦ ହେବା ପୂର୍ବରୁ ଆମେ ତିରିଶ ମିନିଟ୍ ଧରି ଦୋକାନ ଭିତରେ ଅପେକ୍ଷା କରୁଥିଲୁ (wait)।" },
+            opts: ["had been waiting", "have been waiting", "are waiting"],
+            ok: "had been waiting",
+            explain: { en: "Duration ('for thirty minutes') before a past event ('stopped') → Past Perfect Continuous ('had been waiting').", hi: "बीती घटना ('stopped') से पहले समय अवधि → 'had been waiting'।", or: "ଅତୀତ ଘଟଣା ('stopped') ପୂର୍ବରୁ ସମୟ ଅବଧି → 'had been waiting'।" },
+          },
+          {
+            difficulty: 3,
+            type: "dialogue",
+            prompt: { en: "A: How long has your sister been learning music?  |  B: ____", hi: "बातचीत पूरी करें — A: तुम्हारी बहन कितने समय से संगीत सीख रही है?", or: "କଥାବାର୍ତ୍ତା ପୂରଣ କରନ୍ତୁ — A: ତୁମ ଭଉଣୀ କେତେ ସମୟ ଧରି ସଙ୍ଗୀତ ଶିଖୁଛି?" },
+            opts: ["She has been learning music for three years.", "She is learning music since three years.", "She has been learning music since three years."],
+            ok: "She has been learning music for three years.",
+            explain: { en: "'three years' is a countable duration → 'for three years' + 'has been learning'.", hi: "'three years' कुल अवधि है → 'has been learning ... for three years' सही है।", or: "'three years' ମୋଟ ଅବଧି → 'has been learning ... for three years' ଠିକ୍।" },
+          },
+          {
+            difficulty: 3,
+            type: "arrange",
+            prompt: { en: "Arrange the words to ask a Perfect Continuous question:", hi: "सही सवाल बनाएँ: \"तुम यहाँ कब से इंतज़ार कर रहे हो?\"", or: "ସଠିକ୍ ପ୍ରଶ୍ନ ଗଠନ କରନ୍ତୁ: \"ତୁମେ ଏଠାରେ କେତେ ସମୟ ଧରି ଅପେକ୍ଷା କରୁଛ?\"" },
+            words: ["been", "How long", "you", "waiting here?", "have"],
+            ok: "How long have you been waiting here?",
+            explain: { en: "Order: How long + have + Subject (you) + been + V1-ing (waiting here?).", hi: "सही क्रम: How long + have + you + been + waiting here?", or: "ସଠିକ୍ କ୍ରମ: How long + have + you + been + waiting here?" },
+          },
+        ],
+      },
+    ];
+
+    /* =========================================================================
+       REFERENCE DRAWER DATA: 20 COMMON V3 VERBS & 4 GOLDEN MISTAKES
+       ========================================================================= */
+    const V3_VERB_TABLE = [
+      { v1: "go", v2: "went", v3: "gone", type: "irregular", hi: "जाना", or: "ଯିବା" },
+      { v1: "eat", v2: "ate", v3: "eaten", type: "irregular", hi: "खाना", or: "ଖାଇବା" },
+      { v1: "drink", v2: "drank", v3: "drunk", type: "irregular", hi: "पीना", or: "ପିଇବା" },
+      { v1: "write", v2: "wrote", v3: "written", type: "irregular", hi: "लिखना", or: "ଲେଖିବା" },
+      { v1: "see", v2: "saw", v3: "seen", type: "irregular", hi: "देखना", or: "ଦେଖିବା" },
+      { v1: "take", v2: "took", v3: "taken", type: "irregular", hi: "लेना", or: "ନେବା" },
+      { v1: "give", v2: "gave", v3: "given", type: "irregular", hi: "देना", or: "ଦେବା" },
+      { v1: "speak", v2: "spoke", v3: "spoken", type: "irregular", hi: "बोलना", or: "କହିବା" },
+      { v1: "begin", v2: "began", v3: "begun", type: "irregular", hi: "शुरू करना", or: "ଆରମ୍ଭ କରିବା" },
+      { v1: "ring", v2: "rang", v3: "rung", type: "irregular", hi: "बजना / बजाना", or: "ବାଜିବା" },
+      { v1: "buy", v2: "bought", v3: "bought", type: "irregular", hi: "खरीदना", or: "କିଣିବା" },
+      { v1: "bring", v2: "brought", v3: "brought", type: "irregular", hi: "लाना", or: "ଆଣିବା" },
+      { v1: "leave", v2: "left", v3: "left", type: "irregular", hi: "छोड़ना / निकलना", or: "ଛାଡ଼ିବା" },
+      { v1: "sleep", v2: "slept", v3: "slept", type: "irregular", hi: "सोना", or: "ଶୋଇବା" },
+      { v1: "build", v2: "built", v3: "built", type: "irregular", hi: "बनाना", or: "ତିଆରି କରିବା" },
+      { v1: "win", v2: "won", v3: "won", type: "irregular", hi: "जीतना", or: "ଜିତିବା" },
+      { v1: "finish", v2: "finished", v3: "finished", type: "regular", hi: "पूरा करना", or: "ଶେଷ କରିବା" },
+      { v1: "reach", v2: "reached", v3: "reached", type: "regular", hi: "पहुँचना", or: "ପହଞ୍ଚିବା" },
+      { v1: "study", v2: "studied", v3: "studied", type: "regular", hi: "पढ़ाई करना", or: "ପଢ଼ିବା" },
+      { v1: "cook", v2: "cooked", v3: "cooked", type: "regular", hi: "पकाना", or: "ରାନ୍ଧିବା" },
+    ];
+
+    const L3_COMMON_MISTAKES = [
+      {
+        wrong: "He has went to school.",
+        right: "He has gone to school.",
+        whyEn: "After has / have / had / will have, ALWAYS use V3 ('gone'), never V2 ('went').",
+        whyHi: "has / have / had / will have के बाद हमेशा क्रिया का तीसरा रूप V3 ('gone') आता है, V2 ('went') नहीं।",
+        whyOr: "has / have / had / will have ପରେ ସବୁବେଳେ V3 ('gone') ବସେ, V2 ('went') ନୁହେଁ।",
+      },
+      {
+        wrong: "I have met him yesterday.",
+        right: "I met him yesterday.",
+        whyEn: "Never use Present Perfect with finished past time words like 'yesterday', 'last week', or 'in 2020'. Use Simple Past (V2).",
+        whyHi: "'yesterday', 'last week' या 'in 2020' जैसे बीते समय के साथ कभी Present Perfect न लगाएँ — Simple Past (V2) लगाएँ।",
+        whyOr: "'yesterday', 'last week' ବା 'in 2020' ସହ କେବେ Present Perfect ବସେ ନାହିଁ — Simple Past (V2) ବସେ।",
+      },
+      {
+        wrong: "She will has finished by 6 pm.",
+        right: "She will have finished by 6 pm.",
+        whyEn: "After 'will', always use 'have' (never 'has'), even with He, She, It, or 1 name.",
+        whyHi: "'will' के बाद हमेशा 'have' आता है, 'has' कभी नहीं — चाहे Subject He/She/It ही क्यों न हो।",
+        whyOr: "'will' ପରେ ସବୁବେଳେ 'have' ବସେ, 'has' କେବେ ନୁହେଁ।",
+      },
+      {
+        wrong: "It is raining since morning.",
+        right: "It has been raining since morning.",
+        whyEn: "When a duration ('since morning' / 'for 2 hours') is given, use Perfect Continuous ('has/have been + V1-ing'), not 'is/am/are'.",
+        whyHi: "जब 'since / for' से समय दिया हो, तो 'is raining' नहीं बल्कि 'has/have been raining' लगाएँ।",
+        whyOr: "'since / for' ସହ ସମୟ ଥିଲେ 'is raining' ନୁହେଁ, 'has/have been raining' ବସେ।",
+      },
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT
+       ========================================================================= */
+    const LANG_STORAGE_KEY = "e4a_lang";
+
+    function getInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem(LANG_STORAGE_KEY, urlLang); } catch (_) {}
+          return urlLang;
+        }
+      } catch (_) {}
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (_) {}
+      return "hi";
+    }
+
+    function persistLanguage(lang) {
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuizQueue(questions) {
+      const d1 = shuffleArray(questions.filter((q) => q.difficulty === 1));
+      const d2 = shuffleArray(questions.filter((q) => q.difficulty === 2));
+      const d3 = shuffleArray(questions.filter((q) => q.difficulty >= 3));
+      return [...d1, ...d2, ...d3].map((q) => ({
+        ...q,
+        shuffledWords: q.type === "arrange" ? shuffleArray(q.words) : null,
+      }));
+    }
+
+    const state = {
+      lang: getInitialLanguage(),
+      selectedTab: 0, // 0=PresPerf, 1=PastPerf, 2=FutPerf, 3=PerfCont
+      selectedForm: "pos",
+      dialogueFilter: "all",
+      dialoguePage: 0,
+      verbFilter: "all",
+      quizMode: "tab", // "tab" (8) or "mixed" (32)
+      practiceIndex: { 0: 0, 1: 0, 2: 0, 3: 0 },
+      revealedDialogues: {},
+      inlineAnswers: {},
+      completedTabs: {},
+      quiz: {
+        queue: [],
+        index: 0,
+        answered: false,
+        isCorrect: false,
+        selectedOption: null,
+        arrangedIndices: [],
+        stars: 0,
+        streak: 0,
+        wrongQuestions: [],
+        finished: false,
+      },
+    };
+
+    function getQuizSource() {
+      if (state.quizMode === "mixed") {
+        return [
+          ...TENSE_TABS[0].quiz,
+          ...TENSE_TABS[1].quiz,
+          ...TENSE_TABS[2].quiz,
+          ...TENSE_TABS[3].quiz,
+        ];
+      }
+      return TENSE_TABS[state.selectedTab].quiz;
+    }
+
+    function resetQuiz(customQuestions = null) {
+      const source = customQuestions || getQuizSource();
+      state.quiz = {
+        queue: buildQuizQueue(source),
+        index: 0,
+        answered: false,
+        isCorrect: false,
+        selectedOption: null,
+        arrangedIndices: [],
+        stars: 0,
+        streak: 0,
+        wrongQuestions: [],
+        finished: false,
+      };
+    }
+
+    /* =========================================================================
+       DOM REFERENCES
+       ========================================================================= */
+    const btnHomeLink = document.getElementById("btn-home-link");
+    const btnHomeLabel = document.getElementById("btn-home-label");
+    const btnLangHi = document.getElementById("btn-lang-hi");
+    const btnLangOr = document.getElementById("btn-lang-or");
+    const jumpL1 = document.getElementById("jump-l1");
+    const jumpL2 = document.getElementById("jump-l2");
+    const lessonEyebrow = document.getElementById("lesson-eyebrow");
+    const lessonLocalTitle = document.getElementById("lesson-local-title");
+    const defEn = document.getElementById("def-en");
+    const defLocal = document.getElementById("def-local");
+    const cmpPerfTitle = document.getElementById("cmp-perf-title");
+    const cmpPerfSub = document.getElementById("cmp-perf-sub");
+    const cmpPcTitle = document.getElementById("cmp-pc-title");
+    const cmpPcSub = document.getElementById("cmp-pc-sub");
+    const keyRuleEn = document.getElementById("key-rule-en");
+    const keyRuleLocal = document.getElementById("key-rule-local");
+    const memoryTrickEn = document.getElementById("memory-trick-en");
+    const memoryTrickLocal = document.getElementById("memory-trick-local");
+    const tapPrompt = document.getElementById("tap-prompt");
+    const chipsContainer = document.getElementById("chips-container");
+    const tabContent = document.getElementById("tab-content");
+    const refDrawerTitle = document.getElementById("ref-drawer-title");
+    const refDrawerBody = document.getElementById("ref-drawer-body");
+
+    const quizEyebrow = document.getElementById("quiz-eyebrow");
+    const quizProgressText = document.getElementById("quiz-progress-text");
+    const btnQuizMode = document.getElementById("btn-quiz-mode");
+    const quizStreakPill = document.getElementById("quiz-streak-pill");
+    const quizStarsPill = document.getElementById("quiz-stars-pill");
+    const quizProgressBar = document.getElementById("quiz-progress-bar");
+    const quizBody = document.getElementById("quiz-body");
+
+    function setLanguage(newLang) {
+      if (state.lang === newLang) return;
+      state.lang = newLang;
+      persistLanguage(newLang);
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getFormBadgeLabel(formId, lang) {
+      const f = UI.forms.find((x) => x.id === formId);
+      if (!f) return "";
+      return `${f.en} · ${f[lang]}`;
+    }
+
+    /* =========================================================================
+       MASTER RENDER
+       ========================================================================= */
+    function render() {
+      try {
+        const lang = state.lang;
+        const isHi = lang === "hi";
+
+        btnLangHi.setAttribute("aria-pressed", String(isHi));
+        btnLangOr.setAttribute("aria-pressed", String(!isHi));
+        const activeToggle = "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+        const idleToggle = "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+        btnLangHi.className = isHi ? activeToggle : idleToggle;
+        btnLangOr.className = !isHi ? activeToggle : idleToggle;
+
+        btnHomeLink.href = `../index.html?lang=${lang}&level=3`;
+        jumpL1.href = `../l1/tenses_L1.html?lang=${lang}`;
+        jumpL2.href = `../l2/tenses_L2.html?lang=${lang}`;
+
+        btnHomeLabel.textContent = UI.homeLabel[lang];
+        lessonEyebrow.textContent = UI.eyebrow[lang];
+        lessonLocalTitle.textContent = UI.localTitle[lang];
+        defEn.textContent = UI.def.en;
+        defLocal.textContent = UI.def[lang];
+        cmpPerfTitle.textContent = UI.cmpPerfTitle[lang];
+        cmpPerfSub.textContent = UI.cmpPerfSub[lang];
+        cmpPcTitle.textContent = UI.cmpPcTitle[lang];
+        cmpPcSub.textContent = UI.cmpPcSub[lang];
+        keyRuleEn.textContent = `📌 ${UI.keyRule.en}`;
+        keyRuleLocal.textContent = UI.keyRule[lang];
+        memoryTrickEn.textContent = `💡 ${UI.memoryTrick.en}`;
+        memoryTrickLocal.textContent = UI.memoryTrick[lang];
+        tapPrompt.innerHTML = `${UI.tapPrompt.en} <span class="font-semibold text-slateBlue text-[13.5px] block sm:inline">· ${UI.tapPrompt[lang]}</span>`;
+        refDrawerTitle.textContent = `📖 ${UI.refDrawer.en} · ${UI.refDrawer[lang]}`;
+
+        chipsContainer.innerHTML = "";
+        TENSE_TABS.forEach((tab, index) => {
+          const isSelected = index === state.selectedTab;
+          const isDone = Boolean(state.completedTabs[index]);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", String(isSelected));
+          btn.style.backgroundColor = isSelected ? tab.cardBg : "#FFFFFF";
+          btn.className = [
+            "min-h-[54px] px-1 py-1.5 rounded-2xl border-2 border-navy text-navy font-extrabold leading-tight relative",
+            "flex flex-col items-center justify-center transition-all active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy",
+            isSelected ? "shadow-md -translate-y-0.5" : "hover:bg-blue-50",
+          ].join(" ");
+          btn.innerHTML = `
+            <span class="text-[11.5px] sm:text-[13.5px]">${tab.label.en}${isDone ? " ✓" : ""}</span>
+            <span class="text-[9.5px] sm:text-[10.5px] font-bold text-slateBlue">${tab.label[lang]}</span>
+          `;
+          btn.addEventListener("click", () => {
+            if (state.selectedTab !== index) {
+              state.selectedTab = index;
+              state.selectedForm = "pos";
+              state.dialogueFilter = "all";
+              state.dialoguePage = 0;
+              if (state.quizMode === "tab") resetQuiz();
+              render();
+            }
+          });
+          chipsContainer.appendChild(btn);
+        });
+
+        renderTenseTab(TENSE_TABS[state.selectedTab], state.selectedTab, lang);
+        renderReferenceDrawer(lang);
+        renderQuiz();
+      } catch (err) {
+        console.error("L3 Render error:", err);
+      }
+    }
+
+    /* =========================================================================
+       RENDER ACTIVE TENSE TAB
+       ========================================================================= */
+    function renderTenseTab(tab, tabIdx, lang) {
+      const s = UI.sections;
+      const isHi = lang === "hi";
+      const activeForm = tab.forms[state.selectedForm] || tab.forms.pos;
+
+      const usesHtml = tab.uses
+        .map(
+          (u) => `
+          <div class="bg-[#F6FAFF] border border-blue-100 rounded-2xl px-3.5 py-2.5 flex flex-col gap-0.5">
+            <div class="text-[12px] font-extrabold text-brandBlue">${u.tag.en} · ${u.tag[lang]}</div>
+            <div class="text-[12.5px] font-semibold text-slateBlue">${u.desc.en} <span class="text-navy/75">(${u.desc[lang]})</span></div>
+            <div class="text-[14.5px] sm:text-[15.5px] font-extrabold text-navy mt-0.5">“${u.en}”</div>
+            <div class="text-[13px] sm:text-[14px] font-medium text-slateBlue">${u[lang]}</div>
+          </div>`
+        )
+        .join("");
+
+      const formTabsHtml = UI.forms
+        .map((f) => {
+          const isAct = f.id === state.selectedForm;
+          return `
+            <button
+              type="button"
+              data-form-id="${f.id}"
+              class="form-subtab py-1.5 px-1 rounded-xl border-[1.5px] border-navy text-center font-extrabold leading-tight transition-all active:scale-95 ${
+                isAct ? "bg-navy text-sunny shadow-xs" : "bg-white text-navy hover:bg-blue-50"
+              }"
+            >
+              <span class="block text-[11px] sm:text-[12px]">${f.en}</span>
+              <span class="block text-[9.5px] sm:text-[10.5px] ${isAct ? "text-sunny/90" : "text-slateBlue"}">${f[lang]}</span>
+            </button>`;
+        })
+        .join("");
+
+      const formExamplesHtml = activeForm.examples
+        .map(
+          (ex) => `
+          <div class="bg-white rounded-xl px-3 py-2 border border-blue-100 flex flex-col gap-0.5">
+            <div class="text-[14.5px] sm:text-[15.5px] font-extrabold text-navy">• ${ex.en}</div>
+            <div class="text-[13px] sm:text-[14px] font-medium text-slateBlue">${ex[lang]}</div>
+          </div>`
+        )
+        .join("");
+
+      const extraRulesHtml = tab.extraRules
+        .map(
+          (r) => `
+          <div class="bg-[#F6FAFF] border border-blue-100 rounded-2xl px-3.5 py-2.5 flex flex-col gap-1">
+            <div class="text-[13px] font-extrabold text-navy">${r.title.en} <span class="text-slateBlue font-bold">· ${r.title[lang]}</span></div>
+            <div class="text-[13px] sm:text-[14px] font-bold text-navy/90 whitespace-pre-line leading-snug">${r.en}</div>
+            <div class="text-[12.5px] sm:text-[13.5px] font-medium text-slateBlue whitespace-pre-line leading-snug">${r[lang]}</div>
+          </div>`
+        )
+        .join("");
+
+      // Filterable & Paginated 8 Daily-Life Conversations (32 total)
+      const filteredDlgs = tab.dialogues.filter(
+        (d) => state.dialogueFilter === "all" || d.form === state.dialogueFilter
+      );
+      const perPage = 4;
+      const totalPages = Math.max(1, Math.ceil(filteredDlgs.length / perPage));
+      if (state.dialoguePage >= totalPages) state.dialoguePage = 0;
+      const startIdx = state.dialoguePage * perPage;
+      const visibleDlgs = filteredDlgs.slice(startIdx, startIdx + perPage);
+
+      const dlgFilterHtml = UI.dlgFilters
+        .map((f) => {
+          const isAct = state.dialogueFilter === f.id;
+          return `
+            <button
+              type="button"
+              data-dlg-filter="${f.id}"
+              class="dlg-filter-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold border-[1.5px] border-navy transition-colors ${
+                isAct ? "bg-navy text-sunny" : "bg-white text-navy hover:bg-blue-50"
+              }"
+            >${f.en}</button>`;
+        })
+        .join("");
+
+      const dialoguesHtml = visibleDlgs
+        .map((d, localIdx) => {
+          const globalNum = startIdx + localIdx + 1;
+          const dKey = `${tab.id}_dlg_${d.topic.en}`;
+          const isRevealed = Boolean(state.revealedDialogues[dKey]);
+          return `
+            <div class="bg-white rounded-2xl px-3.5 py-3 border border-navy/15 shadow-xs flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="bg-[#E6F0FF] text-[#1D4ED8] text-[10.5px] font-extrabold px-2 py-0.5 rounded-full">
+                    #${globalNum} ${d.topic.en} · ${d.topic[lang]}
+                  </span>
+                  <span class="bg-[#FFF4DB] text-[#9A5B00] text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                    ${getFormBadgeLabel(d.form, lang)}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  data-dlg-key="${escapeHtml(dKey)}"
+                  class="dlg-toggle-btn text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-navy text-navy bg-sunny/80 hover:bg-sunny active:scale-95 transition-transform"
+                >
+                  ${isRevealed ? (isHi ? "अर्थ छिपाएँ" : "ଅର୍ଥ ଲୁଚାନ୍ତୁ") : (isHi ? "अर्थ देखें 👁" : "ଅର୍ଥ ଦେଖନ୍ତୁ 👁")}
+                </button>
+              </div>
+              <div class="text-[14.5px] sm:text-[15.5px] font-extrabold text-navy leading-snug">${d.aEn}</div>
+              <div class="text-[14.5px] sm:text-[15.5px] font-extrabold text-[#0B6B5D] leading-snug">${d.bEn}</div>
+              ${
+                isRevealed
+                  ? `<div class="animate-pop bg-[#F4F8FF] border border-blue-100 rounded-xl px-3 py-2 text-[13px] font-medium text-slateBlue flex flex-col gap-0.5 mt-0.5">
+                      <div>${d.aLocal[lang]}</div>
+                      <div>${d.bLocal[lang]}</div>
+                    </div>`
+                  : ""
+              }
+            </div>`;
+        })
+        .join("");
+
+      const dlgPaginationHtml =
+        totalPages > 1
+          ? `<div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" id="dlg-prev" ${state.dialoguePage === 0 ? "disabled" : ""} class="px-3 py-1 rounded-xl border border-navy text-xs font-extrabold ${
+                state.dialoguePage === 0 ? "bg-slate-100 text-slate-400 border-slate-300" : "bg-white text-navy hover:bg-blue-50"
+              }">← ${isHi ? "पिछले 4" : "ପୂର୍ବ 4"}</button>
+              <span class="text-xs font-bold text-slateBlue">${startIdx + 1}–${Math.min(startIdx + perPage, filteredDlgs.length)} / ${filteredDlgs.length}</span>
+              <button type="button" id="dlg-next" ${state.dialoguePage >= totalPages - 1 ? "disabled" : ""} class="px-3 py-1 rounded-xl border border-navy text-xs font-extrabold ${
+                state.dialoguePage >= totalPages - 1 ? "bg-slate-100 text-slate-400 border-slate-300" : "bg-white text-navy hover:bg-blue-50"
+              }">${isHi ? "अगले 4" : "ପରବର୍ତ୍ତୀ 4"} →</button>
+            </div>`
+          : "";
+
+      const clueChipsHtml = tab.clues.words
+        .map((w) => `<span class="bg-navy text-sunny text-xs sm:text-[13px] font-extrabold px-3 py-1 rounded-full">${w}</span>`)
+        .join("");
+
+      const practiceDeckHtml = buildPracticeDeckHtml(tab.inlineChecks, tabIdx, lang);
+
+      tabContent.innerHTML = `
+        <!-- A. UNDERSTAND THE CONCEPT -->
+        <section class="rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-2.5 shadow-sm" style="background-color: ${tab.cardBg};">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-navy/80">${s.concept.en} · ${s.concept[lang]}</div>
+              <h2 class="text-[18px] sm:text-[20px] font-extrabold text-navy leading-tight">${tab.title.en}</h2>
+              <div class="text-[13px] sm:text-[14px] font-bold text-slateBlue">${tab.title[lang]}</div>
+            </div>
+            <span class="bg-navy text-sunny text-[11.5px] sm:text-[12.5px] font-extrabold px-3 py-1 rounded-full shadow-xs">
+              ${tab.quickFormula}
+            </span>
+          </div>
+
+          <div class="bg-white/90 rounded-2xl px-3.5 py-3 border border-navy/10 flex flex-col gap-1.5">
+            <p class="text-[14.5px] sm:text-[15.5px] font-extrabold text-navy leading-snug">${tab.concept.what.en}</p>
+            <p class="text-[13.5px] sm:text-[14.5px] font-medium text-slateBlue leading-snug">${tab.concept.what[lang]}</p>
+            <div class="bg-[#FFF8DB] border border-amber-200 rounded-xl px-3 py-2 mt-0.5 flex flex-col gap-0.5">
+              <p class="text-[13px] font-bold text-navy leading-snug">🌟 ${tab.concept.situation.en}</p>
+              <p class="text-[12.5px] font-medium text-[#8A4B08] leading-snug">${tab.concept.situation[lang]}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. TYPES OF USAGE -->
+        <details open class="bg-white rounded-[24px] px-4 sm:px-5 py-3.5 shadow-sm border border-blue-100">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span class="text-[13px] sm:text-[14px] font-extrabold uppercase tracking-wide text-brandBlue">
+              ${s.uses.en} · ${s.uses[lang]}
+            </span>
+            <span class="acc-chevron text-navy font-extrabold transition-transform duration-200">▾</span>
+          </summary>
+          <div class="flex flex-col gap-2 mt-3">${usesHtml}</div>
+        </details>
+
+        <!-- C. 4 SENTENCE STRUCTURES & RULES -->
+        <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-3 shadow-sm border-2 border-navy/15">
+          <div class="text-[13px] sm:text-[14px] font-extrabold uppercase tracking-wide text-navy">
+            ${s.structures.en} · ${s.structures[lang]}
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">${formTabsHtml}</div>
+
+          <div class="bg-[#F4F8FF] border border-blue-200 rounded-2xl p-3.5 flex flex-col gap-2.5 animate-pop">
+            <div class="flex flex-col gap-1">
+              <span class="self-start bg-navy text-sunny text-[11.5px] sm:text-[12.5px] font-extrabold px-3 py-1 rounded-full">
+                ${activeForm.formula}
+              </span>
+              <p class="text-[13.5px] font-bold text-navy leading-snug mt-1">${activeForm.breakdown.en}</p>
+              <p class="text-[13px] font-medium text-slateBlue leading-snug">${activeForm.breakdown[lang]}</p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">${formExamplesHtml}</div>
+
+            <div class="bg-[#FFF5F5] border border-rose-200 rounded-xl px-3 py-2 flex flex-col gap-0.5">
+              <div class="text-[13px] font-bold text-[#BE123C] line-through">✗ ${activeForm.mistake.wrong}</div>
+              <div class="text-[13.5px] font-extrabold text-[#0B6B5D]">✓ ${activeForm.mistake.right}</div>
+              <div class="text-[12.5px] font-bold text-navy">${activeForm.mistake.why.en}</div>
+              <div class="text-[12.5px] font-medium text-slateBlue">${activeForm.mistake.why[lang]}</div>
+            </div>
+          </div>
+
+          <details class="bg-[#F8FBFF] rounded-2xl px-3.5 py-2.5 border border-blue-100">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
+              <span class="text-[12.5px] font-extrabold text-brandBlue">
+                📘 ${s.extraRules.en} · ${s.extraRules[lang]}
+              </span>
+              <span class="acc-chevron text-navy font-extrabold transition-transform duration-200">▾</span>
+            </summary>
+            <div class="flex flex-col gap-2 mt-2.5">${extraRulesHtml}</div>
+          </details>
+        </section>
+
+        <!-- D. DAILY-LIFE CONVERSATIONS (8 per Tab = 32 Total) -->
+        <details open class="bg-[#F4F8FF] rounded-[24px] px-4 sm:px-5 py-3.5 border border-blue-200 shadow-xs">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span class="text-[13px] sm:text-[14px] font-extrabold uppercase tracking-wide text-navy">
+              💬 ${s.dialogues.en} · ${s.dialogues[lang]}
+            </span>
+            <span class="acc-chevron text-navy font-extrabold transition-transform duration-200">▾</span>
+          </summary>
+          <div class="flex flex-wrap gap-1.5 mt-3">${dlgFilterHtml}</div>
+          <div class="flex flex-col gap-2.5 mt-2.5">${dialoguesHtml}</div>
+          ${dlgPaginationHtml}
+        </details>
+
+        <!-- E. TIME EXPRESSIONS & CLUE WORDS -->
+        <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm border border-blue-100">
+          <div class="text-[12.5px] font-extrabold uppercase tracking-wider text-warmOrange">
+            ⏰ ${s.clues.en} · ${s.clues[lang]}
+          </div>
+          <div class="flex flex-wrap gap-1.5">${clueChipsHtml}</div>
+          <div class="bg-[#FFF8DB] border border-amber-200 rounded-xl px-3 py-2 mt-1 flex flex-col gap-0.5">
+            <p class="text-[12.5px] font-bold text-navy leading-snug">⚠️ ${tab.clues.note.en}</p>
+            <p class="text-[12.5px] font-medium text-[#8A4B08] leading-snug">${tab.clues.note[lang]}</p>
+          </div>
+        </section>
+
+        <!-- F. INTERACTIVE PRACTICE DECK (8 per Tab = 32 Total) -->
+        <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-3 shadow-sm border border-blue-200">
+          <div class="text-[13px] font-extrabold uppercase tracking-wider text-brandBlue">
+            ✍️ ${s.inlinePractice.en} · ${s.inlinePractice[lang]}
+          </div>
+          ${practiceDeckHtml}
+        </section>
+      `;
+
+      attachTabBodyListeners();
+    }
+
+    /* =========================================================================
+       RENDER COLLAPSIBLE REFERENCE DRAWER (20 V3 VERBS + MISTAKES CLINIC)
+       ========================================================================= */
+    function renderReferenceDrawer(lang) {
+      const isHi = lang === "hi";
+      const filteredVerbs = V3_VERB_TABLE.filter((v) => state.verbFilter === "all" || v.type === state.verbFilter);
+
+      const filterBtns = [
+        { id: "all", label: isHi ? "All (20)" : "All (20)" },
+        { id: "irregular", label: isHi ? "Irregular · अनियमित" : "Irregular · ଅନିୟମିତ" },
+        { id: "regular", label: isHi ? "Regular · नियमित" : "Regular · ନିୟମିତ" },
+      ]
+        .map(
+          (f) => `
+          <button
+            type="button"
+            data-verb-filter="${f.id}"
+            class="verb-filter-btn px-2.5 py-1 rounded-full text-xs font-extrabold border-[1.5px] border-navy transition-colors ${
+              state.verbFilter === f.id ? "bg-navy text-sunny" : "bg-white text-navy hover:bg-blue-50"
+            }"
+          >${f.label}</button>`
+        )
+        .join("");
+
+      const verbRowsHtml = filteredVerbs
+        .map(
+          (v) => `
+          <tr class="border-t border-blue-100">
+            <td class="p-2 font-bold text-slateBlue">${v.v1}</td>
+            <td class="p-2 font-semibold text-slateBlue">${v.v2}</td>
+            <td class="p-2 font-extrabold text-brandBlue">${v.v3}</td>
+            <td class="p-2 font-bold text-navy">${v[lang]}</td>
+          </tr>`
+        )
+        .join("");
+
+      const mistakesHtml = L3_COMMON_MISTAKES.map(
+        (m) => `
+        <div class="bg-[#FFF5F5] rounded-2xl px-3.5 py-2.5 border border-rose-200 flex flex-col gap-0.5">
+          <div class="text-[13.5px] font-bold text-[#BE123C] line-through">✗ ${m.wrong}</div>
+          <div class="text-[14px] font-extrabold text-[#0B6B5D]">✓ ${m.right}</div>
+          <p class="text-[12.5px] font-bold text-navy leading-snug mt-0.5">${m.whyEn}</p>
+          <p class="text-[12px] font-medium text-slateBlue leading-snug">${isHi ? m.whyHi : m.whyOr}</p>
+        </div>`
+      ).join("");
+
+      refDrawerBody.innerHTML = `
+        <div class="flex flex-wrap gap-1.5">${filterBtns}</div>
+        <div class="overflow-x-auto rounded-2xl border border-blue-100">
+          <table class="w-full text-left border-collapse text-[12px] sm:text-[13px] min-w-[330px]">
+            <thead class="bg-[#E6F0FF] text-navy font-extrabold">
+              <tr>
+                <th class="p-2">V1</th>
+                <th class="p-2">V2</th>
+                <th class="p-2 text-brandBlue">V3 (Perfect)</th>
+                <th class="p-2">${isHi ? "हिन्दी अर्थ" : "ଓଡ଼ିଆ ଅର୍ଥ"}</th>
+              </tr>
+            </thead>
+            <tbody>${verbRowsHtml}</tbody>
+          </table>
+        </div>
+        <div class="text-[12px] font-extrabold uppercase tracking-wider text-[#BE123C] mt-1">
+          🛠️ ${isHi ? "Common L3 Mistakes · आम गलतियाँ" : "Common L3 Mistakes · ସାଧାରଣ ଭୁଲ୍"}
+        </div>
+        <div class="flex flex-col gap-2">${mistakesHtml}</div>
+      `;
+
+      refDrawerBody.querySelectorAll(".verb-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.verbFilter = btn.getAttribute("data-verb-filter");
+          renderReferenceDrawer(state.lang);
+        });
+      });
+    }
+
+    /**
+     * Compact Stepper Practice Deck (8 items per tab = 32 interactive practice items).
+     */
+    function buildPracticeDeckHtml(items, tabIdx, lang) {
+      const isHi = lang === "hi";
+      const curIdx = state.practiceIndex[tabIdx] || 0;
+      const chk = items[curIdx] || items[0];
+      const chosen = state.inlineAnswers[chk.id] || null;
+      const isRight = chosen === chk.ok;
+      const solvedCount = items.filter((it) => state.inlineAnswers[it.id] === it.ok).length;
+
+      const dotsHtml = items
+        .map((it, idx) => {
+          const ans = state.inlineAnswers[it.id];
+          let dotCls = "bg-blue-100 text-navy border-blue-200";
+          if (ans === it.ok) dotCls = "bg-[#2EC4B6] text-navy border-navy";
+          else if (ans) dotCls = "bg-[#FDA4AF] text-navy border-navy";
+          if (idx === curIdx) dotCls += " ring-2 ring-brandBlue scale-105";
+          return `<button type="button" data-prac-jump="${idx}" class="prac-jump-btn w-7 h-7 rounded-full border text-xs font-extrabold transition-transform ${dotCls}">${idx + 1}</button>`;
+        })
+        .join("");
+
+      const optsHtml = chk.opts
+        .map((opt) => {
+          let cls = "bg-[#F2F6FF] hover:bg-blue-100 text-navy";
+          if (chosen) {
+            if (opt === chk.ok) cls = "bg-[#2EC4B6] text-navy";
+            else if (opt === chosen) cls = "bg-[#FDA4AF] text-navy";
+            else cls = "bg-slate-100 text-slate-500 opacity-75";
+          }
+          return `
+            <button
+              type="button"
+              data-inline-id="${chk.id}"
+              data-inline-opt="${escapeHtml(opt)}"
+              class="inline-opt-btn w-full text-left px-3 py-2 rounded-xl border-[1.5px] border-navy text-[13.5px] sm:text-[14.5px] font-extrabold transition-transform active:scale-98 ${cls}"
+            >${escapeHtml(opt)}</button>`;
+        })
+        .join("");
+
+      const feedbackHtml = chosen
+        ? `<div class="animate-pop rounded-xl px-3 py-2 text-[13px] flex flex-col gap-0.5 ${
+            isRight
+              ? "bg-[#DDF7F1] border border-teal-300 text-[#0B6B5D]"
+              : "bg-[#FFE4E6] border border-rose-300 text-[#BE123C]"
+          }">
+            <div class="font-extrabold">${isRight ? "✓ Correct!" : `✗ Correct answer: "${escapeHtml(chk.ok)}"`}</div>
+            <div class="font-bold text-navy">${isRight ? chk.right.en : chk.wrong.en}</div>
+            <div class="font-semibold">${isRight ? chk.right[lang] : chk.wrong[lang]}</div>
+          </div>`
+        : "";
+
+      return `
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex flex-wrap gap-1.5">${dotsHtml}</div>
+          <span class="text-xs font-extrabold text-[#0B6B5D]">✓ ${solvedCount}/${items.length}</span>
+        </div>
+
+        <div class="bg-[#F8FBFF] border border-blue-100 rounded-2xl p-3 flex flex-col gap-2 animate-pop">
+          <div class="flex items-center justify-between gap-2">
+            <span class="bg-[#E6F0FF] text-[#1D4ED8] text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full">
+              #${curIdx + 1} · ${chk.badge.en} · ${chk.badge[lang]}
+            </span>
+            ${
+              chosen
+                ? `<button type="button" data-inline-reset="${chk.id}" class="inline-reset-btn text-[11px] font-extrabold text-brandBlue underline">
+                    ${isHi ? "फिर से करें" : "ପୁଣି କରନ୍ତୁ"}
+                  </button>`
+                : ""
+            }
+          </div>
+          <div class="text-[14.5px] font-extrabold text-navy leading-snug">${chk.prompt.en}</div>
+          <div class="text-[13px] font-medium text-slateBlue leading-snug -mt-1">${chk.prompt[lang]}</div>
+          <div class="flex flex-col gap-1.5">${optsHtml}</div>
+          ${feedbackHtml}
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" id="prac-prev" ${curIdx === 0 ? "disabled" : ""} class="px-3 py-1.5 rounded-xl border border-navy text-xs font-extrabold ${
+              curIdx === 0 ? "bg-slate-100 text-slate-400 border-slate-300" : "bg-white text-navy hover:bg-blue-50"
+            }">← ${isHi ? "पिछला" : "ପୂର୍ବ"}</button>
+            <span class="text-xs font-bold text-slateBlue">${curIdx + 1} / ${items.length}</span>
+            <button type="button" id="prac-next" ${curIdx >= items.length - 1 ? "disabled" : ""} class="px-3 py-1.5 rounded-xl border border-navy text-xs font-extrabold ${
+              curIdx >= items.length - 1 ? "bg-slate-100 text-slate-400 border-slate-300" : "bg-navy text-sunny"
+            }">${isHi ? "अगला" : "ପରବର୍ତ୍ତୀ"} →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function attachTabBodyListeners() {
+      tabContent.querySelectorAll(".form-subtab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedForm = btn.getAttribute("data-form-id");
+          render();
+        });
+      });
+
+      tabContent.querySelectorAll(".dlg-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.dialogueFilter = btn.getAttribute("data-dlg-filter");
+          state.dialoguePage = 0;
+          render();
+        });
+      });
+
+      const dlgPrev = document.getElementById("dlg-prev");
+      const dlgNext = document.getElementById("dlg-next");
+      if (dlgPrev) {
+        dlgPrev.addEventListener("click", () => {
+          if (state.dialoguePage > 0) {
+            state.dialoguePage -= 1;
+            render();
+          }
+        });
+      }
+      if (dlgNext) {
+        dlgNext.addEventListener("click", () => {
+          state.dialoguePage += 1;
+          render();
+        });
+      }
+
+      tabContent.querySelectorAll(".dlg-toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-dlg-key");
+          state.revealedDialogues[key] = !state.revealedDialogues[key];
+          render();
+        });
+      });
+
+      tabContent.querySelectorAll(".prac-jump-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.practiceIndex[state.selectedTab] = parseInt(btn.getAttribute("data-prac-jump"), 10);
+          render();
+        });
+      });
+
+      const pracPrev = document.getElementById("prac-prev");
+      const pracNext = document.getElementById("prac-next");
+      if (pracPrev) {
+        pracPrev.addEventListener("click", () => {
+          const cur = state.practiceIndex[state.selectedTab] || 0;
+          if (cur > 0) {
+            state.practiceIndex[state.selectedTab] = cur - 1;
+            render();
+          }
+        });
+      }
+      if (pracNext) {
+        pracNext.addEventListener("click", () => {
+          const cur = state.practiceIndex[state.selectedTab] || 0;
+          const maxLen = TENSE_TABS[state.selectedTab].inlineChecks.length;
+          if (cur < maxLen - 1) {
+            state.practiceIndex[state.selectedTab] = cur + 1;
+            render();
+          }
+        });
+      }
+
+      tabContent.querySelectorAll(".inline-opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-inline-id");
+          if (state.inlineAnswers[id]) return;
+          state.inlineAnswers[id] = btn.getAttribute("data-inline-opt");
+          render();
+        });
+      });
+
+      tabContent.querySelectorAll(".inline-reset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-inline-reset");
+          delete state.inlineAnswers[id];
+          render();
+        });
+      });
+    }
+
+    /* =========================================================================
+       QUIZ ENGINE (8 per Tab · or Full 32-Question Mixed Mode)
+       ========================================================================= */
+    function handleAnswerSubmit(isRight, chosenVal) {
+      if (state.quiz.answered) return;
+      const currentQ = state.quiz.queue[state.quiz.index];
+      state.quiz.answered = true;
+      state.quiz.isCorrect = isRight;
+      state.quiz.selectedOption = chosenVal;
+
+      if (isRight) {
+        state.quiz.stars += 1;
+        state.quiz.streak += 1;
+      } else {
+        state.quiz.streak = 0;
+        state.quiz.wrongQuestions.push(currentQ);
+      }
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const lang = state.lang;
+      const qui = UI.quiz;
+      const qState = state.quiz;
+      const total = qState.queue.length;
+
+      quizEyebrow.textContent =
+        state.quizMode === "tab" ? qui.eyebrowTab[lang] : qui.eyebrowMixed[lang];
+      btnQuizMode.textContent =
+        state.quizMode === "tab" ? qui.btnToMixed[lang] : qui.btnToTab[lang];
+      quizStreakPill.textContent = `🔥 ${qState.streak}`;
+      quizStarsPill.textContent = `⭐ ${qState.stars}/${total}`;
+
+      const pct = qState.finished ? 100 : Math.round(((qState.index + (qState.answered ? 1 : 0)) / total) * 100);
+      quizProgressBar.style.width = `${pct}%`;
+
+      if (qState.finished) {
+        if (state.quizMode === "tab") state.completedTabs[state.selectedTab] = qState.stars;
+        quizProgressText.textContent = `Completed · ${total}/${total}`;
+        const allCorrect = qState.wrongQuestions.length === 0;
+        const msg = allCorrect ? qui.perfectMsg : qui.goodMsg;
+        const pctScore = Math.round((qState.stars / total) * 100);
+
+        quizBody.innerHTML = `
+          <div class="bg-[#F4F8FF] border border-blue-200 rounded-2xl p-4 text-center flex flex-col items-center gap-2 animate-pop">
+            <div class="text-3xl font-extrabold text-brandBlue">${pctScore}%</div>
+            <div class="text-xl font-extrabold text-navy">⭐ Score: ${qState.stars} / ${total}</div>
+            <div class="text-[14.5px] font-extrabold text-navy">${msg.en}</div>
+            <div class="text-[13.5px] font-semibold text-slateBlue">${msg[lang]}</div>
+            <div class="flex flex-wrap justify-center gap-2 mt-2 w-full">
+              ${
+                !allCorrect
+                  ? `<button id="btn-retry-wrong" type="button" class="px-4 py-2.5 rounded-2xl border-2 border-navy bg-sunny text-navy text-sm font-extrabold active:scale-95 transition-transform">
+                      ${qui.retryWrong.en} · ${qui.retryWrong[lang]} (${qState.wrongQuestions.length})
+                    </button>`
+                  : ""
+              }
+              <button id="btn-play-again" type="button" class="px-4 py-2.5 rounded-2xl border-2 border-navy bg-brandBlue text-white text-sm font-extrabold active:scale-95 transition-transform">
+                ${qui.playAgain.en} · ${qui.playAgain[lang]}
+              </button>
+            </div>
+          </div>
+        `;
+
+        const retryBtn = document.getElementById("btn-retry-wrong");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => {
+            const wrongs = qState.wrongQuestions.slice();
+            resetQuiz(wrongs);
+            renderQuiz();
+          });
+        }
+        document.getElementById("btn-play-again").addEventListener("click", () => {
+          resetQuiz();
+          renderQuiz();
+        });
+        return;
+      }
+
+      const q = qState.queue[qState.index];
+      const typeLabel = qui.typeLabels[q.type] || qui.typeLabels.mcq;
+      const diffBadge = q.difficulty === 1 ? "Easy" : q.difficulty === 2 ? "Medium" : "Challenge";
+      quizProgressText.textContent = `Question ${qState.index + 1} / ${total} · ${diffBadge}`;
+
+      quizBody.innerHTML = "";
+
+      const headerDiv = document.createElement("div");
+      headerDiv.className = "flex flex-col gap-1";
+      headerDiv.innerHTML = `
+        <span class="self-start bg-[#E6F0FF] text-[#1D4ED8] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+          ${typeLabel.en} · ${typeLabel[lang]}
+        </span>
+        <div class="text-[15.5px] sm:text-[17px] font-extrabold text-navy leading-snug mt-0.5">${escapeHtml(q.prompt.en)}</div>
+        <div class="text-[13.5px] sm:text-[14.5px] font-medium text-slateBlue leading-snug">${escapeHtml(q.prompt[lang])}</div>
+      `;
+      quizBody.appendChild(headerDiv);
+
+      if (q.type === "tf") {
+        const tfWrap = document.createElement("div");
+        tfWrap.className = "grid grid-cols-2 gap-2.5 mt-1";
+
+        [
+          { val: true, label: `${qui.correctOpt.en} · ${qui.correctOpt[lang]}` },
+          { val: false, label: `${qui.incorrectOpt.en} · ${qui.incorrectOpt[lang]}` },
+        ].forEach((choice) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = qState.answered;
+          btn.textContent = choice.label;
+
+          let styleClass = "bg-[#F2F6FF] hover:bg-blue-100 text-navy";
+          if (qState.answered) {
+            if (choice.val === q.ok) styleClass = "bg-[#2EC4B6] text-navy";
+            else if (choice.val === qState.selectedOption) styleClass = "bg-[#FDA4AF] text-navy";
+            else styleClass = "bg-slate-100 text-slate-500 opacity-75";
+          }
+
+          btn.className = `w-full min-h-[48px] px-3 py-2 rounded-2xl border-2 border-navy text-[14px] sm:text-[15px] font-extrabold transition-transform active:scale-95 ${styleClass}`;
+          btn.addEventListener("click", () => handleAnswerSubmit(choice.val === q.ok, choice.val));
+          tfWrap.appendChild(btn);
+        });
+        quizBody.appendChild(tfWrap);
+      } else if (q.type === "arrange") {
+        const words = q.shuffledWords || q.words;
+        const builtSentence = qState.arrangedIndices.map((idx) => words[idx]).join(" ");
+
+        const dropBox = document.createElement("div");
+        dropBox.className =
+          "min-h-[50px] rounded-2xl border-2 border-dashed border-navy/40 bg-[#F8FBFF] px-3 py-2 flex flex-wrap items-center gap-1.5";
+        if (qState.arrangedIndices.length === 0) {
+          dropBox.innerHTML = `<span class="text-xs sm:text-[13px] font-semibold text-slateBlue/80">${qui.tapWordsHint.en} ${qui.tapWordsHint[lang]}</span>`;
+        } else {
+          qState.arrangedIndices.forEach((wordIdx, pos) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.disabled = qState.answered;
+            chip.textContent = words[wordIdx];
+            chip.className = "px-3 py-1 rounded-xl bg-navy text-sunny text-sm font-extrabold active:scale-95 transition-transform";
+            chip.addEventListener("click", () => {
+              if (qState.answered) return;
+              qState.arrangedIndices.splice(pos, 1);
+              renderQuiz();
+            });
+            dropBox.appendChild(chip);
+          });
+        }
+        quizBody.appendChild(dropBox);
+
+        const bankDiv = document.createElement("div");
+        bankDiv.className = "flex flex-wrap gap-2 mt-0.5";
+        words.forEach((word, idx) => {
+          const isUsed = qState.arrangedIndices.includes(idx);
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.disabled = isUsed || qState.answered;
+          chip.textContent = word;
+          chip.className = isUsed
+            ? "px-3 py-1.5 rounded-xl border-2 border-navy/20 bg-slate-100 text-slate-400 text-sm font-extrabold"
+            : "px-3 py-1.5 rounded-xl border-2 border-navy bg-white hover:bg-blue-50 text-navy text-sm font-extrabold active:scale-95 transition-transform";
+          chip.addEventListener("click", () => {
+            if (qState.answered || isUsed) return;
+            qState.arrangedIndices.push(idx);
+            renderQuiz();
+          });
+          bankDiv.appendChild(chip);
+        });
+        quizBody.appendChild(bankDiv);
+
+        if (!qState.answered) {
+          const actions = document.createElement("div");
+          actions.className = "flex gap-2 mt-1";
+
+          const checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.disabled = qState.arrangedIndices.length !== words.length;
+          checkBtn.textContent = `${qui.checkBtn.en} · ${qui.checkBtn[lang]}`;
+          checkBtn.className =
+            qState.arrangedIndices.length === words.length
+              ? "flex-1 min-h-[44px] rounded-2xl border-2 border-navy bg-brandBlue text-white text-sm font-extrabold active:scale-95 transition-transform"
+              : "flex-1 min-h-[44px] rounded-2xl border-2 border-navy/25 bg-slate-200 text-slate-500 text-sm font-extrabold cursor-not-allowed";
+          checkBtn.addEventListener("click", () => handleAnswerSubmit(builtSentence === q.ok, builtSentence));
+
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.textContent = qui.clearBtn.en;
+          clearBtn.className = "px-4 min-h-[44px] rounded-2xl border-2 border-navy bg-white text-navy text-sm font-extrabold active:scale-95 transition-transform";
+          clearBtn.addEventListener("click", () => {
+            qState.arrangedIndices = [];
+            renderQuiz();
+          });
+
+          actions.appendChild(checkBtn);
+          actions.appendChild(clearBtn);
+          quizBody.appendChild(actions);
+        }
+      } else {
+        const isShortOpts = q.opts.every((o) => o.length <= 15);
+        const optsWrap = document.createElement("div");
+        optsWrap.className = isShortOpts ? "grid grid-cols-3 gap-2 mt-1" : "flex flex-col gap-2 mt-1";
+
+        q.opts.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = qState.answered;
+          btn.textContent = opt;
+
+          let styleClass = "bg-[#F2F6FF] hover:bg-blue-100 text-navy";
+          if (qState.answered) {
+            if (opt === q.ok) styleClass = "bg-[#2EC4B6] text-navy";
+            else if (opt === qState.selectedOption) styleClass = "bg-[#FDA4AF] text-navy";
+            else styleClass = "bg-slate-100 text-slate-500 opacity-75";
+          }
+
+          btn.className = `w-full min-h-[46px] px-3 py-2 rounded-2xl border-2 border-navy text-[14px] sm:text-[15px] font-extrabold transition-transform active:scale-95 ${
+            isShortOpts ? "text-center" : "text-left"
+          } ${styleClass}`;
+          btn.addEventListener("click", () => handleAnswerSubmit(opt === q.ok, opt));
+          optsWrap.appendChild(btn);
+        });
+        quizBody.appendChild(optsWrap);
+      }
+
+      if (qState.answered) {
+        const fb = document.createElement("div");
+        fb.className = qState.isCorrect
+          ? "animate-pop rounded-2xl px-3.5 py-2.5 bg-[#DDF7F1] border border-teal-300 text-[#0B6B5D] flex flex-col gap-0.5"
+          : "animate-pop rounded-2xl px-3.5 py-2.5 bg-[#FFE4E6] border border-rose-300 text-[#BE123C] flex flex-col gap-0.5";
+
+        const correctDisplay = q.ok === true ? "Correct" : q.ok === false ? "Incorrect" : q.ok;
+        const badgeLine = qState.isCorrect
+          ? "✓ Well done! (+1 ⭐)"
+          : `✗ Not quite! Correct answer: "${correctDisplay}"`;
+
+        fb.innerHTML = `
+          <div class="text-[14px] font-extrabold">${escapeHtml(badgeLine)}</div>
+          <div class="text-[13px] font-bold text-navy">${escapeHtml(q.explain.en)}</div>
+          <div class="text-[13px] font-semibold">${escapeHtml(q.explain[lang])}</div>
+        `;
+        quizBody.appendChild(fb);
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        const isLast = qState.index === total - 1;
+        nextBtn.textContent = isLast
+          ? `${qui.finishBtn.en} · ${qui.finishBtn[lang]}`
+          : `${qui.nextBtn.en} · ${qui.nextBtn[lang]}`;
+        nextBtn.className =
+          "w-full min-h-[46px] mt-0.5 rounded-2xl border-2 border-navy bg-navy text-sunny text-sm sm:text-[15px] font-extrabold active:scale-95 transition-transform";
+        nextBtn.addEventListener("click", () => {
+          if (isLast) {
+            qState.finished = true;
+            if (state.quizMode === "tab") state.completedTabs[state.selectedTab] = qState.stars;
+            render();
+            return;
+          }
+          qState.index += 1;
+          qState.answered = false;
+          qState.isCorrect = false;
+          qState.selectedOption = null;
+          qState.arrangedIndices = [];
+          renderQuiz();
+        });
+        quizBody.appendChild(nextBtn);
+      }
+    }
+
+    function loadBrandLogo() {
+      const logoImg = document.getElementById("brand-logo");
+      const logoFallback = document.getElementById("logo-fallback");
+      if (!logoImg || !logoFallback) return;
+
+      const cacheBust = "?v=2";
+      const candidatePaths = [
+        `../assets/logo.png${cacheBust}`,
+        `../assets/Logo.png${cacheBust}`,
+        `../Assets/logo.png${cacheBust}`,
+        `../assets/logo.jpg${cacheBust}`,
+      ];
+      let attempt = 0;
+
+      const handleLogoError = () => {
+        attempt += 1;
+        if (attempt < candidatePaths.length) {
+          logoImg.src = candidatePaths[attempt];
+        } else {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+        }
+      };
+
+      logoImg.addEventListener("error", handleLogoError);
+      logoImg.addEventListener("load", () => {
+        logoImg.classList.remove("hidden");
+        logoFallback.classList.add("hidden");
+      });
+
+      if (logoImg.complete && logoImg.naturalWidth === 0) {
+        handleLogoError();
+      }
+    }
+
+    function init() {
+      loadBrandLogo();
+      btnLangHi.addEventListener("click", () => setLanguage("hi"));
+      btnLangOr.addEventListener("click", () => setLanguage("or"));
+      btnQuizMode.addEventListener("click", () => {
+        state.quizMode = state.quizMode === "tab" ? "mixed" : "tab";
+        resetQuiz();
+        renderQuiz();
+      });
+      resetQuiz();
+      render();
+      const refDrawerEl = document.getElementById("ref-drawer");
+      const quizCardEl = document.getElementById("quiz-card");
+      if (refDrawerEl) refDrawerEl.classList.remove("hidden");
+      if (quizCardEl) quizCardEl.classList.remove("hidden");
+    }
+
+    // Run synchronously — script is at end of <body> so DOM is already ready (no DOMContentLoaded delay)
+    init();
+  </script>
+</body>
+</html>
