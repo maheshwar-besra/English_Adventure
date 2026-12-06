@@ -75,8 +75,10 @@ const UNIFIED_CSS = `<style id="e4a-unified-layout">
   main > header p span:last-child {
     font-weight: 400 !important;
   }
-  /* Normalize Language Toggle & Home Button across all 39 topics (including Sentence L1-L3) */
+  /* Normalize Language Toggle & Home Button across all 51 lessons to match index.html pixel-for-pixel */
   main > header [role="group"] {
+    height: 27px !important;
+    box-sizing: border-box !important;
     padding: 2px !important;
     border-radius: 12px !important;
     border: 1.5px solid #1B2A4E !important;
@@ -85,20 +87,25 @@ const UNIFIED_CSS = `<style id="e4a-unified-layout">
     justify-content: center !important;
   }
   main > header [role="group"] button {
-    padding: 2px 8px !important;
+    height: 100% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 0 8px !important;
     border-radius: 8px !important;
     font-size: 11px !important;
-    line-height: 16px !important;
+    line-height: 1 !important;
     font-weight: 800 !important;
   }
   main > header a[id*="home"] {
-    min-height: 26px !important;
-    padding: 2px 8px !important;
+    height: 27px !important;
+    min-height: 27px !important;
+    box-sizing: border-box !important;
+    padding: 0 8px !important;
     gap: 4px !important;
     border-radius: 12px !important;
     border: 1.5px solid #1B2A4E !important;
     font-size: 11px !important;
-    line-height: 16px !important;
+    line-height: 1 !important;
     font-weight: 800 !important;
   }
   /* Instant 0ms paint for Hero Banner & Rule Grid before Tailwind CDN compiles */
@@ -142,11 +149,15 @@ const UNIFIED_CSS = `<style id="e4a-unified-layout">
     main > header p {
       font-size: 14px !important;
     }
+    main > header [role="group"] {
+      height: 29px !important;
+    }
     main > header [role="group"] button {
       font-size: 12px !important;
     }
     main > header a[id*="home"] {
-      min-height: 28px !important;
+      height: 29px !important;
+      min-height: 29px !important;
       font-size: 12px !important;
     }
   }
