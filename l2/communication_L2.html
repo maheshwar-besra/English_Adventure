@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Communication (Level 2 · Intermediate) – E4A Study Class</title>
+
+  <!-- Load Tailwind CSS for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Baloo 2, Noto Sans Devanagari (Hindi), and Noto Sans Oriya (Odia) fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["'Baloo 2'", "'Noto Sans Devanagari'", "'Noto Sans Oriya'", "system-ui", "sans-serif"],
+          },
+          colors: {
+            navy: "#1B2A4E",
+            slateBlue: "#3A4A72",
+            skyBg: "#E8F3FF",
+            brandBlue: "#2F6BFF",
+            sunny: "#FFD23F",
+            warmOrange: "#D9531E",
+            mintOk: "#2EC4B6",
+            softAmber: "#FDE68A",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Unified E4A layout: instant paint on #DCEBFF with zero blank-screen flicker */
+    html, body {
+      background-color: #DCEBFF;
+    }
+    body {
+      opacity: 1;
+      transition: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
+
+  <!-- Main 9:16 Communication Level 2 Container -->
+  <main
+    class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl border-2 border-white/80 p-4 sm:p-6 flex flex-col gap-3.5 overflow-hidden"
+    aria-label="Communication Level 2 Intermediate Banner"
+  >
+    <!-- Header Section -->
+    <header class="flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-white"
+          aria-label="E4A Study Class logo"
+        >
+          <img
+            id="brand-logo"
+            src="../assets/logo.png?v=2"
+            alt="E4A Study Class logo"
+            class="w-full h-full object-cover"
+          />
+          <svg
+            id="logo-fallback"
+            viewBox="0 0 80 80"
+            class="hidden w-14 h-14 sm:w-16 sm:h-16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="40" cy="40" r="36" fill="#E8F3FF" />
+            <path d="M18 32L40 20L62 32L40 44L18 32Z" fill="#2F6BFF" />
+            <path d="M26 38V50C26 53 32 57 40 57C48 57 54 53 54 50V38" stroke="#1B2A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="62" cy="44" r="3.5" fill="#FFD23F" />
+            <path d="M62 32V42" stroke="#1B2A4E" stroke-width="2.5" stroke-linecap="round" />
+            <text x="40" y="71" text-anchor="middle" fill="#1B2A4E" font-size="13" font-weight="800" font-family="Baloo 2, sans-serif">E4A</text>
+          </svg>
+        </div>
+
+        <div class="flex flex-col min-w-0">
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight text-navy truncate">
+            E4A Study Class
+          </h1>
+          <p class="text-[12px] sm:text-[14px] leading-snug">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Action Stack -->
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <div
+          class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            id="btn-lang-hi"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="true"
+          >
+            हिन्दी
+          </button>
+          <button
+            id="btn-lang-or"
+            type="button"
+            class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+            aria-pressed="false"
+          >
+            ଓଡ଼ିଆ
+          </button>
+        </div>
+
+        <a
+          id="btn-home-link"
+          href="../index.html?lang=hi&level=2"
+          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy whitespace-nowrap"
+          aria-label="Back to Home"
+        >
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+          </svg>
+          <span id="btn-home-label">Home · होम</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Lesson Title Banner -->
+    <section class="bg-brandBlue rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 text-white flex flex-col gap-1 shadow-sm">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-eyebrow" class="text-[14px] sm:text-[16px] font-bold text-sunny leading-tight">
+          Level 2 · Intermediate · मध्यम स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <a id="jump-l1" href="../l1/communication_L1.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L1</a>
+          <span class="bg-sunny text-navy px-2 py-0.5 rounded-full">L2</span>
+          <a id="jump-l3" href="../l3/communication_L3.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L3</a>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 sm:gap-4 flex-wrap">
+        <span class="text-3xl sm:text-[42px] font-extrabold leading-none">Routine &amp; School</span>
+        <span id="lesson-local-title" class="text-2xl sm:text-[26px] font-extrabold leading-tight">दिनचर्या व स्कूल संवाद</span>
+      </div>
+    </section>
+
+    <!-- Overview & Everyday Context Card -->
+    <section class="bg-white rounded-[24px] p-4 sm:px-5 sm:py-4 flex flex-col gap-2 shadow-sm">
+      <p class="text-[16px] sm:text-[18.5px] font-bold leading-snug">
+        Use natural sentences for your <span class="text-brandBlue">daily routine</span>, <span class="text-warmOrange">classroom</span>, <span class="text-[#0B6B5D]">shopping</span>, and <strong>phone calls</strong>.
+      </p>
+      <p id="def-local" class="text-[14.5px] sm:text-[16px] font-medium leading-snug text-slateBlue">
+        अपनी <span class="text-brandBlue font-bold">दैनिक दिनचर्या</span>, <span class="text-warmOrange font-bold">स्कूल</span>, <span class="text-[#0B6B5D] font-bold">बाज़ार</span> और <strong>फ़ोन बातचीत</strong> में सहज अंग्रेज़ी बोलना सीखें।
+      </p>
+
+      <!-- Side-by-Side Comparison -->
+      <div class="grid grid-cols-2 gap-2.5 mt-1">
+        <div class="bg-[#E6F0FF] border border-blue-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-routine" class="text-[11px] font-extrabold text-[#1D4ED8] uppercase tracking-wide mb-0.5">
+            ROUTINE · दिनचर्या
+          </div>
+          <strong class="font-extrabold">Simple Present (V1)</strong>
+          <div id="note-routine" class="text-[12px] font-semibold text-[#1D4ED8] mt-0.5">I wake up / I study</div>
+        </div>
+        <div class="bg-[#DDF7F1] border border-teal-200 rounded-2xl px-3 py-2.5 text-sm sm:text-[15px] leading-snug">
+          <div id="badge-ask" class="text-[11px] font-extrabold text-[#0B6B5D] uppercase tracking-wide mb-0.5">
+            POLITE ASKING · निवेदन
+          </div>
+          <strong class="font-extrabold">May I...? / Could you...?</strong>
+          <div id="note-ask" class="text-[12px] font-semibold text-[#0B6B5D] mt-0.5">विनम्रता से पूछें</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 4-Tab Selector -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-base sm:text-[17px] font-bold text-navy">
+        Tap a situation! · एक परिस्थिति चुनें!
+      </div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="group" aria-label="Intermediate communication situations">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Dynamic Example, Situation Tag & 6 Everyday Phrases Card -->
+    <section
+      id="example-card"
+      class="rounded-[24px] border-2 border-navy px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm transition-colors duration-200"
+      aria-live="polite"
+    >
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="ex-eyebrow" class="text-[11.5px] sm:text-[12.5px] font-extrabold tracking-wider uppercase text-navy"></div>
+        <span id="ex-badge" class="bg-navy text-sunny text-[11px] sm:text-[12px] font-extrabold px-2.5 py-0.5 rounded-full"></span>
+      </div>
+
+      <div class="text-lg sm:text-[21px] font-extrabold leading-snug text-navy">
+        <span id="ex-pre"></span><span id="ex-word" class="bg-white rounded-xl px-2.5 py-0.5 text-warmOrange inline-block shadow-sm"></span><span id="ex-post"></span>
+      </div>
+
+      <div id="ex-local" class="text-sm sm:text-[16px] font-medium leading-snug text-slateBlue"></div>
+
+      <!-- Daily Speaking Tip Strip -->
+      <div id="ex-clues" class="text-[12px] sm:text-[13px] font-bold text-navy/90 bg-white/75 rounded-xl px-3 py-1.5 border border-navy/10"></div>
+
+      <!-- 6 Bilingual Ready-to-Speak Sentences -->
+      <div id="ex-pills" class="flex flex-wrap gap-2 mt-0.5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Interactive Quick Quiz Card -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm">
+      <div id="quiz-eyebrow" class="text-[12px] font-extrabold text-warmOrange tracking-widest uppercase">
+        QUICK QUIZ · छोटा सवाल
+      </div>
+      <div id="qz-en" class="text-base sm:text-[18px] font-extrabold leading-snug text-navy"></div>
+      <div id="qz-local" class="text-sm sm:text-[15px] font-medium text-slateBlue"></div>
+
+      <!-- Quiz Option Buttons -->
+      <div id="quiz-options" class="grid grid-cols-3 gap-2 mt-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Quiz Feedback Banner -->
+      <div
+        id="quiz-feedback"
+        class="hidden text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5"
+        aria-live="polite"
+      ></div>
+    </section>
+  </main>
+
+  <script>
+    const LANG_STORAGE_KEY = "e4a_lang";
+
+    function getInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem(LANG_STORAGE_KEY, urlLang); } catch (_) {}
+          return urlLang;
+        }
+      } catch (_) {}
+
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (_) {}
+
+      return "hi";
+    }
+
+    function persistLanguage(lang) {
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+    }
+
+    const UI_TEXT = {
+      hi: {
+        homeLabel: "Home · होम",
+        lessonEyebrow: "Level 2 · Intermediate · मध्यम स्तर",
+        lessonLocalTitle: "दिनचर्या व स्कूल संवाद",
+        defLocalHtml: 'अपनी <span class="text-brandBlue font-bold">दैनिक दिनचर्या</span>, <span class="text-warmOrange font-bold">स्कूल</span>, <span class="text-[#0B6B5D] font-bold">बाज़ार</span> और <strong>फ़ोन बातचीत</strong> में सहज अंग्रेज़ी बोलना सीखें।',
+        badgeRoutine: "ROUTINE · दिनचर्या",
+        noteRoutine: "I wake up / I study",
+        badgeAsk: "POLITE ASKING · निवेदन",
+        noteAsk: "विनम्रता से पूछें",
+        tapPrompt: "Tap a situation! · एक परिस्थिति चुनें!",
+        quizEyebrow: "QUICK QUIZ · छोटा सवाल",
+      },
+      or: {
+        homeLabel: "Home · ହୋମ୍",
+        lessonEyebrow: "Level 2 · Intermediate · ମଧ୍ୟମ ସ୍ତର",
+        lessonLocalTitle: "ରୁଟିନ୍ ଓ ବିଦ୍ୟାଳୟ କଥାବାର୍ତ୍ତା",
+        defLocalHtml: 'ନିଜର <span class="text-brandBlue font-bold">ଦୈନନ୍ଦିନ ରୁଟିନ୍</span>, <span class="text-warmOrange font-bold">ବିଦ୍ୟାଳୟ</span>, <span class="text-[#0B6B5D] font-bold">ବଜାର</span> ଓ <strong>ଫୋନ୍ କଥାବାର୍ତ୍ତା</strong> ପାଇଁ ସହଜ ଇଂରାଜୀ ଶିଖନ୍ତୁ।',
+        badgeRoutine: "ROUTINE · ଦୈନନ୍ଦିନ",
+        noteRoutine: "I wake up / I study",
+        badgeAsk: "POLITE ASKING · ଅନୁରୋଧ",
+        noteAsk: "ବିନମ୍ରତାର ସହ ପଚାରନ୍ତୁ",
+        tapPrompt: "Tap a situation! · ଗୋଟିଏ ପରିସ୍ଥିତି ବାଛନ୍ତୁ!",
+        quizEyebrow: "QUICK QUIZ · ଛୋଟ ପ୍ରଶ୍ନ",
+      },
+    };
+
+    const COMM_L2_DATA = [
+      {
+        en: "Routine",
+        hi: "दिनचर्या",
+        or: "ଦୈନନ୍ଦିନ",
+        cardBg: "#CFE4FF",
+        badge: "Morning → Night",
+        eyebrow: {
+          hi: "DAILY ROUTINE · सुबह से रात तक की दिनचर्या",
+          or: "DAILY ROUTINE · ସକାଳୁ ରାତି ପର୍ଯ୍ୟନ୍ତ ରୁଟିନ୍",
+        },
+        pre: "I ",
+        word: "wake up at 6 am",
+        post: " and get ready for school.",
+        sentenceLocal: {
+          hi: "मैं सुबह 6 बजे उठता हूँ और स्कूल के लिए तैयार होता हूँ। (दिनचर्या में Simple Present Tense लगता है)",
+          or: "ମୁଁ ସକାଳ 6ଟାରେ ଉଠେ ଏବଂ ସ୍କୁଲ୍ ପାଇଁ ପ୍ରସ୍ତୁତ ହୁଏ। (ଦୈନନ୍ଦିନ କାମରେ Simple Present Tense ବସେ)",
+        },
+        clues: {
+          hi: "बोलचाल ट्रिक: वाक्यों को जोड़ने के लिए 'First...', 'Then...', 'After that...', 'Finally...' का प्रयोग करें!",
+          or: "କଥିତ ଟ୍ରିକ୍: ବାକ୍ୟ ଯୋଡ଼ିବା ପାଇଁ 'First...', 'Then...', 'After that...', 'Finally...' ବ୍ୟବହାର କରନ୍ତୁ!",
+        },
+        pills: {
+          hi: ["I brush my teeth & take a bath.", "I have breakfast at 7:30 am.", "I leave for school at 8 am.", "I return home at 2 pm.", "I do my homework in the evening.", "I go to bed at 10 pm."],
+          or: ["I brush my teeth & take a bath.", "I have breakfast at 7:30 am.", "I leave for school at 8 am.", "I return home at 2 pm.", "I do my homework in the evening.", "I go to bed at 10 pm."],
+        },
+        quiz: {
+          en: "Which sentence correctly describes a daily morning routine?",
+          hi: "दैनिक सुबह की दिनचर्या बताने वाला सही वाक्य चुनें:",
+          or: "ଦୈନନ୍ଦିନ ସକାଳର ରୁଟିନ୍ ବୁଝାଉଥିବା ସଠିକ୍ ବାକ୍ୟ ବାଛନ୍ତୁ:",
+          opts: ["I am waking up at 6 am daily.", "I wake up at 6 am every day.", "I woke up at 6 am every day."],
+          ok: "I wake up at 6 am every day.",
+          right: {
+            hi: "शाबाश! रोज़ की आदत या दिनचर्या के लिए हमेशा Simple Present ('I wake up') का प्रयोग होता है।",
+            or: "ଶାବାସ୍! ପ୍ରତିଦିନର ଅଭ୍ୟାସ ବା ରୁଟିନ୍ ପାଇଁ ସବୁବେଳେ Simple Present ('I wake up') ବସେ।",
+          },
+          wrong: {
+            hi: "याद रखें! 'every day' (रोज़ की दिनचर्या) के साथ Simple Present ('wake up') आता है।",
+            or: "ମନେରଖନ୍ତୁ! 'every day' ସହିତ Simple Present ('wake up') ବ୍ୟବହାର ହୁଏ।",
+          },
+        },
+      },
+      {
+        en: "School",
+        hi: "स्कूल संवाद",
+        or: "ବିଦ୍ୟାଳୟ",
+        cardBg: "#DDF7F1",
+        badge: "Classroom · कक्षा",
+        eyebrow: {
+          hi: "AT SCHOOL & CLASSROOM · शिक्षक और दोस्तों से बातचीत",
+          or: "AT SCHOOL & CLASSROOM · ଶିକ୍ଷକ ଓ ସାଙ୍ଗଙ୍କ ସହ କଥାବାର୍ତ୍ତା",
+        },
+        pre: "",
+        word: "Excuse me, ma'am,",
+        post: " could you please explain that again?",
+        sentenceLocal: {
+          hi: "माफ़ कीजिए मैम, क्या आप कृपया इसे दोबारा समझा सकती हैं? (शिक्षक से विनम्रता से पूछें)",
+          or: "କ୍ଷମା କରିବେ ମ୍ୟାମ୍, ଦୟାକରି ଏହା ଆଉଥରେ ବୁଝାଇପାରିବେ କି? (ଶିକ୍ଷକଙ୍କୁ ବିନମ୍ର ଭାବେ ପଚାରନ୍ତୁ)",
+        },
+        clues: {
+          hi: "स्कूल टिप: अनुमति के लिए 'May I...?' और किसी चीज़ के लिए 'Could you please...?' बोलना सबसे सभ्य है।",
+          or: "ସ୍କୁଲ୍ ଟିପ୍: ଅନୁମତି ପାଇଁ 'May I...?' ଏବଂ ଅନୁରୋଧ ପାଇଁ 'Could you please...?' କହିବା ସବୁଠାରୁ ଭଲ।",
+        },
+        pills: {
+          hi: ["May I come in, sir/ma'am?", "May I drink water, please?", "I have completed my homework.", "I have a doubt in Question 3.", "Can I borrow your pencil?", "Which page are we on?"],
+          or: ["May I come in, sir/ma'am?", "May I drink water, please?", "I have completed my homework.", "I have a doubt in Question 3.", "Can I borrow your pencil?", "Which page are we on?"],
+        },
+        quiz: {
+          en: "You did not understand a math step in class. What is the politest way to ask?",
+          hi: "कक्षा में आपको गणित का एक चरण समझ नहीं आया। सबसे विनम्र तरीका क्या है?",
+          or: "ଶ୍ରେଣୀରେ ଗଣିତର ଗୋଟିଏ ଅଂଶ ବୁଝିପାରିଲେ ନାହିଁ। ପଚାରିବାର ସବୁଠାରୁ ବିନମ୍ର ଉପାୟ କ'ଣ?",
+          opts: ["Tell again!", "Could you please repeat that?", "I don't know this."],
+          ok: "Could you please repeat that?",
+          right: {
+            hi: "बहुत बढ़िया! 'Could you please repeat that?' शिक्षक से दोबारा पूछने का सबसे सभ्य तरीका है।",
+            or: "ବହୁତ ଭଲ! 'Could you please repeat that?' ଶିକ୍ଷକଙ୍କୁ ପୁଣି ପଚାରିବାର ସବୁଠାରୁ ବିନମ୍ର ଉପାୟ।",
+          },
+          wrong: {
+            hi: "ध्यान दें! 'Tell again!' आदेश जैसा लगता है—हमेशा 'Could you please...?' से पूछें।",
+            or: "ଧ୍ୟାନ ଦିଅନ୍ତୁ! 'Tell again!' ଆଦେଶ ଭଳି ଲାଗେ—ସବୁବେଳେ 'Could you please...?' କୁହନ୍ତୁ।",
+          },
+        },
+      },
+      {
+        en: "Market",
+        hi: "बाज़ार / मदद",
+        or: "ବଜାର / ସାହାଯ୍ୟ",
+        cardBg: "#FFF1B8",
+        badge: "Shopping & Help",
+        eyebrow: {
+          hi: "SHOPPING & ASKING DIRECTIONS · बाज़ार और रास्ता पूछना",
+          or: "SHOPPING & ASKING DIRECTIONS · କିଣାକିଣି ଓ ବାଟ ପଚାରିବା",
+        },
+        pre: "Excuse me, ",
+        word: "how much does",
+        post: " this notebook cost?",
+        sentenceLocal: {
+          hi: "सुनिए, इस कॉपी की कीमत कितनी है? (दुकान पर दाम पूछने या मदद माँगने के लिए)",
+          or: "ଶୁଣନ୍ତୁ, ଏହି ଖାତାର ଦାମ୍ କେତେ? (ଦୋକାନରେ ଦାମ୍ ପଚାରିବା ବା ସାହାଯ୍ୟ ମାଗିବା ପାଇଁ)",
+        },
+        clues: {
+          hi: "दैनिक टिप: कुछ माँगते समय 'Give me a pen' के बजाय 'I would like a pen, please' ज़्यादा विनम्र लगता है!",
+          or: "ଦୈନନ୍ଦିନ ଟିପ୍: 'Give me a pen' ବଦଳରେ 'I would like a pen, please' କହିବା ଅଧିକ ବିନମ୍ର!",
+        },
+        pills: {
+          hi: ["How much is this? · यह कितने का है?", "I would like a kilo of apples.", "Do you have a smaller size?", "Where is the bus stop? · बस स्टॉप कहाँ है?", "Could you help me, please?", "Here is the money. Thank you!"],
+          or: ["How much is this? · ଏହାର ଦାମ୍ କେତେ?", "I would like a kilo of apples.", "Do you have a smaller size?", "Where is the bus stop? · ବସ୍ ଷ୍ଟପ୍ କେଉଁଠି?", "Could you help me, please?", "Here is the money. Thank you!"],
+        },
+        quiz: {
+          en: "You want to buy a school bag at a shop. How do you ask its price?",
+          hi: "आप दुकान पर एक स्कूल बैग खरीदना चाहते हैं। कीमत कैसे पूछेंगे?",
+          or: "ଆପଣ ଦୋକାନରେ ଗୋଟିଏ ସ୍କୁଲ୍ ବ୍ୟାଗ୍ କିଣିବାକୁ ଚାହୁଁଛନ୍ତି। ଦାମ୍ କିପରି ପଚାରିବେ?",
+          opts: ["How many cost this bag?", "How much does this bag cost?", "What money this bag?"],
+          ok: "How much does this bag cost?",
+          right: {
+            hi: "शाबाश! किसी वस्तु की कीमत पूछने के लिए 'How much does ... cost?' बिल्कुल सही है।",
+            or: "ଶାବାସ୍! କୌଣସି ଜିନିଷର ଦାମ୍ ପଚାରିବା ପାଇଁ 'How much does ... cost?' ସମ୍ପୂର୍ଣ୍ଣ ସଠିକ୍।",
+          },
+          wrong: {
+            hi: "याद रखें! कीमत (price) पूछने के लिए हमेशा 'How much' का प्रयोग होता है ('How many' नहीं)।",
+            or: "ମନେରଖନ୍ତୁ! ଦାମ୍ (price) ପଚାରିବା ପାଇଁ ସବୁବେଳେ 'How much' ବ୍ୟବହାର ହୁଏ।",
+          },
+        },
+      },
+      {
+        en: "Phone/Chat",
+        hi: "फ़ोन / दोस्त",
+        or: "ଫୋନ୍ / ସାଙ୍ଗ",
+        cardBg: "#E2DBFF",
+        badge: "Calls & Friends",
+        eyebrow: {
+          hi: "PHONE CALLS & FRIENDLY CHATS · फ़ोन पर और दोस्तों से बात",
+          or: "PHONE CALLS & FRIENDLY CHATS · ଫୋନ୍ ଓ ସାଙ୍ଗଙ୍କ ସହ କଥାବାର୍ତ୍ତା",
+        },
+        pre: "Hello! ",
+        word: "May I speak to",
+        post: " Aman, please?",
+        sentenceLocal: {
+          hi: "नमस्ते! क्या मैं कृपया अमन से बात कर सकता हूँ? (फ़ोन पर सभ्य बातचीत के वाक्य)",
+          or: "ନମସ୍କାର! ଦୟାକରି ମୁଁ ଅମନଙ୍କ ସହ କଥା ହୋଇପାରିବି କି? (ଫୋନ୍‌ରେ ଭଦ୍ର କଥାବାର୍ତ୍ତା)",
+        },
+        clues: {
+          hi: "फ़ोन टिप: आवाज़ साफ़ न आए तो कहें — 'Your voice is breaking. Could you please speak a little louder?'",
+          or: "ଫୋନ୍ ଟିପ୍: କଥା ସ୍ପଷ୍ଟ ନ ଶୁଭିଲେ କୁହନ୍ତୁ — 'Your voice is breaking. Could you please speak a little louder?'",
+        },
+        pills: {
+          hi: ["Hello, this is Ravi speaking.", "Hold on a moment, please.", "Sorry, I couldn't hear you.", "What are your plans for Sunday?", "Let's study together at 5 pm.", "Talk to you later. Take care!"],
+          or: ["Hello, this is Ravi speaking.", "Hold on a moment, please.", "Sorry, I couldn't hear you.", "What are your plans for Sunday?", "Let's study together at 5 pm.", "Talk to you later. Take care!"],
+        },
+        quiz: {
+          en: "Someone calls for your father, and you need a few seconds to call him. What do you say?",
+          hi: "किसी ने आपके पिताजी को फ़ोन किया है और आपको उन्हें बुलाने में कुछ सेकंड लगेंगे। आप क्या कहेंगे?",
+          or: "କେହି ଆପଣଙ୍କ ବାପାଙ୍କୁ ଫୋନ୍ କରିଛନ୍ତି ଏବଂ ତାଙ୍କୁ ଡାକିବାକୁ କିଛି ସେକେଣ୍ଡ ଲାଗିବ। କ'ଣ କହିବେ?",
+          opts: ["Wait!", "Please hold on a moment.", "Cut the phone."],
+          ok: "Please hold on a moment.",
+          right: {
+            hi: "शानदार! फ़ोन पर किसी को थोड़ी देर रुकने के लिए कहना हो तो 'Please hold on a moment.' सबसे सभ्य है।",
+            or: "ବହୁତ ସୁନ୍ଦର! ଫୋନ୍‌ରେ ଅଳ୍ପ ସମୟ ଅପେକ୍ଷା କରିବାକୁ 'Please hold on a moment.' ସର୍ବୋତ୍ତମ।",
+          },
+          wrong: {
+            hi: "संकेत: फ़ोन पर विनम्रता से रुकने के लिए 'Please hold on a moment.' बोलते हैं।",
+            or: "ସଂକେତ: ଫୋନ୍‌ରେ ବିନମ୍ରତାର ସହ ଅପେକ୍ଷା କରିବାକୁ 'Please hold on a moment.' କୁହନ୍ତି।",
+          },
+        },
+      },
+    ];
+
+    const state = {
+      lang: getInitialLanguage(),
+      selectedIndex: 0,
+      selectedAnswer: "",
+    };
+
+    const btnHomeLink = document.getElementById("btn-home-link");
+    const btnHomeLabel = document.getElementById("btn-home-label");
+    const btnLangHi = document.getElementById("btn-lang-hi");
+    const btnLangOr = document.getElementById("btn-lang-or");
+    const jumpL1 = document.getElementById("jump-l1");
+    const jumpL3 = document.getElementById("jump-l3");
+    const lessonEyebrow = document.getElementById("lesson-eyebrow");
+    const lessonLocalTitle = document.getElementById("lesson-local-title");
+    const defLocal = document.getElementById("def-local");
+    const badgeRoutine = document.getElementById("badge-routine");
+    const noteRoutine = document.getElementById("note-routine");
+    const badgeAsk = document.getElementById("badge-ask");
+    const noteAsk = document.getElementById("note-ask");
+    const tapPrompt = document.getElementById("tap-prompt");
+    const quizEyebrow = document.getElementById("quiz-eyebrow");
+
+    const chipsContainer = document.getElementById("chips-container");
+    const exampleCard = document.getElementById("example-card");
+    const exEyebrow = document.getElementById("ex-eyebrow");
+    const exBadge = document.getElementById("ex-badge");
+    const exPre = document.getElementById("ex-pre");
+    const exWord = document.getElementById("ex-word");
+    const exPost = document.getElementById("ex-post");
+    const exLocal = document.getElementById("ex-local");
+    const exClues = document.getElementById("ex-clues");
+    const exPills = document.getElementById("ex-pills");
+
+    const qzEn = document.getElementById("qz-en");
+    const qzLocal = document.getElementById("qz-local");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizFeedback = document.getElementById("quiz-feedback");
+
+    function setLanguage(newLang) {
+      if (state.lang === newLang) return;
+      state.lang = newLang;
+      persistLanguage(newLang);
+      render();
+    }
+
+    function render() {
+      try {
+        const lang = state.lang;
+        const ui = UI_TEXT[lang];
+        const current = COMM_L2_DATA[state.selectedIndex];
+
+        const isHi = lang === "hi";
+        btnLangHi.setAttribute("aria-pressed", String(isHi));
+        btnLangOr.setAttribute("aria-pressed", String(!isHi));
+
+        btnLangHi.className = isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnLangOr.className = !isHi
+          ? "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-sunny shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+          : "px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy";
+
+        btnHomeLink.href = `../index.html?lang=${lang}&level=2`;
+        jumpL1.href = `../l1/communication_L1.html?lang=${lang}`;
+        jumpL3.href = `../l3/communication_L3.html?lang=${lang}`;
+
+        btnHomeLabel.textContent = ui.homeLabel;
+        lessonEyebrow.textContent = ui.lessonEyebrow;
+        lessonLocalTitle.textContent = ui.lessonLocalTitle;
+        defLocal.innerHTML = ui.defLocalHtml;
+        badgeRoutine.textContent = ui.badgeRoutine;
+        noteRoutine.textContent = ui.noteRoutine;
+        badgeAsk.textContent = ui.badgeAsk;
+        noteAsk.textContent = ui.noteAsk;
+        tapPrompt.textContent = ui.tapPrompt;
+        quizEyebrow.textContent = ui.quizEyebrow;
+
+        chipsContainer.innerHTML = "";
+        COMM_L2_DATA.forEach((item, index) => {
+          const isSelected = index === state.selectedIndex;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          btn.style.backgroundColor = isSelected ? item.cardBg : "#FFFFFF";
+          btn.className = [
+            "min-h-[54px] px-1 py-1.5 rounded-2xl border-2 border-navy text-navy font-extrabold leading-tight",
+            "flex flex-col items-center justify-center transition-all active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            isSelected ? "shadow-md -translate-y-0.5" : "hover:bg-blue-50",
+          ].join(" ");
+
+          btn.innerHTML = `
+            <span class="text-[11.5px] sm:text-[13.5px]">${item.en}</span>
+            <span class="text-[10px] sm:text-[11px] font-bold text-slateBlue">${item[lang]}</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            state.selectedIndex = index;
+            state.selectedAnswer = "";
+            render();
+          });
+
+          chipsContainer.appendChild(btn);
+        });
+
+        exampleCard.style.backgroundColor = current.cardBg;
+        exEyebrow.textContent = current.eyebrow[lang];
+        exBadge.textContent = current.badge;
+        exPre.textContent = current.pre;
+        exWord.textContent = current.word;
+        exPost.textContent = current.post;
+        exLocal.textContent = current.sentenceLocal[lang];
+        exClues.textContent = current.clues[lang];
+
+        exPills.innerHTML = "";
+        current.pills[lang].forEach((pillText) => {
+          const pill = document.createElement("span");
+          pill.className =
+            "bg-white text-navy text-xs sm:text-[13.5px] font-bold px-3 py-1 rounded-full shadow-xs border border-navy/10";
+          pill.textContent = pillText;
+          exPills.appendChild(pill);
+        });
+
+        const cq = current.quiz;
+        qzEn.textContent = cq.en;
+        qzLocal.textContent = cq[lang];
+
+        quizOptions.innerHTML = "";
+        cq.opts.forEach((label) => {
+          const isChosen = state.selectedAnswer === label;
+          const isCorrect = isChosen && label === cq.ok;
+
+          let bgClass = "bg-[#F2F6FF] hover:bg-blue-100";
+          if (isChosen) {
+            bgClass = isCorrect ? "bg-mintOk" : "bg-softAmber";
+          }
+
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.textContent = label;
+          optBtn.className = [
+            "w-full min-h-[48px] px-1.5 rounded-2xl border-2 border-navy text-navy text-xs sm:text-[13.5px] font-extrabold",
+            "transition-transform active:scale-95 focus-visible:outline focus-visible:outline-3 focus-visible:outline-navy focus-visible:outline-offset-2",
+            bgClass,
+          ].join(" ");
+
+          optBtn.addEventListener("click", () => {
+            state.selectedAnswer = label;
+            render();
+          });
+
+          quizOptions.appendChild(optBtn);
+        });
+
+        if (state.selectedAnswer === "") {
+          quizFeedback.classList.add("hidden");
+          quizFeedback.textContent = "";
+        } else if (state.selectedAnswer === cq.ok) {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#DDF7F1] text-[#0B6B5D]";
+          quizFeedback.textContent = cq.right[lang];
+        } else {
+          quizFeedback.className =
+            "text-sm sm:text-[15px] font-bold leading-snug mt-1 rounded-xl p-2.5 bg-[#FEF3C7] text-[#92400E]";
+          quizFeedback.textContent = cq.wrong[lang];
+        }
+      } catch (error) {
+        console.error("Failed to render Communication Level 2:", error);
+      }
+    }
+
+    function loadBrandLogo() {
+      const logoImg = document.getElementById("brand-logo");
+      const logoFallback = document.getElementById("logo-fallback");
+      if (!logoImg || !logoFallback) return;
+
+      const cacheBust = "?v=2";
+      const candidatePaths = [
+        `../assets/logo.png${cacheBust}`,
+        `../assets/Logo.png${cacheBust}`,
+        `../Assets/logo.png${cacheBust}`,
+        `../assets/logo.jpg${cacheBust}`,
+      ];
+      let attempt = 0;
+
+      const handleLogoError = () => {
+        attempt += 1;
+        if (attempt < candidatePaths.length) {
+          logoImg.src = candidatePaths[attempt];
+        } else {
+          logoImg.classList.add("hidden");
+          logoFallback.classList.remove("hidden");
+        }
+      };
+
+      logoImg.addEventListener("error", handleLogoError);
+
+      logoImg.addEventListener("load", () => {
+        logoImg.classList.remove("hidden");
+        logoFallback.classList.add("hidden");
+      });
+
+      if (logoImg.complete && logoImg.naturalWidth === 0) {
+        handleLogoError();
+      }
+    }
+
+    function init() {
+      loadBrandLogo();
+      btnLangHi.addEventListener("click", () => setLanguage("hi"));
+      btnLangOr.addEventListener("click", () => setLanguage("or"));
+      render();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
