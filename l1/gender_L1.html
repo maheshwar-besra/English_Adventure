@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" translate="no" class="notranslate">
 <head>
+  <style id="e4a-critical-bg">
+  html, body { background-color: #DCEBFF !important; margin: 0; }
+  @view-transition { navigation: auto; }
+  #quiz-card.hidden, #ref-drawer.hidden { display: none !important; }
+</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
@@ -126,6 +131,28 @@
     font-size: 10px !important;
     line-height: 15px !important;
     font-weight: 800 !important;
+  }
+  /* Instant 0ms paint for Hero Banner & Rule Grid before Tailwind CDN compiles */
+  main > section:first-of-type {
+    background-color: #2F6BFF;
+    color: #ffffff;
+    border-radius: 26px;
+  }
+  #chips-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #example-card {
+    background-color: #CFE4FF;
+    border: 2px solid #1B2A4E;
+    border-radius: 24px;
+    min-height: 148px;
+  }
+  #quiz-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
   @media (min-width: 640px) {
     body {
@@ -761,11 +788,8 @@
       setTimeout(() => document.body.classList.add("e4a-ready"), 500);
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", init);
-    } else {
-      init();
-    }
+    // Run synchronously at end of <body> for instant 0ms paint
+    init();
   </script>
 </body>
 </html>
