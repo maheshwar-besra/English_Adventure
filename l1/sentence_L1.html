@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" translate="no" class="notranslate">
 <head>
+  <style id="e4a-critical-bg">
+    html, body { background-color: #DCEBFF !important; margin: 0; }
+    @view-transition { navigation: auto; }
+  </style>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
@@ -37,11 +41,46 @@
       },
     };
   </script>
-  <style>
-    body {
-      margin: 0;
-      background: #DCEBFF;
+  <style id="e4a-unified-layout">
+    html, body {
+      background-color: #DCEBFF !important;
       font-family: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Sans Oriya', system-ui, sans-serif;
+    }
+    body {
+      opacity: 1 !important;
+      transition: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      min-height: 100vh !important;
+      padding: 12px 10px !important;
+    }
+    main {
+      width: 100% !important;
+      max-width: 540px !important;
+      background-color: #E8F3FF !important;
+      border-radius: 28px !important;
+      border: 2px solid rgba(255, 255, 255, 0.8) !important;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+      padding: 16px !important;
+    }
+    /* Instant 0ms paint for Hero Banner & Rule Section before Tailwind CDN compiles */
+    main > section:first-of-type {
+      background-color: #2F6BFF;
+      color: #ffffff;
+      border-radius: 26px;
+    }
+    #chips-container {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    #example-card {
+      background-color: #CFE4FF;
+      border: 2px solid #1B2A4E;
+      border-radius: 24px;
+      min-height: 148px;
     }
     button:focus-visible, a:focus-visible {
       outline: 3px solid #1B2A4E;
@@ -60,120 +99,14 @@
     .animate-pop {
       animation: popIn 0.2s ease-out;
     }
+    @media (min-width: 640px) {
+      body { padding: 24px 16px !important; }
+      main { border-radius: 32px !important; padding: 24px !important; }
+    }
   </style>
-
-  <style id="e4a-unified-layout">
-  html, body {
-    background-color: #DCEBFF !important;
-  }
-  body {
-    opacity: 1 !important;
-    transition: none !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    min-height: 100vh !important;
-    padding: 12px 10px !important;
-  }
-  main {
-    width: 100% !important;
-    max-width: 540px !important;
-    background-color: #E8F3FF !important;
-    border-radius: 28px !important;
-    border: 2px solid rgba(255, 255, 255, 0.8) !important;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
-    padding: 16px !important;
-  }
-  main > header {
-    gap: 10px !important;
-  }
-  main > header > div:first-child {
-    gap: 12px !important;
-  }
-  main > header [aria-label*="logo"],
-  main > header > div:first-child > img#brand-logo {
-    width: 64px !important;
-    height: 64px !important;
-    border-radius: 9999px !important;
-    background-color: #ffffff !important;
-    border: 2px solid #ffffff !important;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
-    overflow: hidden !important;
-    flex: none !important;
-  }
-  main > header [aria-label*="logo"] img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-  }
-  main > header h1 {
-    font-size: 22px !important;
-    line-height: 1.25 !important;
-    letter-spacing: -0.025em !important;
-  }
-  main > header p {
-    font-size: 12px !important;
-    line-height: 1.375 !important;
-    margin-top: 0 !important;
-  }
-  main > header p span:last-child {
-    font-weight: 400 !important;
-  }
-  /* Normalize Language Toggle & Home Button across all 39 topics (including Sentence L1-L3) */
-  main > header [role="group"] {
-    padding: 2px !important;
-    border-radius: 12px !important;
-    border: 1.5px solid #1B2A4E !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-  main > header [role="group"] button {
-    padding: 2px 8px !important;
-    border-radius: 8px !important;
-    font-size: 11px !important;
-    line-height: 16px !important;
-    font-weight: 800 !important;
-  }
-  main > header a[id*="home"] {
-    padding: 2px 8px !important;
-    border-radius: 12px !important;
-    border: 1.5px solid #1B2A4E !important;
-    font-size: 10px !important;
-    line-height: 15px !important;
-    font-weight: 800 !important;
-  }
-  @media (min-width: 640px) {
-    body {
-      padding: 24px 16px !important;
-    }
-    main {
-      border-radius: 32px !important;
-      padding: 24px !important;
-    }
-    main > header [aria-label*="logo"],
-    main > header > div:first-child > img#brand-logo {
-      width: 76px !important;
-      height: 76px !important;
-    }
-    main > header h1 {
-      font-size: 29px !important;
-    }
-    main > header p {
-      font-size: 14px !important;
-    }
-    main > header [role="group"] button {
-      font-size: 12px !important;
-    }
-    main > header a[id*="home"] {
-      font-size: 11px !important;
-    }
-  }
-</style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 text-navy">
-  <main class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[34px] shadow-xl p-4 sm:p-6 flex flex-col gap-3.5 border border-blue-100/80">
+<body class="min-h-screen flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4 text-navy">
+  <main class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl p-4 sm:p-6 flex flex-col gap-3.5 border-2 border-white/80">
 
     <!-- Header -->
     <header class="flex items-center justify-between gap-2.5">
@@ -188,7 +121,7 @@
           <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight truncate">
             E4A Study Class
           </h1>
-          <p class="text-[11.5px] sm:text-[13.5px] leading-snug mt-0.5">
+          <p class="text-[12px] sm:text-[14px] leading-snug">
             <span class="block font-bold text-navy/85">Education for All</span>
             <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
           </p>
@@ -198,17 +131,17 @@
       <!-- Toggle on Top + Home Below -->
       <div class="flex flex-col items-stretch gap-1 flex-none">
         <div
-          class="inline-flex items-center justify-center bg-white border-2 border-navy rounded-full p-0.5 shadow-sm"
+          class="flex items-center justify-center bg-white border-[1.5px] border-navy rounded-xl p-0.5 shadow-xs"
           role="group"
           aria-label="Language switch"
         >
-          <button id="lang-hi" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors" aria-pressed="true">हिन्दी</button>
-          <button id="lang-or" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors" aria-pressed="false">ଓଡ଼ିଆ</button>
+          <button id="lang-hi" type="button" class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-brandYellow" aria-pressed="true">हिन्दी</button>
+          <button id="lang-or" type="button" class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50" aria-pressed="false">ଓଡ଼ିଆ</button>
         </div>
         <a
           id="home-link"
           href="../index.html?lang=hi&level=1"
-          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-2 border-navy rounded-full px-2.5 py-0.5 text-[11px] sm:text-[12px] font-extrabold shadow-sm transition-colors whitespace-nowrap"
+          class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-colors whitespace-nowrap"
         >
           <span>&larr;</span>
           <span id="home-label">Home · होम</span>
@@ -234,7 +167,7 @@
       </div>
     </section>
 
-    <!-- Definition + Comparison Card (No Red BG) -->
+    <!-- Definition + Comparison Card -->
     <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm">
       <p class="text-[17px] sm:text-[19px] font-bold leading-snug">
         A sentence is a group of words that makes <span class="text-brandBlue">complete sense</span>.
@@ -308,7 +241,7 @@
     function loadBrandLogo() {
       const img = document.getElementById("brand-logo");
       if (!img) return;
-      const cacheBust = "v=" + Date.now();
+      const cacheBust = "v=2";
       const candidates = [
         "../assets/logo.png?" + cacheBust,
         "../assets/Logo.png?" + cacheBust,
@@ -325,7 +258,9 @@
           img.src = FALLBACK_LOGO;
         }
       };
-      img.src = candidates[0];
+      if (img.complete && img.naturalWidth === 0) {
+        img.onerror();
+      }
     }
 
     const UI_TEXT = {
@@ -345,7 +280,7 @@
         homeLabel: "Home · ହୋମ୍",
         lessonKicker: "Level 1 · Basic · ମୌଳିକ ସ୍ତର",
         lessonTitleLocal: "ବାକ୍ୟ",
-        defLocalHtml: 'ବାକ୍ୟ ହେଉଛି ଶବ୍ଦମାନଙ୍କର ଏକ ସମୂହ ଯାହାର <span class="text-brandBlue font-bold">ସମ୍ପୂର୍ଣ୍ଣ ଅର୍ଥ</span> ଥାଏ।',
+        defLocalHtml: 'ବାକ୍ୟ ହେଉଛି ଶବ୍ଦର ଏକ ସମୂହ ଯାହାର <span class="text-brandBlue font-bold">ସମ୍ପୂର୍ଣ୍ଣ ଅର୍ଥ</span> ଥାଏ।',
         box1Label: "JUMBLED · ଭୁଲ୍ କ୍ରମ",
         box1Note: "ଅର୍ଥ ସ୍ପଷ୍ଟ ନୁହେଁ",
         box2Label: "SENTENCE · ସଠିକ୍ ବାକ୍ୟ",
@@ -355,125 +290,121 @@
       }
     };
 
-    const RULES_DATA = [
+    const RULE_DATA = [
       {
         en: "Capital",
         hi: "बड़ा अक्षर",
         or: "ବଡ଼ ଅକ୍ଷର",
         bg: "#CFE4FF",
-        kickerEn: "RULE 1 · CAPITAL LETTER",
-        kickerHi: "पहला अक्षर बड़ा (Capital) होता है",
-        kickerOr: "ପ୍ରଥମ ଅକ୍ଷର ବଡ଼ (Capital) ହୁଏ",
+        kickerEn: "RULE 1: CAPITAL LETTER",
+        kickerHi: "नियम 1: बड़ा अक्षर (A, B, C)",
+        kickerOr: "ନିୟମ 1: ବଡ଼ ଅକ୍ଷର (A, B, C)",
         pre: "",
-        highlight: "T",
-        post: "he sun is bright.",
-        hiSentence: "सूरज चमकदार है। (वाक्य हमेशा बड़े अक्षर से शुरू होता है।)",
-        orSentence: "ସୂର୍ଯ୍ୟ ଉଜ୍ଜ୍ୱଳ ଅଟେ। (ବାକ୍ୟ ସବୁବେଳେ ବଡ଼ ଅକ୍ଷରରୁ ଆରମ୍ଭ ହୁଏ।)",
+        highlight: "The",
+        post: " sun shines brightly.",
+        hiSentence: "हर वाक्य हमेशा बड़े अक्षर (Capital letter) से शुरू होता है।",
+        orSentence: "ପ୍ରତ୍ୟେକ ବାକ୍ୟ ସବୁବେଳେ ବଡ଼ ଅକ୍ଷର (Capital letter) ରୁ ଆରମ୍ଭ ହୁଏ।",
         pills: [
-          { en: "My cat is cute.", hi: "मेरी बिल्ली प्यारी है।", or: "ମୋ ବିଲେଇ ସୁନ୍ଦର।" },
-          { en: "We go to school.", hi: "हम स्कूल जाते हैं।", or: "ଆମେ ସ୍କୁଲ ଯାଉ।" },
-          { en: "Birds can fly.", hi: "पक्षी उड़ सकते हैं।", or: "ପକ୍ଷୀମାନେ ଉଡ଼ିପାରନ୍ତି।" }
+          { en: "Start with A–Z", hi: "बड़े अक्षर से शुरुआत", or: "ବଡ଼ ଅକ୍ଷରରୁ ଆରମ୍ଭ" },
+          { en: "I is always Capital", hi: "'I' हमेशा बड़ा", or: "'I' ସବୁବେଳେ ବଡ଼" }
         ],
         quiz: {
           en: "Which sentence starts correctly?",
-          hi: "कौन सा वाक्य सही तरीके से शुरू हुआ है?",
-          or: "କେଉଁ ବାକ୍ୟଟି ସଠିକ୍ ଭାବରେ ଆରମ୍ଭ ହୋଇଛି?",
-          opts: ["the dog barks.", "The dog barks.", "the Dog barks."],
-          ok: "The dog barks.",
-          rightHi: "शाबाश! वाक्य हमेशा Capital letter ('T') से शुरू होता है।",
-          wrongHi: "फिर से देखें! पहले शब्द का पहला अक्षर बड़ा होना चाहिए।",
-          rightOr: "ଶାବାସ୍! ବାକ୍ୟ ସବୁବେଳେ Capital letter ('T') ରୁ ଆରମ୍ଭ ହୁଏ।",
-          wrongOr: "ପୁଣି ଦେଖନ୍ତୁ! ପ୍ରଥମ ଶବ୍ଦର ପ୍ରଥମ ଅକ୍ଷର ବଡ଼ ହେବା ଉଚିତ୍।"
+          hi: "इनमें से कौन सा वाक्य सही ढंग से शुरू होता है?",
+          or: "ଏଥିରୁ କେଉଁ ବାକ୍ୟଟି ସଠିକ୍ ଭାବେ ଆରମ୍ଭ ହୋଇଛି?",
+          opts: ["birds fly high.", "Birds fly high.", "bIRDS fly high."],
+          ok: "Birds fly high.",
+          rightHi: "शाबाश! 'Birds fly high.' बड़े अक्षर 'B' से शुरू होता है।",
+          wrongHi: "ध्यान दें! वाक्य का पहला अक्षर हमेशा बड़ा (Capital) होना चाहिए।",
+          rightOr: "ଶାବାସ୍! 'Birds fly high.' ବଡ଼ ଅକ୍ଷର 'B' ରୁ ଆରମ୍ଭ ହୋଇଛି।",
+          wrongOr: "ଧ୍ୟାନ ଦିଅନ୍ତୁ! ବାକ୍ୟର ପ୍ରଥମ ଅକ୍ଷର ସବୁବେଳେ ବଡ଼ (Capital) ହେବା ଉଚିତ।"
         }
       },
       {
-        en: "Order",
+        en: "Word Order",
         hi: "सही क्रम",
         or: "ସଠିକ୍ କ୍ରମ",
         bg: "#DDF7F1",
-        kickerEn: "RULE 2 · PROPER WORD ORDER",
-        kickerHi: "शब्द सही क्रम में होने चाहिए",
-        kickerOr: "ଶବ୍ଦଗୁଡ଼ିକ ସଠିକ୍ କ୍ରମରେ ରହିବା ଉଚିତ୍",
+        kickerEn: "RULE 2: CORRECT WORD ORDER",
+        kickerHi: "नियम 2: शब्दों का सही क्रम",
+        kickerOr: "ନିୟମ 2: ଶବ୍ଦର ସଠିକ୍ କ୍ରମ",
         pre: "",
-        highlight: "Ravi reads a book.",
-        post: "",
-        hiSentence: "रवि एक किताब पढ़ता है। (सही क्रम से पूरा अर्थ समझ आता है।)",
-        orSentence: "ରବି ଗୋଟିଏ ବହି ପଢ଼େ। (ସଠିକ୍ କ୍ରମରୁ ସମ୍ପୂର୍ଣ୍ଣ ଅର୍ଥ ବୁଝାପଡ଼େ।)",
+        highlight: "Ravi reads",
+        post: " a storybook.",
+        hiSentence: "रवि कहानी की किताब पढ़ता है। (सही क्रम से पूरा अर्थ निकलता है)",
+        orSentence: "ରବି ଗପ ବହି ପଢ଼େ। (ସଠିକ୍ କ୍ରମରୁ ସମ୍ପୂର୍ଣ୍ଣ ଅର୍ଥ ମିଳେ)",
         pills: [
-          { en: "I like milk.", hi: "मुझे दूध पसंद है।", or: "ମୁଁ କ୍ଷୀର ଭଲ ପାଏ।" },
-          { en: "She sings well.", hi: "वह अच्छा गाती है।", or: "ସେ ଭଲ ଗୀତ ଗାଏ।" },
-          { en: "Fish swim in water.", hi: "मछलियाँ पानी में तैरती हैं।", or: "ମାଛ ପାଣିରେ ପହଁରେ।" }
+          { en: "Who + Does + What", hi: "कर्ता + क्रिया + कर्म", or: "କର୍ତ୍ତା + କ୍ରିୟା + କର୍ମ" },
+          { en: "Makes complete sense", hi: "पूरा अर्थ दे", or: "ସମ୍ପୂର୍ଣ୍ଣ ଅର୍ଥ ଦିଏ" }
         ],
         quiz: {
-          en: "Choose the correct sentence:",
-          hi: "सही वाक्य चुनें:",
-          or: "ସଠିକ୍ ବାକ୍ୟଟି ବାଛନ୍ତୁ:",
-          opts: ["blue is sky The.", "The sky is blue.", "is The blue sky."],
-          ok: "The sky is blue.",
-          rightHi: "बहुत बढ़िया! 'The sky is blue.' का पूरा और सही अर्थ है।",
-          wrongHi: "फिर से कोशिश करें! ऐसे शब्द क्रम चुनें जिसका सही अर्थ निकले।",
-          rightOr: "ବହୁତ ଭଲ! 'The sky is blue.' ର ସମ୍ପୂର୍ଣ୍ଣ ଓ ସଠିକ୍ ଅର୍ଥ ଅଛି।",
-          wrongOr: "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ! ସଠିକ୍ ଅର୍ଥ ଥିବା ବାକ୍ୟ ବାଛନ୍ତୁ।"
+          en: "Choose the sentence with the right word order:",
+          hi: "सही शब्द क्रम वाला वाक्य चुनें:",
+          or: "ସଠିକ୍ ଶବ୍ଦ କ୍ରମ ଥିବା ବାକ୍ୟ ବାଛନ୍ତୁ:",
+          opts: ["milk drinks cat The.", "The cat drinks milk.", "drinks The milk cat."],
+          ok: "The cat drinks milk.",
+          rightHi: "बहुत बढ़िया! 'The cat drinks milk.' का पूरा और सही अर्थ निकलता है।",
+          wrongHi: "फिर से पढ़ें! शब्दों का क्रम ऐसा हो जिससे पूरा अर्थ समझ आए।",
+          rightOr: "ବହୁତ ଭଲ! 'The cat drinks milk.' ର ସମ୍ପୂର୍ଣ୍ଣ ଓ ସଠିକ୍ ଅର୍ଥ ଅଛି।",
+          wrongOr: "ପୁଣି ପଢ଼ନ୍ତୁ! ଶବ୍ଦଗୁଡ଼ିକ ସଠିକ୍ କ୍ରମରେ ଥିଲେ ହିଁ ଅର୍ଥ ବୁଝାପଡ଼େ।"
         }
       },
       {
         en: "Full Stop",
-        hi: "पूर्ण विराम",
-        or: "ପୂର୍ଣ୍ଣଛେଦ",
+        hi: "पूर्ण विराम (.)",
+        or: "ପୂର୍ଣ୍ଣଚ୍ଛେଦ (.)",
         bg: "#FFF1B8",
-        kickerEn: "RULE 3 · FULL STOP (.)",
-        kickerHi: "साधारण वाक्य के अंत में (.) लगता है",
-        kickerOr: "ସାଧାରଣ ବାକ୍ୟ ଶେଷରେ (.) ବସେ",
-        pre: "This is my school",
+        kickerEn: "RULE 3: FULL STOP (.)",
+        kickerHi: "नियम 3: पूर्ण विराम (.)",
+        kickerOr: "ନିୟମ 3: ପୂର୍ଣ୍ଣଚ୍ଛେଦ (.)",
+        pre: "I love my school",
         highlight: ".",
         post: "",
-        hiSentence: "यह मेरा स्कूल है। (बात पूरी होने पर फुल स्टॉप लगाते हैं।)",
-        orSentence: "ଏହା ମୋର ବିଦ୍ୟାଳୟ। (କଥା ଶେଷ ହେଲେ ଫୁଲ୍ ଷ୍ଟପ୍ ଦିଆଯାଏ।)",
+        hiSentence: "सामान्य बात बताने वाले वाक्य के अंत में Full Stop (.) लगता है।",
+        orSentence: "ସାଧାରଣ କଥା କହୁଥିବା ବାକ୍ୟ ଶେଷରେ Full Stop (.) ବସେ।",
         pills: [
-          { en: "The grass is green.", hi: "घास हरी है।", or: "ଘାସ ସବୁଜ ଅଟେ।" },
-          { en: "Mom cooks food.", hi: "माँ खाना बनाती हैं।", or: "ମାଆ ଖାଦ୍ୟ ରାନ୍ଧନ୍ତି।" },
-          { en: "I love my family.", hi: "मैं अपने परिवार से प्यार करता हूँ।", or: "ମୁଁ ମୋ ପରିବାରକୁ ଭଲ ପାଏ।" }
+          { en: "Telling sentence", hi: "सामान्य कथन", or: "ସାଧାରଣ ବାକ୍ୟ" },
+          { en: "Ends with (.)", hi: "अंत में बिंदु (.)", or: "ଶେଷରେ ବିନ୍ଦୁ (.)" }
         ],
         quiz: {
-          en: "Which sentence ends correctly?",
-          hi: "किस वाक्य के अंत में सही चिह्न लगा है?",
-          or: "କେଉଁ ବାକ୍ୟ ଶେଷରେ ସଠିକ୍ ଚିହ୍ନ ଅଛି?",
-          opts: ["I have a red pen", "I have a red pen.", "I have a red pen?"],
-          ok: "I have a red pen.",
-          rightHi: "शाबाश! साधारण वाक्य हमेशा Full stop (.) पर खत्म होता है।",
-          wrongHi: "ध्यान दें! यह सवाल नहीं है, इसलिए अंत में (.) आएगा।",
-          rightOr: "ଶାବାସ୍! ସାଧାରଣ ବାକ୍ୟ ସବୁବେଳେ Full stop (.) ରେ ଶେଷ ହୁଏ।",
-          wrongOr: "ଧ୍ୟାନ ଦିଅନ୍ତୁ! ଏହା ପ୍ରଶ୍ନ ନୁହେଁ, ତେଣୁ ଶେଷରେ (.) ବସିବ।"
+          en: "Which punctuation mark ends: 'My dog is very cute___'",
+          hi: "इस वाक्य के अंत में क्या लगेगा: 'My dog is very cute___'",
+          or: "ଏହି ବାକ୍ୟ ଶେଷରେ କ'ଣ ଲାଗିବ: 'My dog is very cute___'",
+          opts: ["Full stop (.)", "Question mark (?)", "Comma (,)"],
+          ok: "Full stop (.)",
+          rightHi: "शाबाश! यह एक सामान्य बात बता रहा है, इसलिए अंत में Full stop (.) आएगा।",
+          wrongHi: "ध्यान दें! इसमें कोई सवाल नहीं पूछा गया है, इसलिए Full stop (.) सही है।",
+          rightOr: "ଶାବାସ୍! ଏହା ଏକ ସାଧାରଣ କଥା କହୁଛି, ତେଣୁ ଶେଷରେ Full stop (.) ବସିବ।",
+          wrongOr: "ଧ୍ୟାନ ଦିଅନ୍ତୁ! ଏଥିରେ କୌଣସି ପ୍ରଶ୍ନ ପଚରାଯାଇନାହିଁ, ତେଣୁ Full stop (.) ଠିକ୍।"
         }
       },
       {
         en: "Question ?",
-        hi: "प्रश्न चिह्न",
-        or: "ପ୍ରଶ୍ନ ଚିହ୍ନ",
+        hi: "प्रश्न चिह्न (?)",
+        or: "ପ୍ରଶ୍ନବାଚୀ (?)",
         bg: "#E2DBFF",
-        kickerEn: "RULE 4 · QUESTION MARK (?)",
-        kickerHi: "सवाल पूछने पर अंत में (?) लगता है",
-        kickerOr: "ପ୍ରଶ୍ନ ପଚାରିଲେ ଶେଷରେ (?) ବସେ",
+        kickerEn: "RULE 4: QUESTION MARK (?)",
+        kickerHi: "नियम 4: प्रश्न चिह्न (?)",
+        kickerOr: "ନିୟମ 4: ପ୍ରଶ୍ନବାଚୀ ଚିହ୍ନ (?)",
         pre: "What is your name",
         highlight: "?",
         post: "",
-        hiSentence: "तुम्हारा नाम क्या है? (सवाल वाले वाक्य के अंत में ? लगाते हैं।)",
-        orSentence: "ତୁମର ନାମ କ'ଣ? (ପ୍ରଶ୍ନବାଚକ ବାକ୍ୟ ଶେଷରେ ? ବସେ।)",
+        hiSentence: "तुम्हारा नाम क्या है? (सवाल पूछने वाले वाक्य के अंत में '?' लगता है)",
+        orSentence: "ତୁମର ନାମ କ'ଣ? (ପ୍ରଶ୍ନ ପଚାରୁଥିବା ବାକ୍ୟ ଶେଷରେ '?' ବସେ)",
         pills: [
-          { en: "Where do you live?", hi: "तुम कहाँ रहते हो?", or: "ତୁମେ କେଉଁଠି ରୁହ?" },
-          { en: "How are you?", hi: "तुम कैसे हो?", or: "ତୁମେ କେମିତି ଅଛ?" },
-          { en: "Who is your friend?", hi: "तुम्हारा दोस्त कौन है?", or: "ତୁମର ସାଙ୍ଗ କିଏ?" }
+          { en: "Asking sentence", hi: "सवाल पूछना", or: "ପ୍ରଶ୍ନ ପଚାରିବା" },
+          { en: "Ends with (?)", hi: "अंत में (?)", or: "ଶେଷରେ (?)" }
         ],
         quiz: {
-          en: "Choose the correct question:",
-          hi: "सही प्रश्नवाचक वाक्य चुनें:",
-          or: "ସଠିକ୍ ପ୍ରଶ୍ନବାଚକ ବାକ୍ୟ ବାଛନ୍ତୁ:",
-          opts: ["Where is my bag.", "Where is my bag?", "where is my bag"],
-          ok: "Where is my bag?",
-          rightHi: "शानदार! यह सवाल पूछ रहा है, इसलिए अंत में (?) सही है।",
-          wrongHi: "ध्यान दें! सवाल हमेशा बड़े अक्षर से शुरू और (?) पर खत्म होता है।",
-          rightOr: "ବହୁତ ସୁନ୍ଦର! ଏହା ପ୍ରଶ୍ନ ପଚାରୁଛି, ତେଣୁ ଶେଷରେ (?) ସଠିକ୍ ଅଟେ।",
-          wrongOr: "ଧ୍ୟାନ ଦିଅନ୍ତୁ! ପ୍ରଶ୍ନ ବଡ଼ ଅକ୍ଷରରୁ ଆରମ୍ଭ ଓ (?) ରେ ଶେଷ ହୁଏ।"
+          en: "Choose the correctly written question:",
+          hi: "सही ढंग से लिखा गया प्रश्न (Question) चुनें:",
+          or: "ସଠିକ୍ ଭାବେ ଲେଖାଯାଇଥିବା ପ୍ରଶ୍ନ ବାଛନ୍ତୁ:",
+          opts: ["Where do you live.", "Where do you live?", "where do you live?"],
+          ok: "Where do you live?",
+          rightHi: "शानदार! यह बड़े अक्षर 'W' से शुरू होता है और '?' पर समाप्त होता है।",
+          wrongHi: "संकेत: सवाल बड़े अक्षर से शुरू होकर Question mark (?) पर खत्म होता है।",
+          rightOr: "ବହୁତ ସୁନ୍ଦର! ଏହା ବଡ଼ ଅକ୍ଷର 'W' ରୁ ଆରମ୍ଭ ହୋଇ '?' ରେ ଶେଷ ହୋଇଛି।",
+          wrongOr: "ସଂକେତ: ପ୍ରଶ୍ନ ବଡ଼ ଅକ୍ଷରରୁ ଆରମ୍ଭ ହୋଇ Question mark (?) ରେ ଶେଷ ହୁଏ।"
         }
       }
     ];
@@ -494,11 +425,7 @@
       return "hi";
     }
 
-    const state = {
-      lang: getInitialLang(),
-      selectedIndex: 0,
-      selectedAnswer: ""
-    };
+    const state = { lang: getInitialLang(), selectedIndex: 0, selectedAnswer: "" };
 
     const langHiBtn = document.getElementById("lang-hi");
     const langOrBtn = document.getElementById("lang-or");
@@ -527,7 +454,6 @@
     const quizFeedbackEl = document.getElementById("quiz-feedback");
 
     function setLanguage(lang) {
-      if (state.lang === lang) return;
       state.lang = lang;
       try { localStorage.setItem("e4a_lang", lang); } catch (e) {}
       try {
@@ -538,113 +464,111 @@
       render();
     }
 
+    langHiBtn.addEventListener("click", () => setLanguage("hi"));
+    langOrBtn.addEventListener("click", () => setLanguage("or"));
+
     function render() {
-      const ui = UI_TEXT[state.lang];
-      const isHi = state.lang === "hi";
-      const cur = RULES_DATA[state.selectedIndex];
+      try {
+        const ui = UI_TEXT[state.lang];
+        const isHi = state.lang === "hi";
+        const cur = RULE_DATA[state.selectedIndex];
 
-      langHiBtn.className = `px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors ${isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
-      langOrBtn.className = `px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-extrabold transition-colors ${!isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
-      langHiBtn.setAttribute("aria-pressed", String(isHi));
-      langOrBtn.setAttribute("aria-pressed", String(!isHi));
+        langHiBtn.className = `px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors ${isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+        langOrBtn.className = `px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors ${!isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+        langHiBtn.setAttribute("aria-pressed", String(isHi));
+        langOrBtn.setAttribute("aria-pressed", String(!isHi));
 
-      homeLinkEl.href = `../index.html?lang=${state.lang}&level=1`;
-      jumpL2.href = `../l2/sentence_L2.html?lang=${state.lang}`;
-      jumpL3.href = `../l3/sentence_L3.html?lang=${state.lang}`;
-      homeLabelEl.textContent = ui.homeLabel;
-      lessonKickerEl.textContent = ui.lessonKicker;
-      lessonTitleLocalEl.textContent = ui.lessonTitleLocal;
-      defLocalEl.innerHTML = ui.defLocalHtml;
-      box1LabelEl.textContent = ui.box1Label;
-      box1NoteEl.textContent = ui.box1Note;
-      box2LabelEl.textContent = ui.box2Label;
-      box2NoteEl.textContent = ui.box2Note;
-      tapPromptEl.textContent = ui.tapPrompt;
-      quizKickerEl.textContent = ui.quizKicker;
+        homeLinkEl.href = `../index.html?lang=${state.lang}&level=1`;
+        jumpL2.href = `../l2/sentence_L2.html?lang=${state.lang}`;
+        jumpL3.href = `../l3/sentence_L3.html?lang=${state.lang}`;
+        homeLabelEl.textContent = ui.homeLabel;
+        lessonKickerEl.textContent = ui.lessonKicker;
+        lessonTitleLocalEl.textContent = ui.lessonTitleLocal;
+        defLocalEl.innerHTML = ui.defLocalHtml;
+        box1LabelEl.textContent = ui.box1Label;
+        box1NoteEl.textContent = ui.box1Note;
+        box2LabelEl.textContent = ui.box2Label;
+        box2NoteEl.textContent = ui.box2Note;
+        tapPromptEl.textContent = ui.tapPrompt;
+        quizKickerEl.textContent = ui.quizKicker;
 
-      chipsContainer.innerHTML = "";
-      RULES_DATA.forEach((item, idx) => {
-        const active = idx === state.selectedIndex;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.setAttribute("aria-pressed", String(active));
-        btn.className = `chip-btn min-h-[54px] px-1 py-1.5 rounded-[16px] border-2 border-navy font-extrabold leading-tight flex flex-col items-center justify-center cursor-pointer ${
-          active ? "shadow-md scale-[1.03]" : "bg-white text-navy hover:bg-blue-50"
-        }`;
-        btn.style.backgroundColor = active ? item.bg : "#FFFFFF";
-        btn.innerHTML = `
-          <span class="text-[12.5px] sm:text-[15px] text-navy">${item.en}</span>
-          <span class="text-[10.5px] sm:text-[12px] font-bold text-slateBlue">${isHi ? item.hi : item.or}</span>
-        `;
-        btn.addEventListener("click", () => {
-          state.selectedIndex = idx;
-          state.selectedAnswer = "";
-          render();
+        chipsContainer.innerHTML = "";
+        RULE_DATA.forEach((item, idx) => {
+          const active = idx === state.selectedIndex;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", String(active));
+          btn.className = `chip-btn min-h-[54px] px-1 py-1.5 rounded-[16px] border-2 border-navy font-extrabold leading-tight flex flex-col items-center justify-center cursor-pointer ${
+            active ? "shadow-md scale-[1.03]" : "bg-white text-navy hover:bg-blue-50"
+          }`;
+          btn.style.backgroundColor = active ? item.bg : "#FFFFFF";
+          btn.innerHTML = `
+            <span class="text-[12px] sm:text-[14.5px] text-navy">${item.en}</span>
+            <span class="text-[10px] sm:text-[11.5px] font-bold text-slateBlue">${isHi ? item.hi : item.or}</span>
+          `;
+          btn.addEventListener("click", () => {
+            state.selectedIndex = idx;
+            state.selectedAnswer = "";
+            render();
+          });
+          chipsContainer.appendChild(btn);
         });
-        chipsContainer.appendChild(btn);
-      });
 
-      exampleCardEl.style.backgroundColor = cur.bg;
-      exKickerEl.textContent = `${cur.kickerEn} · ${isHi ? cur.kickerHi : cur.kickerOr}`;
-      exSentenceEl.innerHTML = `${cur.pre}<span class="inline-block bg-white text-highlightOrange rounded-[10px] px-2.5 py-0.5 mx-0.5 shadow-sm">${cur.highlight}</span>${cur.post}`;
-      exLocalEl.textContent = isHi ? cur.hiSentence : cur.orSentence;
+        exampleCardEl.style.backgroundColor = cur.bg;
+        exKickerEl.textContent = `${cur.kickerEn} · ${isHi ? cur.kickerHi : cur.kickerOr}`;
+        exSentenceEl.innerHTML = `${cur.pre}<span class="inline-block bg-white text-highlightOrange rounded-[10px] px-2.5 py-0.5 mx-0.5 shadow-sm">${cur.highlight}</span>${cur.post}`;
+        exLocalEl.textContent = isHi ? cur.hiSentence : cur.orSentence;
 
-      exPillsEl.innerHTML = "";
-      cur.pills.forEach((p) => {
-        const pill = document.createElement("span");
-        pill.className = "inline-flex items-center bg-white text-navy rounded-full px-3 py-1 text-[12px] sm:text-[13px] font-bold shadow-sm border border-navy/10";
-        pill.textContent = `${p.en} · ${isHi ? p.hi : p.or}`;
-        exPillsEl.appendChild(pill);
-      });
-
-      quizEnEl.textContent = cur.quiz.en;
-      quizLocalEl.textContent = isHi ? cur.quiz.hi : cur.quiz.or;
-
-      quizOptionsEl.innerHTML = "";
-      cur.quiz.opts.forEach((opt) => {
-        const isSelected = state.selectedAnswer === opt;
-        const isCorrect = isSelected && opt === cur.quiz.ok;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = opt;
-        btn.className = `quiz-btn flex-1 min-h-[46px] px-3 py-2 rounded-[14px] border-2 border-navy text-[14px] sm:text-[15px] font-extrabold cursor-pointer ${
-          isSelected
-            ? isCorrect
-              ? "bg-[#2EC4B6] text-navy shadow-inner"
-              : "bg-brandYellow text-navy shadow-inner"
-            : "bg-[#F2F6FF] text-navy hover:bg-[#E1ECFF]"
-        }`;
-        btn.addEventListener("click", () => {
-          state.selectedAnswer = opt;
-          render();
+        exPillsEl.innerHTML = "";
+        cur.pills.forEach((p) => {
+          const pill = document.createElement("span");
+          pill.className = "inline-flex items-center bg-white text-navy rounded-full px-3 py-1 text-[12px] sm:text-[13px] font-bold shadow-sm border border-navy/10";
+          pill.textContent = `${p.en} · ${isHi ? p.hi : p.or}`;
+          exPillsEl.appendChild(pill);
         });
-        quizOptionsEl.appendChild(btn);
-      });
 
-      if (state.selectedAnswer === "") {
-        quizFeedbackEl.className = "hidden";
-        quizFeedbackEl.textContent = "";
-      } else if (state.selectedAnswer === cur.quiz.ok) {
-        quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-mintText bg-mintBg leading-snug animate-pop rounded-[12px] px-3 py-2";
-        quizFeedbackEl.textContent = isHi ? cur.quiz.rightHi : cur.quiz.rightOr;
-      } else {
-        quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-amberText bg-amberBg leading-snug animate-pop rounded-[12px] px-3 py-2";
-        quizFeedbackEl.textContent = isHi ? cur.quiz.wrongHi : cur.quiz.wrongOr;
+        quizEnEl.textContent = cur.quiz.en;
+        quizLocalEl.textContent = isHi ? cur.quiz.hi : cur.quiz.or;
+
+        quizOptionsEl.innerHTML = "";
+        cur.quiz.opts.forEach((opt) => {
+          const isSelected = state.selectedAnswer === opt;
+          const isCorrect = isSelected && opt === cur.quiz.ok;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = opt;
+          btn.className = `quiz-btn flex-1 min-h-[46px] px-2.5 py-2 rounded-[14px] border-2 border-navy text-[13.5px] sm:text-[15px] font-extrabold cursor-pointer ${
+            isSelected
+              ? isCorrect
+                ? "bg-[#2EC4B6] text-navy shadow-inner"
+                : "bg-brandYellow text-navy shadow-inner"
+              : "bg-[#F2F6FF] text-navy hover:bg-[#E1ECFF]"
+          }`;
+          btn.addEventListener("click", () => {
+            state.selectedAnswer = opt;
+            render();
+          });
+          quizOptionsEl.appendChild(btn);
+        });
+
+        if (state.selectedAnswer === "") {
+          quizFeedbackEl.className = "hidden";
+          quizFeedbackEl.textContent = "";
+        } else if (state.selectedAnswer === cur.quiz.ok) {
+          quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-mintText bg-mintBg leading-snug animate-pop rounded-[12px] px-3 py-2";
+          quizFeedbackEl.textContent = isHi ? cur.quiz.rightHi : cur.quiz.rightOr;
+        } else {
+          quizFeedbackEl.className = "text-[14px] sm:text-[15px] font-bold text-amberText bg-amberBg leading-snug animate-pop rounded-[12px] px-3 py-2";
+          quizFeedbackEl.textContent = isHi ? cur.quiz.wrongHi : cur.quiz.wrongOr;
+        }
+      } catch (err) {
+        console.error("Failed to render Sentence L1:", err);
       }
     }
 
-    function init() {
-      loadBrandLogo();
-      langHiBtn.addEventListener("click", () => setLanguage("hi"));
-      langOrBtn.addEventListener("click", () => setLanguage("or"));
-      render();
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", init);
-    } else {
-      init();
-    }
+    // Run synchronously right away — no DOMContentLoaded delay
+    loadBrandLogo();
+    render();
   </script>
 </body>
 </html>
