@@ -3,12 +3,12 @@
  * Place this file in your repository ROOT folder (right next to index.html).
  *
  * Strategy:
- * - Pre-caches index.html, manifest.json, logo.png, Tailwind CDN, and all 39 lessons (L1–L3)
+ * - Pre-caches index.html, manifest.json, logo.png, Tailwind CDN, and all 48 lessons (16 Topics × 3 Levels)
  * - Logo image: Cache-First (ignores ?v= query strings; bump CACHE_NAME when replacing logo.png)
  * - HTML pages, Tailwind CDN & Google Fonts: Stale-While-Revalidate with offline fallback
  */
 
-const CACHE_NAME = "e4a-grammar-v18";
+const CACHE_NAME = "e4a-grammar-v19";
 
 // Core app shell files (must cache for offline launch)
 const CORE_ASSETS = [
@@ -18,7 +18,7 @@ const CORE_ASSETS = [
   "./assets/logo.png",
 ];
 
-// All 13 Topics × 3 Levels (39 interactive lessons) for full offline access
+// All 16 Topics × 3 Levels (48 interactive lessons) for full offline access
 const LESSON_ASSETS = [
   // Topic 01: The Sentence
   "./l1/sentence_L1.html",
@@ -56,22 +56,34 @@ const LESSON_ASSETS = [
   "./l1/helping_verbs_L1.html",
   "./l2/helping_verbs_L2.html",
   "./l3/helping_verbs_L3.html",
-  // Topic 10: Adverb
+  // Topic 10: Tenses
+  "./l1/tenses_L1.html",
+  "./l2/tenses_L2.html",
+  "./l3/tenses_L3.html",
+  // Topic 11: Adverb
   "./l1/adverb_L1.html",
   "./l2/adverb_L2.html",
   "./l3/adverb_L3.html",
-  // Topic 11: Preposition
+  // Topic 12: Preposition
   "./l1/preposition_L1.html",
   "./l2/preposition_L2.html",
   "./l3/preposition_L3.html",
-  // Topic 12: Conjunction
+  // Topic 13: Conjunction
   "./l1/conjunction_L1.html",
   "./l2/conjunction_L2.html",
   "./l3/conjunction_L3.html",
-  // Topic 13: Opposite Words
+  // Topic 14: Interjection
+  "./l1/interjection_L1.html",
+  "./l2/interjection_L2.html",
+  "./l3/interjection_L3.html",
+  // Topic 15: Opposite Words
   "./l1/opposite_L1.html",
   "./l2/opposite_L2.html",
   "./l3/opposite_L3.html",
+  // Topic 16: Communication
+  "./l1/communication_L1.html",
+  "./l2/communication_L2.html",
+  "./l3/communication_L3.html",
 ];
 
 // External styling assets to warm up for offline rendering
@@ -79,18 +91,16 @@ const EXTERNAL_ASSETS = [
   "https://cdn.tailwindcss.com",
 ];
 
-// Install: pre-cache core shell + all 39 lessons gracefully so one slow file never breaks install
+// Install: pre-cache core shell + all 48 lessons gracefully so one slow file never breaks install
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
       .then(async (cache) => {
-        // Cache core shell first
         await cache.addAll(CORE_ASSETS).catch((err) => {
           console.warn("SW core pre-cache warning:", err);
         });
 
-        // Cache all 39 lessons individually so a single missing/slow file won't abort installation
         await Promise.allSettled(
           LESSON_ASSETS.map((url) =>
             fetch(url)
@@ -101,7 +111,6 @@ self.addEventListener("install", (event) => {
           )
         );
 
-        // Warm up Tailwind CDN for offline styling
         await Promise.allSettled(
           EXTERNAL_ASSETS.map((url) =>
             fetch(url, { mode: "no-cors" })
