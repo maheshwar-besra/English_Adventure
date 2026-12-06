@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <style id="e4a-critical-bg">
+    html, body { background-color: #DCEBFF !important; margin: 0; }
+    @view-transition { navigation: auto; }
+  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Phrase &amp; Clause Intro (Level 3 · Advanced) – E4A Study Class</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+Oriya:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Baloo 2"', '"Noto Sans Devanagari"', '"Noto Sans Oriya"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            skyBg: '#E8F3FF',
+            navy: '#1B2A4E',
+            slateBlue: '#3A4A72',
+            brandBlue: '#2F6BFF',
+            brandYellow: '#FFD23F',
+            mintBg: '#DDF7F1',
+            mintText: '#0B6B5D',
+            softBlueBg: '#E6F0FF',
+            softBlueText: '#1E4DB7',
+            amberBg: '#FFF4DB',
+            amberText: '#9A5B00',
+            highlightOrange: '#D9480F',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #DCEBFF;
+      font-family: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Sans Oriya', system-ui, sans-serif;
+    }
+    body { margin: 0; opacity: 1; transition: none; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #1B2A4E; outline-offset: 2px; }
+    .chip-btn { transition: transform 0.12s ease, background-color 0.15s ease; }
+    .chip-btn:active { transform: scale(0.97); }
+  </style>
+</head>
+<body class="min-h-screen bg-[#DCEBFF] font-display text-navy flex flex-col items-center justify-start py-3 px-2.5 sm:py-6 sm:px-4">
+
+  <main class="w-full max-w-[540px] bg-skyBg rounded-[28px] sm:rounded-[32px] shadow-xl border-2 border-white/80 p-4 sm:p-6 flex flex-col gap-3.5 overflow-hidden">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm flex items-center justify-center shrink-0 overflow-hidden border-2 border-white" aria-label="E4A Study Class logo">
+          <img id="brand-logo" src="../assets/logo.png?v=2" alt="E4A Study Class logo" class="w-full h-full object-cover" />
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight truncate text-navy">E4A Study Class</h1>
+          <p class="text-[12px] sm:text-[14px] leading-snug">
+            <span class="block font-bold text-navy/85">Education for All</span>
+            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-stretch gap-1 shrink-0">
+        <div class="flex items-center justify-center bg-white p-0.5 rounded-xl border-[1.5px] border-navy shadow-xs" role="group" aria-label="Language switch">
+          <button id="lang-hi" type="button" class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors bg-navy text-brandYellow" aria-pressed="true">हिन्दी</button>
+          <button id="lang-or" type="button" class="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors text-navy hover:bg-blue-50" aria-pressed="false">ଓଡ଼ିଆ</button>
+        </div>
+        <a id="home-link" href="../index.html?lang=hi&level=3" class="inline-flex items-center justify-center gap-1 bg-white hover:bg-blue-50 text-navy border-[1.5px] border-navy rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition-transform active:scale-95 whitespace-nowrap">
+          <span>&larr;</span>
+          <span id="home-label">Home · होम</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Title Card -->
+    <section class="bg-brandBlue rounded-[26px] px-5 sm:px-6 py-4 text-white flex flex-col gap-1 shadow-md">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="lesson-kicker" class="text-[14px] sm:text-[16px] font-bold text-brandYellow leading-tight">
+          Level 3 · Advanced · उच्च स्तर
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white/15 rounded-full p-0.5 text-[11px] font-extrabold">
+          <a id="jump-l1" href="../l1/basics_L1.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L1</a>
+          <a id="jump-l2" href="../l2/basics_L2.html" class="px-2 py-0.5 rounded-full text-white/90 hover:bg-white/20">L2</a>
+          <span class="bg-brandYellow text-navy px-2 py-0.5 rounded-full">L3</span>
+        </div>
+      </div>
+      <div class="flex items-baseline gap-3 flex-wrap mt-0.5">
+        <span class="text-[30px] sm:text-[40px] font-extrabold leading-none">Phrase &amp; Clause</span>
+        <span id="lesson-title-local" class="text-[20px] sm:text-[26px] font-extrabold leading-tight">वाक्यांश व उपवाक्य परिचय</span>
+      </div>
+    </section>
+
+    <!-- Full 5-Step Grammar Ladder Visual Card (C -> A -> T = CAT -> Sentence) -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2.5 shadow-sm">
+      <div id="ladder-heading" class="text-[12px] font-extrabold uppercase tracking-wider text-brandBlue">
+        FULL GRAMMAR LADDER · अंग्रेज़ी की पूरी सीढ़ी
+      </div>
+      <div class="bg-[#F4F8FF] border border-blue-200 rounded-2xl px-3 py-2 text-center text-[13.5px] sm:text-[15px] font-extrabold text-navy">
+        Letter → Word → Phrase → Clause → Sentence
+      </div>
+      <p id="ladder-sub" class="text-[13.5px] sm:text-[15px] font-medium text-slateBlue leading-snug"></p>
+
+      <!-- Visual Step-by-Step Ladder with C -> A -> T = CAT -->
+      <div id="ladder-steps" class="flex flex-col gap-2 mt-0.5"></div>
+    </section>
+
+    <!-- 4 Simple Concept Tabs (No Quiz — Pure Introduction) -->
+    <section class="flex flex-col gap-2">
+      <div id="tap-prompt" class="text-[15px] sm:text-[17px] font-bold text-navy"></div>
+      <div id="chips-container" class="grid grid-cols-4 gap-2" role="group" aria-label="Phrase and Clause introduction"></div>
+    </section>
+
+    <!-- Dynamic Concept Card -->
+    <section id="example-card" class="rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 border-2 border-navy shadow-sm transition-colors duration-200" aria-live="polite">
+      <div id="ex-kicker" class="text-[12px] sm:text-[13px] font-extrabold tracking-wide uppercase text-navy"></div>
+      <div id="ex-sentence" class="text-[19px] sm:text-[22px] font-extrabold leading-snug text-navy"></div>
+      <div id="ex-local" class="text-[14.5px] sm:text-[16px] font-medium leading-snug text-slateBlue"></div>
+      <div class="bg-white/90 rounded-[16px] px-3.5 py-3 mt-1 border border-navy/10 flex flex-col gap-1.5">
+        <div id="ex-daily-title" class="text-[11.5px] font-extrabold uppercase tracking-wide text-brandBlue"></div>
+        <div id="ex-daily-list" class="flex flex-col gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- Why This Ladder Matters for Sentence Formation -->
+    <section class="bg-white rounded-[24px] px-4 sm:px-5 py-4 flex flex-col gap-2 shadow-sm border border-blue-100">
+      <div id="why-title" class="text-[13px] font-extrabold uppercase tracking-wider text-mintText"></div>
+      <div id="why-list" class="flex flex-col gap-2"></div>
+      <a id="next-topic-link" href="../l1/sentence_L1.html?lang=hi" class="mt-1 w-full inline-flex items-center justify-center gap-2 bg-navy text-brandYellow rounded-2xl py-2.5 px-4 text-[14px] sm:text-[15px] font-extrabold shadow-xs hover:opacity-95 active:scale-98 transition-transform">
+        <span id="next-topic-label">Next: Topic 02 – The Sentence →</span>
+      </a>
+    </section>
+
+  </main>
+
+  <script>
+    const FALLBACK_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#FFFFFF"/><circle cx="60" cy="60" r="52" fill="#E8F3FF" stroke="#2F6BFF" stroke-width="5"/><text x="60" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="28" fill="#1B2A4E">E4A</text><text x="60" y="80" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#2F6BFF">STUDY CLASS</text></svg>'
+    );
+
+    function loadBrandLogo() {
+      const img = document.getElementById("brand-logo");
+      if (!img) return;
+      const candidates = ["../assets/logo.png?v=2", "../assets/Logo.png?v=2", "../Assets/logo.png?v=2", "../assets/logo.jpg?v=2"];
+      let idx = 0;
+      img.onerror = function () {
+        idx += 1;
+        if (idx < candidates.length) img.src = candidates[idx];
+        else { img.onerror = null; img.src = FALLBACK_LOGO; }
+      };
+      if (img.complete && img.naturalWidth === 0) img.onerror();
+    }
+
+    const UI_TEXT = {
+      hi: {
+        homeLabel: "Home · होम",
+        lessonKicker: "Level 3 · Advanced · उच्च स्तर",
+        lessonTitleLocal: "वाक्यांश व उपवाक्य परिचय",
+        ladderHeading: "FULL GRAMMAR LADDER · अंग्रेज़ी की पूरी 5 सीढ़ियाँ",
+        ladderSub: "देखें कि कैसे छोटे अक्षर (C, A, T) एक-एक कदम आगे बढ़कर पूरा वाक्य (Sentence) बनाते हैं:",
+        tapPrompt: "Tap to understand each step! · हर चरण को आसान भाषा में समझें!",
+        whyTitle: "🌟 वाक्य बनाने (Sentence Formation) के लिए यह क्यों ज़रूरी है?",
+        nextTopic: "आगे पढ़ें: Topic 02 – The Sentence (वाक्य) →"
+      },
+      or: {
+        homeLabel: "Home · ହୋମ୍",
+        lessonKicker: "Level 3 · Advanced · ଉଚ୍ଚ ସ୍ତର",
+        lessonTitleLocal: "ବାକ୍ୟାଂଶ ଓ ଉପବାକ୍ୟ ପରିଚୟ",
+        ladderHeading: "FULL GRAMMAR LADDER · ଇଂରାଜୀର ସମ୍ପୂର୍ଣ୍ଣ 5ଟି ପାହାଚ",
+        ladderSub: "ଦେଖନ୍ତୁ କିପରି ଛୋଟ ଅକ୍ଷର (C, A, T) ଧୀରେ ଧୀରେ ବଢ଼ି ଗୋଟିଏ ସମ୍ପୂର୍ଣ୍ଣ ବାକ୍ୟ (Sentence) ହୁଏ:",
+        tapPrompt: "Tap to understand each step! · ପ୍ରତି ସ୍ତରକୁ ସହଜରେ ବୁଝନ୍ତୁ!",
+        whyTitle: "🌟 ବାକ୍ୟ ଗଠନ (Sentence Formation) ପାଇଁ ଏହା କାହିଁକି ଜରୁରୀ?",
+        nextTopic: "ଆଗକୁ ପଢ଼ନ୍ତୁ: Topic 02 – The Sentence (ବାକ୍ୟ) →"
+      }
+    };
+
+    const LADDER_STEPS = [
+      { num: "1", tag: "Letter", hiTag: "अक्षर", orTag: "ଅକ୍ଷର", bg: "#E6F0FF", border: "#BFDBFE", ex: "C  →  A  →  T", hi: "अकेले अक्षर (इनका अलग कोई अर्थ नहीं)", or: "ଏକୁଟିଆ ଅକ୍ଷର (ଅଲଗା ଅର୍ଥ ନାହିଁ)" },
+      { num: "2", tag: "Word", hiTag: "शब्द", orTag: "ଶବ୍ଦ", bg: "#FFF4DB", border: "#FDE68A", ex: "C + A + T  =  CAT", hi: "बिल्ली — सही क्रम में जुड़कर एक शब्द बना", or: "ବିଲେଇ — ସଠିକ୍ କ୍ରମରେ ମିଶି ଗୋଟିଏ ଶବ୍ଦ ହେଲା" },
+      { num: "3", tag: "Phrase", hiTag: "वाक्यांश", orTag: "ବାକ୍ୟାଂଶ", bg: "#DDF7F1", border: "#99F6E4", ex: "a cute cat  /  on the mat", hi: "एक प्यारी बिल्ली / चटाई पर (कुछ अर्थ, पर क्रिया नहीं)", or: "ଗୋଟିଏ ସୁନ୍ଦର ବିଲେଇ / ମସିଣା ଉପରେ (କ୍ରିୟା ନାହିଁ)" },
+      { num: "4", tag: "Clause", hiTag: "उपवाक्य", orTag: "ଉପବାକ୍ୟ", bg: "#F3ECFF", border: "#DDD6FE", ex: "when the cute cat slept", hi: "जब प्यारी बिल्ली सोई (Subject 'cat' + Verb 'slept' है!)", or: "ଯେତେବେଳେ ସୁନ୍ଦର ବିଲେଇ ଶୋଇଲା (Subject + Verb ଅଛି!)" },
+      { num: "5", tag: "Sentence", hiTag: "वाक्य", orTag: "ବାକ୍ୟ", bg: "#DCEBFF", border: "#93C5FD", ex: "The cute cat slept on the mat.", hi: "प्यारी बिल्ली चटाई पर सोई। (पूरा और स्पष्ट अर्थ!)", or: "ସୁନ୍ଦର ବିଲେଇଟି ମସିଣା ଉପରେ ଶୋଇଲା। (ସମ୍ପୂର୍ଣ୍ଣ ଅର୍ଥ!)" }
+    ];
+
+    const TABS = [
+      {
+        en: "Phrase",
+        hi: "वाक्यांश",
+        or: "ବାକ୍ୟାଂଶ",
+        bg: "#CFE4FF",
+        kickerEn: "WHAT IS A PHRASE? (SIMPLE MEANING)",
+        kickerHi: "वाक्यांश (Phrase) क्या है?",
+        kickerOr: "ବାକ୍ୟାଂଶ (Phrase) କ'ଣ?",
+        pre: "Small word group: ",
+        highlight: "on the mat",
+        post: " (No Subject + Verb)",
+        hiSentence: "Phrase दो या ज़्यादा शब्दों का छोटा समूह है जिसका थोड़ा अर्थ होता है, लेकिन इसमें कर्ता + क्रिया (Subject + Verb) नहीं होते।",
+        orSentence: "Phrase ହେଉଛି 2 ବା ଅଧିକ ଶବ୍ଦର ଛୋଟ ସମୂହ ଯାହାର କିଛି ଅର୍ଥ ଥାଏ, କିନ୍ତୁ ଏଥିରେ କର୍ତ୍ତା + କ୍ରିୟା (Subject + Verb) ନଥାଏ।",
+        dailyTitle: { hi: "रोज़मर्रा के आसान Phrases (वाक्यांश):", or: "ଦୈନନ୍ଦିନ ସହଜ Phrases (ବାକ୍ୟାଂଶ):" },
+        dailyExamples: [
+          { en: "a cute cat", hi: "एक प्यारी बिल्ली (नाम वाला वाक्यांश)", or: "ଗୋଟିଏ ସୁନ୍ଦର ବିଲେଇ" },
+          { en: "in the morning", hi: "सुबह में (समय बताने वाला वाक्यांश)", or: "ସକାଳେ (ସମୟ ବାକ୍ୟାଂଶ)" },
+          { en: "near the school", hi: "स्कूल के पास (स्थान बताने वाला वाक्यांश)", or: "ସ୍କୁଲ୍ ପାଖରେ (ସ୍ଥାନ ବାକ୍ୟାଂଶ)" }
+        ]
+      },
+      {
+        en: "Clause",
+        hi: "उपवाक्य",
+        or: "ଉପବାକ୍ୟ",
+        bg: "#DDF7F1",
+        kickerEn: "WHAT IS A CLAUSE? (SUBJECT + VERB)",
+        kickerHi: "उपवाक्य (Clause) क्या है?",
+        kickerOr: "ଉପବାକ୍ୟ (Clause) କ'ଣ?",
+        pre: "Has Subject + Verb: ",
+        highlight: "The cat slept",
+        post: ".",
+        hiSentence: "Clause शब्दों का वह समूह है जिसमें अपना Subject (काम करने वाला) और Verb (काम) दोनों होते हैं।",
+        orSentence: "Clause ହେଉଛି ଶବ୍ଦର ସେହି ସମୂହ ଯେଉଁଥିରେ ନିଜର Subject (କର୍ତ୍ତା) ଓ Verb (କ୍ରିୟା) ଉଭୟ ଥାଏ।",
+        dailyTitle: { hi: "Clause के दो आसान प्रकार:", or: "Clause ର ଦୁଇଟି ସହଜ ପ୍ରକାର:" },
+        dailyExamples: [
+          { en: "Main Clause: The cat slept.", hi: "स्वतंत्र उपवाक्य — अकेले पूरा अर्थ देता है ✓", or: "ସ୍ୱାଧୀନ ଉପବାକ୍ୟ — ଏକୁଟିଆ ସମ୍ପୂର୍ଣ୍ଣ ଅର୍ଥ ଦିଏ ✓" },
+          { en: "Dependent Clause: because it was tired", hi: "आश्रित उपवाक्य — पूरा अर्थ देने के लिए मुख्य वाक्य चाहिए", or: "ନିର୍ଭରଶୀଳ ଉପବାକ୍ୟ — ମୁଖ୍ୟ ବାକ୍ୟର ସାହାଯ୍ୟ ଦରକାର" },
+          { en: "Joined: The cat slept because it was tired.", hi: "बिल्ली सो गई क्योंकि वह थकी थी।", or: "ବିଲେଇ ଶୋଇପଡ଼ିଲା କାରଣ ସେ ଥକିଯାଇଥିଲା।" }
+        ]
+      },
+      {
+        en: "Compare",
+        hi: "अंतर समझें",
+        or: "ପାର୍ଥକ୍ୟ",
+        bg: "#FFF1B8",
+        kickerEn: "PHRASE VS CLAUSE VS SENTENCE",
+        kickerHi: "Phrase, Clause और Sentence में सीधा अंतर",
+        kickerOr: "Phrase, Clause ଓ Sentence ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ",
+        pre: "Check for ",
+        highlight: "Subject + Verb",
+        post: " & Complete Sense!",
+        hiSentence: "सिर्फ़ 2 सवाल पूछें: (1) क्या इसमें Subject + Verb है? (2) क्या इसका पूरा अर्थ निकलता है?",
+        orSentence: "କେବଳ 2ଟି ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ: (1) ଏଥିରେ Subject + Verb ଅଛି କି? (2) ଏହାର ସମ୍ପୂର୍ଣ୍ଣ ଅର୍ଥ ଅଛି କି?",
+        dailyTitle: { hi: "एक ही उदाहरण से तीनों का अंतर देखें:", or: "ଗୋଟିଏ ଉଦାହରଣରୁ ତିନୋଟିର ପାର୍ଥକ୍ୟ:" },
+        dailyExamples: [
+          { en: "Phrase: after the rain", hi: "बारिश के बाद — Subject + Verb नहीं है ✗", or: "ବର୍ଷା ପରେ — Subject + Verb ନାହିଁ ✗" },
+          { en: "Clause: after the rain stopped", hi: "बारिश रुकने के बाद — Subject + Verb है, पर बात अधूरी है", or: "ବର୍ଷା ବନ୍ଦ ହେବା ପରେ — Subject + Verb ଅଛି, କିନ୍ତୁ କଥା ଅସମ୍ପୂର୍ଣ୍ଣ" },
+          { en: "Sentence: We played after the rain stopped.", hi: "बारिश रुकने के बाद हम खेले। — पूरा और सही वाक्य! ✓", or: "ବର୍ଷା ବନ୍ଦ ହେବା ପରେ ଆମେ ଖେଳିଲୁ। — ସମ୍ପୂର୍ଣ୍ଣ ବାକ୍ୟ! ✓" }
+        ]
+      },
+      {
+        en: "Sentence",
+        hi: "वाक्य निर्माण",
+        or: "ବାକ୍ୟ ଗଠନ",
+        bg: "#E2DBFF",
+        kickerEn: "BUILDING STRONG SENTENCES",
+        kickerHi: "छोटे टुकड़ों से सुंदर वाक्य बनाना",
+        kickerOr: "ଛୋଟ ଅଂଶରୁ ସୁନ୍ଦର ବାକ୍ୟ ଗଠନ",
+        pre: "Words + Phrases + Clauses = ",
+        highlight: "Clear English!",
+        post: "",
+        hiSentence: "जैसे ईंटों से दीवार और दीवारों से कमरा बनता है, वैसे ही Letters → Words → Phrases → Clauses से सही वाक्य बनते हैं।",
+        orSentence: "ଯେପରି ଇଟାରୁ କାନ୍ଥ ଓ କାନ୍ଥରୁ ଘର ତିଆରି ହୁଏ, ସେହିପରି Letters → Words → Phrases → Clauses ରୁ ସଠିକ୍ ବାକ୍ୟ ଗଠିତ ହୁଏ।",
+        dailyTitle: { hi: "एक और आसान सीढ़ी (D → O → G = DOG):", or: "ଆଉ ଏକ ସହଜ ଉଦାହରଣ (D → O → G = DOG):" },
+        dailyExamples: [
+          { en: "Letters → Word: D → O → G = DOG", hi: "कुत्ता", or: "କୁକୁର" },
+          { en: "Phrase: the brown dog / in the park", hi: "भूरा कुत्ता / पार्क में", or: "ବାଦାମୀ କୁକୁର / ପାର୍କରେ" },
+          { en: "Sentence: The brown dog runs in the park.", hi: "भूरा कुत्ता पार्क में दौड़ता है।", or: "ବାଦାମୀ କୁକୁର ପାର୍କରେ ଦୌଡ଼େ।" }
+        ]
+      }
+    ];
+
+    const WHY_POINTS = [
+      {
+        en: "1. Avoid Incomplete Sentences: Knowing Phrase vs. Clause stops you from writing half-sentences like 'In the morning.' as a full sentence.",
+        hi: "1. अधूरे वाक्यों से बचाव: Phrase और Clause का अंतर जानने से आप 'In the morning.' जैसे अधूरे हिस्से को पूरा वाक्य लिखने की गलती नहीं करते।",
+        or: "1. ଅସମ୍ପୂର୍ଣ୍ଣ ବାକ୍ୟରୁ ରକ୍ଷା: Phrase ଓ Clause ପାର୍ଥକ୍ୟ ଜାଣିଲେ ଆପଣ ଅଧା ବାକ୍ୟ ଲେଖିବା ଭୁଲ୍ କରିବେ ନାହିଁ।"
+      },
+      {
+        en: "2. Speak & Write Longer Ideas: Phrases add details (where/when/which), and Clauses join two ideas smoothly (using and, but, because, when).",
+        hi: "2. लंबे और सुंदर वाक्य बनाना: Phrases वाक्य में जानकारी (कहाँ/कब/कैसा) जोड़ते हैं, और Clauses दो विचारों को सही ढंग से जोड़ते हैं।",
+        or: "2. ସୁନ୍ଦର ଓ ଲମ୍ବା ବାକ୍ୟ ଗଠନ: Phrases ବିବରଣୀ ଯୋଡ଼େ ଏବଂ Clauses ଦୁଇଟି ଭାବକୁ ସହଜରେ ଯୋଡ଼ିଥାଏ।"
+      },
+      {
+        en: "3. Foundation for All Grammar: Every topic ahead — The Sentence, Tenses, Conjunctions, and Communication — builds directly on this 5-step ladder!",
+        hi: "3. पूरे व्याकरण की नींव: आगे आने वाले सभी पाठ (The Sentence, Tenses, Conjunctions) इसी 5-चरणीय सीढ़ी पर टिके हैं!",
+        or: "3. ସମ୍ପୂର୍ଣ୍ଣ ବ୍ୟାକରଣର ଭିତ୍ତି: ଆଗକୁ ଥିବା ସବୁ ପାଠ (The Sentence, Tenses, Conjunctions) ଏହି 5ଟି ପାହାଚ ଉପରେ ଆଧାରିତ!"
+      }
+    ];
+
+    function getInitialLang() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        if (urlLang === "hi" || urlLang === "or") {
+          try { localStorage.setItem("e4a_lang", urlLang); } catch (e) {}
+          return urlLang;
+        }
+      } catch (e) {}
+      try {
+        const saved = localStorage.getItem("e4a_lang");
+        if (saved === "hi" || saved === "or") return saved;
+      } catch (e) {}
+      return "hi";
+    }
+
+    const state = { lang: getInitialLang(), selectedIndex: 0 };
+
+    const langHiBtn = document.getElementById("lang-hi");
+    const langOrBtn = document.getElementById("lang-or");
+    const homeLinkEl = document.getElementById("home-link");
+    const homeLabelEl = document.getElementById("home-label");
+    const jumpL1 = document.getElementById("jump-l1");
+    const jumpL2 = document.getElementById("jump-l2");
+    const lessonKickerEl = document.getElementById("lesson-kicker");
+    const lessonTitleLocalEl = document.getElementById("lesson-title-local");
+    const ladderHeadingEl = document.getElementById("ladder-heading");
+    const ladderSubEl = document.getElementById("ladder-sub");
+    const ladderStepsEl = document.getElementById("ladder-steps");
+    const tapPromptEl = document.getElementById("tap-prompt");
+    const chipsContainer = document.getElementById("chips-container");
+    const exampleCardEl = document.getElementById("example-card");
+    const exKickerEl = document.getElementById("ex-kicker");
+    const exSentenceEl = document.getElementById("ex-sentence");
+    const exLocalEl = document.getElementById("ex-local");
+    const exDailyTitleEl = document.getElementById("ex-daily-title");
+    const exDailyListEl = document.getElementById("ex-daily-list");
+    const whyTitleEl = document.getElementById("why-title");
+    const whyListEl = document.getElementById("why-list");
+    const nextTopicLinkEl = document.getElementById("next-topic-link");
+    const nextTopicLabelEl = document.getElementById("next-topic-label");
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      try { localStorage.setItem("e4a_lang", lang); } catch (e) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url.toString());
+      } catch (e) {}
+      render();
+    }
+
+    langHiBtn.addEventListener("click", () => setLanguage("hi"));
+    langOrBtn.addEventListener("click", () => setLanguage("or"));
+
+    function render() {
+      const ui = UI_TEXT[state.lang];
+      const isHi = state.lang === "hi";
+      const cur = TABS[state.selectedIndex];
+
+      langHiBtn.className = `px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors ${isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+      langOrBtn.className = `px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition-colors ${!isHi ? "bg-navy text-brandYellow" : "bg-transparent text-navy hover:bg-blue-50"}`;
+      langHiBtn.setAttribute("aria-pressed", String(isHi));
+      langOrBtn.setAttribute("aria-pressed", String(!isHi));
+
+      homeLinkEl.href = `../index.html?lang=${state.lang}&level=3`;
+      jumpL1.href = `../l1/basics_L1.html?lang=${state.lang}`;
+      jumpL2.href = `../l2/basics_L2.html?lang=${state.lang}`;
+      nextTopicLinkEl.href = `../l1/sentence_L1.html?lang=${state.lang}`;
+
+      homeLabelEl.textContent = ui.homeLabel;
+      lessonKickerEl.textContent = ui.lessonKicker;
+      lessonTitleLocalEl.textContent = ui.lessonTitleLocal;
+      ladderHeadingEl.textContent = ui.ladderHeading;
+      ladderSubEl.textContent = ui.ladderSub;
+      tapPromptEl.textContent = ui.tapPrompt;
+      whyTitleEl.textContent = ui.whyTitle;
+      nextTopicLabelEl.textContent = ui.nextTopic;
+
+      // Render 5-step C -> A -> T = CAT Ladder
+      ladderStepsEl.innerHTML = "";
+      LADDER_STEPS.forEach((step) => {
+        const div = document.createElement("div");
+        div.className = "rounded-2xl px-3 py-2 border flex items-start gap-2.5";
+        div.style.backgroundColor = step.bg;
+        div.style.borderColor = step.border;
+        div.innerHTML = `
+          <span class="w-6 h-6 rounded-full bg-navy text-brandYellow text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${step.num}</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline gap-1.5 flex-wrap">
+              <span class="text-[12px] font-extrabold uppercase text-brandBlue">${step.tag} · ${isHi ? step.hiTag : step.orTag}</span>
+            </div>
+            <div class="text-[15px] sm:text-[16px] font-extrabold text-navy leading-snug">${step.ex}</div>
+            <div class="text-[12.5px] sm:text-[13.5px] font-medium text-slateBlue leading-snug">${isHi ? step.hi : step.or}</div>
+          </div>
+        `;
+        ladderStepsEl.appendChild(div);
+      });
+
+      // Render 4 Concept Tabs
+      chipsContainer.innerHTML = "";
+      TABS.forEach((item, idx) => {
+        const active = idx === state.selectedIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = `chip-btn min-h-[54px] px-1 py-1.5 rounded-[16px] border-2 border-navy font-extrabold leading-tight flex flex-col items-center justify-center cursor-pointer ${active ? "shadow-md scale-[1.03]" : "bg-white text-navy hover:bg-blue-50"}`;
+        btn.style.backgroundColor = active ? item.bg : "#FFFFFF";
+        btn.innerHTML = `<span class="text-[12px] sm:text-[14px] text-navy">${item.en}</span><span class="text-[10px] sm:text-[11px] font-bold text-slateBlue">${isHi ? item.hi : item.or}</span>`;
+        btn.addEventListener("click", () => { state.selectedIndex = idx; render(); });
+        chipsContainer.appendChild(btn);
+      });
+
+      exampleCardEl.style.backgroundColor = cur.bg;
+      exKickerEl.textContent = `${cur.kickerEn} · ${isHi ? cur.kickerHi : cur.kickerOr}`;
+      exSentenceEl.innerHTML = `${cur.pre}<span class="inline-block bg-white text-highlightOrange rounded-[10px] px-2.5 py-0.5 mx-0.5 shadow-sm">${cur.highlight}</span>${cur.post}`;
+      exLocalEl.textContent = isHi ? cur.hiSentence : cur.orSentence;
+
+      exDailyTitleEl.textContent = cur.dailyTitle[state.lang];
+      exDailyListEl.innerHTML = "";
+      cur.dailyExamples.forEach((ex) => {
+        const row = document.createElement("div");
+        row.className = "text-[13.5px] sm:text-[14.5px] leading-snug";
+        row.innerHTML = `<span class="font-extrabold text-navy">• ${ex.en}</span> <span class="font-medium text-slateBlue">— ${isHi ? ex.hi : ex.or}</span>`;
+        exDailyListEl.appendChild(row);
+      });
+
+      // Render Why Important Section
+      whyListEl.innerHTML = "";
+      WHY_POINTS.forEach((pt) => {
+        const item = document.createElement("div");
+        item.className = "bg-[#F6FAFF] border border-blue-100 rounded-2xl px-3.5 py-2.5 flex flex-col gap-0.5";
+        item.innerHTML = `
+          <div class="text-[13.5px] sm:text-[14.5px] font-extrabold text-navy leading-snug">${pt.en}</div>
+          <div class="text-[13px] sm:text-[14px] font-medium text-slateBlue leading-snug">${isHi ? pt.hi : pt.or}</div>
+        `;
+        whyListEl.appendChild(item);
+      });
+    }
+
+    loadBrandLogo();
+    render();
+  </script>
+</body>
+</html>
