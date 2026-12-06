@@ -17,6 +17,7 @@ const CRITICAL_TOP_CSS = `<style id="e4a-critical-bg">
 const UNIFIED_CSS = `<style id="e4a-unified-layout">
   html, body {
     background-color: #DCEBFF !important;
+    font-family: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Sans Oriya', system-ui, sans-serif !important;
   }
   body {
     opacity: 1 !important;
