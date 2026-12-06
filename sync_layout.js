@@ -14,6 +14,8 @@ const CRITICAL_TOP_CSS = `<style id="e4a-critical-bg">
   #quiz-card.hidden, #ref-drawer.hidden { display: none !important; }
 </style>`;
 
+const HOME_ICON_SVG = `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9.293 2.293a1 1 0 011.414 0l7 7A1 1 0 0117 11h-1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-3a1 1 0 00-1-1H9a1 1 0 00-1 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-6H3a1 1 0 01-.707-1.707l7-7z" clip-rule="evenodd"/></svg>`;
+
 const UNIFIED_CSS = `<style id="e4a-unified-layout">
   html, body {
     background-color: #DCEBFF !important;
@@ -90,11 +92,13 @@ const UNIFIED_CSS = `<style id="e4a-unified-layout">
     font-weight: 800 !important;
   }
   main > header a[id*="home"] {
+    min-height: 26px !important;
     padding: 2px 8px !important;
+    gap: 4px !important;
     border-radius: 12px !important;
     border: 1.5px solid #1B2A4E !important;
-    font-size: 10px !important;
-    line-height: 15px !important;
+    font-size: 11px !important;
+    line-height: 16px !important;
     font-weight: 800 !important;
   }
   /* Instant 0ms paint for Hero Banner & Rule Grid before Tailwind CDN compiles */
@@ -114,7 +118,7 @@ const UNIFIED_CSS = `<style id="e4a-unified-layout">
     border-radius: 24px;
     min-height: 148px;
   }
-  #quiz-options {
+  #quiz-options:not(.flex-col) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
@@ -142,7 +146,8 @@ const UNIFIED_CSS = `<style id="e4a-unified-layout">
       font-size: 12px !important;
     }
     main > header a[id*="home"] {
-      font-size: 11px !important;
+      min-height: 28px !important;
+      font-size: 12px !important;
     }
   }
 </style>`;
@@ -173,15 +178,15 @@ try {
       html = html.replace(/#faf9f5/gi, "#DCEBFF");
 
       // 3. Unify logo cache version to ?v=2 (and stop Date.now() re-downloads)
-      html = html.replace(/src="\.\.\/assets\/logo\.png"/g, 'src="../assets/logo.png?v=2"');
-      html = html.replace(/logo\.png\?v=1/g, "logo.png?v=2");
-      html = html.replace(/const cacheBust = `\?v=\$\{Date\.now\(\)\}`;/g, 'const cacheBust = "?v=2";');
-      html = html.replace(/const cacheBust = "\?v=1";/g, 'const cacheBust = "?v=2";');
-      html = html.replace(/const cacheBust = "v=1";/g, 'const cacheBust = "v=2";');
-
-      // 4. Keep Home labels synced (Hindi & Odia)
-      html = html.replace(/Home · पाठ/g, "Home · होम");
-      html = html.replace(/Home · ପାଠ/g, "Home · ହୋମ୍");
+      // 4. Replace Hindi/Odia Home text with crisp Home icon + "Home" across all lessons
+      html = html.replace(/Home · (?:पाठ|होम|ପାଠ|ହୋମ୍)/g, "Home");
+      html = html.replace(
+        /(<a\b[^>]*id="((?:btn-)?home-link)"[^>]*>)[\s\S]*?(<\/a>)/g,
+        (_, openTag, idVal, closeTag) => {
+          const lblId = idVal === "btn-home-link" ? "btn-home-label" : "home-label";
+          return `${openTag}\n          ${HOME_ICON_SVG}\n          <span id="${lblId}">Home</span>\n        ${closeTag}`;
+        }
+      );
 
       // 5. Run init() synchronously at end of <body> (removes DOMContentLoaded loading delay in T14, T16 & others)
       html = html.replace(
