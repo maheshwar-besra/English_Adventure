@@ -52,9 +52,14 @@
     };
   </script>
   <style>
+    /* Smooth native cross-page transition to eliminate flicker */
+    @view-transition {
+      navigation: auto;
+    }
+
     /* Prevent FOUC and language-switch flash before Tailwind and JS finish rendering */
     html { background-color: #DCEBFF; }
-    body { opacity: 0; transition: opacity 0.16s ease-out; }
+    body { opacity: 0; transition: opacity 0.08s ease-out; }
     body.e4a-ready { opacity: 1; }
 
     /* Clean developer trigger: no highlight, underline, visited color change, or tap flash */
@@ -298,7 +303,7 @@
 
       <!-- Right Action Stack: Matches exact X/Y position & width of topic pages -->
       <div class="flex flex-col items-stretch gap-1 shrink-0">
-        <!-- Hindi / Odia Language Toggle (Matches all 39 topic pages) -->
+        <!-- Hindi / Odia Language Toggle -->
         <div
           role="group"
           aria-label="Language switcher"
@@ -322,13 +327,13 @@
           </button>
         </div>
 
-        <!-- Invisible spacer matching the topic Home button so the toggle never shifts vertically or horizontally -->
+        <!-- Invisible spacer matching the topic Home button so the toggle never shifts -->
         <div
           aria-hidden="true"
           class="invisible pointer-events-none select-none inline-flex items-center justify-center gap-1 border-[1.5px] border-transparent rounded-xl px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold whitespace-nowrap"
         >
           <span class="w-3 h-3 shrink-0"></span>
-          <span>Home · पाठ</span>
+          <span>Home · होम</span>
         </div>
       </div>
     </header>
@@ -397,7 +402,7 @@
           <div class="heart-wrapper" aria-hidden="true">
             <div class="css-heart"></div>
           </div>
-          <span class="footer-text">🔸 Crafted with Care by <span class="font-extrabold text-navy">&nbsp;Maheshwar Besra</span></span>
+          <span class="footer-text">🔸 Crafted with Care by <span class="font-extrabold text-navy">Maheshwar Besra</span></span>
         </div>
       </button>
     </footer>
@@ -607,7 +612,7 @@
     };
 
     /**
-     * All 13 Ordered Grammar Topics across Levels 1, 2, and 3 (39 Lessons Complete!)
+     * All 16 Ordered Grammar & Communication Topics across Levels 1, 2, and 3 (48 Lessons)
      */
     const TOPICS = [
       {
@@ -719,7 +724,7 @@
         hi: "आर्टिकल (A, An, The का प्रयोग)",
         or: "ଆର୍ଟିକିଲ୍ (A, An, The ର ବ୍ୟବହାର)",
         desc: {
-          1: { hi: "Vowels (a, e, i, o, u) के साथ An", or: "Vowels (a, e, i, o, u) ସହ An" },
+          1: { hi: "व्यंजन ध्वनि के साथ A और स्वर ध्वनि के साथ An", or: "ବ୍ୟଞ୍ଜନ ଧ୍ୱନି ସହ A ଏବଂ ସ୍ୱର ଧ୍ୱନି ସହ An" },
           2: { hi: "Specific नामों के साथ 'The' का सही उपयोग", or: "ବିଶେଷ ନାମ ସହିତ 'The' ର ସଠିକ୍ ବ୍ୟବହାର" },
           3: { hi: "Sound rules (an hour, a university) और Zero Article", or: "ଧ୍ୱନି ନିୟମ (an hour, a university) ଓ Zero Article" },
         },
@@ -766,13 +771,13 @@
       },
       {
         num: "09",
-        en: "Is, Am, Are & Was, Were",
-        hi: "सहायक क्रियाएँ (Helping Verbs)",
-        or: "ସହାୟକ କ୍ରିୟା (Helping Verbs)",
+        en: "Helping Verbs",
+        hi: "सहायक क्रियाएँ (Is, Am, Are, Was, Were...)",
+        or: "ସହାୟକ କ୍ରିୟା (Is, Am, Are, Was, Were...)",
         desc: {
           1: { hi: "वर्तमान समय के लिए Is, Am, Are", or: "ବର୍ତ୍ତମାନ ସମୟ ପାଇଁ Is, Am, Are" },
           2: { hi: "बीते समय के लिए Was, Were और अधिकार के लिए Has, Have", or: "ଅତୀତ ସମୟ ପାଇଁ Was, Were ଓ ଅଧିକାର ପାଇଁ Has, Have" },
-          3: { hi: "Do, Does, Did और Can, May, Must", or: "Do, Does, Did ଏବଂ Can, May, Must" },
+          3: { hi: "Do, Does, Did और Modals (Can, May, Must)", or: "Do, Does, Did ଏବଂ Modals (Can, May, Must)" },
         },
         numBg: "#DCEBFF",
         links: {
@@ -783,13 +788,30 @@
       },
       {
         num: "10",
-        en: "Adverb",
-        hi: "क्रिया विशेषण (काम कैसे होता है)",
-        or: "କ୍ରିୟା ବିଶେଷଣ (କାମ କିପରି ହୁଏ)",
+        en: "Tenses",
+        hi: "काल (वर्तमान, भूत और भविष्य)",
+        or: "କାଳ (ବର୍ତ୍ତମାନ, ଅତୀତ ଓ ଭବିଷ୍ୟତ)",
         desc: {
-          1: { hi: "काम कैसे होता है (-ly: slowly, happily, neatly)", or: "କିପରି ଶବ୍ଦ (-ly: slowly, happily, neatly)" },
-          2: { hi: "Adverbs of Manner, Time और Place", or: "Adverbs of Manner, Time ଓ Place" },
-          3: { hi: "Adverbs of Frequency, Degree और तुलना", or: "Adverbs of Frequency, Degree ଓ ତୁଳନା" },
+          1: { hi: "Simple Tenses: Present, Past और Future (V1, V2, will + V1)", or: "Simple Tenses: Present, Past ଓ Future (V1, V2, will + V1)" },
+          2: { hi: "Continuous Tenses: Present, Past और Future (-ing नियम)", or: "Continuous Tenses: Present, Past ଓ Future (-ing ନିୟମ)" },
+          3: { hi: "Perfect & Perfect Continuous (has/have/had + V3, since/for)", or: "Perfect ଓ Perfect Continuous (has/have/had + V3, since/for)" },
+        },
+        numBg: "#FFE8CC",
+        links: {
+          1: "./l1/tenses_L1.html",
+          2: "./l2/tenses_L2.html",
+          3: "./l3/tenses_L3.html",
+        },
+      },
+      {
+        num: "11",
+        en: "Adverb",
+        hi: "क्रिया विशेषण",
+        or: "କ୍ରିୟା ବିଶେଷଣ",
+        desc: {
+          1: { hi: "काम कैसे होता है (-ly: slowly, happily, neatly)", or: "କାମ କିପରି ହୁଏ (-ly: slowly, happily, neatly)" },
+          2: { hi: "Manner, Time, Place और Spelling नियम", or: "Manner, Time, Place ଓ ବନାନ ନିୟମ" },
+          3: { hi: "Frequency, Degree, Comparison और Good vs Well", or: "Frequency, Degree, ତୁଳନା ଓ Good vs Well" },
         },
         numBg: "#E2DBFF",
         links: {
@@ -799,16 +821,16 @@
         },
       },
       {
-        num: "11",
+        num: "12",
         en: "Preposition",
-        hi: "संबंधसूचक (स्थान बताने वाले शब्द)",
-        or: "ସମ୍ବନ୍ଧସୂଚକ ଅବ୍ୟୟ (ସ୍ଥାନବାଚକ ଶବ୍ଦ)",
+        hi: "संबंधसूचक अव्यय",
+        or: "ସମ୍ବନ୍ଧସୂଚକ ଅବ୍ୟୟ",
         desc: {
-          1: { hi: "स्थान वाले शब्द · Position words (in, on, under, near)", or: "ସ୍ଥାନ ଶବ୍ଦ · Position words (in, on, under, near)" },
-          2: { hi: "समय व स्थान · Time & Place (at, on, in, among)", or: "ସମୟ ଓ ସ୍ଥାନ · Time & Place (at, on, in, among)" },
-          3: { hi: "दिशा व गति · Direction & movement (into, across, through)", or: "ଦିଗ ଓ ଗତି · Direction & movement (into, across, through)" },
+          1: { hi: "स्थान बताने वाले शब्द: in, on, under, near, between", or: "ସ୍ଥାନ ବୁଝାଉଥିବା ଶବ୍ଦ: in, on, under, near, between" },
+          2: { hi: "Time & Place: at, on, in, between, among", or: "ସମୟ ଓ ସ୍ଥାନ: at, on, in, between, among" },
+          3: { hi: "दिशा, अवधि और विशेष जोड़े (into, through, since, for)", or: "ଦିଗ, ଅବଧି ଓ ବିଶେଷ ଯୋଡ଼ି (into, through, since, for)" },
         },
-        numBg: "#FFE8CC",
+        numBg: "#DDF7F1",
         links: {
           1: "./l1/preposition_L1.html",
           2: "./l2/preposition_L2.html",
@@ -816,16 +838,16 @@
         },
       },
       {
-        num: "12",
+        num: "13",
         en: "Conjunction",
         hi: "समुच्चयबोधक (जोड़ने वाले शब्द)",
-        or: "ସଂଯୋଜକ ଅବ୍ୟୟ (ଯୋଡ଼ିବା ଶବ୍ଦ)",
+        or: "ସଂଯୋଜକ (ଯୋଡ଼ିବା ଶବ୍ଦ)",
         desc: {
-          1: { hi: "जोड़ने वाले शब्द · Joining words (and, but, or)", or: "ଯୋଡ଼ିବା ଶବ୍ଦ · Joining words (and, but, or)" },
-          2: { hi: "Because, so, when और if का प्रयोग", or: "Because, so, when ଓ if ର ବ୍ୟବହାର" },
-          3: { hi: "Although, unless, while और correlative pairs", or: "Although, unless, while ଓ ଯୁଗ୍ମ ସଂଯୋଜକ" },
+          1: { hi: "जोड़ने वाले शब्द: and, but, or", or: "ଯୋଡ଼ିବା ଶବ୍ଦ: and, but, or" },
+          2: { hi: "कारण, परिणाम और शर्त (because, so, when, if)", or: "କାରଣ, ପରିଣାମ ଓ ସର୍ତ୍ତ (because, so, when, if)" },
+          3: { hi: "Although, unless, while और युग्म जोड़े (either...or)", or: "Although, unless, while ଓ ଯୁଗ୍ମ ଯୋଡ଼ି (either...or)" },
         },
-        numBg: "#DDF7F1",
+        numBg: "#DCEBFF",
         links: {
           1: "./l1/conjunction_L1.html",
           2: "./l2/conjunction_L2.html",
@@ -833,13 +855,30 @@
         },
       },
       {
-        num: "13",
+        num: "14",
+        en: "Interjection",
+        hi: "विस्मयादिबोधक (अचानक भाव)",
+        or: "ବିସ୍ମୟସୂଚକ (ହଠାତ୍ ଭାବନା)",
+        desc: {
+          1: { hi: "दैनिक भाव: Hurray!, Wow!, Ouch!, Oops!, Hello!", or: "ଦୈନନ୍ଦିନ ଭାବ: Hurray!, Wow!, Ouch!, Oops!, Hello!" },
+          2: { hi: "दैनिक प्रतिक्रियाएँ: Bravo!, Oh no!, Hush!, Phew!", or: "ଦୈନନ୍ଦିନ ପ୍ରତିକ୍ରିୟା: Bravo!, Oh no!, Hush!, Phew!" },
+          3: { hi: "विराम चिह्न (! बनाम ,), वाक्यांश और औपचारिक प्रयोग", or: "ବିରାମ ଚିହ୍ନ (! ବନାମ ,), ବାକ୍ୟାଂଶ ଓ ସଠିକ୍ ପ୍ରୟୋଗ" },
+        },
+        numBg: "#FFE8CC",
+        links: {
+          1: "./l1/interjection_L1.html",
+          2: "./l2/interjection_L2.html",
+          3: "./l3/interjection_L3.html",
+        },
+      },
+      {
+        num: "15",
         en: "Opposite Words",
         hi: "विलोम शब्द (Antonyms)",
         or: "ବିପରୀତ ଶବ୍ଦ (Antonyms)",
         desc: {
           1: { hi: "रोज़मर्रा के विलोम शब्द (big-small, hot-cold)", or: "ଦୈନନ୍ଦିନ ବିପରୀତ ଶବ୍ଦ (big-small, hot-cold)" },
-          2: { hi: "Prefix विलोम (un-, dis-, im-)", or: "Prefix ବିପରୀତ (un-, dis-, im-)" },
+          2: { hi: "Prefix विलोम (un-, dis-, im-, in-)", or: "Prefix ବିପରୀତ (un-, dis-, im-, in-)" },
           3: { hi: "Synonyms & Antonyms वाक्य प्रयोग के साथ", or: "ସମାର୍ଥକ ଓ ବିପରୀତ ଶବ୍ଦ ବାକ୍ୟ ସହ" },
         },
         numBg: "#FFF1B8",
@@ -847,6 +886,23 @@
           1: "./l1/opposite_L1.html",
           2: "./l2/opposite_L2.html",
           3: "./l3/opposite_L3.html",
+        },
+      },
+      {
+        num: "16",
+        en: "Communication",
+        hi: "दैनिक संवाद (बोलचाल की अंग्रेज़ी)",
+        or: "ଦୈନନ୍ଦିନ ବାର୍ତ୍ତାଳାପ (କଥିତ ଇଂରାଜୀ)",
+        desc: {
+          1: { hi: "अभिवादन, आत्म-परिचय और परिवार (Greetings, Self & Family)", or: "ଅଭିବାଦନ, ଆତ୍ମ-ପରିଚୟ ଓ ପରିବାର (Greetings, Self & Family)" },
+          2: { hi: "स्कूल, दैनिक दिनचर्या और विनम्र बातचीत (School & Daily Routine)", or: "ବିଦ୍ୟାଳୟ, ଦୈନନ୍ଦିନ ରୁଟିନ୍ ଓ ବିନମ୍ର କଥାବାର୍ତ୍ତା" },
+          3: { hi: "कार्यस्थल, साक्षात्कार और आत्मविश्वास से संवाद (Work & Fluency)", or: "କାର୍ଯ୍ୟସ୍ଥଳ, ସାକ୍ଷାତକାର ଓ ଆତ୍ମବିଶ୍ୱାସର ସହ କଥାବାର୍ତ୍ତା" },
+        },
+        numBg: "#E2DBFF",
+        links: {
+          1: "./l1/communication_L1.html",
+          2: "./l2/communication_L2.html",
+          3: "./l3/communication_L3.html",
         },
       },
     ];
