@@ -8,6 +8,12 @@
 const fs = require("fs");
 const path = require("path");
 
+const CRITICAL_TOP_CSS = `<style id="e4a-critical-bg">
+  html, body { background-color: #DCEBFF !important; margin: 0; }
+  @view-transition { navigation: auto; }
+  #quiz-card.hidden, #ref-drawer.hidden { display: none !important; }
+</style>`;
+
 const UNIFIED_CSS = `<style id="e4a-unified-layout">
   html, body {
     background-color: #DCEBFF !important;
@@ -90,6 +96,28 @@ const UNIFIED_CSS = `<style id="e4a-unified-layout">
     line-height: 15px !important;
     font-weight: 800 !important;
   }
+  /* Instant 0ms paint for Hero Banner & Rule Grid before Tailwind CDN compiles */
+  main > section:first-of-type {
+    background-color: #2F6BFF;
+    color: #ffffff;
+    border-radius: 26px;
+  }
+  #chips-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #example-card {
+    background-color: #CFE4FF;
+    border: 2px solid #1B2A4E;
+    border-radius: 24px;
+    min-height: 148px;
+  }
+  #quiz-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
   @media (min-width: 640px) {
     body {
       padding: 24px 16px !important;
@@ -154,7 +182,19 @@ try {
       html = html.replace(/Home · पाठ/g, "Home · होम");
       html = html.replace(/Home · ପାଠ/g, "Home · ହୋମ୍");
 
-      // 5. Remove any previous injected block so repeated runs stay clean
+      // 5. Run init() synchronously at end of <body> (removes DOMContentLoaded loading delay in T14, T16 & others)
+      html = html.replace(
+        /if\s*\(\s*document\.readyState\s*===\s*["']loading["']\s*\)\s*\{\s*document\.addEventListener\(\s*["']DOMContentLoaded["']\s*,\s*init\s*\);\s*\}\s*else\s*\{\s*init\(\);\s*\}/g,
+        "// Run synchronously at end of <body> for instant 0ms paint\n    init();"
+      );
+
+      // 6. Inject critical #DCEBFF & @view-transition at the VERY TOP of <head> (stops white flash)
+      html = html.replace(/\s*<style id="e4a-critical-bg">[\s\S]*?<\/style>/g, "");
+      if (html.includes("<head>")) {
+        html = html.replace("<head>", `<head>\n  ${CRITICAL_TOP_CSS}`);
+      }
+
+      // 7. Remove any previous injected block so repeated runs stay clean
       html = html.replace(/\s*<style id="e4a-unified-layout">[\s\S]*?<\/style>/g, "");
 
       if (html.includes("</head>")) {
@@ -165,7 +205,7 @@ try {
     }
   }
 
-  console.log(`Successfully fixed flicker & font weight across ${updatedCount} lesson files.`);
+  console.log(`Successfully fixed flicker & loading delay across ${updatedCount} lesson files.`);
 } catch (err) {
   console.error("Layout sync failed:", err);
   process.exit(1);
