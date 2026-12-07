@@ -57,11 +57,51 @@
   </script>
   <style>
     @view-transition { navigation: auto; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
     html, body {
       background-color: #DCEBFF;
       font-family: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Sans Oriya', system-ui, sans-serif;
     }
     body { opacity: 1; transition: none; }
+
+    /* Fluid, elastic header so "E4A Study Class" never truncates on small or zoomed displays */
+    main > header h1 {
+      font-size: clamp(16.5px, 5vw, 22px);
+      white-space: nowrap;
+    }
+    main > header p {
+      font-size: clamp(9.5px, 2.85vw, 12px);
+    }
+    @media (max-width: 380px) {
+      main {
+        padding: 12px !important;
+      }
+      main > header {
+        gap: 6px !important;
+      }
+      main > header > div:first-child {
+        gap: 8px !important;
+      }
+      main > header [aria-label*="logo"] {
+        width: 52px !important;
+        height: 52px !important;
+      }
+      main > header [role="group"] button {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+      }
+    }
+    @media (min-width: 640px) {
+      main > header h1 {
+        font-size: 29px;
+      }
+      main > header p {
+        font-size: 14px;
+      }
+    }
 
     .dev-credit-link,
     .dev-credit-link:hover,
@@ -141,14 +181,14 @@
     <!-- Header -->
     <header class="flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm border-2 border-white overflow-hidden flex-none flex items-center justify-center">
+        <div aria-label="E4A Study Class logo" class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-white shadow-sm border-2 border-white overflow-hidden flex-none flex items-center justify-center">
           <img id="brand-logo" src="./assets/logo.png?v=2" alt="E4A Study Class logo" class="w-full h-full object-cover" />
         </div>
         <div class="flex flex-col min-w-0">
-          <h1 class="text-[22px] sm:text-[29px] font-extrabold leading-tight tracking-tight text-navy truncate">E4A Study Class</h1>
-          <p class="text-[12px] sm:text-[14px] leading-snug">
+          <h1 class="font-extrabold leading-tight tracking-tight text-navy whitespace-nowrap">E4A Study Class</h1>
+          <p class="leading-snug">
             <span class="block font-bold text-navy/85">Education for All</span>
-            <span class="block font-normal text-slateBlue truncate">Prepared by Maheshwar Besra</span>
+            <span class="block font-normal text-slateBlue whitespace-nowrap">Prepared by Maheshwar Besra</span>
           </p>
         </div>
       </div>
