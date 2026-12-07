@@ -3,7 +3,7 @@
  * Caches index.html, manifest.json, logo.png, Tailwind CDN, and all 51 lessons (17 Topics × 3 Levels).
  */
 
-const CACHE_NAME = "e4a-grammar-v29";
+const CACHE_NAME = "e4a-grammar-v30";
 
 const CORE_ASSETS = [
   "./",
